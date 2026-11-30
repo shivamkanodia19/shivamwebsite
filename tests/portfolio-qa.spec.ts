@@ -19,7 +19,7 @@ for (const viewport of homeViewports) {
     await page.setViewportSize(viewport);
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Shivam Kanodia" })).toBeVisible();
-    await expect(page.locator(".xp-card")).toHaveCount(3);
+    await expect(page.locator(".xp-card")).toHaveCount(4);
     await expect(page.locator("img")).not.toHaveCount(0);
 
     for (const image of await page.locator("img").all()) {
@@ -55,7 +55,7 @@ test("mobile experience cards keep role text readable", async ({ page }) => {
   await expect(lastCard).toBeVisible();
   const roleSize = await page.locator(".xp-role").last().evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
   expect(roleSize).toBeGreaterThanOrEqual(12);
-  const zipline = await page.locator(".incoming-role").evaluate((el) => el.getBoundingClientRect().right);
+  const zipline = await page.locator(".xp-zipline").evaluate((el) => el.getBoundingClientRect().right);
   expect(zipline).toBeLessThanOrEqual(390);
 });
 

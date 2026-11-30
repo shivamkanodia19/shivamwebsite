@@ -35,31 +35,6 @@ export function Hero() {
 
         <motion.aside {...reveal(0.08)} className="hero-proof" aria-label="Profile">
           <img src="/headshot.jpg" alt="Shivam Kanodia" className="hero-portrait" />
-          <TrackedLink
-            className="incoming-role"
-            href="https://www.zipline.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            tracking={{
-              eventName: "element_clicked",
-              properties: {
-                element_id: "hero-zipline",
-                label: "Zipline",
-                section_id: "hero",
-                destination_type: "external",
-              },
-            }}
-          >
-            <span className="incoming-stamp">Incoming · Spring 2027</span>
-            <span className="incoming-logo-box">
-              <img src="/brand/zipline-logo.png" alt="Zipline" />
-            </span>
-            <span className="incoming-copy">
-              <strong>Zipline</strong>
-              <small>Commercial Strategy &amp; Operations Intern</small>
-            </span>
-            <span className="role-arrow" aria-hidden="true">↗</span>
-          </TrackedLink>
         </motion.aside>
       </div>
     </section>

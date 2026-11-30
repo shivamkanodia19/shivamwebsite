@@ -47,6 +47,34 @@ export function ProfileSections() {
           <SectionHeading label="Experience" title="Where I've done the work." />
 
           <div className="xp-grid">
+            <TrackedLink
+              href="https://www.zipline.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="xp-card xp-zipline"
+              aria-label="Zipline, incoming Commercial Strategy and Operations Intern, Spring 2027"
+              tracking={{ eventName: "element_clicked", properties: { element_id: "hero-zipline", label: "Zipline", section_id: "work", destination_type: "external" } }}
+            >
+              <div className="xp-top">
+                <span className="xp-logo xp-logo-zipline">
+                  <img src="/brand/zipline-logo.png" alt="Zipline logo" />
+                  <strong>Zipline</strong>
+                </span>
+                <span className="xp-when xp-incoming">Incoming</span>
+              </div>
+              <p className="xp-role">Commercial Strategy &amp; Operations Intern</p>
+              <h3>Next stop: Zipline.</h3>
+              <p className="xp-summary">Joining Zipline's Commercial Strategy &amp; Operations team for Spring 2027.</p>
+              <div className="xp-route" aria-hidden="true">
+                <svg viewBox="0 0 240 64">
+                  <path className="xp-route-path" d="M8 52 C 60 52, 70 12, 120 12 S 190 44, 232 20" />
+                  <circle className="xp-route-start" cx="8" cy="52" r="4" />
+                  <circle className="xp-route-end" cx="232" cy="20" r="5" />
+                </svg>
+                <span>Spring 2027</span>
+              </div>
+              <p className="xp-open">zipline.com <span aria-hidden="true">↗</span></p>
+            </TrackedLink>
             {experienceOrder.map((slug) => {
               const study = caseStudies[slug];
               return (
