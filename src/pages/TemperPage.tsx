@@ -62,7 +62,7 @@ export function TemperPage() {
           <div className="temper-diagram"><TradingDiagram /></div>
           <div>
             <p>My separate stock and options trader puts a deterministic risk engine between the agents and the market. Agents suggest trades; the risk engine has the final say on every order.</p>
-            <p className="temper-receipts">294 unit tests · 0 live orders without manual confirmation</p>
+            <p className="temper-receipts">No live order is placed without manual confirmation.</p>
             <Link className="case-back" to="/projects">See all projects →</Link>
           </div>
         </div>

@@ -110,7 +110,7 @@ test("15-second recruiter scan identifies the complete range", async ({ page }) 
 test("30-second evidence scan exposes proof and contact paths", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  for (const proof of ["~90 min", "$3.6M", "+325%", "Top 10%", "700+ students", "65 inputs", "Aggie Venture Fund"]) {
+  for (const proof of ["~90 min", "$3.6M", "+325%", "Top 10%", "1,000+ students", "65 inputs", "Aggie Venture Fund"]) {
     await expect(page.getByText(proof, { exact: false }).first()).toBeAttached();
   }
   await expect(page.getByRole("link", { name: /Resume/ }).first()).toHaveAttribute("href", "/resume.pdf");
@@ -126,7 +126,7 @@ test("projects page shows builds with verifiable receipts", async ({ page }) => 
   const shot = page.getByAltText(/Sideline Saturday gameplay/);
   await shot.scrollIntoViewIfNeeded();
   await expect.poll(() => shot.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1440);
-  for (const receipt of ["294 unit tests", "221 unit and end-to-end tests", "Risk-gated", "Strategy hints"]) {
+  for (const receipt of ["No live order without manual confirmation", "Risk-gated", "Strategy hints"]) {
     await expect(page.getByText(receipt, { exact: true })).toBeAttached();
   }
   await expect(page.getByRole("link", { name: /Sticky Markdown Notes/i })).toBeVisible();

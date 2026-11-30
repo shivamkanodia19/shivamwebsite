@@ -175,7 +175,7 @@ export const caseStudies: Record<"matic" | "legends" | "clinicalhours", CaseStud
     tone: "clinical",
     card: {
       headline: "The software a free clinic runs its volunteers on.",
-      summary: "I co-founded ClinicalHours and led partnerships, pricing, and go-to-market. 700+ students use it.",
+      summary: "I co-founded ClinicalHours and led partnerships, pricing, and go-to-market. 1,000+ students signed up.",
       metrics: [
         { value: "+325%", label: "volunteer applications at the pilot clinic" },
         { value: "Top 10%", label: "of Y Combinator applicants" },
@@ -193,7 +193,7 @@ export const caseStudies: Record<"matic" | "legends" | "clinicalhours", CaseStud
     title: "The volunteer desk, in software.",
     lede: "Free clinics run on student volunteers and spreadsheets. I co-founded ClinicalHours so clinics can recruit, schedule, and track volunteer hours in one place. Our pilot clinic now runs its whole volunteer program on it.",
     results: [
-      { label: "Users", value: "700+ student users" },
+      { label: "Users", value: "1,000+ student users" },
       { label: "Applications", value: "Up 325% to 150+" },
       { label: "Recruiting time", value: "Down 50%" },
       { label: "Pricing", value: "$750 to $1,250 per clinic per year" },

@@ -24,7 +24,7 @@ export function Hero() {
             I build the software and models behind operational decisions.
           </motion.p>
           <motion.p {...reveal(0.12)} className="hero-intro">
-            An AI inbox that saves physicians 90 minutes a day. A pricing model for 1,400+ stadium items. A clinic volunteer platform used by 700+ students. Next: Zipline.
+            An AI inbox that saves physicians 90 minutes a day. A pricing model for 1,400+ stadium items. A clinic volunteer platform used by 1,000+ students. Next: Zipline.
           </motion.p>
           <motion.div {...reveal(0.16)} className="hero-actions">
             <TrackedLink href="#work" className="button button-primary" tracking={{ eventName: "element_clicked", properties: { element_id: "hero-work", label: "Explore work", section_id: "hero", destination_type: "project" } }}>See my work <span aria-hidden="true">↓</span></TrackedLink>
