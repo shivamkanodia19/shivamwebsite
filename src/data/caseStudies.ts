@@ -118,7 +118,7 @@ export const caseStudies: Record<"matic" | "legends" | "clinicalhours", CaseStud
     slug: "legends",
     tone: "legends",
     card: {
-      headline: "Repricing 1,400+ items at AT&T Stadium.",
+      headline: "A pricing model for 1,400+ items at AT&T Stadium.",
       summary: "I modeled food and beverage pricing for the Cowboys' stadium, then built a menu platform for the wider Legends portfolio.",
       metrics: [
         { value: "$3.6M", label: "projected annual revenue uplift" },
