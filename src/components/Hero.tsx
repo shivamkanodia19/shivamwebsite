@@ -1,35 +1,6 @@
 import { contactLinks } from "@/data/contact";
 import { motion, useReducedMotion } from "framer-motion";
-import { ToolStrip } from "@/components/Motion";
 import { TrackedLink } from "@/analytics/TrackedLink";
-import { CaseLink } from "@/components/CaseLink";
-
-const roles = [
-  {
-    company: "Matic",
-    role: "Software Engineering Intern",
-    projectId: "matic",
-    href: "/work/matic",
-    logo: "/brand/matic-logo-dark.svg",
-    logoClass: "credential-logo-matic",
-  },
-  {
-    company: "Legends Global",
-    role: "Business Insights Intern",
-    projectId: "legends",
-    href: "/work/legends",
-    logo: "/brand/legends-global-logo-dark.svg",
-    logoClass: "credential-logo-legends",
-  },
-  {
-    company: "ClinicalHours",
-    role: "Co-founder",
-    projectId: "clinicalhours",
-    href: "/work/clinicalhours",
-    logo: "/brand/clinicalhours-logo.png",
-    logoClass: "credential-logo-clinical",
-  },
-] as const;
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -44,32 +15,26 @@ export function Hero() {
       <div className="site-container hero-grid">
         <div className="hero-copy">
           <motion.p {...reveal(0)} className="eyebrow">
-            Software / Data / Operations
+            Texas A&amp;M · Industrial &amp; Systems Engineering Honors · M.S. Finance
           </motion.p>
           <motion.h1 {...reveal(0.04)} id="hero-title" className="hero-title">
             Shivam Kanodia
           </motion.h1>
           <motion.p {...reveal(0.08)} className="hero-statement">
-            Systems engineer working across software, analytics, and operations.
+            I build the software and models behind operational decisions.
           </motion.p>
           <motion.p {...reveal(0.12)} className="hero-intro">
-            PulseMatic at Matic. Pricing analytics at Legends Global. Co-founder of ClinicalHours. Zipline next, Spring 2027.
+            An AI inbox that saves physicians 90 minutes a day. A pricing model for 1,400+ stadium items. A clinic volunteer platform used by 700+ students. Next: Zipline.
           </motion.p>
           <motion.div {...reveal(0.16)} className="hero-actions">
-            <TrackedLink href="#work" className="button button-primary" tracking={{ eventName: "element_clicked", properties: { element_id: "hero-work", label: "Explore work", section_id: "hero", destination_type: "project" } }}>Explore work <span aria-hidden="true">↓</span></TrackedLink>
+            <TrackedLink href="#work" className="button button-primary" tracking={{ eventName: "element_clicked", properties: { element_id: "hero-work", label: "Explore work", section_id: "hero", destination_type: "project" } }}>See my work <span aria-hidden="true">↓</span></TrackedLink>
             <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="button button-secondary" tracking={{ eventName: "resume_viewed", properties: { placement: "hero" } }}>Resume <span aria-hidden="true">↗</span></TrackedLink>
             <TrackedLink href={`mailto:${contactLinks.email}`} className="button button-secondary" tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>Email <span aria-hidden="true">↗</span></TrackedLink>
           </motion.div>
         </div>
 
-        <motion.aside {...reveal(0.08)} className="hero-proof" aria-label="Selected experience">
-          <div className="hero-proof-heading">
-            <img src="/headshot.jpg" alt="Shivam Kanodia" className="hero-portrait" />
-            <div>
-              <p className="proof-kicker">Experience</p>
-              <p className="proof-title">Two internships, one startup, Zipline next.</p>
-            </div>
-          </div>
+        <motion.aside {...reveal(0.08)} className="hero-proof" aria-label="Profile">
+          <img src="/headshot.jpg" alt="Shivam Kanodia" className="hero-portrait" />
           <TrackedLink
             className="incoming-role"
             href="https://www.zipline.com/"
@@ -95,24 +60,8 @@ export function Hero() {
             </span>
             <span className="role-arrow" aria-hidden="true">↗</span>
           </TrackedLink>
-          <div className="role-stack">
-            {roles.map((item) => (
-              <CaseLink key={item.company} to={item.href} className="role-card" projectId={item.projectId}>
-                <span className="credential-logo-box">
-                  <img src={item.logo} alt={`${item.company} logo`} className={item.logoClass} />
-                </span>
-                <span className="role-content">
-                  <strong>{item.company}</strong>
-                  <small>{item.role}</small>
-                </span>
-                <span className="role-arrow" aria-hidden="true">↘</span>
-              </CaseLink>
-            ))}
-          </div>
-          <p className="proof-footer">Texas A&amp;M · Industrial &amp; Systems Engineering Honors · Integrated M.S. Finance</p>
         </motion.aside>
       </div>
-      <div className="site-container"><ToolStrip /></div>
     </section>
   );
 }

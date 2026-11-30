@@ -1,25 +1,22 @@
 import { contactLinks } from "@/data/contact";
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { captureAnalyticsEvent } from "@/analytics/client";
 
-const links = [
-  ["Work", "matic"],
-  ["Research", "research"],
-  ["Hackathons", "projects"],
-  ["Builds", "builds"],
-  ["Outside work", "recognition"],
-] as const;
+type NavItem = { label: string; to: string; tracking: { element_id: string; label: string; section_id: string } };
 
-function scrollToSection(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
+const links: NavItem[] = [
+  { label: "Experience", to: "/#work", tracking: { element_id: "nav-work", label: "Work", section_id: "work" } },
+  { label: "Selected work", to: "/#selected", tracking: { element_id: "nav-selected", label: "Selected work", section_id: "selected" } },
+  { label: "Projects", to: "/projects", tracking: { element_id: "nav-projects", label: "Projects", section_id: "projects" } },
+];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const routerNavigate = useNavigate();
   const isHome = location.pathname === "/";
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLButtonElement>(null);
@@ -43,23 +40,15 @@ export function Navbar() {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
 
-  function navigate(id: string) {
+  function navigate(item: NavItem) {
     setMenuOpen(false);
-    const trackingByTarget = {
-      matic: { element_id: "nav-work", label: "Work", section_id: "work" },
-      research: { element_id: "nav-research", label: "Research", section_id: "research" },
-      projects: { element_id: "nav-hackathons", label: "Hackathons", section_id: "projects" },
-      builds: { element_id: "nav-builds", label: "Builds", section_id: "builds" },
-      recognition: { element_id: "nav-outside-work", label: "Outside work", section_id: "recognition" },
-    } as const;
-    const tracking = trackingByTarget[id as keyof typeof trackingByTarget];
-    if (tracking) {
-      captureAnalyticsEvent("element_clicked", {
-        ...tracking,
-        destination_type: "project",
-      });
+    captureAnalyticsEvent("element_clicked", { ...item.tracking, destination_type: "project" });
+    const [path, hash] = item.to.split("#");
+    if (hash && location.pathname === (path || "/")) {
+      document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
     }
-    scrollToSection(id);
+    routerNavigate(item.to);
   }
 
   return (
@@ -73,38 +62,28 @@ export function Navbar() {
           <Link to="/" className="wordmark" aria-label="Home">SK<span>.</span></Link>
         )}
 
-        {isHome ? (
-          <>
-            <nav className="desktop-nav" aria-label="Primary navigation">
-              {links.map(([label, id]) => <button key={id} onClick={() => navigate(id)}>{label}</button>)}
-            </nav>
-            <div className="nav-actions">
-              <TrackedLink href={`mailto:${contactLinks.email}`} className="nav-contact" tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>Email</TrackedLink>
-              <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume ↗</TrackedLink>
-              <button
-                ref={toggleRef}
-                className="menu-toggle"
-                onClick={() => setMenuOpen((value) => !value)}
-                aria-expanded={menuOpen}
-                aria-controls="mobile-navigation"
-                aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-              >
-                <span /><span />
-              </button>
-            </div>
-          </>
-        ) : (
-          <div className="nav-actions case-nav-actions">
-            <TrackedLink href={`mailto:${contactLinks.email}`} className="nav-contact" tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>Email</TrackedLink>
-            <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume ↗</TrackedLink>
-            <Link to="/" className="nav-resume">Back to portfolio</Link>
-          </div>
-        )}
+        <nav className="desktop-nav" aria-label="Primary navigation">
+          {links.map((item) => <button key={item.to} onClick={() => navigate(item)} aria-current={location.pathname === item.to ? "page" : undefined}>{item.label}</button>)}
+        </nav>
+        <div className="nav-actions">
+          <TrackedLink href={`mailto:${contactLinks.email}`} className="nav-contact" tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>Email</TrackedLink>
+          <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume ↗</TrackedLink>
+          <button
+            ref={toggleRef}
+            className="menu-toggle"
+            onClick={() => setMenuOpen((value) => !value)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          >
+            <span /><span />
+          </button>
+        </div>
       </div>
-      {isHome && menuOpen ? (
+      {menuOpen ? (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-          {links.map(([label, id], index) => (
-            <button ref={index === 0 ? firstMobileLinkRef : undefined} key={id} onClick={() => navigate(id)}>{label}<span aria-hidden="true">↘</span></button>
+          {links.map((item, index) => (
+            <button ref={index === 0 ? firstMobileLinkRef : undefined} key={item.to} onClick={() => navigate(item)}>{item.label}<span aria-hidden="true">↘</span></button>
           ))}
           <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span aria-hidden="true">↗</span></TrackedLink>
         </nav>

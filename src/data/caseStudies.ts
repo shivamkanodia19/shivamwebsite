@@ -18,6 +18,8 @@ export type InternshipProject = {
 };
 
 export type SingleProjectCase = {
+  card: CaseCard;
+  stack: string[];
   kind: "single";
   slug: "matic" | "clinicalhours";
   tone: CaseTone;
@@ -31,7 +33,6 @@ export type SingleProjectCase = {
   logoClass: string;
   title: string;
   lede: string;
-  outcome: string;
   results: ResultLine[];
   processLabel: string;
   processTitle: string;
@@ -40,6 +41,8 @@ export type SingleProjectCase = {
 };
 
 export type MultiProjectCase = {
+  card: CaseCard;
+  stack: string[];
   kind: "multi";
   slug: "legends";
   tone: CaseTone;
@@ -53,16 +56,37 @@ export type MultiProjectCase = {
   logoClass: string;
   title: string;
   lede: string;
+  results: ResultLine[];
   projects: InternshipProject[];
 };
 
 export type CaseStudy = SingleProjectCase | MultiProjectCase;
+
+export type HeadlineMetric = {
+  value: string;
+  label: string;
+};
+
+export type CaseCard = {
+  headline: string;
+  summary: string;
+  metrics: [HeadlineMetric, HeadlineMetric];
+};
 
 export const caseStudies: Record<"matic" | "legends" | "clinicalhours", CaseStudy> = {
   matic: {
     kind: "single",
     slug: "matic",
     tone: "matic",
+    card: {
+      headline: "An AI inbox that gives physicians back 90 minutes a day.",
+      summary: "I built PulseMatic, which drafts replies to refill, lab, and chart requests inside Matic's flagship product.",
+      metrics: [
+        { value: "~90 min", label: "saved per physician, per day" },
+        { value: "90%", label: "of drafts approved on first pass" },
+      ],
+    },
+    stack: ["Python", "Retrieval pipeline", "LLM evaluation", "Cloud Run", "CI/CD"],
     company: "Matic",
     role: "Software Engineering Intern",
     when: "Jun to Aug 2026",
@@ -72,8 +96,7 @@ export const caseStudies: Record<"matic" | "legends" | "clinicalhours", CaseStud
     logo: "/brand/matic-logo-dark.svg",
     logoClass: "case-logo-matic",
     title: "PulseMatic, the physician inbox.",
-    lede: "An AI inbox inside Provider AI, Matic's flagship product. It drafts replies for refills, labs, and chart updates and escalates anything unsupported to a physician.",
-    outcome: "Saves physicians about 90 minutes a day by automating 50 to 100 daily tasks. 90% first-pass approval. 64% lower latency and 82% lower token cost.",
+    lede: "Physicians lose hours a day to refill, lab, and chart requests. I built PulseMatic, an AI inbox inside Provider AI, Matic's flagship product, that drafts those replies and sends anything it can't support to a physician.",
     results: [
       { label: "Time saved", value: "About 90 minutes per physician per day" },
       { label: "Daily tasks automated", value: "50 to 100 refill, lab, and chart tasks" },
@@ -81,12 +104,12 @@ export const caseStudies: Record<"matic" | "legends" | "clinicalhours", CaseStud
       { label: "Retrieval vs. full-chart prompts", value: "64% lower latency, 82% lower token cost" },
     ],
     processLabel: "Build",
-    processTitle: "How PulseMatic came together",
+    processTitle: "How I built it",
     steps: [
-      { title: "Sit with physicians", detail: "Physician feedback became user stories and acceptance criteria." },
-      { title: "Retrieve, don't dump", detail: "Relevant chart sections replaced full-chart prompts in the Python pipeline." },
-      { title: "Gate the draft", detail: "Accuracy checks run first. Supported drafts go to physician confirmation; the rest escalate." },
-      { title: "Ship inside the product", detail: "CI/CD on Cloud Run, then Provider AI for physician testing." },
+      { title: "Sat with physicians", detail: "I turned physician feedback into user stories and acceptance criteria before writing code." },
+      { title: "Retrieved, didn't dump", detail: "I replaced full-chart prompts with retrieval of only the relevant chart sections in the Python pipeline. That cut latency 64% and token cost 82%." },
+      { title: "Gated every draft", detail: "Accuracy checks run first. Supported drafts go to the physician to confirm; everything else escalates." },
+      { title: "Shipped inside the product", detail: "I set up CI/CD on Cloud Run and shipped into Provider AI for physician testing." },
     ],
     deliverableTitle: "How the workflow works",
   },
@@ -94,6 +117,15 @@ export const caseStudies: Record<"matic" | "legends" | "clinicalhours", CaseStud
     kind: "multi",
     slug: "legends",
     tone: "legends",
+    card: {
+      headline: "Repricing 1,400+ items at AT&T Stadium.",
+      summary: "I modeled food and beverage pricing for the Cowboys' stadium, then built a menu platform for the wider Legends portfolio.",
+      metrics: [
+        { value: "$3.6M", label: "projected annual revenue uplift" },
+        { value: "400+", label: "venues on the menu platform I built" },
+      ],
+    },
+    stack: ["Python", "Databricks SQL", "Price elasticity", "A/B test design", "AI agent workflows", "Dashboards"],
     company: "Legends Global",
     role: "Business Insights Intern",
     when: "Jun to Aug 2026",
@@ -103,30 +135,36 @@ export const caseStudies: Record<"matic" | "legends" | "clinicalhours", CaseStud
     logo: "/brand/legends-global-logo-dark.svg",
     logoClass: "case-logo-legends",
     title: "Food and beverage work across Legends venues.",
-    lede: "Food and beverage product and pricing analysis for AT&T Stadium and the Dallas Cowboys, extended into tools for the venue portfolio.",
+    lede: "I worked on food and beverage pricing and product decisions for AT&T Stadium and the Dallas Cowboys, then turned that work into tools for the rest of the Legends venue portfolio.",
+    results: [
+      { label: "Pricing model", value: "1,400+ SKUs" },
+      { label: "Revenue", value: "$3.6M projected annual uplift" },
+      { label: "Menu platform", value: "Built for 400+ venues" },
+      { label: "Merchandising", value: "10 behavioral strategies encoded" },
+    ],
     projects: [
       {
         number: "01",
         title: "Stadium food and beverage recommendations",
-        what: "Benchmarked peer NFL venue sales and DFW fan demographics, then proposed assortment changes and new concepts.",
+        what: "I benchmarked peer NFL venue sales and DFW fan demographics, then proposed assortment changes and new concepts.",
         result: "Presented recommendations to venue stakeholders.",
       },
       {
         number: "02",
         title: "Pricing model for 1,400+ SKUs",
-        what: "Modeled price elasticity and sales heatmaps in Python and Databricks SQL. Designed an A/B pilot for targeted SKUs and stands.",
+        what: "I modeled price elasticity and sales heatmaps in Python and Databricks SQL, then designed an A/B pilot for targeted SKUs and stands.",
         result: "$3.6M projected annual revenue uplift.",
       },
       {
         number: "03",
         title: "Menu platform for the venue portfolio",
-        what: "Built a menu optimization platform for 400+ venues. AI agent workflows and a rule-based system apply 10 behavioral merchandising strategies.",
+        what: "I built a menu optimization platform where AI agent workflows and a rule-based system apply 10 behavioral merchandising strategies.",
         result: "Built for 400+ venues to speed guest decisions and shorten lines.",
       },
       {
         number: "04",
         title: "FIFA match revenue dashboard",
-        what: "Validated order- and item-level POS data in Databricks SQL. Built a dashboard of AT&T Stadium FIFA match data comparing revenue, units, transactions, and average order value.",
+        what: "I validated order- and item-level POS data in Databricks SQL and built a dashboard comparing revenue, units, transactions, and average order value across AT&T Stadium FIFA matches.",
         result: "One source of truth for venue stakeholders.",
       },
     ],
@@ -135,6 +173,15 @@ export const caseStudies: Record<"matic" | "legends" | "clinicalhours", CaseStud
     kind: "single",
     slug: "clinicalhours",
     tone: "clinical",
+    card: {
+      headline: "The software a free clinic runs its volunteers on.",
+      summary: "I co-founded ClinicalHours and led partnerships, pricing, and go-to-market. 700+ students use it.",
+      metrics: [
+        { value: "+325%", label: "volunteer applications at the pilot clinic" },
+        { value: "Top 10%", label: "of Y Combinator applicants" },
+      ],
+    },
+    stack: ["Customer discovery", "Pricing", "Go-to-market", "SQL", "Product"],
     company: "ClinicalHours",
     role: "Co-founder",
     when: "Dec 2025 to May 2026",
@@ -144,24 +191,25 @@ export const caseStudies: Record<"matic" | "legends" | "clinicalhours", CaseStud
     logo: "/brand/clinicalhours-logo.png",
     logoClass: "case-logo-clinical",
     title: "The volunteer desk, in software.",
-    lede: "Co-founded platform for free clinics to run volunteer recruiting, scheduling, and hours tracking in one place. The pilot clinic runs its full volunteer program on it.",
-    outcome: "700+ student users. At the BCS Free Health Clinic pilot, applications rose 325% to 150+ and recruiting time fell 50%.",
+    lede: "Free clinics run on student volunteers and spreadsheets. I co-founded ClinicalHours so clinics can recruit, schedule, and track volunteer hours in one place. Our pilot clinic now runs its whole volunteer program on it.",
     results: [
       { label: "Users", value: "700+ student users" },
-      { label: "Pilot clinic", value: "BCS Free Health Clinic, full volunteer program" },
       { label: "Applications", value: "Up 325% to 150+" },
       { label: "Recruiting time", value: "Down 50%" },
       { label: "Pricing", value: "$750 to $1,250 per clinic per year" },
+      { label: "Pilot clinic", value: "BCS Free Health Clinic, full volunteer program" },
     ],
     processLabel: "Founding",
-    processTitle: "How the product and pilot moved",
+    processTitle: "How we got from idea to a live clinic",
     steps: [
-      { title: "Talk to both sides", detail: "Clinic admins and students shaped the roadmap." },
-      { title: "Set pricing", detail: "$750 to $1,250 per clinic per year, based on admin and student interviews." },
-      { title: "One recruiting path", detail: "Role-based intake, review, and onboarding replaced manual coordination." },
-      { title: "Move the clinic on", detail: "BCS Free Health Clinic ran its full volunteer program on the platform." },
-      { title: "Grow through orgs and peers", detail: "SQL analysis of signup, referral, and retention data shifted marketing to pre-health organizations and peer referrals, adding 300 users in 2 weeks after 400 in 2.5 months." },
+      { title: "Talked to both sides", detail: "I interviewed clinic admins and students, and their answers shaped the roadmap." },
+      { title: "Set pricing", detail: "I set pricing at $750 to $1,250 per clinic per year, based on those interviews." },
+      { title: "Built one recruiting path", detail: "Role-based intake, review, and onboarding replaced manual coordination." },
+      { title: "Moved the clinic over", detail: "BCS Free Health Clinic moved its full volunteer program onto the platform." },
+      { title: "Grew through orgs and peers", detail: "My SQL analysis of signup, referral, and retention data shifted marketing to pre-health organizations and peer referrals. We added 300 users in 2 weeks, after 400 in the first 2.5 months." },
     ],
     deliverableTitle: "Clinic workflow and live product",
   },
 };
+
+export const experienceOrder = ["matic", "legends", "clinicalhours"] as const;

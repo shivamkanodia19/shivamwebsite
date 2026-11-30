@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { usePageTracking } from "@/analytics/usePageTracking";
 import { AdminPage } from "@/admin/AdminPage";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -9,9 +10,23 @@ import { ProfileSections } from "@/components/ProfileSections";
 import { ClinicalHoursCasePage, LegendsCasePage, MaticCasePage } from "@/pages/CaseStudyPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { PitchPage } from "@/pages/PitchPage";
+import { ProjectsPage } from "@/pages/ProjectsPage";
+import { TemperPage } from "@/pages/TemperPage";
 import "@/components/work/case.css";
 
+function useScrollToHash() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash]);
+}
+
 function HomePage() {
+  useScrollToHash();
   return (
     <>
       <a
@@ -40,6 +55,8 @@ function App() {
       <Route path="/work/matic" element={<MaticCasePage />} />
       <Route path="/work/legends" element={<LegendsCasePage />} />
       <Route path="/work/clinicalhours" element={<ClinicalHoursCasePage />} />
+      <Route path="/work/temper" element={<TemperPage />} />
+      <Route path="/projects" element={<ProjectsPage />} />
       <Route path="/pitch" element={<PitchPage />} />
       <Route path="/admin" element={<AdminPage />} />
       <Route path="*" element={<NotFoundPage />} />

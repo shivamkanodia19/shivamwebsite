@@ -65,15 +65,6 @@ const maticSteps: FlowStep[] = [
   },
 ];
 
-export function MaticWorkflowMini() {
-  return (
-    <figure className="feature-artifact">
-      <p className="artifact-label">PulseMatic workflow · illustration</p>
-      <FlowRail steps={maticSteps} label="PulseMatic workflow: task, retrieve, draft, review" />
-    </figure>
-  );
-}
-
 export function MaticFrame() {
   return (
     <figure className="feature-artifact feature-artifact-wide">
@@ -174,15 +165,6 @@ const clinicSteps: FlowStep[] = [
     visual: <span className="v-grid">{Array.from({ length: 12 }, (_, i) => <i key={i} className={i % 5 === 1 ? "on" : ""} />)}</span>,
   },
 ];
-
-export function ClinicalClinicArtifact() {
-  return (
-    <figure className="feature-artifact">
-      <p className="artifact-label">Clinic workflow · illustration</p>
-      <FlowRail steps={clinicSteps} label="Clinic volunteer workflow: apply, review, onboard, schedule" />
-    </figure>
-  );
-}
 
 export function ClinicalLeadFrame() {
   return (

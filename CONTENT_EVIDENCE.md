@@ -79,4 +79,13 @@ Source: founder-supplied resumes dated 2026-11-02. These supersede the entries a
 | Matic PulseMatic: about 90 min/day saved, 50 to 100 daily tasks automated, 90% first-pass approval, 82% lower token cost, 64% lower latency | Publish as stated. |
 | Legends: $3.6M projected annual revenue uplift, 1,400+ SKUs, 400+ venue menu platform, 10 merchandising strategies, AT&T Stadium and Dallas Cowboys | Publish as stated. `$3.6M` stays labeled a projection. |
 
-Voice: site copy is impersonal (no first person), matching the resume style.
+Voice (superseded 2026-11-30): site copy is now first person ("I built PulseMatic..."). Earlier impersonal copy was resume style.
+
+## 2026-11-30 update (landing redesign)
+
+Landing page is now a short overview (hero, three experience cards, selected work, recognition, contact) with detail pages at `/work/matic`, `/work/legends`, `/work/clinicalhours`, `/work/temper`, and `/projects`.
+
+| Claim | Publishing decision |
+| --- | --- |
+| Recognition strip: top 10% of YC applicants, Aggie Venture Fund Cohort 6, EH EDGE 1 of 35, Meloy Bullet Pitch 3rd of 60, Good Bull Pitch 3rd, Student Research Week | Publish; all recorded above. |
+| Temper: three autonomous agents, options, live market data, shared paper account | Publish as stated in prior site copy. Not linked to the 294-test trading system, which is listed separately as a related build. |

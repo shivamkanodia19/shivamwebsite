@@ -19,7 +19,7 @@ for (const viewport of homeViewports) {
     await page.setViewportSize(viewport);
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Shivam Kanodia" })).toBeVisible();
-    await expect(page.locator(".role-card")).toHaveCount(3);
+    await expect(page.locator(".xp-card")).toHaveCount(3);
     await expect(page.locator("img")).not.toHaveCount(0);
 
     for (const image of await page.locator("img").all()) {
@@ -47,13 +47,16 @@ for (const viewport of homeViewports) {
   });
 }
 
-test("mobile hero keeps credentials readable without shrinking role text", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 667 });
+test("mobile experience cards keep role text readable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const lastCredential = page.locator(".role-card").last();
-  await expect(lastCredential).toBeVisible();
-  const roleSize = await page.locator(".role-content small").last().evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+  const lastCard = page.locator(".xp-card").last();
+  await lastCard.scrollIntoViewIfNeeded();
+  await expect(lastCard).toBeVisible();
+  const roleSize = await page.locator(".xp-role").last().evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
   expect(roleSize).toBeGreaterThanOrEqual(12);
+  const zipline = await page.locator(".incoming-role").evaluate((el) => el.getBoundingClientRect().right);
+  expect(zipline).toBeLessThanOrEqual(390);
 });
 
 test("mobile menu closes on Escape and returns focus", async ({ page }) => {
@@ -69,32 +72,27 @@ test("mobile menu closes on Escape and returns focus", async ({ page }) => {
 
 test("poster is contained and directly accessible", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/#research");
-  const poster = page.getByAltText("Full cattle futures forecasting research poster");
+  await page.goto("/#selected");
+  const poster = page.getByAltText("Cattle futures forecasting research poster");
   await poster.scrollIntoViewIfNeeded();
   await expect(poster).toBeVisible();
   await expect.poll(() => poster.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  const metrics = await poster.evaluate((image) => ({
-    width: image.getBoundingClientRect().width,
-    naturalWidth: (image as HTMLImageElement).naturalWidth,
-    objectFit: getComputedStyle(image).objectFit,
-  }));
-  expect(metrics.width).toBeLessThanOrEqual(metrics.naturalWidth);
-  expect(metrics.objectFit).toBe("contain");
-  await expect(page.getByRole("link", { name: /View full poster/ })).toHaveAttribute("href", "/img/research-poster.jpg");
+  const objectFit = await poster.evaluate((image) => getComputedStyle(image).objectFit);
+  expect(objectFit).toBe("contain");
+  await expect(page.getByRole("link", { name: /View the poster/ })).toHaveAttribute("href", "/img/research-poster.jpg");
 });
 
 test("project proof stays readable and reduced motion is respected", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/#projects");
-  const project = page.locator(".project-card").first();
-  await expect(project.getByText("Designed the flow from conversation to structured clinical information.")).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/projects");
+  const project = page.locator(".project-card").filter({ hasText: "Clara" });
+  await expect(project.getByText("I designed the flow from conversation to structured clinical information.")).toBeVisible();
   const resume = page.getByRole("link", { name: /Resume/ }).first();
   await resume.focus();
-  const focusStyle = await resume.evaluate((element) => getComputedStyle(element).outlineStyle);
+  const focusStyle = await resume.evaluate((el) => getComputedStyle(el).outlineStyle);
   expect(focusStyle).not.toBe("none");
-  const transitionDuration = await project.evaluate((element) => getComputedStyle(element).transitionDuration);
+  const transitionDuration = await project.evaluate((el) => getComputedStyle(el).transitionDuration.split(",")[0]);
   expect(Number.parseFloat(transitionDuration)).toBeLessThanOrEqual(0.001);
 });
 
@@ -104,6 +102,7 @@ test("15-second recruiter scan identifies the complete range", async ({ page }) 
   await expect(page.getByText("Software Engineering Intern", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Business Insights Intern", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Co-founder", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Commercial Strategy & Operations Intern", { exact: true })).toBeVisible();
   const experienceTop = await page.locator("#work").evaluate((element) => element.getBoundingClientRect().top);
   expect(experienceTop).toBeLessThan(900);
 });
@@ -111,12 +110,7 @@ test("15-second recruiter scan identifies the complete range", async ({ page }) 
 test("30-second evidence scan exposes proof and contact paths", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  for (const proof of [
-    "700+ student users",
-    "partner clinic live",
-    "65 inputs",
-    "Working workflow prototype",
-  ]) {
+  for (const proof of ["~90 min", "$3.6M", "+325%", "Top 10%", "700+ students", "65 inputs", "Aggie Venture Fund"]) {
     await expect(page.getByText(proof, { exact: false }).first()).toBeAttached();
   }
   await expect(page.getByRole("link", { name: /Resume/ }).first()).toHaveAttribute("href", "/resume.pdf");
@@ -124,80 +118,60 @@ test("30-second evidence scan exposes proof and contact paths", async ({ page })
   await expect(page.getByRole("link", { name: /Email/ }).first()).toHaveAttribute("href", /^mailto:/);
 });
 
-test("personal builds section shows verifiable receipts", async ({ page }) => {
+test("projects page shows builds with verifiable receipts", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/#builds");
-  await expect(page.getByRole("heading", { name: "Things I build for myself." })).toBeVisible();
+  await page.goto("/projects");
+  await expect(page.getByRole("heading", { name: "Things I build for myself" })).toBeVisible();
   await expect(page.locator(".build")).toHaveCount(4);
   const shot = page.getByAltText(/Sideline Saturday gameplay/);
   await shot.scrollIntoViewIfNeeded();
   await expect.poll(() => shot.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1440);
-  for (const receipt of ["Risk-gated", "Real-time sim", "Leaderboard", "Strategy hints"]) {
+  for (const receipt of ["294 unit tests", "221 unit and end-to-end tests", "Risk-gated", "Strategy hints"]) {
     await expect(page.getByText(receipt, { exact: true })).toBeAttached();
   }
   await expect(page.getByRole("link", { name: /Sticky Markdown Notes/i })).toBeVisible();
+  await expect(page.locator(".project-card")).toHaveCount(7);
+  const text = await page.locator("body").innerText();
+  expect(text).not.toMatch(/[\u2013\u2014]/);
 });
 
-test("outside work keeps only the strength record proof", async ({ page }) => {
+test("recognition lists selectivity and the strength record", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#recognition");
-  await expect(page.getByRole("heading", { name: "Strength outside the screen." })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Three first-place USAPL meet results/ })).toHaveAttribute("href", /openpowerlifting\.org/);
-  await expect(page.getByText("152.5 kg competition bench.")).toBeVisible();
-  const sectionText = await page.locator("#recognition").innerText();
-  expect(sectionText).not.toMatch(/Persona|Chase redesign|Aggie Venture Fund|EH EDGE|Student Research Week/);
+  await expect(page.getByRole("heading", { name: "Selected and placed." })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Three first-place USAPL meets/ })).toHaveAttribute("href", /openpowerlifting\.org/);
+  await expect(page.getByText("152.5 kg competition bench")).toBeVisible();
+  await expect(page.getByText("Top 10% of Y Combinator applicants")).toBeVisible();
 });
 
 test("hero profile card is a primary visual element", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const portrait = page.locator(".hero-portrait");
-  const proof = page.locator(".hero-proof");
-  await expect(proof).toBeVisible();
-  const metrics = await portrait.evaluate((image) => {
-    const imageRect = image.getBoundingClientRect();
-    const cardRect = image.closest(".hero-proof")?.getBoundingClientRect();
-    return {
-      portraitWidth: imageRect.width,
-      cardWidth: cardRect?.width ?? 0,
-    };
-  });
-  expect(metrics.portraitWidth).toBeGreaterThanOrEqual(140);
-  expect(metrics.cardWidth).toBeGreaterThanOrEqual(480);
+  await expect(page.locator(".hero-proof")).toBeVisible();
+  const portraitWidth = await page.locator(".hero-portrait").evaluate((image) => image.getBoundingClientRect().width);
+  expect(portraitWidth).toBeGreaterThanOrEqual(240);
 });
 
-test("ClinicalHours uses a real local product artifact without exposing private records", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/#clinicalhours");
-  const product = page.getByAltText("ClinicalHours opportunity map interface");
-  await product.scrollIntoViewIfNeeded();
-  await expect(product).toBeVisible();
-  const metrics = await product.evaluate((image) => ({
-    src: (image as HTMLImageElement).getAttribute("src"),
-    naturalWidth: (image as HTMLImageElement).naturalWidth,
-    renderedWidth: image.getBoundingClientRect().width,
-  }));
-  expect(metrics.src).toBe("/img/clinicalhours-product.png");
-  expect(metrics.naturalWidth).toBe(1800);
-  expect(metrics.renderedWidth).toBeLessThan(metrics.naturalWidth);
-  const sectionText = await page.locator("#clinicalhours").innerText();
-  expect(sectionText).not.toMatch(/patient|email address|phone/i);
-});
-
-test("page length and ClinicalHours placement meet scan targets", async ({ page }) => {
+test("landing page stays short", async ({ page }) => {
   for (const viewport of [
-    { width: 1440, height: 900, maxPageHeight: 9800 },
-    { width: 390, height: 844, maxPageHeight: 13600 },
+    { width: 1440, height: 900, maxPageHeight: 4000 },
+    { width: 390, height: 844, maxPageHeight: 6800 },
   ]) {
     await page.setViewportSize(viewport);
     await page.goto("/");
-    const metrics = await page.evaluate(() => ({
-      pageHeight: document.documentElement.scrollHeight,
-      clinicalTop: document.querySelector("#clinicalhours")?.getBoundingClientRect().top ?? Infinity,
-    }));
-    expect(metrics.pageHeight).toBeLessThanOrEqual(viewport.maxPageHeight);
-    expect(metrics.clinicalTop).toBeLessThanOrEqual(viewport.height * 4.5);
+    const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+    expect(pageHeight).toBeLessThanOrEqual(viewport.maxPageHeight);
   }
+});
+
+test("Temper page embeds the live dashboard", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByRole("link", { name: /Temper/ }).first().click();
+  await expect(page).toHaveURL(/\/work\/temper$/);
+  await expect(page.getByRole("heading", { name: "Temper, options bots trading live." })).toBeVisible();
+  await expect(page.locator("iframe.bots-iframe")).toHaveAttribute("src", "https://alphaforge-rho.vercel.app");
+  await expect(page.getByText("Shared paper account, no real money")).toBeVisible();
 });
 
 for (const viewport of [
@@ -232,6 +206,7 @@ for (const viewport of [
     await expect(page.getByText("PulseMatic workflow · illustration").first()).toBeVisible();
     await expect(page.getByText(/90% in physician review/).first()).toBeVisible();
     await expect(page.getByText(/90 minutes/).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Next.*Legends Global/ })).toHaveAttribute("href", "/work/legends");
     await expect(page.getByText("Owned")).toHaveCount(0);
 
     await page.goto("/work/legends");
@@ -256,7 +231,8 @@ for (const viewport of [
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
-    await page.getByRole("link", { name: "Back to work" }).click();
-    await expect(page).toHaveURL(/\/#clinicalhours$/);
+    await expect(page.getByRole("link", { name: /Next.*Projects/ })).toHaveAttribute("href", "/projects");
+    await page.getByRole("link", { name: "All experience" }).click();
+    await expect(page).toHaveURL(/\/#work$/);
   });
 }

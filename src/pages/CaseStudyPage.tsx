@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ClinicalLeadFrame, ClinicalSupportingFrames, LegendsDecisionArtifact, MaticFrame } from "@/components/work/DeliverableFrames";
 import {
   caseStudies,
+  experienceOrder,
   type CaseStudy,
   type MultiProjectCase,
   type SingleProjectCase,
@@ -54,6 +55,37 @@ function CaseBrand({ study }: { study: CaseStudy }) {
   );
 }
 
+function ExperiencePager({ current }: { current: CaseStudy["slug"] }) {
+  const index = experienceOrder.indexOf(current);
+  const prev = index > 0 ? caseStudies[experienceOrder[index - 1]] : null;
+  const next = index < experienceOrder.length - 1 ? caseStudies[experienceOrder[index + 1]] : null;
+
+  return (
+    <nav className="case-pager" aria-label="More experience">
+      {prev ? (
+        <Link to={`/work/${prev.slug}`} className="case-pager-link">
+          <small>← Previous</small>
+          <strong>{prev.company}</strong>
+          <span>{prev.role}</span>
+        </Link>
+      ) : <span />}
+      {next ? (
+        <Link to={`/work/${next.slug}`} className="case-pager-link case-pager-next">
+          <small>Next →</small>
+          <strong>{next.company}</strong>
+          <span>{next.role}</span>
+        </Link>
+      ) : (
+        <Link to="/projects" className="case-pager-link case-pager-next">
+          <small>Next →</small>
+          <strong>Projects</strong>
+          <span>Builds and competitions</span>
+        </Link>
+      )}
+    </nav>
+  );
+}
+
 function CaseShell({
   study,
   children,
@@ -74,15 +106,15 @@ function CaseShell({
           <div className="case-topbar">
             <Link
               className="case-back"
-              to={`/#${study.slug === "clinicalhours" ? "clinicalhours" : study.slug}`}
+              to="/#work"
               onClick={() => captureAnalyticsEvent("element_clicked", {
                 element_id: "case-back",
-                label: "Back to work",
+                label: "All experience",
                 section_id: "work",
                 destination_type: "project",
               })}
             >
-              Back to work
+              <span aria-hidden="true">←</span> All experience
             </Link>
             <div className="case-top-actions">
               <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="case-utility" tracking={{ eventName: "resume_viewed", properties: { placement: "case" } }}>Resume ↗</TrackedLink>
@@ -99,7 +131,28 @@ function CaseShell({
             <CaseBrand study={study} />
           </header>
 
+          <dl className="case-ledger case-ledger-top" aria-label="Results">
+            {study.results.map((row) => (
+              <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+
           {children}
+
+          <section className="case-block" aria-labelledby="case-stack-title">
+            <div className="case-block-head">
+              <p className="eyebrow">Toolkit</p>
+              <h2 id="case-stack-title">What I used</h2>
+            </div>
+            <div className="chips case-stack">
+              {study.stack.map((item) => <span key={item}>{item}</span>)}
+            </div>
+          </section>
+
+          <ExperiencePager current={study.slug} />
         </div>
       </main>
       <SiteFooter />
@@ -120,16 +173,6 @@ function SingleStudy({ study }: { study: SingleProjectCase }) {
         {isClinical ? <ClinicalLeadFrame /> : <MaticFrame />}
       </section>
 
-      <p className="case-outcome">{study.outcome}</p>
-
-      <dl className="case-ledger">
-        {study.results.map((row) => (
-          <div key={row.label}>
-            <dt>{row.label}</dt>
-            <dd>{row.value}</dd>
-          </div>
-        ))}
-      </dl>
 
       {isClinical ? (
         <section className="case-block" aria-labelledby="case-gallery-title">

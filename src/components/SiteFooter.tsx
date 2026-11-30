@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="site-container footer-grid">
         <div>
           <p className="footer-name">Shivam Kanodia</p>
-          <p className="footer-position">Systems engineering across software, analytics, and product.</p>
+          <p className="footer-position">Software, analytics, and operations. Joining Zipline in Spring 2027.</p>
         </div>
         <div className="footer-links">
           <TrackedLink href={`mailto:${contactLinks.email}`} tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>Email</TrackedLink>

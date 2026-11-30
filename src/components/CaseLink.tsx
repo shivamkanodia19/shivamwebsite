@@ -6,6 +6,8 @@ const projects = {
   matic: "Matic",
   legends: "Legends Global",
   clinicalhours: "ClinicalHours",
+  temper: "Temper",
+  projects: "Projects",
 } as const;
 
 type CaseLinkProps = LinkProps & {
