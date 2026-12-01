@@ -43,15 +43,15 @@ export function PitchPage() {
     <main className="min-h-screen bg-[var(--paper)] px-4 py-4 font-sans text-[var(--ink)] sm:px-8 sm:py-7">
       <div className="mx-auto max-w-[1200px]">
         <header className="flex items-center justify-between border-b border-[var(--line)] pb-4">
-          <Link to="/" className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--muted)] hover:text-[var(--ink)]">
+          <Link to="/" className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--muted)] hover:text-[var(--ink)]">
             ← Portfolio
           </Link>
-          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--faint)]">Brief / 2026</p>
+          <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--faint)]">Brief / 2026</p>
         </header>
 
         <section className="grid gap-8 py-10 lg:grid-cols-[1fr_1.05fr] lg:items-end lg:py-14">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--accent)]">Product / Data / Operations</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--accent)]">Product / Data / Operations</p>
             <h1 className="mt-5 max-w-[760px] font-serif text-[clamp(44px,5.5vw,68px)] font-semibold leading-[1.08] tracking-[-0.03em]">
               Shivam Kanodia
             </h1>
@@ -82,7 +82,7 @@ export function PitchPage() {
                     <h2 className="text-base font-semibold tracking-[-0.02em]">{item.company}</h2>
                     <p className="mt-1 text-sm text-[var(--muted)]">{item.role}</p>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--faint)]">{item.date}</span>
+                  <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--faint)]">{item.date}</span>
                 </>
               );
               const className = "grid grid-cols-[64px_1fr_auto] items-center gap-4 border-b border-[var(--line)] py-3 first:border-t";
@@ -111,17 +111,17 @@ export function PitchPage() {
 
         <section className="grid gap-3 border-t border-[var(--line)] pt-5 md:grid-cols-3">
           <CaseLink to="/work/clinicalhours" className="min-h-[210px] rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6" projectId="clinicalhours">
-            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--accent)]">ClinicalHours</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--accent)]">ClinicalHours</p>
             <h2 className="mt-8 text-2xl font-semibold tracking-[-0.03em]">Idea to clinic pilot.</h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">1,000+ student users. Pilot clinic applications rose 325% to 150+; recruiting time fell 50%.</p>
           </CaseLink>
           <CaseLink to="/work/matic" className="min-h-[210px] rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6" projectId="matic">
-            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--accent)]">Matic</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--accent)]">Matic</p>
             <h2 className="mt-8 text-2xl font-semibold tracking-[-0.03em]">A physician inbox.</h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">Saves physicians about 90 minutes a day. 90% first-pass approval, 64% lower latency, 82% lower token cost.</p>
           </CaseLink>
           <CaseLink to="/work/legends" className="min-h-[210px] rounded-[14px] border border-[var(--line)] bg-[var(--copper-tint)] p-6" projectId="legends">
-            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--copper)]">Legends Global</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--copper)]">Legends Global</p>
             <h2 className="mt-8 text-2xl font-semibold tracking-[-0.03em]">Stadium pricing.</h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">Pricing model for 1,400+ SKUs with $3.6M projected annual revenue uplift.</p>
           </CaseLink>

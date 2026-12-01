@@ -10,6 +10,9 @@ const spaRoutes = [
   "work/matic",
   "work/legends",
   "work/clinicalhours",
+  "work/zipline",
+  "work/temper",
+  "projects",
 ];
 
 // https://vitejs.dev/config/
@@ -39,6 +42,20 @@ export default defineConfig({
       },
     },
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        /* Split large vendors so no single chunk passes the 500 kB warning. */
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (id.includes("posthog-js")) return "vendor-analytics";
+          if (id.includes("framer-motion") || id.includes("motion-dom") || id.includes("motion-utils")) return "vendor-motion";
+          if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) return "vendor-react";
+          return undefined;
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

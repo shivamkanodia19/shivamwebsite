@@ -1,17 +1,17 @@
 import { TrackedLink } from "@/analytics/TrackedLink";
-import { PageShell } from "@/components/PageShell";
+import { CaseLayout } from "@/components/board";
+import "./projects.css";
 import { TradingDiagram } from "@/components/TradingDiagram";
 import { builds, competitionProjects, tools } from "@/data/projects";
 
 export function ProjectsPage() {
   return (
-    <PageShell
-      meta="Projects"
-      title="Builds and competitions."
-      lede="Things I've built on my own time, plus hackathon and competition entries. Most are live or have the code public."
-      backTo="/#selected"
-      backLabel="All work"
-    >
+    <CaseLayout accent="neutral" title="Projects | Shivam Kanodia" hideSwitcher backTo="/#selected" backLabel="All work">
+      <header className="projects-hero">
+        <p className="kicker">Projects</p>
+        <h1>Builds and <em>competitions.</em></h1>
+        <p>Things I've built on my own time, plus hackathon and competition entries. Most are live or have the code public.</p>
+      </header>
       <section id="builds" className="case-block" aria-labelledby="builds-title">
         <div className="case-block-head">
           <p className="eyebrow">Personal builds</p>
@@ -86,6 +86,6 @@ export function ProjectsPage() {
           ))}
         </div>
       </section>
-    </PageShell>
+    </CaseLayout>
   );
 }

@@ -1,4 +1,3 @@
-import { contactLinks } from "@/data/contact";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { TrackedLink } from "@/analytics/TrackedLink";
@@ -8,8 +7,9 @@ type NavItem = { label: string; to: string; tracking: { element_id: string; labe
 
 const links: NavItem[] = [
   { label: "Experience", to: "/#work", tracking: { element_id: "nav-work", label: "Work", section_id: "work" } },
-  { label: "Selected work", to: "/#selected", tracking: { element_id: "nav-selected", label: "Selected work", section_id: "selected" } },
-  { label: "Projects", to: "/projects", tracking: { element_id: "nav-projects", label: "Projects", section_id: "projects" } },
+  { label: "Work", to: "/#selected", tracking: { element_id: "nav-selected", label: "Selected work", section_id: "selected" } },
+  { label: "Recognition", to: "/#recognition", tracking: { element_id: "nav-recognition", label: "Recognition", section_id: "recognition" } },
+  { label: "Contact", to: "/#resume", tracking: { element_id: "nav-contact", label: "Contact", section_id: "resume" } },
 ];
 
 export function Navbar() {
@@ -56,18 +56,17 @@ export function Navbar() {
       <div className="nav-inner">
         {isHome ? (
           <button className="wordmark" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top">
-            SK<span>.</span>
+            Shivam Kanodia
           </button>
         ) : (
-          <Link to="/" className="wordmark" aria-label="Home">SK<span>.</span></Link>
+          <Link to="/" className="wordmark" aria-label="Shivam Kanodia, home">Shivam Kanodia</Link>
         )}
 
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {links.map((item) => <button key={item.to} onClick={() => navigate(item)} aria-current={location.pathname === item.to ? "page" : undefined}>{item.label}</button>)}
+          {links.map((item) => <button key={item.to} type="button" onClick={() => navigate(item)}>{item.label}</button>)}
         </nav>
         <div className="nav-actions">
-          <TrackedLink href={`mailto:${contactLinks.email}`} className="nav-contact" tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>Email</TrackedLink>
-          <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume ↗</TrackedLink>
+          <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span aria-hidden="true">↗</span></TrackedLink>
           <button
             ref={toggleRef}
             className="menu-toggle"
@@ -83,8 +82,9 @@ export function Navbar() {
       {menuOpen ? (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
           {links.map((item, index) => (
-            <button ref={index === 0 ? firstMobileLinkRef : undefined} key={item.to} onClick={() => navigate(item)}>{item.label}<span aria-hidden="true">↘</span></button>
+            <button ref={index === 0 ? firstMobileLinkRef : undefined} key={item.to} onClick={() => navigate(item)}>{item.label}<span aria-hidden="true">→</span></button>
           ))}
+          <button type="button" onClick={() => { setMenuOpen(false); captureAnalyticsEvent("element_clicked", { element_id: "nav-projects", label: "Projects", section_id: "projects", destination_type: "project" }); routerNavigate("/projects"); }}>Projects<span aria-hidden="true">→</span></button>
           <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span aria-hidden="true">↗</span></TrackedLink>
         </nav>
       ) : null}

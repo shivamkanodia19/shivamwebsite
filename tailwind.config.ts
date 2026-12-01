@@ -21,10 +21,12 @@ export default {
         "deck-divider-dark": "#222222",
       },
       fontFamily: {
-        mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
-        sans: ['"Instrument Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+        sans: ['"Inter"', "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
+        display: ['"Bricolage Grotesque"', '"Inter"', "system-ui", "sans-serif"],
         body: [
-          "Instrument Sans",
+          "Inter",
           "system-ui",
           "-apple-system",
           "BlinkMacSystemFont",

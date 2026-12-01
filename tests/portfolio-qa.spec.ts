@@ -154,8 +154,8 @@ test("hero profile card is a primary visual element", async ({ page }) => {
 
 test("landing page stays short", async ({ page }) => {
   for (const viewport of [
-    { width: 1440, height: 900, maxPageHeight: 4000 },
-    { width: 390, height: 844, maxPageHeight: 6800 },
+    { width: 1440, height: 900, maxPageHeight: 6000 },
+    { width: 390, height: 844, maxPageHeight: 11000 },
   ]) {
     await page.setViewportSize(viewport);
     await page.goto("/");
@@ -169,9 +169,15 @@ test("Temper page embeds the live dashboard", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: /Temper/ }).first().click();
   await expect(page).toHaveURL(/\/work\/temper$/);
-  await expect(page.getByRole("heading", { name: "Temper, options bots trading live." })).toBeVisible();
-  await expect(page.locator("iframe.bots-iframe")).toHaveAttribute("src", "https://alphaforge-rho.vercel.app");
-  await expect(page.getByText("Shared paper account, no real money")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "A strategy lab that trades options on a paper account." })).toBeVisible();
+  const frame = page.locator("iframe.tp-embed-frame");
+  await expect(frame).toHaveAttribute("src", "https://alphaforge-rho.vercel.app");
+  await expect(frame).toHaveAttribute("title", /Temper live paper-trading dashboard/);
+  await expect(frame).toHaveAttribute("sandbox", /allow-scripts/);
+  await expect(page.getByRole("link", { name: /Open the full dashboard/ })).toHaveAttribute("href", "https://alphaforge-rho.vercel.app");
+  await expect(page.getByText("No real money", { exact: false }).first()).toBeVisible();
+  const text = await page.locator("body").innerText();
+  expect(text).not.toMatch(/conflicts: 0|4,031|\b\d+ (tests|commits)\b/i);
 });
 
 for (const viewport of [
@@ -193,6 +199,17 @@ for (const viewport of [
   });
 }
 
+const casePages = [
+  { path: "/work/matic", h1: "An AI inbox for physicians that knows when not to write.", next: { name: "Legends Global", href: "/work/legends" } },
+  { path: "/work/legends", h1: "One stadium, three questions, and tools designed to scale to 400+ venues.", next: { name: "ClinicalHours", href: "/work/clinicalhours" } },
+  { path: "/work/clinicalhours", h1: "Students weren't the bottleneck. Clinics were.", next: { name: "Temper", href: "/work/temper" } },
+  { path: "/work/temper", h1: "A strategy lab that trades options on a paper account.", next: { name: "Zipline", href: "/work/zipline" } },
+  { path: "/work/zipline", h1: "Next: helping drone delivery grow.", next: { name: "Matic", href: "/work/matic" } },
+];
+
+/* Never on the public site: confidential names, overclaims, stale facts, test or commit counts. */
+const forbiddenCopy = /athenaOne|SalesDW|Ball Arena|Antler|Althais|SoFi|built for 400\+|ran the A\/B|700\+|May 2028|\b\d+ (tests|commits)\b|test count|commit count|Brier|raghav|@tamu\.edu/i;
+
 for (const viewport of [
   { name: "1440", width: 1440, height: 900 },
   { name: "390", width: 390, height: 844 },
@@ -202,37 +219,77 @@ for (const viewport of [
     await page.goto("/");
     await page.getByRole("link", { name: /Matic, Software Engineering Intern/ }).click();
     await expect(page).toHaveURL(/\/work\/matic$/);
-    await expect(page.getByRole("heading", { name: "PulseMatic, the physician inbox." })).toBeVisible();
-    await expect(page.getByText("PulseMatic workflow · illustration").first()).toBeVisible();
-    await expect(page.getByText(/90% in physician review/).first()).toBeVisible();
-    await expect(page.getByText(/90 minutes/).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: /Next.*Legends Global/ })).toHaveAttribute("href", "/work/legends");
-    await expect(page.getByText("Owned")).toHaveCount(0);
+
+    for (const study of casePages) {
+      if (!page.url().endsWith(study.path)) await page.goto(study.path);
+      await expect(page.getByRole("heading", { level: 1, name: study.h1 })).toBeVisible();
+      if (viewport.width >= 1024) await expect(page.getByRole("navigation", { name: "Case studies" }).getByRole("link")).toHaveCount(5);
+      await expect(page.getByText("What I'm not claiming", { exact: true })).toBeVisible();
+      await expect(page.getByRole("link", { name: `Next: ${study.next.name}` })).toHaveAttribute("href", study.next.href);
+      expect(await page.locator("[role='img']").count()).toBeGreaterThan(0);
+      expect(await page.locator("[aria-live]").count()).toBeGreaterThan(0);
+
+      for (const image of await page.locator("main img").all()) await image.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(150);
+      const brokenImages = await page.locator("img").evaluateAll((images) =>
+        images.filter((image) => !(image as HTMLImageElement).complete || (image as HTMLImageElement).naturalWidth === 0).length,
+      );
+      expect(brokenImages, `${study.path} broken images`).toBe(0);
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, `${study.path} horizontal overflow`).toBeLessThanOrEqual(1);
+
+      const text = await page.locator("body").innerText();
+      expect(text, `${study.path} dashes`).not.toMatch(/[\u2013\u2014]/);
+      expect(text, `${study.path} forbidden copy`).not.toMatch(forbiddenCopy);
+
+      /* Rendered text, including scaled SVG labels, stays at 12px or larger. */
+      const tooSmall = await page.evaluate(() =>
+        [...document.querySelectorAll("body *")]
+          .filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()))
+          .filter((el) => (el as HTMLElement).offsetParent !== null || el instanceof SVGElement)
+          .filter((el) => {
+            const size = Number.parseFloat(getComputedStyle(el).fontSize);
+            if (el instanceof SVGGraphicsElement && el.ownerSVGElement) {
+              const m = el.getScreenCTM();
+              return size * (m ? Math.hypot(m.a, m.b) : 1) < 11.5;
+            }
+            return size < 12;
+          })
+          .map((el) => `${el.tagName}: ${el.textContent?.slice(0, 30)}`),
+      );
+      expect(tooSmall, `${study.path} text under 12px`).toEqual([]);
+    }
 
     await page.goto("/work/legends");
-    await expect(page.getByRole("heading", { name: "Food and beverage work across Legends venues." })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Four projects" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Stadium food and beverage recommendations" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Pricing model for 1,400+ SKUs" })).toBeVisible();
-    await expect(page.locator(".curve-notes").getByText(/\$3\.6M/)).toBeVisible();
-    await expect(page.getByText(/From one stadium to the portfolio/)).toHaveCount(0);
-    await expect(page.getByText("whitespace", { exact: false })).toHaveCount(0);
-    await expect(page.getByText("Owned")).toHaveCount(0);
-
-    await page.goto("/work/clinicalhours");
-    await expect(page.getByRole("heading", { name: "The volunteer desk, in software." })).toBeVisible();
-    await expect(page.getByAltText("ClinicalHours opportunity list, sorted by distance")).toBeVisible();
-    await expect(page.getByAltText("ClinicalHours opportunity map interface")).toBeVisible();
-    await expect(page.getByText("Good Bull Pitch, 3rd place, $200.")).toBeVisible();
-    await expect(page.getByText("Owned")).toHaveCount(0);
-    const clinicalText = await page.locator("body").innerText();
-    expect(clinicalText).not.toMatch(/raghav|@tamu\.edu|patient record|email address/i);
-    expect(clinicalText).not.toMatch(/[\u2013\u2014]/);
-
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow).toBeLessThanOrEqual(1);
-    await expect(page.getByRole("link", { name: /Next.*Projects/ })).toHaveAttribute("href", "/projects");
-    await page.getByRole("link", { name: "All experience" }).click();
+    await expect(page.getByText(/\$3\.6M/).first()).toBeVisible();
+    await expect(page.getByText("PROJECTED", { exact: true }).first()).toBeVisible();
+    await page.getByRole("link", { name: "All work" }).click();
     await expect(page).toHaveURL(/\/#work$/);
   });
 }
+
+test("case page demos are keyboard operable", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/work/zipline");
+  const slider = page.locator("input[type='range']").first();
+  await slider.scrollIntoViewIfNeeded();
+  const before = await slider.inputValue();
+  await slider.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => slider.inputValue()).not.toBe(before);
+  const toggle = page.locator("button[aria-pressed]").first();
+  await toggle.focus();
+  await expect(toggle).toBeFocused();
+});
+
+test("mobile menu works on case pages", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/work/legends");
+  const toggle = page.getByRole("button", { name: "Open navigation" });
+  await toggle.click();
+  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
+});

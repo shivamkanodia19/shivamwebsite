@@ -89,3 +89,9 @@ Landing page is now a short overview (hero, three experience cards, selected wor
 | --- | --- |
 | Recognition strip: top 10% of YC applicants, Aggie Venture Fund Cohort 6, EH EDGE 1 of 35, Meloy Bullet Pitch 3rd of 60, Good Bull Pitch 3rd, Student Research Week | Publish; all recorded above. |
 | Temper: three autonomous agents, options, live market data, shared paper account | Publish as stated in prior site copy. Not linked to the 294-test trading system, which is listed separately as a related build. |
+
+## 2026-12-01 update (Proof Board redesign)
+
+Owner decisions: ClinicalHours 1,000+ users, title Co-founder; Zipline team (Commercial Operations) and city (Austin, TX) may be published; graduation May 2029. Site shows impact and system design, not test or commit counts.
+
+Wording rules applied site-wide: Legends menu-board work is "designed to scale across Legends' 400+ venues"; $3.6M is always "projected"; the A/B pilot was "designed"; audience is "venue and F&B stakeholders". PulseMatic is "integrated into Provider AI" and "in physician testing"; about 90 minutes a day is what it is "built to give back". Menu-board strategy names on the site are labeled examples until the owner supplies the real list. All demo data is synthetic and labeled.

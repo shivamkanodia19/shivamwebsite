@@ -1,0 +1,46 @@
+/* /projects: light restyle onto the Proof Board tokens. */
+.projects-hero { padding: 24px 0 8px; }
+.projects-hero h1 { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; margin: 12px 0 0; }
+.projects-hero h1 em { color: var(--zipline-text); font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.projects-hero > p:last-child { color: var(--muted); font-size: var(--t-body-l); line-height: 1.55; margin: 14px 0 0; max-width: 60ch; }
+.case-block { padding-top: var(--s-8); scroll-margin-top: 80px; }
+.case-block-head { margin-bottom: 20px; }
+.case-block-head h2 { font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; margin: 8px 0 0; }
+
+.builds-grid { display: grid; gap: var(--board-gap); grid-template-columns: repeat(auto-fit, minmax(268px, 1fr)); }
+.build { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 18px; transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
+.build:hover { box-shadow: var(--lift-shadow); transform: translateY(-4px); }
+.build-visual { aspect-ratio: 16 / 10; background: var(--canvas); border-radius: var(--r-panel); margin-bottom: 16px; overflow: hidden; padding: 8px; }
+.build-visual img { border-radius: 8px; display: block; height: 100%; object-fit: cover; object-position: 50% 26%; width: 100%; }
+.build .card-kicker { margin: 0 0 6px; }
+.build h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.025em; line-height: 1.12; margin: 0; }
+.build-line { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 8px 0 14px; }
+.build-receipts { display: grid; gap: 4px; list-style: none; margin: 0 0 14px; padding: 0; }
+.build-receipts li { font-size: 13px; line-height: 1.4; padding-left: 14px; position: relative; }
+.build-receipts li::before { color: var(--zipline-text); content: "+"; left: 0; position: absolute; }
+.build-foot { display: flex; flex-direction: column; margin-top: auto; }
+.build-link { align-self: flex-start; color: var(--zipline-text); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .05em; margin-top: 14px; text-transform: uppercase; }
+.build-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.card-kicker.tools-kicker { margin: 28px 0 12px; }
+.tools-strip { display: grid; gap: var(--board-gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tool { align-items: center; background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-panel); display: flex; gap: 14px; padding: 16px 18px; transition: border-color var(--dur-fast) ease; }
+.tool:hover, .tool:focus-visible { border-color: var(--ink); }
+.tool-mark { align-items: center; background: var(--canvas); border-radius: 10px; display: flex; flex-shrink: 0; font-size: 18px; height: 42px; justify-content: center; width: 42px; }
+.tool-body { flex: 1; min-width: 0; }
+.tool h4 { font-size: 15px; font-weight: 600; margin: 0; }
+.tool p { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 3px 0 0; }
+.tool-link { color: var(--zipline-text); flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+
+.featured-projects { display: grid; gap: var(--board-gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project-card { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 22px; transition: border-color var(--dur-fast) ease; }
+.project-card:hover { border-color: var(--ink); }
+.project-meta { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; margin: 0; text-transform: uppercase; }
+.project-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -.03em; line-height: 1.12; margin: 10px 0 0; }
+.project-description { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 10px 0 0; }
+.project-owned { border-top: 1px solid var(--line); font-size: 13px; line-height: 1.55; margin: 16px 0 0; padding-top: 12px; }
+.project-card > strong { color: var(--ink); display: block; font-size: 13px; margin-top: auto; padding-top: 14px; }
+@media (max-width: 960px) { .featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .featured-projects, .tools-strip { grid-template-columns: minmax(0, 1fr); }
+}
