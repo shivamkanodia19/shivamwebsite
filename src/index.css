@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Hubot+Sans:wdth,wght@75..125,400..900&family=Mona+Sans:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;500;700&display=swap");
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
@@ -10,9 +10,9 @@
    ===================================================================== */
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Hubot Sans", "Mona Sans", system-ui, sans-serif;
+  --font-serif: "Mona Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -337,4 +337,19 @@ body::after {
 @media print {
   body::after { display: none; }
   body { background: #FFFFFF; }
+}
+
+/* Type: Hubot Sans (display) + Mona Sans (body), owner pick 2026-12-01. Hubot runs wider than the old face, so loosen display tracking. */
+body { font-family: var(--font-sans); font-feature-settings: normal; letter-spacing: .003em; }
+.hero-intro, .cover-band-body, .chapter-prose p, .xp-summary, .issue-line, .cover-a { letter-spacing: .005em; }
+* { font-variant-numeric: normal; }
+.cover-band-receipts dt, .xp-metrics dt, .award-big b, .tabular { font-variant-numeric: lining-nums; }
+.hero-title, .cover-band-title, .chapter-title, .sec-head h2, .xp-card h3, .cover-thesis, .case-hero h1,
+.cover-band-receipts dt, .xp-metrics dt, .issue-company strong, .cover-q, .beyond-title, .award-big b {
+  font-family: var(--font-display); font-stretch: 105%; letter-spacing: -.02em;
+}
+.hero-title { font-stretch: 110%; letter-spacing: -.03em; }
+/* Hubot's heavy zero has an inner slash; set numerals in Mona Sans (plain zero), same weight and width */
+.cover-band-receipts dt, .xp-metrics dt, .award-big b, .cover-receipt-value, .receipt-value, .demo-readout-value, .readout-value {
+  font-family: "Mona Sans", var(--font-sans); font-stretch: 112%; font-weight: 800; letter-spacing: -.02em;
 }

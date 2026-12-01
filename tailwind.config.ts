@@ -22,11 +22,11 @@ export default {
       },
       fontFamily: {
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
-        sans: ['"Inter"', "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ['"Instrument Serif"', "Georgia", "serif"],
-        display: ['"Bricolage Grotesque"', '"Inter"', "system-ui", "sans-serif"],
+        sans: ['"Mona Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ['"Mona Sans"', "system-ui", "sans-serif"],
+        display: ['"Hubot Sans"', '"Mona Sans"', "system-ui", "sans-serif"],
         body: [
-          "Inter",
+          "Mona Sans",
           "system-ui",
           "-apple-system",
           "BlinkMacSystemFont",
