@@ -17,12 +17,12 @@ export function LegendsPage() {
       <CaseCover
         logo={{ src: "/brand/legends-global-logo-dark.svg", alt: "Legends Global logo", invert: true }}
         meta={["Business Insights Intern", "Legends Global", "Jun to Aug 2026", "Frisco"]}
-        thesis={<>One stadium, <em>three questions,</em> and tools designed to scale to 400+ venues.</>}
+        thesis="One stadium, three questions, and tools designed to scale to 400+ venues."
         receipts={[{ value: "$3.6M", label: "projected annual uplift", status: "PROJECTED" }]}
         owned={{ items: ["...", "..."] }}
       />
       <ChapterNav items={[{ id: "brief", number: "01", title: "The brief" }, { id: "pricing", number: "02", title: "Pricing" }]} />
-      <Chapter id="brief" number="01" title={<>The <em>brief</em></>} visual={
+      <Chapter id="brief" number="01" title="The brief" visual={
         <Board>
           <Figure span={12} number="02" label="SYSTEM MAP" title="Four subsystems, one data spine" badge="illustrative" legend={[{ label: "data", kind: "solid" }]}>
             <SystemMap config={legendsMap} filters />
@@ -58,7 +58,7 @@ export function LegendsPage() {
 | `Slider` | `label`, `min`, `max`, `step?`, `value`, `onChange`, `format?`, `light?` | Labelled range, 24px thumb, 44px hit area, `aria-valuetext`. |
 | `Figure` | `number` ("02"), `label?`, `title`, `description?`, `badge?: "synthetic" \| "illustrative" \| "real"`, `legend?: { label, kind?: "solid" \| "dashed" \| "escalate" \| "dot", color? }[]`, `caption?`, `tone?: "white" \| "paper"`, `span?` (12) | Light diagram frame: `FIG. 02 · LABEL`, title, badge, body, legend + caption. |
 | `SystemMap` | `config: SystemMapConfig`, `filters?`, `stepper?`, `step?`/`onStepChange?` (controlled), `group?`/`onGroupChange?`, `theme?: "light" \| "dark"` | See below. |
-| `CaseCover` | `logo?: { src, alt, invert?, square? }`, `meta: string[]`, `thesis` (the h1; wrap 1-2 words in `<em>` for the serif accent), `lede?`, `receipts?: { value, label, status? }[]`, `note?`, `owned?: { title?, items }`, `aside?`, `stamp?`, `actions?`, `tone?: "dark" \| "tint"` | Dark band uses `--accent-deep`, tint band uses `--accent-tint`. `owned` is the "What I owned" tile (replaces the old hero-metric tile). |
+| `CaseCover` | `logo?: { src, alt, invert?, square? }`, `meta: string[]`, `thesis` (the h1; plain text, no `<em>` emphasis), `lede?`, `receipts?: { value, label, status? }[]`, `note?`, `owned?: { title?, items }`, `aside?`, `stamp?`, `actions?`, `tone?: "dark" \| "tint"` | Dark band uses `--accent-deep`, tint band uses `--accent-tint`. `owned` is the "What I owned" tile (replaces the old hero-metric tile). |
 | `ChapterNav` | `items: { id, number?, title, note? }[]`, `variant?: "pills" \| "toc"`, `label?` ("In this issue") | Pills = sticky bar under the nav that highlights the chapter in view. |
 | `Chapter` | `id`, `number?` or `kicker?`, `title`, `children` (prose), `visual?` | Section with kicker `CHAPTER 01`, display title, prose (62ch), then visual. |
 | `DecisionTable` | `rows: { call, gaveUp, why }[]`, `caption?`, `headers?` | The call / What I gave up / Why. Stacks on mobile. |

@@ -58,7 +58,7 @@ export function MaticPage() {
               An AI inbox for physicians that knows when not to write.
             </>
           }
-          lede="Physicians end their day buried in refill requests, lab results and chart updates. I led the build of PulseMatic, integrated into Provider AI, to take that inbox on. Rules decide what's safe to draft, and a physician approves every message."
+          lede="Physicians spend a lot of their day on refill requests, lab results and chart updates. I led the build of PulseMatic to take that work off their plate. Rules decide what's safe to draft, and a physician approves every message."
           receipts={maticReceipts}
           owned={{ items: maticOwned }}
           actions={

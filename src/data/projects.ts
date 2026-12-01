@@ -15,10 +15,10 @@ export const builds: Build[] = [
   {
     id: "trader",
     kicker: "Autonomous trading",
-    title: "Agents propose. Rails decide.",
-    line: "A stock and options trader. AI agents suggest trades, and a deterministic risk engine has the final say on every order.",
+    title: "A trader where the risk engine has the last word.",
+    line: "A stock and options trader I built. AI agents suggest trades. Fixed rules decide which ones go through.",
     receipts: ["Every order passes a deterministic risk check", "No live order without manual confirmation"],
-    chips: ["Stocks + options", "Risk-gated", "Test-covered engine"],
+    chips: ["Stocks + options", "Risk-gated", "Rules over the model"],
     diagram: true,
   },
   {
@@ -42,8 +42,8 @@ export const builds: Build[] = [
   {
     id: "felt",
     kicker: "Multiplayer card game",
-    title: "Poker and blackjack, coached.",
-    line: "Felt is multiplayer Hold'em with an AI opponent, plus blackjack with live strategy hints.",
+    title: "Poker and blackjack with a coach built in.",
+    line: "Felt is multiplayer Hold'em against an AI opponent. The blackjack table gives you strategy hints as you play.",
     receipts: [],
     chips: ["Realtime multiplayer", "Poker AI", "Strategy hints"],
     shot: { src: "/img/felt-blackjack.png", alt: "Felt blackjack table" },

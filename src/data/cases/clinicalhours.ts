@@ -101,7 +101,7 @@ export const chDecisions: DecisionRow[] = [
     why: "A hospital volunteer manager told us big hospitals already have volunteer software. Our first free clinic was still on email and spreadsheets.",
   },
   {
-    call: "Build for the clinic, not the student.",
+    call: "Build for the clinic coordinator.",
     gaveUp: "The student marketplace as the center of the product.",
     why: "Clinics weren't struggling to find students. They were struggling to manage them. So the product had to save coordinator time.",
   },

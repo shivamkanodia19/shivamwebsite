@@ -65,7 +65,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     site: "https://maticinside.ai/",
     siteLabel: "maticinside.ai",
     card: {
-      headline: "An AI inbox that drafts physicians' replies. And knows when not to.",
+      headline: "An AI inbox that drafts replies for physicians, and knows when not to.",
       summary: "I led the build of PulseMatic. It handles 50 to 100 refill, lab, and chart tasks a day. It's integrated into Provider AI and now in physician testing.",
       metrics: [
         { value: "~90 min", label: "a day it's built to give back to each physician" },
@@ -104,7 +104,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     site: "https://clinicalhours.org/",
     siteLabel: "clinicalhours.org",
     card: {
-      headline: "The software a free clinic runs its volunteers on.",
+      headline: "Volunteer software for free clinics.",
       summary: "I owned partnerships, pricing, and go-to-market. 1,000+ students signed up, and our pilot clinic moved its whole volunteer program onto it.",
       metrics: [
         { value: "+325%", label: "volunteer applications at the pilot clinic" },

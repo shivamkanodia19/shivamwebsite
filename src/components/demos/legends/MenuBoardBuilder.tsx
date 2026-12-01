@@ -132,7 +132,7 @@ export function MenuBoardBuilder() {
 
   const verdict = on.size === 0
     ? "No strategies on: the board is just a price list, sorted by sales."
-    : `${on.size} example ${on.size === 1 ? "strategy" : "strategies"} on. ${[has("hero") ? "Heroes lead their screens." : "", has("limit") ? "Each screen holds at most 5 choices." : "", has("highlight") ? "Highlight boxes cut scanning time." : ""].filter(Boolean).join(" ")} Swap the venue: the same rules apply to a different menu.`.replace(/\s+/g, " ");
+    : `${on.size} example ${on.size === 1 ? "strategy" : "strategies"} on. ${[has("hero") ? "Heroes lead their screens." : "", has("limit") ? "Each screen holds at most 5 choices." : "", has("highlight") ? "Highlight boxes outline the heroes." : ""].filter(Boolean).join(" ")} Swap the venue: the same rules apply to a different menu.`.replace(/\s+/g, " ");
 
   return (
     <DemoTile

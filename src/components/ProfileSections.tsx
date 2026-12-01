@@ -267,13 +267,16 @@ function Recognition() {
           <p>Pitch comps and cohorts. Also powerlifting.</p>
         </div>
         <div className="board recog-board">
-          <div {...tileProps({ span: { lg: 6, md: 3 }, className: "award award-yc" })}>
+          <div {...tileProps({ span: { lg: 4, md: 2 }, className: "award award-yc" })}>
             <p className="kicker">ClinicalHours</p>
             <p className="award-big">
               <b>Top 10%</b> of Y Combinator applicants
             </p>
           </div>
-          <div {...tileProps({ span: { lg: 6, md: 3 }, className: "award award-eh" })}>
+          <div {...tileProps({ span: { lg: 4, md: 2 }, flush: true, className: "award award-photo" })}>
+            <img src="/img/aggies-invent-3rd.jpg" alt="Shivam holding the Aggies Invent 3rd place check" loading="lazy" width={499} height={890} />
+          </div>
+          <div {...tileProps({ span: { lg: 4, md: 2 }, className: "award award-eh" })}>
             <p className="kicker">EH EDGE · 2026 cohort</p>
             <p className="award-big">
               <b>1 of 35</b> selected for the cohort

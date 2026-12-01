@@ -119,7 +119,7 @@ export const pricingFlow: SystemMapConfig = {
     { from: "adv", to: "ab", variant: "hot" },
   ],
   steps: [
-    { id: "r", label: "Reconcile", nodes: ["order", "item", "recon"], caption: "The order and item tables should agree. They usually don't. I fixed that first so every later step uses the same revenue." },
+    { id: "r", label: "Reconcile", nodes: ["order", "item", "recon"], caption: "The order and item tables have to agree. I reconciled them first, so every later step uses the same revenue." },
     { id: "m", label: "Model", nodes: ["recon", "elast", "heat"], caption: "Elasticity shows which items respond to price. The heatmap shows which stands would feel it." },
     { id: "t", label: "Test", nodes: ["elast", "heat", "be"], caption: "For each lower price: how many more units does it need just to break even?" },
     { id: "d", label: "Decide", nodes: ["be", "adv", "hold"], caption: "Only items whose predicted lift clears that bar move on. The rest get held." },
@@ -154,7 +154,7 @@ export const boardFlow: SystemMapConfig = {
     { from: "rules", to: "draft", variant: "hot" },
     { from: "draft", to: "out" },
   ],
-  caption: "The model proposes, the rules decide. A draft that breaks a rule never makes the board.",
+  caption: "The LLM drafts the board. If a draft breaks a rule, it doesn't go up.",
 };
 
 export const legendsDecisions: DecisionRow[] = [

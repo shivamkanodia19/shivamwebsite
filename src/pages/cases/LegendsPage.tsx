@@ -146,7 +146,7 @@ export function LegendsPage() {
           I took on three questions there, each answered the same way: question, method, recommendation. Two became tools designed to scale across the
           portfolio.
         </p>
-        <p>Under all of it sat clean sales data and some ad hoc work, like POS-based stadium metrics used for FIFA match analysis.</p>
+        <p>Underneath all three: clean sales data. I also did ad hoc work, like validating POS-based stadium metrics used for FIFA match analysis.</p>
       </Chapter>
 
       {/* 02 NEW CONCEPTS */}
@@ -173,7 +173,7 @@ export function LegendsPage() {
               span={{ lg: 5, md: 6 }}
               number="02"
               label="CONCEPT FUNNEL"
-              title="Wide in, two out."
+              title="Lots of candidates, two picks."
               badge="illustrative"
               caption="Stage widths are illustrative. Only the final count is real."
             >
@@ -244,7 +244,7 @@ export function LegendsPage() {
             <Figure
               number="04"
               label="ARCHITECTURE"
-              title="The model proposes. The rules decide."
+              title="The rules get the final say."
               description="An agentic workflow assigns roles and applies strategies. Deterministic rules get the final say on every draft."
               badge="illustrative"
               legend={[

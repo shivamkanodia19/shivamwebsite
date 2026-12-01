@@ -281,8 +281,8 @@ export function ClinicalHoursPage() {
               </ul>
             </Tile>
             <Tile span={{ lg: 5, md: 6 }} flush className="chx-photo" as="figure">
-              <img src="/img/clinicalhours-product.png" alt="ClinicalHours opportunity map interface" loading="lazy" width={1800} height={1039} />
-              <figcaption>The live product: the student opportunity map.</figcaption>
+              <img src="/img/clinicalhours-finalist-pitch.jpg" alt="Shivam and his co-founder pitching ClinicalHours as finalists" loading="lazy" width={750} height={750} />
+              <figcaption>Pitching ClinicalHours as finalists.</figcaption>
             </Tile>
           </Board>
         }

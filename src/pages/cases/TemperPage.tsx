@@ -255,7 +255,7 @@ export function TemperPage() {
         visual={<DecisionTable rows={temperDecisions} />}
       >
         <p>
-          Most rules here trade a little opportunity for a lot of predictability. These are the ones I&apos;d make again.
+          Every rule here gives something up. These are the ones I&apos;d make again.
         </p>
       </Chapter>
 
