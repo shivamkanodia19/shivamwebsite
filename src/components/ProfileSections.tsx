@@ -97,11 +97,10 @@ function IssueToc() {
 /* Legends cover story band                                          */
 /* ---------------------------------------------------------------- */
 
-function DotField({ dot }: { dot: string }) {
+function DotField() {
   return (
     <svg className="cover-field" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
       <rect width="400" height="400" fill="url(#cover-dot)" />
-      <circle cx="130" cy="190" r="4" fill={dot} />
     </svg>
   );
 }
@@ -207,14 +206,13 @@ const coverStories: CoverStory[] = [
   },
 ];
 
-const dotColor: Record<CoverStory["accent"], string> = { matic: "#8F92FF", legends: "#F2B33D", clinical: "#4FD1A5" };
 const beamColor: Record<CoverStory["accent"], string> = { matic: "#A9ABFF", legends: "var(--gold)", clinical: "#6FE0B8" };
 
 function CoverBand({ story }: { story: CoverStory }) {
   const titleId = `cover-${story.id}-title`;
   return (
     <section className={`cover-band cover-band-${story.accent}`} aria-labelledby={titleId} style={accentStyle(story.accent)}>
-      <DotField dot={dotColor[story.accent]} />
+      <DotField />
       <div className="site-container cover-band-grid">
         <div className="cover-band-main">
           <p className="kicker kicker-hot">{story.kicker}</p>

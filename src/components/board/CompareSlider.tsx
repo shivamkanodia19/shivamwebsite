@@ -17,6 +17,21 @@ type CompareSliderProps = {
 };
 
 const clamp = (n: number) => Math.min(100, Math.max(0, n));
+const NARROW = "(max-width: 600px)";
+
+/* Phones: a split view cuts stacked content down the middle, so the slider becomes a two-way toggle. */
+function useNarrow() {
+  const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(NARROW).matches);
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const query = window.matchMedia(NARROW);
+    const update = () => setNarrow(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return narrow;
+}
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 const INTERACTIVE = "button, a, input, select, textarea, label, summary, [role='slider'], [tabindex]:not([tabindex='-1'])";
 
@@ -37,6 +52,7 @@ export function CompareSlider({ before, after, label, initial = 50, className }:
   const targetRef = useRef(clamp(initial));
   const [value, setValue] = useState(Math.round(clamp(initial)));
   const [dragging, setDragging] = useState(false);
+  const narrow = useNarrow();
   const beforeId = useId();
   const afterId = useId();
 
@@ -82,7 +98,7 @@ export function CompareSlider({ before, after, label, initial = 50, className }:
   };
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0) return;
+    if (narrow || event.button !== 0) return;
     const target = event.target as HTMLElement;
     const onHandle = Boolean(target.closest(".compare-divider"));
     if (!onHandle && target.closest(INTERACTIVE)) return;
@@ -138,19 +154,30 @@ export function CompareSlider({ before, after, label, initial = 50, className }:
     glideTo(Math.round(next));
   };
 
+  const showSide = (side: "before" | "after") => {
+    const next = side === "before" ? 100 : 0;
+    if (narrow) {
+      pos.stop();
+      targetRef.current = next;
+      pos.set(next);
+    } else glideTo(next);
+  };
+  const showingBefore = value >= 50;
+
   const beforeLabel = before.label ?? "Before";
   const afterLabel = after.label ?? "After";
   const valueText =
     value >= 100 ? `Showing only ${beforeLabel}` : value <= 0 ? `Showing only ${afterLabel}` : `${value}% ${beforeLabel}, ${100 - value}% ${afterLabel}`;
 
   return (
-    <div className={["compare", dragging ? "is-dragging" : "", className].filter(Boolean).join(" ")}>
+    <div className={["compare", dragging ? "is-dragging" : "", narrow ? "compare-narrow" : "", className].filter(Boolean).join(" ")}>
       <div className="compare-bar">
         <button
           type="button"
-          className={`compare-side compare-side-before ${value >= 50 ? "is-leading" : ""}`}
-          onClick={() => glideTo(100)}
+          className={`compare-side compare-side-before ${showingBefore ? "is-leading" : ""}`}
+          onClick={() => showSide("before")}
           aria-label={`Show only ${beforeLabel}`}
+          aria-pressed={narrow ? showingBefore : undefined}
           aria-controls={beforeId}
         >
           <span className="compare-tag">{beforeLabel}</span>
@@ -161,9 +188,10 @@ export function CompareSlider({ before, after, label, initial = 50, className }:
         </span>
         <button
           type="button"
-          className={`compare-side compare-side-after ${value < 50 ? "is-leading" : ""}`}
-          onClick={() => glideTo(0)}
+          className={`compare-side compare-side-after ${!showingBefore ? "is-leading" : ""}`}
+          onClick={() => showSide("after")}
           aria-label={`Show only ${afterLabel}`}
+          aria-pressed={narrow ? !showingBefore : undefined}
           aria-controls={afterId}
         >
           {after.detail ? <span className="compare-detail">{after.detail}</span> : null}
@@ -179,7 +207,7 @@ export function CompareSlider({ before, after, label, initial = 50, className }:
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
       >
-        <div ref={afterRef} id={afterId} className="compare-panel compare-panel-after" role="group" aria-label={afterLabel}>
+        <div ref={afterRef} id={afterId} className="compare-panel compare-panel-after" role="group" aria-label={afterLabel} hidden={narrow && showingBefore}>
           {after.content}
         </div>
         <motion.div
@@ -188,11 +216,13 @@ export function CompareSlider({ before, after, label, initial = 50, className }:
           className="compare-panel compare-panel-before"
           role="group"
           aria-label={beforeLabel}
-          style={{ clipPath: clip, WebkitClipPath: clip }}
+          hidden={narrow && !showingBefore}
+          style={narrow ? undefined : { clipPath: clip, WebkitClipPath: clip }}
         >
           {before.content}
         </motion.div>
 
+        {narrow ? null : (
         <motion.div className="compare-divider" style={{ left }}>
           <span className="compare-line" aria-hidden="true" />
           <motion.div
@@ -214,6 +244,7 @@ export function CompareSlider({ before, after, label, initial = 50, className }:
             </svg>
           </motion.div>
         </motion.div>
+        )}
       </div>
     </div>
   );

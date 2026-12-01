@@ -169,7 +169,7 @@ export function ClinicalHoursPage() {
               number="02"
               label="THE VOLUNTEER DESK"
               title="Spreadsheets in, one recruiting path out."
-              description="The same volunteer desk before and after we deployed. Drag the handle to compare. Solid is what we shipped. Dashed is proposed or in development."
+              description="The same volunteer desk before and after we deployed. Solid is what we shipped. Dashed is proposed or in development."
               badge="illustrative"
               legend={[
                 { label: "shipped workflow", kind: "solid", color: "var(--accent-hot)" },

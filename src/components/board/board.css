@@ -408,8 +408,17 @@ p.kicker, div.kicker { display: flex; }
   /* Tall stacked panels: the handle rides along with the scroll so it stays reachable. */
   .compare-handle { margin-top: 72px; position: sticky; top: calc(50vh - 22px); }
 }
+/* Phones (CompareSlider switches below 601px): a two-way toggle, one full panel at a time. */
+.compare-narrow .compare-bar { background: var(--canvas); border: 1px solid var(--line); border-radius: var(--r-pill); gap: 4px; padding: 4px; }
+.compare-narrow .compare-side { border-color: transparent; justify-content: center; justify-self: stretch; }
+.compare-narrow .compare-side.is-leading { background: var(--tile); border-color: var(--ink); }
+.compare-narrow .compare-frame { touch-action: auto; user-select: auto; -webkit-user-select: auto; }
+.compare-narrow .compare-panel[hidden] { display: none; }
+.compare-narrow .compare-panel:not([hidden]) { animation: compare-in .22s ease both; }
+@keyframes compare-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .compare-side, .compare-handle { transition: none; }
+  .compare-narrow .compare-panel:not([hidden]) { animation: none; }
 }
 
 /* ---------- Not claiming, collapsible (NotClaiming.tsx) ---------- */
