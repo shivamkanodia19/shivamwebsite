@@ -33,6 +33,8 @@ export function CompareSlider({ before, after, label, initial = 50, className }:
   const afterRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: number; x: number; moved: boolean; onHandle: boolean } | null>(null);
   const pos = useMotionValue(clamp(initial));
+  /* Where the divider is headed. Keyboard steps build on this, so quick repeated presses never drop a step mid-glide. */
+  const targetRef = useRef(clamp(initial));
   const [value, setValue] = useState(Math.round(clamp(initial)));
   const [dragging, setDragging] = useState(false);
   const beforeId = useId();
@@ -66,6 +68,7 @@ export function CompareSlider({ before, after, label, initial = 50, className }:
   const glideTo = useCallback(
     (target: number) => {
       const next = clamp(target);
+      targetRef.current = next;
       if (reduced) pos.set(next);
       else animate(pos, next, { type: "tween", duration: 0.32, ease: EASE });
     },
@@ -101,7 +104,9 @@ export function CompareSlider({ before, after, label, initial = 50, className }:
     }
     state.moved = true;
     pos.stop();
-    pos.set(pctFromClientX(event.clientX));
+    const next = pctFromClientX(event.clientX);
+    targetRef.current = next;
+    pos.set(next);
   };
 
   const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
@@ -120,7 +125,7 @@ export function CompareSlider({ before, after, label, initial = 50, className }:
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = event.shiftKey ? 20 : 5;
-    const now = pos.get();
+    const now = targetRef.current;
     let next: number | null = null;
     if (event.key === "ArrowLeft" || event.key === "ArrowDown") next = now - step;
     else if (event.key === "ArrowRight" || event.key === "ArrowUp") next = now + step;
