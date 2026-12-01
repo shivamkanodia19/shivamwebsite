@@ -39,7 +39,7 @@
   --legends: #0B1B33; --legends-2: #14294D;
   --gold: #F2B33D; --gold-tint: #FFF3D6; --gold-text: #8F6410;
   --clinical: #0E9B72; --clinical-tint: #E3F4EE; --clinical-text: #0A7A59;
-  --zipline: #F25C2A; --zipline-tint: #FFEEE6; --zipline-text: #C2410C;
+  --zipline: #6B4FA0; --zipline-tint: #F1ECFA; --zipline-text: #5A3E91;
   --temper: #0D0F0C; --lime: #C8F560;
   --yc: #FF6A00;
 
@@ -277,3 +277,9 @@ button { color: inherit; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 .route-fallback { min-height: 100vh; }
+
+/* Owner feedback 2026-12-01: no serif-italic emphasis anywhere; emphasis renders as the surrounding text */
+.serif-accent, h1 em, h2 em, h3 em, p em, .hero-statement em, .sec-head h2 em, .cover-thesis em, .chapter-title em {
+  color: inherit; font-family: inherit; font-size: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit;
+}
+.pullquote-mark { color: var(--accent); font-family: var(--font-display); font-style: normal; font-weight: 800; }

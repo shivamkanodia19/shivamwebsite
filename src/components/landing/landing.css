@@ -2,7 +2,7 @@
 
 /* ================= Hero board ================= */
 .hero-shell { padding-top: 16px; }
-.hero-board { grid-template-rows: minmax(300px, auto) minmax(210px, auto); }
+.hero-board { grid-template-rows: auto; }
 .hero-main { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 540px; padding: clamp(28px, 3.4vw, 48px); }
 .hero-dots { bottom: -10px; height: 78%; opacity: .9; pointer-events: none; position: absolute; right: -10px; width: 62%; z-index: -1;
   -webkit-mask-image: radial-gradient(ellipse 85% 85% at 100% 100%, #000 45%, transparent 100%);
@@ -17,9 +17,9 @@
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .hero-main :focus-visible { outline-color: var(--gold); }
 
-.hero-proof { min-height: 300px; }
+.hero-proof { min-height: 560px; }
 .hero-portrait { height: 100%; inset: 0; object-fit: cover; object-position: 50% 22%; position: absolute; transition: transform .6s var(--ease-out); width: 100%; }
-.hero-proof:hover .hero-portrait { transform: scale(1.03); }
+
 .hero-pill { align-items: center; backdrop-filter: blur(8px); background: rgba(255, 255, 255, .92); border-radius: var(--r-pill); bottom: 14px; color: var(--ink); display: inline-flex; font-size: 13px; font-weight: 600; gap: 8px; left: 14px; padding: 7px 12px; position: absolute; }
 .hero-pill i { background: var(--zipline); border-radius: 50%; display: block; height: 8px; width: 8px; }
 
@@ -41,15 +41,15 @@
 @media (max-width: 1100px) {
   .hero-board { grid-template-rows: auto; }
   .hero-main { min-height: 0; }
-  .hero-proof { min-height: 260px; }
+  .hero-proof { min-height: 520px; }
 }
 @media (max-width: 720px) {
   .hero-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-board > .tile { grid-column: span 2; }
-  .hero-board > .hero-proof, .hero-board > .hero-zipline { grid-column: span 1; }
+
   .hero-main { gap: 28px; }
   .hero-dots { height: 46%; width: 90%; }
-  .hero-proof { min-height: 220px; }
+  .hero-proof { min-height: 420px; }
   .hero-pill { bottom: 10px; font-size: 12px; left: 10px; padding: 6px 10px; right: 10px; }
   .hero-zipline { padding: 18px; }
   .hero-zipline-name { font-size: 26px; }
