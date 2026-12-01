@@ -26,9 +26,8 @@ export const maticOwned = [
 export const maticChapters = [
   { id: "problem", number: "01", title: "The problem" },
   { id: "how", number: "02", title: "How it works" },
-  { id: "try", number: "03", title: "Try it" },
-  { id: "redesign", number: "04", title: "The redesign" },
-  { id: "shipping", number: "05", title: "Shipping it" },
+  { id: "redesign", number: "03", title: "The redesign" },
+  { id: "shipping", number: "04", title: "Shipping it" },
 ];
 
 /** FIG. 01: the pipeline. Six columns x 3 rows; viewBox ~1176 wide so SVG text stays at 12px+ on desktop. */

@@ -14,6 +14,7 @@ import {
   StatusStamp,
   SystemMap,
   Tile,
+  TryFirst,
 } from "@/components/board";
 import { ConceptFunnel, DeckStrip, MenuBoardBuilder, PricingSimulator, ReconcileDemo } from "@/components/demos/legends";
 import { caseStudies } from "@/data/caseStudies";
@@ -78,6 +79,12 @@ export function LegendsPage() {
           ],
         }}
       />
+
+      <TryFirst lead="Pick an item and lower its price. If the extra sales clear break-even, it goes to the pilot. If not, the cut is just a giveaway.">
+        <Board>
+          <PricingSimulator />
+        </Board>
+      </TryFirst>
 
       <ChapterNav items={legendsChapters} />
 
@@ -210,7 +217,6 @@ export function LegendsPage() {
             >
               <SystemMap config={pricingFlow} stepper />
             </Figure>
-            <PricingSimulator />
           </Board>
         }
       >

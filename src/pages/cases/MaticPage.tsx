@@ -14,6 +14,7 @@ import {
   StatusStamp,
   SystemMap,
   Tile,
+  TryFirst,
 } from "@/components/board";
 import { InboxSimulator } from "@/components/demos/matic/InboxSimulator";
 import {
@@ -82,6 +83,12 @@ export function MaticPage() {
           }
         />
       </div>
+
+      <TryFirst lead="Run the sweep, then push potassium out of range or mark a refill as controlled. Watch the safety gate take it away from the model.">
+        <Board>
+          <InboxSimulator />
+        </Board>
+      </TryFirst>
 
       <ChapterNav items={maticChapters} />
 
@@ -198,33 +205,8 @@ export function MaticPage() {
 
       {/* 03 */}
       <Chapter
-        id="try"
-        number="03"
-        title={
-          <>
-            Triage the inbox.
-          </>
-        }
-        visual={
-          <Board>
-            <InboxSimulator />
-          </Board>
-        }
-      >
-        <p>
-          This is the call PulseMatic makes on every item: draft it, or send it
-          to a physician.
-        </p>
-        <p>
-          Run the sweep, then push potassium out of range or mark a refill as
-          controlled. Watch the gate take it away from the model.
-        </p>
-      </Chapter>
-
-      {/* 04 */}
-      <Chapter
         id="redesign"
-        number="04"
+        number="03"
         title={
           <>
             Physicians think in patients.
@@ -267,7 +249,7 @@ export function MaticPage() {
       {/* 05 */}
       <Chapter
         id="shipping"
-        number="05"
+        number="04"
         title={
           <>
             From prototype to physician testing.

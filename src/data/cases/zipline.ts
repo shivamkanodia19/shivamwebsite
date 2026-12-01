@@ -23,8 +23,7 @@ export const ziplineFacts = [
 export const ziplineChapters: ChapterItem[] = [
   { id: "walking-in", number: "01", title: "What I bring" },
   { id: "framework", number: "02", title: "The framework" },
-  { id: "try", number: "03", title: "Move a lever" },
-  { id: "prove", number: "04", title: "Prove it" },
+  { id: "prove", number: "03", title: "Prove it" },
 ];
 
 /** Chapter 01: the same first move in three jobs. Links to the real case pages. */

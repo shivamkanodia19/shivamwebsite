@@ -356,3 +356,8 @@ p.kicker, div.kicker { display: flex; }
   .chapter-visual { grid-column: 1 / -1; margin-top: 24px; }
   .chapter:not(:has(.chapter-prose)) .chapter-head { grid-column: 1 / -1; }
 }
+
+/* "Try it first": the main demo sits directly under the case cover */
+.try-first { margin-top: var(--s-6); scroll-margin-top: 120px; }
+.try-first-head { align-items: baseline; display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; }
+.try-first-lead { font-size: 17px; font-weight: 500; line-height: 1.45; margin: 0; max-width: 70ch; }

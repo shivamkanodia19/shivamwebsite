@@ -12,6 +12,7 @@ import {
   StackLine,
   StatusStamp,
   Tile,
+  TryFirst,
 } from "@/components/board";
 import { BeforeAfterFlow } from "@/components/demos/clinicalhours/BeforeAfterFlow";
 import { GrowthLoop, PilotBars } from "@/components/demos/clinicalhours/ClinicalTiles";
@@ -76,6 +77,12 @@ export function ClinicalHoursPage() {
           }
         />
       </div>
+
+      <TryFirst lead="Choose where to put the marketing push and watch what happens to signups. This is the call the data made for us.">
+        <Board>
+          <GrowthDemo />
+        </Board>
+      </TryFirst>
 
       <ChapterNav items={chChapters} />
 
@@ -228,15 +235,13 @@ export function ClinicalHoursPage() {
         }
         visual={
           <Board>
-            <GrowthDemo />
             <GrowthLoop />
           </Board>
         }
       >
         <p>Signups were steady but slow. Instead of guessing, I ran SQL on our signup, referral and retention data.</p>
         <p>
-          It pointed at pre-health student orgs and peer referrals, so we put our marketing there. Growth picked up within two weeks. Try the
-          call yourself below.
+          It pointed at pre-health student orgs and peer referrals, so we put our marketing there. Growth picked up within two weeks. You can make the same call in the demo at the top of the page.
         </p>
       </Chapter>
 
