@@ -48,8 +48,8 @@ export function TemperPage() {
       <div className="tp-cover">
         <CaseCover
           meta={temperMeta}
-          thesis={<>A strategy lab that trades options on a <em>paper account.</em></>}
-          lede="Temper tests options swing strategies live on an Alpaca paper account and shows every trade: the fill, the exit plan, the exit reason, and why a signal did not become an order. No real money."
+          thesis="A strategy lab that trades options on a paper account."
+          lede="Temper tests options swing strategies live on an Alpaca paper account. It shows every trade, and why a signal didn't become one. No real money."
           receipts={temperReceipts}
           owned={{ items: temperOwned }}
           actions={
@@ -72,7 +72,7 @@ export function TemperPage() {
       <Chapter
         id="idea"
         number="01"
-        title={<>Every trade, <em>and every non-trade.</em></>}
+        title="Every trade, and every non-trade."
         visual={
           <Board>
             <TradeAnatomy />
@@ -81,22 +81,20 @@ export function TemperPage() {
         }
       >
         <p>
-          Most trading dashboards show what a strategy bought. I wanted a lab that also shows what it decided not to do,
-          because that is where most of the judgment lives.
+          Most trading dashboards show what a strategy bought. I wanted to see what it chose not to do. That&apos;s where
+          the judgment is.
         </p>
         <p>
-          Temper tests options swing strategies live on an Alpaca paper account. For every trade it records the fill, the
-          exit plan (stop, target, trailing stop, max hold), the exit reason, and the P&amp;L. For every signal that did not
-          become an order, it records why. No real money is involved, on purpose: the system and the strategies get tested
-          honestly with nothing at stake but the result.
+          Every trade logs the fill, the exit plan, why it closed, and the P&amp;L. Every skipped signal logs why.
         </p>
+        <p>It&apos;s a paper account on purpose. No real money.</p>
       </Chapter>
 
       {/* 02 */}
       <Chapter
         id="engine"
         number="02"
-        title={<>One writer <em>per concern.</em></>}
+        title="One writer per concern."
         visual={
           <Board>
             <Figure
@@ -104,7 +102,7 @@ export function TemperPage() {
               number="01"
               label="ENGINE ARCHITECTURE"
               title="Four engines, one writer per concern."
-              description="Each role runs on its own schedule, holds its own lock, and is the only writer of its own state. They share the database and the broker, and nothing else."
+              description="Each role has its own schedule and lock, and only writes its own state. They share the database and the broker."
               badge="illustrative"
               legend={[
                 { label: "writes (one writer each)", kind: "solid", color: "var(--accent)" },
@@ -121,18 +119,15 @@ export function TemperPage() {
         }
       >
         <p>
-          A trading engine fails in boring ways. Two runs overlap. Two parts of the code update the same order. A slow step
-          holds up an urgent one. I designed the engine around those failure modes.
+          Trading engines break in boring ways: two runs overlap, two parts of the code edit the same order, or a slow step
+          blocks an urgent one. I designed around those.
         </p>
         <p>
-          The engine is one Supabase Edge Function that runs as four roles on their own cron schedules, each with its own
-          lock row. Orders runs every 30s: it syncs fills, reprices or cancels working orders, and recovers stuck ones.
-          Entries, exits, and the ledger each run every 60s.
+          It&apos;s one Supabase Edge Function running as four roles, each with its own cron and lock row.
         </p>
         <p>
-          Each concern has exactly one writer, and every state change is a compare-and-set, so a role acting on stale state
-          fails instead of overwriting newer state. The trading universe is sized so the worst-case pass stays well under
-          Alpaca&apos;s per-minute API limit.
+          Each concern has one writer. Every state change is a compare-and-set, so a stale write fails instead of
+          overwriting newer data.
         </p>
       </Chapter>
 
@@ -140,7 +135,7 @@ export function TemperPage() {
       <Chapter
         id="fills"
         number="03"
-        title={<>Walk the price. <em>Never chase it.</em></>}
+        title="Walk the price. Never chase it."
         visual={
           <Board>
             <RepriceLadder />
@@ -149,7 +144,7 @@ export function TemperPage() {
               number="02"
               label="POSITION SIZING"
               title="Size follows conviction."
-              description="How far a signal clears its threshold sets the size. Under the line, there is no order."
+              description="How far a signal clears its threshold sets the size. Under the line, no order."
               badge="illustrative"
               caption="The formula is the live engine's. The axes are unscaled."
               className="tp-ramp-fig"
@@ -160,25 +155,23 @@ export function TemperPage() {
         }
       >
         <p>
-          Option spreads are wide, so a market order gives away the edge before the trade starts. Entries go in as limit
-          orders at the mid and step toward the ask on a fixed ladder. If the price runs away or the order sits too long,
-          the entry is cancelled and logged. Missing a trade is fine.
+          Option spreads are wide. A market order gives up the edge before the trade even starts.
         </p>
         <p>
-          Exits get the opposite rule: they are never abandoned. A position that needs to close keeps walking toward the bid
-          until it does, because an exit that gives up leaves open risk on the book.
+          So entries go in as limits at the mid and step toward the ask. If the price runs away or the order sits too long,
+          it gets cancelled and logged. Missing a trade is fine.
         </p>
         <p>
-          Size comes from how far a signal clears its threshold. A signal just over the line gets a small position, a strong
-          one gets a full position, and anything under the line never becomes an order.
+          Exits never give up. They keep walking toward the bid, because an abandoned exit leaves open risk on the book.
         </p>
+        <p>Size depends on how far a signal clears its threshold. Under the line, no order.</p>
       </Chapter>
 
       {/* 04 */}
       <Chapter
         id="dashboard"
         number="04"
-        title={<>The real thing, <em>on paper.</em></>}
+        title="The real thing, on paper."
         visual={
           <Board>
             <DashboardEmbed />
@@ -187,8 +180,7 @@ export function TemperPage() {
         }
       >
         <p>
-          This is the production dashboard, embedded live. It shows the same records the engine writes: fills, exit plans,
-          exit reasons, and the signals that were skipped, with their reasons. Every number on it comes from a paper account.
+          This is the production dashboard, live. It shows the same records the engine writes, all from a paper account.
         </p>
       </Chapter>
 
@@ -196,15 +188,15 @@ export function TemperPage() {
       <Chapter
         id="research"
         number="05"
-        title={<>Built to catch me <em>fooling myself.</em></>}
+        title="Built to catch me fooling myself."
         visual={
           <Board>
             <Figure
               span={12}
               number="03"
               label="RESEARCH HARNESS"
-              title="Four guards between a backtest and a belief."
-              description="A strategy has to clear every guard, in order, before I trust it. Failing one sends it to the discard pile, not back for tuning."
+              title="Four checks before I trust a backtest."
+              description="A strategy clears every check, in order, or it gets discarded. No going back to tune it."
               badge="illustrative"
               legend={[
                 { label: "evidence moves forward", kind: "solid" },
@@ -218,12 +210,12 @@ export function TemperPage() {
             <div className="tp-side-stack">
             <Tile tone="paper" className="tp-model">
               <div className="tp-tile-head">
-                <p className="kicker kicker-accent">Checking the model first</p>
+                <p className="kicker kicker-accent">I checked the model first</p>
                 <StatusStamp status="VALIDATED" />
               </div>
               <p className="tp-model-num">~4.7 points</p>
-              <p className="tp-model-label">of premium: typical error of the Black-Scholes exit model against real option quotes</p>
-              <p className="tp-runner-body">Entries in research use the real ask. Only exits are modeled, so every result carries this error.</p>
+              <p className="tp-model-label">of premium: typical error of the exit model vs. real option quotes</p>
+              <p className="tp-runner-body">Research entries use the real ask. Only exits are modeled, so every result carries this error.</p>
             </Tile>
             <Tile className="tp-runner">
               <div className="tp-tile-head">
@@ -234,8 +226,8 @@ export function TemperPage() {
                 <span className="tp-runner-num">32%</span> of its trades stayed open past their max hold.
               </p>
               <p className="tp-runner-body">
-                An older backtest runner let trades outlive the exit plan it was supposed to test. Its results described a
-                strategy that did not exist, so I threw the runner out.
+                An old backtest runner let trades outlive their exit plan. Its results described a strategy that didn&apos;t
+                exist, so I scrapped it.
               </p>
             </Tile>
             </div>
@@ -243,17 +235,15 @@ export function TemperPage() {
         }
       >
         <p>
-          A backtest is an argument with yourself, and it is easy to win. So I built the research harness around the specific
-          ways backtests lie.
+          Backtests are easy to fool yourself with. I built the harness around the specific ways they lie.
         </p>
         <p>
-          It runs on real historical option chains. Entries use the real ask. Exits are modeled with Black-Scholes, because
-          the exact exit quote is often missing, and I checked the model against real quotes before trusting it. Every result
-          carries that measured error.
+          It uses real historical option chains. Exits are modeled with Black-Scholes, since the exit quote is often
+          missing, and I checked that model against real quotes first.
         </p>
         <p>
-          Then a strategy has to beat a date-matched control, hold up when trades are clustered by week, survive a trials
-          ledger that counts every variant I tried, and pass a one-shot out-of-sample exam.
+          Then a strategy has to beat a date-matched control, hold up clustered by week, survive the trials ledger, and pass
+          a one-shot out-of-sample exam.
         </p>
       </Chapter>
 
@@ -261,12 +251,11 @@ export function TemperPage() {
       <Chapter
         id="tradeoffs"
         number="06"
-        title={<>The calls, <em>and what they cost.</em></>}
+        title="Every rule costs something."
         visual={<DecisionTable rows={temperDecisions} />}
       >
         <p>
-          Almost every rule in Temper trades a little opportunity for a lot of predictability. These are the ones I would make
-          again.
+          Most rules here trade a little opportunity for a lot of predictability. These are the ones I&apos;d make again.
         </p>
       </Chapter>
 

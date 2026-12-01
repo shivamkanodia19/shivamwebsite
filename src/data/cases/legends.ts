@@ -78,12 +78,12 @@ export const legendsMap: SystemMapConfig = {
     { from: "opt", to: "venues", group: "s03" },
   ],
   groups: [
-    { id: "s02", label: "Pricing", color: "var(--gold-text)", caption: "Pricing: reconciled sales, historical elasticity and heatmaps, a break-even test per item, then an A/B pilot design. The model projects $3.6M a year." },
-    { id: "s03", label: "Menu boards", color: "var(--clinical-text)", caption: "Menu boards: product roles and merchandising strategies, with deterministic guardrails, turn a stand's SKU list into a draft board." },
-    { id: "s04", label: "Data foundation", color: "var(--matic-text)", caption: "Data foundation: order- and item-level tables reconciled so revenue, units, transactions and AOV agree before anything is modeled." },
-    { id: "s01", label: "New concepts", color: "var(--series-units)", caption: "New concepts: peer venues, local restaurants and DFW demographics narrowed into two rice-bowl concepts for a concert menu." },
+    { id: "s02", label: "Pricing", color: "var(--gold-text)", caption: "Pricing: clean sales data, historical elasticity and heatmaps, a break-even test per item, then an A/B pilot design. The model projects $3.6M a year." },
+    { id: "s03", label: "Menu boards", color: "var(--clinical-text)", caption: "Menu boards: product roles, merchandising strategies and hard rules turn a stand's SKU list into a draft board." },
+    { id: "s04", label: "Data foundation", color: "var(--matic-text)", caption: "Data foundation: the order and item tables have to agree on revenue, units, transactions and AOV before anything gets modeled." },
+    { id: "s01", label: "New concepts", color: "var(--series-units)", caption: "New concepts: peer venues, local restaurants and DFW demographics, narrowed to two rice-bowl concepts for a concert menu." },
   ],
-  caption: "One validated data spine feeds two of the four subsystems. Pick a subsystem to trace it.",
+  caption: "The same validated sales data feeds two of the four. Pick one to trace it.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -104,7 +104,7 @@ export const pricingFlow: SystemMapConfig = {
     { id: "heat", label: "Stand heatmap", sub: "where a change matters", col: 2, row: 1 },
     { id: "be", label: "Break-even test", sub: "lift needed = P0 / P1 - 1", col: 3, row: 0, rowSpan: 2, variant: "accent" },
     { id: "adv", label: "Advance", sub: "predicted lift clears it", col: 4, row: 0, variant: "ok" },
-    { id: "hold", label: "Hold", sub: "dead end, for now", col: 4, row: 1, variant: "muted" },
+    { id: "hold", label: "Hold", sub: "not this round", col: 4, row: 1, variant: "muted" },
     { id: "ab", label: "A/B pilot design", sub: "treatment vs matched control", col: 5, row: 0, rowSpan: 2, variant: "accent" },
   ],
   edges: [
@@ -119,13 +119,13 @@ export const pricingFlow: SystemMapConfig = {
     { from: "adv", to: "ab", variant: "hot" },
   ],
   steps: [
-    { id: "r", label: "Reconcile", nodes: ["order", "item", "recon"], caption: "Two tables that should agree usually don't. I reconciled order- and item-level sales first, so every later step stands on the same revenue." },
-    { id: "m", label: "Model", nodes: ["recon", "elast", "heat"], caption: "Historical elasticity says which items are price-responsive. The heatmap says which stands would feel a change." },
-    { id: "t", label: "Test", nodes: ["elast", "heat", "be"], caption: "For each candidate price: how much more volume would the lower price need just to break even?" },
-    { id: "d", label: "Decide", nodes: ["be", "adv", "hold"], caption: "Advance only the items whose predicted lift clears that bar. Everything else is held, not argued for." },
-    { id: "p", label: "Pilot", nodes: ["adv", "ab"], caption: "The advanced items go to an A/B pilot design: treatment stands against matched control stands, before anything rolls out." },
+    { id: "r", label: "Reconcile", nodes: ["order", "item", "recon"], caption: "The order and item tables should agree. They usually don't. I fixed that first so every later step uses the same revenue." },
+    { id: "m", label: "Model", nodes: ["recon", "elast", "heat"], caption: "Elasticity shows which items respond to price. The heatmap shows which stands would feel it." },
+    { id: "t", label: "Test", nodes: ["elast", "heat", "be"], caption: "For each lower price: how many more units does it need just to break even?" },
+    { id: "d", label: "Decide", nodes: ["be", "adv", "hold"], caption: "Only items whose predicted lift clears that bar move on. The rest get held." },
+    { id: "p", label: "Pilot", nodes: ["adv", "ab"], caption: "The items that move on go into an A/B pilot design: treatment stands against matched control stands." },
   ],
-  caption: "Step through it, or read it left to right: a falsifiable test sits between the data and the recommendation.",
+  caption: "Step through it or read left to right. Every item has to pass a test before I'd recommend it.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -154,42 +154,43 @@ export const boardFlow: SystemMapConfig = {
     { from: "rules", to: "draft", variant: "hot" },
     { from: "draft", to: "out" },
   ],
-  caption: "The model proposes; the rules decide. A draft that breaks a guardrail never reaches the board.",
+  caption: "The model proposes, the rules decide. A draft that breaks a rule never makes the board.",
 };
 
 export const legendsDecisions: DecisionRow[] = [
   {
     call: "Reconcile the sales tables before modeling anything",
-    gaveUp: "Time at the start of the summer that could have gone to the model",
-    why: "Elasticity estimated on revenue that doesn't add up is wrong with confidence. Every later step reads from the same reconciled numbers.",
+    gaveUp: "Early-summer time I could have spent on the model",
+    why: "If revenue doesn't add up, the elasticity is wrong but looks right. Everything after uses the same reconciled numbers.",
   },
   {
     call: "Set the bar at break-even lift, item by item",
-    gaveUp: "A longer, more exciting list of price cuts",
-    why: "A lower price has to earn its volume. If the predicted lift doesn't clear the break-even lift, the cut is a giveaway, not fan-friendly pricing.",
+    gaveUp: "A longer, flashier list of price cuts",
+    why: "A lower price has to earn its volume. If the predicted lift can't clear break-even, the cut is just a giveaway.",
   },
   {
     call: "Design a pilot on matched stands instead of recommending a rollout",
     gaveUp: "A faster, bigger recommendation",
-    why: "Historical elasticity is an estimate. Treatment stands against matched controls is how the venue finds out whether it holds before it bets on it.",
+    why: "Historical elasticity is an estimate. A pilot against matched control stands tests it before the venue bets on it.",
   },
   {
     call: "Give deterministic rules the final say over the LLM draft",
     gaveUp: "Some layout freedom in the drafts",
-    why: "Brand rules and price formatting can't be probabilistic. The model is good at proposing a layout; guardrails keep every draft shippable.",
+    why: "Brand rules and price formatting can't be left to chance. The model drafts the layout. The rules keep every draft usable.",
   },
   {
     call: "Recommend concepts the stadium can mostly make already",
-    gaveUp: "More novel dishes with more sourcing",
-    why: "New ingredients are the usual failure mode for a menu launch. I flagged the few items that would need sourcing instead of hiding them.",
+    gaveUp: "More novel dishes that need more sourcing",
+    why: "New ingredients are where menu launches usually slip. I flagged the few that needed sourcing up front.",
   },
 ];
 
 export const legendsNotClaiming = [
-  "The $3.6M is a projection from the pricing model. The A/B pilot was designed, not run while I was there.",
-  "The menu-board optimizer is a working prototype built at AT&T Stadium and designed to scale across Legends' 400+ venues. Rolling it out across the portfolio was the next step.",
-  "The KPI and OKR dashboard was a coworker's project that I contributed to. The strategy names and product roles on this page are examples of the types, not the production rule set.",
-  "No real prices, elasticities, stand sales or venue results appear on this page. Every demo runs on synthetic data.",
+  "The $3.6M is a model projection. The A/B pilot was designed, not run while I was there.",
+  "The menu-board optimizer is a working prototype built at AT&T Stadium and designed to scale across Legends' 400+ venues. Rolling it out was the next step.",
+  "The KPI and OKR dashboard was a coworker's project. I contributed to it.",
+  "Strategy names and product roles here are examples, not the production rule set.",
+  "No real prices, elasticities, stand sales or venue results here. Every demo uses synthetic data.",
 ];
 
 export const legendsStack = ["Databricks SQL", "Price elasticity", "Sales heatmaps", "Experiment design", "Agentic workflows", "LLMs", "PowerPoint"];

@@ -61,7 +61,7 @@ export function TrialsLedger() {
         setTried(20);
         setLedger("off");
       }}
-      caption="What this shows: without a record of every attempt, trying more ideas manufactures a winner. Synthetic p-values from a fixed seed; the correction is the Sidak rule the harness uses."
+      caption="What this shows: if you don't count every attempt, trying more ideas makes up a winner. Synthetic p-values from a fixed seed. The correction is the Sidak rule the harness uses."
       className="tp-trials"
     >
       <div className="tp-trials-controls">

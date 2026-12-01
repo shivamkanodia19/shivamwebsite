@@ -130,11 +130,11 @@ export function draftPilot(i: Inputs): PilotDraft {
   };
   const top = ranked[0];
   if (!top) {
-    return { lever: "customers", dir: "up", gain: 0, plan: "No single 10% move helps here. Go back to the tree: the problem is the model, not one lever." };
+    return { lever: "customers", dir: "up", gain: 0, plan: "No single 10% move helps. Go back to the tree." };
   }
   if (top.key === "fixed") {
     const next = ranked.find((s) => s.key !== "fixed");
-    const note = "Fixed costs rank first, but they move through planning (sites, staffing), not a zone test, so the pilot goes to the next lever.";
+    const note = "Fixed costs rank first, but you change those through planning, not a zone test. So the pilot goes to the next lever.";
     if (!next) return { lever: "fixed", dir: "down", gain: top.best, plan: "No zone pilot fits here. Fixed costs are a planning decision.", note };
     return { ...pick(next), note };
   }

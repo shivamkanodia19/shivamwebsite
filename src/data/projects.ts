@@ -16,7 +16,7 @@ export const builds: Build[] = [
     id: "trader",
     kicker: "Autonomous trading",
     title: "Agents propose. Rails decide.",
-    line: "A stock and options trader where AI agents suggest trades and a deterministic risk engine has the final say on every order.",
+    line: "A stock and options trader. AI agents suggest trades, and a deterministic risk engine has the final say on every order.",
     receipts: ["Every order passes a deterministic risk check", "No live order without manual confirmation"],
     chips: ["Stocks + options", "Risk-gated", "Test-covered engine"],
     diagram: true,
@@ -25,7 +25,7 @@ export const builds: Build[] = [
     id: "sideline-saturday",
     kicker: "Multiplayer game",
     title: "Two-player football on a real physics engine.",
-    line: "Sideline Saturday is an online head-to-head football game running a real-time physics simulation.",
+    line: "Sideline Saturday is an online head-to-head football game on a real-time physics sim.",
     receipts: [],
     chips: ["2-player online", "Real-time sim", "Physics engine"],
     shot: { src: "/img/sideline-saturday-catch.png", alt: "Sideline Saturday gameplay" },
@@ -34,7 +34,7 @@ export const builds: Build[] = [
     id: "alphaforge",
     kicker: "Social trading",
     title: "Strava for paper trading.",
-    line: "AlphaForge is a social paper-trading app with a live feed and a leaderboard that only counts verified accounts.",
+    line: "AlphaForge is a social paper-trading app with a live feed. The leaderboard only counts verified accounts.",
     receipts: [],
     chips: ["Paper accounts", "Leaderboard", "Risk-adjusted"],
     shot: { src: "/img/alphaforge-leaderboard.png", alt: "AlphaForge leaderboard" },
@@ -89,7 +89,7 @@ export const competitionProjects: CompetitionProject[] = [
     name: "Clara",
     type: "Healthcare workflow",
     description: "An AI voice intake concept for clinical pre-visit workflows.",
-    ownership: "I designed the flow from conversation to structured clinical information.",
+    ownership: "I designed the flow from a conversation to structured clinical info.",
     proof: "Working workflow prototype",
   },
   {
@@ -112,7 +112,7 @@ export const competitionProjects: CompetitionProject[] = [
     name: "Blackjack Simulator",
     type: "Training simulator",
     description: "A React blackjack training simulator.",
-    ownership: "I designed it in Figma and deployed it.",
+    ownership: "I designed it in Figma and shipped it.",
     proof: "Designed and deployed",
   },
 ];
@@ -122,14 +122,14 @@ export type Tool = { name: string; blurb: string; mark: string; href?: string; l
 export const tools: Tool[] = [
   {
     name: "Sticky Markdown Notes",
-    blurb: "Desktop notes wired into an agent system, so each note becomes context the agents can act on.",
+    blurb: "Desktop notes hooked into my agents, so any note becomes context they can act on.",
     mark: "≡",
     href: "https://github.com/shivamkanodia19/sticky-markdown-note",
     linkLabel: "GitHub",
   },
   {
     name: "Google Tasks Sync",
-    blurb: "Syncs Google Tasks with cloud agents, so tagging a task kicks off an autonomous run.",
+    blurb: "Syncs Google Tasks with cloud agents. Tag a task and an agent picks it up.",
     mark: "✓",
   },
 ];

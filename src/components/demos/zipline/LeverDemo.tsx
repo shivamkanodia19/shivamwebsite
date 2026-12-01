@@ -66,16 +66,16 @@ export function LeverDemo() {
   };
 
   const verdict = supplyBinds
-    ? `Supply-limited: ${formatInt(out.unfilled)} orders a month go unfilled. More customers or frequency changes nothing until merchants grow.`
+    ? `Supply-limited: ${formatInt(out.unfilled)} orders a month go unfilled. More customers won't help.`
     : out.marginPerOrder <= 0
-      ? "Every order loses money. Growing volume makes the loss bigger, so unit economics come first."
-      : `Demand-limited: merchants could fill ${formatInt(out.cap - out.demand)} more orders a month. Adding merchants changes nothing until demand grows.`;
+      ? "Every order loses money. More volume just makes the loss bigger. Fix unit economics first."
+      : `Demand-limited: merchants could fill ${formatInt(out.cap - out.demand)} more orders a month. More merchants won't help.`;
 
   const node = (id: NodeId, label: string, value: string, extra?: { tag?: string; tone?: "up" | "down"; dim?: boolean }) => (
     <div className={["zl-node", lit.has(id) ? "is-lit" : "", extra?.dim ? "is-dim" : ""].filter(Boolean).join(" ")}>
       <span className="zl-node-label">
         {label}
-        {extra?.tag ? <em className="zl-node-tag">{extra.tag}</em> : null}
+        {extra?.tag ? <span className="zl-node-tag">{extra.tag}</span> : null}
       </span>
       <span className={`zl-node-value ${extra?.tone ? `is-${extra.tone}` : ""}`}>{value}</span>
     </div>
@@ -85,10 +85,10 @@ export function LeverDemo() {
     <DemoTile
       span={12}
       kicker="LIVE DEMO · 01 · MOVE A LEVER"
-      title="Move a lever. See which branch it actually reaches."
-      description="Six made-up inputs feed the same tree as Fig. 01. Orders are capped by whichever of demand and supply runs out first."
+      title="Move a lever. See what it actually changes."
+      description="Six made-up inputs, same tree as Fig. 01."
       onReset={reset}
-      caption="Illustrative numbers. This is how I break down a problem, not anything about Zipline's business."
+      caption="Made-up numbers. Nothing here is about Zipline's business."
       className="zl-demo"
     >
       <div className="zl-presets">
@@ -148,7 +148,7 @@ export function LeverDemo() {
             </div>
           </div>
           <p className="zl-live-note">
-            Demand also responds to price: a synthetic elasticity of {ELASTICITY.toFixed(1)} from ${REF_PRICE} an order
+            Demand also reacts to price: a made-up elasticity of {ELASTICITY.toFixed(1)} from ${REF_PRICE} an order
             {inputs.revenue !== REF_PRICE ? `, so demand is at ${Math.round(out.priceFactor * 100)}% of the $${REF_PRICE} level.` : "."}
           </p>
         </div>
@@ -197,7 +197,7 @@ export function LeverDemo() {
               );
             })}
           </ol>
-          <p className="zl-sub-note">Profit change a month when each lever moves 10% down / up, biggest swing first.</p>
+          <p className="zl-sub-note">Monthly profit change per 10% move. Biggest first.</p>
         </section>
 
         <section className="zl-pilot" aria-labelledby="zl-pilot-title">
@@ -218,7 +218,7 @@ export function LeverDemo() {
                 <p className="zl-pilot-plan">{pilot.plan}</p>
               </>
             ) : (
-              <p className="zl-pilot-empty">Picks the lever with the biggest 10% gain that a one-zone pilot can test, and drafts the plan in one line. It updates as you move the inputs.</p>
+              <p className="zl-pilot-empty">Picks the best lever a one-zone pilot can test and writes the plan.</p>
             )}
           </div>
         </section>

@@ -91,9 +91,9 @@ export function RepriceLadder() {
       span={{ lg: 7, md: 6 }}
       kicker="LIVE DEMO · 02 · REPRICE LADDER"
       title="Walk the price. Never chase it."
-      description="One option contract with a synthetic quote. Move time forward, push the market against the order, and compare an entry with an exit."
+      description="One option contract with a synthetic quote. Move time forward, push the market against the order, then compare an entry with an exit."
       onReset={reset}
-      caption="What this shows: entries give up, exits never do. The ladder steps and abandon rules are the live engine's; the prices are synthetic."
+      caption="What this shows: entries give up, exits never do. The ladder steps and abandon rules are the live engine's. Prices are synthetic."
       className="tp-ladder"
     >
       <div className="tp-ctl">

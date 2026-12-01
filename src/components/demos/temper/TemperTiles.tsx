@@ -50,7 +50,7 @@ export function SkippedSignals() {
   return (
     <Tile span={{ lg: 5, md: 6 }} tone="paper" className="tp-skipped">
       <p className="kicker kicker-accent">And every non-trade</p>
-      <h3 className="tp-tile-title">Why a signal did not become an order.</h3>
+      <h3 className="tp-tile-title">Why a signal didn&apos;t become an order.</h3>
       <ul>
         {rows.map((r) => (
           <li key={r.why}>
@@ -59,7 +59,7 @@ export function SkippedSignals() {
           </li>
         ))}
       </ul>
-      <p className="tp-tile-foot">Each one is logged with its reason, so a quiet day is explainable instead of mysterious.</p>
+      <p className="tp-tile-foot">Each one gets logged with its reason, so I can explain a quiet day.</p>
     </Tile>
   );
 }
@@ -68,7 +68,7 @@ export function SkippedSignals() {
 export function FailureModes() {
   return (
     <Tile span={{ lg: 4, md: 6 }} tone="paper" className="tp-failures">
-      <p className="kicker kicker-accent">Failure modes it is built for</p>
+      <p className="kicker kicker-accent">Failure modes it&apos;s built for</p>
       <ul>
         {temperFailureModes.map((f) => (
           <li key={f.risk}>
@@ -77,7 +77,7 @@ export function FailureModes() {
           </li>
         ))}
       </ul>
-      <p className="tp-tile-foot">Each failure mode has a named guardrail.</p>
+      <p className="tp-tile-foot">Each one has its own guardrail.</p>
     </Tile>
   );
 }
@@ -106,7 +106,7 @@ export function DashboardEmbed() {
         />
       </div>
       <div className="tp-embed-foot">
-        <p>If the embed does not load, open the dashboard in its own tab.</p>
+        <p>If the embed doesn&apos;t load, open it in its own tab.</p>
         <TrackedLink
           className="tp-embed-link"
           href={TEMPER_DASHBOARD_URL}
@@ -125,16 +125,16 @@ export function DashboardEmbed() {
 export function DashboardNotes() {
   return (
     <Tile span={{ lg: 4, md: 6 }} tone="paper" className="tp-dash-notes">
-      <p className="kicker kicker-accent">What you are looking at</p>
+      <p className="kicker kicker-accent">What you&apos;re looking at</p>
       <ul>
         <li>Positions and fills on the Alpaca paper account</li>
         <li>Each position&apos;s exit plan, and the reason it closed</li>
-        <li>The signals that did not become orders, with their reasons</li>
+        <li>Signals that didn&apos;t become orders, and why</li>
       </ul>
       <div className="tp-side-lab">
         <p className="kicker">Side lab</p>
         <p>
-          A Kalshi edge engine runs every minute on <strong>simulated positions only</strong>, replaying NBA game signals. It is public on the dashboard&apos;s markets page.
+          A Kalshi edge engine runs every minute on <strong>simulated positions only</strong>, replaying NBA game signals. It&apos;s public on the dashboard&apos;s markets page.
         </p>
       </div>
     </Tile>

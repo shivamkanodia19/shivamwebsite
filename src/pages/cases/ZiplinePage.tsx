@@ -46,8 +46,8 @@ export function ZiplinePage() {
           tone="tint"
           logo={{ src: study.logo, alt: "Zipline logo", square: true }}
           meta={ziplineMeta}
-          thesis={<>Next: helping drone delivery <em>grow.</em></>}
-          lede={<>{ziplineCompanyLine} This spring I join its Commercial Operations team in Austin. I haven't started yet, so this page is about how I think, not what I've done there.</>}
+          thesis="Next: helping drone delivery grow."
+          lede={<>{ziplineCompanyLine} I join its Commercial Operations team in Austin this spring. I haven't started yet, so this page is how I'd think about the job.</>}
           stamp="Starts Spring 2027"
           actions={
             <TrackedLink
@@ -82,11 +82,11 @@ export function ZiplinePage() {
       <Chapter
         id="walking-in"
         number="01"
-        title={<>What I'm walking <em>in with.</em></>}
+        title="What I'm walking in with."
         visual={
           <Board>
             <Tile span={12} tone="paper" className="zp-quote">
-              <PullQuote cite="My framework, step one">Identify the problem, then diagnose what drives it.</PullQuote>
+              <PullQuote cite="Step one, every time">Identify the problem, then diagnose what drives it.</PullQuote>
             </Tile>
             {sameFirstMove.map((item) => (
               <CaseLink key={item.projectId} projectId={item.projectId} to={item.to} {...tileProps({ span: { lg: 4, md: 6 }, lift: true, className: "zp-move" })}>
@@ -101,21 +101,15 @@ export function ZiplinePage() {
           </Board>
         }
       >
-        <p>
-          Every job this year started the same way. At Legends that meant asking which prices actually move demand. At Matic it meant working out what
-          physicians needed to trust. At ClinicalHours it meant noticing that clinics, not students, were the bottleneck.
-        </p>
-        <p>
-          For a delivery business I'd start with three questions: how do we get more orders, how do we get more merchants, and how do we make each delivery
-          cost less? Then I'd test the answer with a small pilot and a clear KPI before scaling it.
-        </p>
+        <p>Every job this year started the same way: find the real problem before building anything.</p>
+        <p>For delivery, that means more orders, more merchants or cheaper deliveries. Then I'd test it small.</p>
       </Chapter>
 
       {/* 02 */}
       <Chapter
         id="framework"
         number="02"
-        title={<>How I think about growing a <em>delivery business.</em></>}
+        title="How I think about growing a delivery business."
         visual={
           <Board>
             <Figure
@@ -123,11 +117,11 @@ export function ZiplinePage() {
               number="01"
               label="MY FRAMEWORK"
               title="A KPI tree for a delivery business"
-              description="My framework, not Zipline data. Generic on purpose: the same tree works for any business that delivers orders."
+              description="My framework, not Zipline data."
               badge="illustrative"
               legend={[
                 { label: "drives (multiply or subtract)", kind: "solid" },
-                { label: "caps (a constraint, not a sum)", kind: "dashed" },
+                { label: "caps (sets a ceiling)", kind: "dashed" },
                 { label: "grow demand", kind: "dot", color: "var(--series-units)" },
                 { label: "grow supply", kind: "dot", color: "var(--clinical-text)" },
                 { label: "improve economics", kind: "dot", color: "var(--zipline-text)" },
@@ -150,22 +144,15 @@ export function ZiplinePage() {
           </Board>
         }
       >
-        <p>
-          A delivery business makes money when enough orders clear a margin that covers its fixed costs. That sentence is already a tree. Profit splits
-          into contribution margin and fixed costs. Margin splits into orders and margin per order. Orders are capped by whichever runs out first: people
-          wanting deliveries, or merchants able to fill them.
-        </p>
-        <p>
-          That gives three ways to grow: more demand, more supply, better unit economics. The tree's job is to say which one is binding before anyone
-          spends money on the other two.
-        </p>
+        <p>Delivery makes money when enough orders clear their margin and cover fixed costs. Orders stop at whichever runs out first: demand or merchants.</p>
+        <p>The tree tells you which one is the bottleneck before you spend money on the wrong thing.</p>
       </Chapter>
 
       {/* 03 */}
       <Chapter
         id="try"
         number="03"
-        title={<>Move a <em>lever.</em></>}
+        title="Move a lever."
         visual={
           <Board>
             <LeverDemo />
@@ -176,38 +163,32 @@ export function ZiplinePage() {
               </p>
               <ul className="zp-math-notes">
                 <li>Demand = customers × orders per customer, adjusted for price with a made-up elasticity of {ELASTICITY.toFixed(1)} from ${REF_PRICE} an order.</li>
-                <li>Supply = merchants × {ORDERS_PER_MERCHANT} orders a month each. The cap is invented to make the constraint visible.</li>
-                <li>Deliberately simple. A real model would add zones, time of day, and capacity per site.</li>
+                <li>Supply = merchants × {ORDERS_PER_MERCHANT} orders a month each. The cap is made up.</li>
+                <li>Simple on purpose. A real model adds zones, time of day and site capacity.</li>
               </ul>
             </Tile>
             <Tile span={{ lg: 5, md: 6 }} tone="paper" className="zp-look">
               <p className="kicker kicker-accent">What to look for</p>
               <ul>
-                <li><strong>Demand-limited:</strong> adding merchants shows "no effect". Growth has to come from customers or frequency.</li>
-                <li><strong>Supply-limited:</strong> the demand levers go flat, and unfilled orders pile up.</li>
-                <li><strong>Price isn't free:</strong> a higher revenue per order also costs orders, so it only wins when the margin gain beats the volume loss.</li>
+                <li><strong>Demand-limited:</strong> merchants show "no effect".</li>
+                <li><strong>Supply-limited:</strong> demand levers go flat and unfilled orders pile up.</li>
+                <li><strong>Price isn't free:</strong> charging more loses orders.</li>
               </ul>
             </Tile>
           </Board>
         }
       >
-        <p>
-          Here is the same tree with made-up numbers. Move one input and watch where it lands. Two things tend to surprise people: adding merchants does
-          nothing while demand is the limit, and raising the price per order costs orders.
-        </p>
+        <p>Same tree, made-up numbers. Move one input and watch where it lands.</p>
       </Chapter>
 
       {/* 04 */}
       <Chapter
         id="prove"
         number="04"
-        title={<>Prove it <em>small,</em> then scale.</>}
+        title="Prove it small, then scale."
         visual={<DecisionTable rows={ziplineDecisions} headers={["The call I'd make", "What I'd give up", "Why"]} />}
       >
-        <p>
-          A tree only tells you where to look. I'd prove the answer small before scaling it: one zone, a few weeks, one KPI written down in advance, and a
-          matched zone as the control. These are the calls I'd make, and what each one costs.
-        </p>
+        <p>The tree tells you where to look. Then test it: one zone, a few weeks, one KPI picked in advance, a matched control.</p>
       </Chapter>
 
       <div className="zp-closing">

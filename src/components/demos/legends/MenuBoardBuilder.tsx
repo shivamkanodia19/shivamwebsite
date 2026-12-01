@@ -140,7 +140,7 @@ export function MenuBoardBuilder() {
       id="menu-demo"
       kicker="LIVE DEMO · 02 · MENU-BOARD OPTIMIZER"
       title="Behavioral merchandising, one toggle at a time."
-      description="Choose a stand's SKUs and turn strategies on or off. Roles are assigned by rule, the strategies rearrange the board, and Swap venue reloads a different menu under the same settings."
+      description="Pick a stand's SKUs and flip strategies on or off. Rules assign the roles and the strategies rearrange the board. Swap venue loads a different menu with the same settings."
       tag="SYNTHETIC DATA · EXAMPLE STRATEGIES"
       onReset={reset}
       headerSlot={
@@ -148,7 +148,7 @@ export function MenuBoardBuilder() {
           Swap venue
         </button>
       }
-      caption="What this shows: strategies encoded as roles plus rules, a board that responds to them, and the same engine travelling to another venue. Role and strategy names are examples of the types, not the production rule set; the meters are illustrative heuristics."
+      caption="What this shows: strategies as roles plus rules, and the same engine working at another venue. Role and strategy names are examples, not the production rule set. The meters are rough heuristics."
     >
       <div className="lgd-mb">
         <div className="lgd-mb-controls">

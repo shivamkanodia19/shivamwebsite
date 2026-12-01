@@ -9,8 +9,8 @@ export function ProjectsPage() {
     <CaseLayout accent="neutral" title="Projects | Shivam Kanodia" hideSwitcher backTo="/#selected" backLabel="All work">
       <header className="projects-hero">
         <p className="kicker">Projects</p>
-        <h1>Builds and <em>competitions.</em></h1>
-        <p>Things I've built on my own time, plus hackathon and competition entries. Most are live or have the code public.</p>
+        <h1>Builds and competitions.</h1>
+        <p>Stuff I&apos;ve built on my own time, plus hackathon and competition entries. Most are live or have public code.</p>
       </header>
       <section id="builds" className="case-block" aria-labelledby="builds-title">
         <div className="case-block-head">

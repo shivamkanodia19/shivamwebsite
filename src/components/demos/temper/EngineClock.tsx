@@ -96,8 +96,8 @@ export function EngineClock() {
   };
 
   let verdict: string;
-  if (mode === "roles" && pace === "normal") verdict = "Orders run every 30s; the other three every 60s. Each role writes only its own concern.";
-  else if (mode === "roles") verdict = "Entries is slow, and nothing else notices. Exits still check on the minute, and orders still run every 30s.";
+  if (mode === "roles" && pace === "normal") verdict = "Orders runs every 30s. The other three run every 60s. Each role only writes its own concern.";
+  else if (mode === "roles") verdict = "Entries is slow, and nothing else notices. Exits still check every minute. Orders still runs every 30s.";
   else if (pace === "normal") verdict = `One loop works while everything is fast, but the stop check already waits ${exitDelay}s behind entries.`;
   else verdict = `One slow entries pass pushes the stop check back ${exitDelay}s and makes an orders pass ${ordersDelay}s late.${pushedOut ? " The last orders pass falls out of the window entirely." : ""}`;
 
@@ -108,10 +108,10 @@ export function EngineClock() {
       span={{ lg: 8, md: 6 }}
       kicker="LIVE DEMO · 01 · ENGINE CLOCK"
       title="Slow one role down. See who waits."
-      description="Two minutes of engine time, compressed so one real second is ten engine seconds. Switch to the design I rejected and make the entries pass slow."
+      description="Two minutes of engine time. One real second is ten engine seconds. Switch to the design I rejected, then slow down entries."
       tag="SYNTHETIC · REAL CADENCES"
       onReset={reset}
-      caption="What this shows: with separate roles, a slow step only slows itself. Pass durations are synthetic; the 30s and 60s cadences are the live engine's."
+      caption="What this shows: with separate roles, a slow step only slows itself. Pass durations are synthetic. The 30s and 60s cadences are the live engine's."
       className="tp-clock"
     >
       <div ref={ref} className="tp-clock-controls">
@@ -194,7 +194,7 @@ export function EngineClock() {
                 <span>{roleInfo[p.role].concern}</span>
                 <span>
                   {ev[p.index % ev.length]}
-                  {lateBy > 0 ? <em className="tp-log-late"> late {lateBy}s</em> : null}
+                  {lateBy > 0 ? <span className="tp-log-late"> late {lateBy}s</span> : null}
                 </span>
               </li>
             );

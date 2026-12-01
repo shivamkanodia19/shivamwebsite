@@ -62,9 +62,9 @@ export function PricingSimulator() {
       id="pricing-demo"
       kicker="LIVE DEMO · 01 · FAN-FRIENDLY PRICING"
       title="A price cut has to earn its volume."
-      description="Pick an item and lower its price. The black tick is the extra volume the cut needs to break even. The gold bar is the lift historical elasticity predicts. Only items whose bar passes the tick advance to the pilot."
+      description="Pick an item and lower its price. The black tick is the extra volume it needs to break even. The gold bar is what historical elasticity predicts. If the bar passes the tick, the item goes to the pilot."
       onReset={reset}
-      caption="What this shows: the call I made for every candidate item. Synthetic prices, costs and elasticities. The real model covered 1,400+ SKUs and projected $3.6M a year; none of its numbers appear here."
+      caption="What this shows: the call I made for every item. Synthetic prices, costs and elasticities. The real model covered 1,400+ SKUs and projected $3.6M a year. None of its numbers are here."
     >
       <div className="lgd-price-top">
         <Segmented<Mode>

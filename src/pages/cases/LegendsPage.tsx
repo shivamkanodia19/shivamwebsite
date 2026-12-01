@@ -143,8 +143,8 @@ export function LegendsPage() {
       >
         <p>Legends' portfolio spans 400+ venues. AT&T Stadium is one of the biggest.</p>
         <p>
-          I worked on three questions there and answered each one the same way: question, method, recommendation. Two of the answers became tools
-          designed to scale across the portfolio.
+          I took on three questions there, each answered the same way: question, method, recommendation. Two became tools designed to scale across the
+          portfolio.
         </p>
         <p>Under all of it sat clean sales data and some ad hoc work, like POS-based stadium metrics used for FIFA match analysis.</p>
       </Chapter>
@@ -183,8 +183,8 @@ export function LegendsPage() {
         }
       >
         <p>
-          I audited the stadium's menu, benchmarked a peer NFL stadium and nearby DFW restaurants, and layered on DFW fan demographics. Then I checked
-          each candidate's ingredients against what the stadium already stocks.
+          I audited the stadium's menu, benchmarked a peer NFL stadium and nearby DFW restaurants, and added DFW fan demographics. Then I checked
+          ingredients against what the stadium already stocks.
         </p>
         <p>Two rice-bowl concepts came out on top. I recommended them for a concert menu launch and flagged the few ingredients that would need sourcing.</p>
       </Chapter>
@@ -220,8 +220,8 @@ export function LegendsPage() {
           sales heatmaps.
         </p>
         <p>
-          For each item I worked out the lift it needed to break even at the lower price. Only the items that cleared it moved on, into an A/B pilot I
-          designed for targeted stands. The model projects a $3.6M annual uplift over current pricing.
+          For each item I worked out the lift needed to break even at the lower price. Items that cleared it went into an A/B pilot I designed for
+          targeted stands. The model projects a $3.6M annual uplift.
         </p>
       </Chapter>
 
@@ -258,7 +258,7 @@ export function LegendsPage() {
           </Board>
         }
       >
-        <p>A menu board is the last thing a fan reads before ordering, usually while standing in line.</p>
+        <p>A menu board is the last thing a fan reads before ordering.</p>
         <p>
           I researched behavioral merchandising strategies and gave every product a role. Then I built a working prototype that takes a stand's selected
           SKUs and drafts a board.
@@ -299,9 +299,7 @@ export function LegendsPage() {
           </Board>
         }
       >
-        <p>
-          I reconciled revenue, units, transactions and average order value across the order and item sales tables. That's 50,000+ transactions.
-        </p>
+        <p>I reconciled 50,000+ transactions so revenue, units, transactions and AOV matched across both sales tables.</p>
         <p>I also validated POS-based stadium metrics used for FIFA match analysis.</p>
       </Chapter>
 

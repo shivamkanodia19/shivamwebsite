@@ -34,37 +34,37 @@ export const sameFirstMove: { projectId: CaseProjectId; to: string; company: str
     to: "/work/legends",
     company: "Legends Global",
     question: "Which prices actually move demand?",
-    line: "Historical elasticity showed which items were price-responsive, and a lower price had to earn its volume before it advanced.",
+    line: "Historical data showed which items respond to price. A price cut had to pay for itself.",
   },
   {
     projectId: "matic",
     to: "/work/matic",
     company: "Matic",
-    question: "What do physicians need to trust?",
-    line: "Physicians cared more about trust, fit with their workflow and real time saved than about speed or cost. That changed the design.",
+    question: "What makes a physician trust it?",
+    line: "I came in focused on speed and reliability. Physicians cared about trust and time saved.",
   },
   {
     projectId: "clinicalhours",
     to: "/work/clinicalhours",
     company: "ClinicalHours",
-    question: "Who is the real bottleneck?",
-    line: "Students were not the constraint. Clinics were, so the product had to work for the clinic first.",
+    question: "Who's actually the bottleneck?",
+    line: "Clinics weren't struggling to find students. They were struggling to manage them.",
   },
 ];
 
 /** The method, in four steps. */
 export const methodSteps = [
-  { n: "1", title: "Name the problem", body: "One outcome, stated so a number can answer it." },
-  { n: "2", title: "Diagnose the drivers", body: "Break the outcome into a tree until each leaf is something a team can change." },
-  { n: "3", title: "Find the binding constraint", body: "Ask which branch is actually limiting the outcome right now, not which looks biggest." },
-  { n: "4", title: "Prove it small", body: "A pilot in one zone, one KPI set in advance, a matched control, then scale." },
+  { n: "1", title: "Name the problem", body: "Pick one outcome a number can answer." },
+  { n: "2", title: "Diagnose the drivers", body: "Break it down until each piece is something a team can change." },
+  { n: "3", title: "Find the binding constraint", body: "What's limiting the outcome right now? Not what looks biggest." },
+  { n: "4", title: "Prove it small", body: "One zone, one KPI set in advance, a matched control. Then scale." },
 ];
 
 /** FIG. 01: KPI tree for a delivery business. Generic; my framework, not Zipline data. */
 export const kpiTree: SystemMapConfig = {
   title: "A KPI tree for a delivery business",
   desc:
-    "Operating profit splits into contribution margin minus fixed costs. Contribution margin is orders fulfilled times margin per order. Orders fulfilled is the lower of demand (customers times order frequency) and supply (merchants times coverage). Margin per order is revenue per order minus variable cost per order, which covers energy, materials, wear and tear, and ops labor. Fixed costs cover sites, salaries and insurance. Three levers attach: grow demand, grow supply, improve economics.",
+    "Operating profit is contribution margin minus fixed costs. Contribution margin is orders fulfilled times margin per order. Orders fulfilled is the lower of demand (customers times order frequency) and supply (merchants times coverage). Margin per order is revenue minus variable cost (energy, materials, wear and tear, ops labor). Fixed costs are sites, salaries and insurance. Levers: grow demand, grow supply, improve economics.",
   columns: ["OUTCOME", "SPLIT", "DRIVERS", "LEVERS"],
   colWidth: 260,
   rowHeight: 100,
@@ -94,51 +94,51 @@ export const kpiTree: SystemMapConfig = {
       id: "demand",
       label: "Grow demand",
       color: "var(--series-units)",
-      caption: "More orders: more customers, or the same customers ordering more often. It only pays while supply has room to fulfil them.",
+      caption: "More customers, or more orders each. Only pays if supply has room.",
     },
     {
       id: "supply",
       label: "Grow supply",
       color: "var(--clinical-text)",
-      caption: "More merchants and more coverage raise the ceiling on orders. It only pays when supply is the binding constraint.",
+      caption: "More merchants raise the ceiling. Only pays if supply is the bottleneck.",
     },
     {
       id: "economics",
       label: "Improve economics",
       color: "var(--zipline-text)",
-      caption: "More revenue or less variable cost on every order, and fixed costs spread over more orders.",
+      caption: "Make more or spend less on every order.",
     },
   ],
-  caption: "Pick a lever to see which branches it moves. Orders are capped by whichever of demand and supply is lower.",
+  caption: "Pick a lever to see what it moves.",
 };
 
 export const ziplineDecisions: DecisionRow[] = [
   {
     call: "Start from the binding constraint, not the biggest-looking lever",
     gaveUp: "Pushing on every lever at once",
-    why: "If merchants cap orders, more demand only builds a waitlist. The tree has to say which side is limiting before anyone spends.",
+    why: "If merchants cap orders, more demand just builds a waitlist.",
   },
   {
     call: "Pilot in one zone, against a matched control zone",
     gaveUp: "The speed of a network-wide rollout",
-    why: "A matched zone separates the effect of the lever from seasonality and noise. A rollout with no control can't tell them apart.",
+    why: "A control separates the lever from seasonality and noise.",
   },
   {
-    call: "One KPI per pilot, written down before it starts",
+    call: "One KPI per pilot, picked before it starts",
     gaveUp: "A dashboard that tracks everything",
-    why: "Choosing the metric afterwards lets any result look like a win. One KPI plus a guardrail metric keeps the test honest.",
+    why: "Pick the metric afterward and any result looks like a win.",
   },
   {
     call: "Keep fixed costs on their own branch",
     gaveUp: "One blended cost-per-order number",
-    why: "Blended cost hides whether the fix is growth (spread fixed costs over more orders) or efficiency (cut the variable cost of each one).",
+    why: "A blended number hides whether you need growth or efficiency.",
   },
 ];
 
 export const ziplineNotClaiming = [
-  "I haven't started at Zipline yet. Nothing on this page describes Zipline's data, plans or my work there.",
-  "The KPI tree is my own framework for a delivery business, written from my own notes before I join.",
-  "Every number in the demo is synthetic, made up to show how the levers interact.",
+  "I haven't started at Zipline yet. Nothing here describes Zipline's data, plans or my work there.",
+  "The KPI tree is my own framework.",
+  "Every number in the demo is made up.",
 ];
 
 export const ziplineStack = ["Databricks SQL", "Python", "Price elasticity", "Experiment design", "SARIMA forecasting", "KPI trees"];
