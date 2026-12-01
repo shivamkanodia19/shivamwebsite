@@ -11,7 +11,6 @@ const spaRoutes = [
   "work/legends",
   "work/clinicalhours",
   "work/zipline",
-  "work/temper",
   "projects",
 ];
 

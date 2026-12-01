@@ -26,10 +26,9 @@ type IssueRow = { n: string; projectId: CaseProjectId; to: string; company: stri
 
 const issueRows: IssueRow[] = [
   { n: "01", projectId: "matic", to: "/work/matic", company: "Matic", role: "Software Engineering Intern", line: "Drafts only pull the chart sections a request needs. A physician approves every reply.", status: "In physician testing", tone: "matic" },
-  { n: "02", projectId: "legends", to: "/work/legends", company: "Legends Global", role: "Business Insights Intern", line: "Which stadium prices can drop while revenue still grows? I modeled it and designed a pilot to test it.", status: "Projected", tone: "legends" },
-  { n: "03", projectId: "clinicalhours", to: "/work/clinicalhours", company: "ClinicalHours", role: "Co-founder", line: "We built for the clinic coordinator, not the student.", status: "Pilot", tone: "clinical" },
-  { n: "04", projectId: "temper", to: "/work/temper", company: "Temper", role: "Personal build", line: "My options strategy lab. It trades on a paper account and logs every trade it makes and skips.", status: "Paper only", tone: "temper" },
-  { n: "05", projectId: "zipline", to: "/work/zipline", company: "Zipline", role: "Commercial Strategy & Operations", line: "Starting this spring. How I'd think about growing a delivery business.", status: "Incoming", tone: "zipline" },
+  { n: "02", projectId: "legends", to: "/work/legends", company: "Legends Global", role: "Business Insights Intern", line: "AT&T Stadium & the Dallas Cowboys. Which prices can drop while revenue still grows? I modeled it and designed a test.", status: "Projected", tone: "legends" },
+  { n: "03", projectId: "clinicalhours", to: "/work/clinicalhours", company: "ClinicalHours", role: "Co-founder", line: "We built for the clinic coordinator, not the student.", status: "MVP deployed", tone: "clinical" },
+  { n: "04", projectId: "zipline", to: "/work/zipline", company: "Zipline", role: "Commercial Strategy & Operations", line: "Starting this spring. How I'd think about growing a delivery business.", status: "Incoming", tone: "zipline" },
 ];
 
 function IssueToc() {
@@ -162,7 +161,7 @@ function TemperTile() {
   useLoopTimer(active, 1400, () => setHead((value) => (value + 1) % engineLog.length));
   const rows = Array.from({ length: 4 }, (_, i) => engineLog[(head + engineLog.length - i) % engineLog.length]);
   return (
-    <CaseLink to="/work/temper" projectId="temper" {...tileProps({ span: { lg: 7, md: 6 }, rows: 2, lift: true, className: `temper-tile ${active ? "is-active" : ""}` })}>
+    <TrackedLink href="https://alphaforge-rho.vercel.app" target="_blank" rel="noopener noreferrer" tracking={{ eventName: "element_clicked", properties: { element_id: "temper-bots", label: "Temper", section_id: "selected", destination_type: "external" } }} {...tileProps({ span: { lg: 7, md: 6 }, rows: 2, lift: true, className: `temper-tile ${active ? "is-active" : ""}` })}>
       <p className="kicker temper-kicker"><i className="kicker-dot" aria-hidden="true" />Live · paper trading only</p>
       <h3 className="beyond-title">Temper</h3>
       <p className="temper-copy">
@@ -193,9 +192,9 @@ function TemperTile() {
       </div>
       <p className="temper-foot">
         <span>Four jobs on their own timers. Each piece of data has one owner.</span>
-        <span className="beyond-open">See it live <span aria-hidden="true">→</span></span>
+        <span className="beyond-open">See it live <span aria-hidden="true">↗</span></span>
       </p>
-    </CaseLink>
+    </TrackedLink>
   );
 }
 

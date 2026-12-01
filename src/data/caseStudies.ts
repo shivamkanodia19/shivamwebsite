@@ -84,7 +84,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     site: "https://legendsglobal.com/",
     siteLabel: "legendsglobal.com",
     card: {
-      headline: "Pricing and menus for AT&T Stadium, with tools designed to scale to 400+ venues.",
+      headline: "Pricing and menus for AT&T Stadium & the Dallas Cowboys, with tools designed to scale to 400+ venues.",
       summary: "Modeled fan-friendly pricing from historical elasticity, benchmarked 10+ NFL venues, recommended two new concepts and designed a pilot, for venue and F&B stakeholders.",
       metrics: [
         { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing" },
@@ -105,9 +105,9 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     siteLabel: "clinicalhours.org",
     card: {
       headline: "Volunteer software for free clinics.",
-      summary: "I owned partnerships, pricing, and go-to-market. 1,000+ students signed up, and our pilot clinic moved its whole volunteer program onto it.",
+      summary: "I owned partnerships, pricing, and go-to-market. 1,000+ students signed up, and our partner clinic moved its whole volunteer program onto it.",
       metrics: [
-        { value: "+325%", label: "volunteer applications at one pilot clinic" },
+        { value: "+325%", label: "volunteer applications at our partner clinic" },
         { value: "Top 10%", label: "of Y Combinator applicants" },
       ],
       cta: "Read the case",

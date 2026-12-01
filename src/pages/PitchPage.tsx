@@ -112,8 +112,8 @@ export function PitchPage() {
         <section className="grid gap-3 border-t border-[var(--line)] pt-5 md:grid-cols-3">
           <CaseLink to="/work/clinicalhours" className="min-h-[210px] rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6" projectId="clinicalhours">
             <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--accent)]">ClinicalHours</p>
-            <h2 className="mt-8 text-2xl font-semibold tracking-[-0.03em]">Idea to clinic pilot.</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">1,000+ student users. Pilot clinic applications rose 325% to 150+; recruiting time fell 50%.</p>
+            <h2 className="mt-8 text-2xl font-semibold tracking-[-0.03em]">Idea to a deployed MVP.</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">1,000+ student users. Partner clinic applications rose 325% to 150+; recruiting time fell 50%.</p>
           </CaseLink>
           <CaseLink to="/work/matic" className="min-h-[210px] rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6" projectId="matic">
             <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--accent)]">Matic</p>

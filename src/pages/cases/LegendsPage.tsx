@@ -61,7 +61,7 @@ export function LegendsPage() {
       <CaseCover
         logo={{ src: study.logo, alt: "Legends Global logo", invert: true }}
         meta={[study.role, "Hospitality & Merchandise", study.company, study.when, study.place]}
-        thesis="One stadium, three questions."
+        thesis="AT&T Stadium & the Dallas Cowboys."
         lede="I spent the summer on food and beverage at AT&T Stadium, home of the Dallas Cowboys. What should we sell, what should we charge, and how should we show it? Two of the answers became tools other venues could use."
         receipts={[
           { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing", status: "PROJECTED" },

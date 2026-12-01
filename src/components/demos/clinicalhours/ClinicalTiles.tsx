@@ -8,14 +8,14 @@ export function PilotBars() {
   return (
     <Tile span={{ lg: 5, md: 6 }} className="chb">
       <div className="chb-head">
-        <p className="kicker kicker-accent">Pilot clinic · one cycle</p>
+        <p className="kicker kicker-accent">Partner clinic · one cycle</p>
         <span className="badge badge-real">Real figures</span>
       </div>
       <h3 className="ch-tile-title">Applications, before and after.</h3>
       <div
         className="chb-bars"
         role="img"
-        aria-label="Volunteer applications at the pilot clinic rose 325 percent in one cycle, to more than 150, compared with its manual process."
+        aria-label="Volunteer applications at the partner clinic rose 325 percent in one cycle, to more than 150, compared with its manual process."
       >
         <div className="chb-col">
           <div className="chb-track">
@@ -47,7 +47,7 @@ export function PilotBars() {
         </div>
       </div>
       <p className="chb-foot">
-        <strong>+325%</strong> applications and <strong>-50%</strong> recruiting time, measured at our pilot clinic against its own manual process.
+        <strong>+325%</strong> applications and <strong>-50%</strong> recruiting time, measured at our partner clinic against its own manual process.
       </p>
     </Tile>
   );

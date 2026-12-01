@@ -6,6 +6,7 @@ export type StatusWord =
   | "DESIGNED"
   | "IN PHYSICIAN TESTING"
   | "PILOT"
+  | "MVP DEPLOYED"
   | "MODELED"
   | "PRESENTED"
   | "VALIDATED"

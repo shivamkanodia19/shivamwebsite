@@ -164,18 +164,13 @@ test("landing page stays short", async ({ page }) => {
   }
 });
 
-test("Temper page embeds the live dashboard", async ({ page }) => {
+test("Temper has no page of its own and links to the live dashboard", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.getByRole("link", { name: /Temper/ }).first().click();
-  await expect(page).toHaveURL(/\/work\/temper$/);
-  await expect(page.getByRole("heading", { level: 1, name: "A strategy lab that trades options on a paper account." })).toBeVisible();
-  const frame = page.locator("iframe.tp-embed-frame");
-  await expect(frame).toHaveAttribute("src", "https://alphaforge-rho.vercel.app");
-  await expect(frame).toHaveAttribute("title", /Temper live paper-trading dashboard/);
-  await expect(frame).toHaveAttribute("sandbox", /allow-scripts/);
-  await expect(page.getByRole("link", { name: /Open the full dashboard/ })).toHaveAttribute("href", "https://alphaforge-rho.vercel.app");
-  await expect(page.getByText("No real money", { exact: false }).first()).toBeVisible();
+  const tile = page.locator("a.temper-tile");
+  await expect(tile).toHaveAttribute("href", "https://alphaforge-rho.vercel.app");
+  await expect(tile).toHaveAttribute("target", "_blank");
+  await expect(page.locator('a[href="/work/temper"]')).toHaveCount(0);
   const text = await page.locator("body").innerText();
   expect(text).not.toMatch(/conflicts: 0|4,031|\b\d+ (tests|commits)\b/i);
 });
@@ -201,9 +196,8 @@ for (const viewport of [
 
 const casePages = [
   { path: "/work/matic", h1: "An AI inbox for physicians. Rules keep risky items out of the drafts.", next: { name: "Legends Global", href: "/work/legends" } },
-  { path: "/work/legends", h1: "One stadium, three questions.", next: { name: "ClinicalHours", href: "/work/clinicalhours" } },
-  { path: "/work/clinicalhours", h1: "Students weren't the bottleneck. Clinics were.", next: { name: "Temper", href: "/work/temper" } },
-  { path: "/work/temper", h1: "A strategy lab that trades options on a paper account.", next: { name: "Zipline", href: "/work/zipline" } },
+  { path: "/work/legends", h1: "AT&T Stadium & the Dallas Cowboys.", next: { name: "ClinicalHours", href: "/work/clinicalhours" } },
+  { path: "/work/clinicalhours", h1: "Students weren't the bottleneck. Clinics were.", next: { name: "Zipline", href: "/work/zipline" } },
   { path: "/work/zipline", h1: "Next: commercial operations for drone delivery in Austin.", next: { name: "Matic", href: "/work/matic" } },
 ];
 
@@ -223,7 +217,7 @@ for (const viewport of [
     for (const study of casePages) {
       if (!page.url().endsWith(study.path)) await page.goto(study.path);
       await expect(page.getByRole("heading", { level: 1, name: study.h1 })).toBeVisible();
-      if (viewport.width >= 1024) await expect(page.getByRole("navigation", { name: "Case studies" }).getByRole("link")).toHaveCount(5);
+      if (viewport.width >= 1024) await expect(page.getByRole("navigation", { name: "Case studies" }).getByRole("link")).toHaveCount(4);
       await expect(page.getByText("What I'm not claiming", { exact: true })).toBeVisible();
       await expect(page.getByRole("link", { name: `Next: ${study.next.name}` })).toHaveAttribute("href", study.next.href);
       expect(await page.locator("[role='img']").count()).toBeGreaterThan(0);

@@ -12,12 +12,12 @@ export const chMeta = ["Co-founder", "ClinicalHours", "Dec 2025 to May 2026", "C
 
 export const chReceipts: Receipt[] = [
   { value: "1,000+", label: "students signed up" },
-  { value: "+325%", label: "volunteer applications at our pilot clinic, vs. its manual process", status: "PILOT" },
-  { value: "-50%", label: "recruiting time vs. the clinic's manual process", status: "PILOT" },
+  { value: "+325%", label: "volunteer applications at our partner clinic, vs. its manual process", status: "MVP DEPLOYED" },
+  { value: "-50%", label: "recruiting time vs. the clinic's manual process", status: "MVP DEPLOYED" },
 ];
 
 export const chOwned = [
-  "Clinic partnerships, from discovery calls to our first pilot",
+  "Clinic partnerships, from discovery calls to our first deployment",
   "Pricing, set from what clinic admins told us",
   "Go-to-market, including the SQL work that refocused our growth",
   "The roadmap, rebuilt around how clinics run their volunteers",
@@ -25,7 +25,7 @@ export const chOwned = [
 
 export const chChapters: ChapterItem[] = [
   { id: "pivots", number: "01", title: "Two pivots" },
-  { id: "pilot", number: "02", title: "The pilot" },
+  { id: "pilot", number: "02", title: "Deployed at a clinic" },
   { id: "growth", number: "03", title: "Try it: growth" },
   { id: "business", number: "04", title: "The business" },
   { id: "calls", number: "05", title: "The calls" },
@@ -119,7 +119,7 @@ export const chDecisions: DecisionRow[] = [
 
 export const chNotClaiming = [
   "ClinicalHours was pre-revenue while I was there. The price range came from discovery, not signed contracts.",
-  "The pilot numbers come from one clinic, measured against its own manual process.",
+  "The numbers come from one partner clinic, measured against its own manual process.",
   "1,000+ is students who signed up, not clinics.",
   "The automations and the credential check in Fig. 02 are proposed or in development. We didn't ship them while I was there.",
 ];

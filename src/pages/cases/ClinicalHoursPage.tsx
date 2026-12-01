@@ -162,7 +162,7 @@ export function ClinicalHoursPage() {
               number="02"
               label="THE VOLUNTEER DESK"
               title="Spreadsheets in, one recruiting path out."
-              description="The same volunteer desk before and after the pilot. Solid is what we shipped. Dashed is proposed or in development."
+              description="The same volunteer desk before and after we deployed. Solid is what we shipped. Dashed is proposed or in development."
               badge="illustrative"
               legend={[
                 { label: "shipped workflow", kind: "solid", color: "var(--accent-hot)" },
@@ -180,7 +180,7 @@ export function ClinicalHoursPage() {
               <h3 className="chx-tile-title">The clinic told us what to build next.</h3>
               <div className="chx-scope-grid">
                 <div>
-                  <p className="chx-scope-head">Shipped to the pilot</p>
+                  <p className="chx-scope-head">Shipped to the clinic</p>
                   <ul className="chx-list chx-list-done">
                     {shippedToPilot.map((item) => (
                       <li key={item}>{item}</li>
@@ -206,13 +206,13 @@ export function ClinicalHoursPage() {
           </Board>
         }
       >
-        <p>BCS Free Health Clinic was our first pilot. Their recruiting ran on email threads and spreadsheets.</p>
+        <p>We deployed the MVP at BCS Free Health Clinic. Their recruiting ran on email threads and spreadsheets.</p>
         <p>
           We moved their whole volunteer program onto one workflow: intake, review, interviews, onboarding. A CSV import brought in every
           existing volunteer, so they didn&apos;t start from zero.
         </p>
         <p>
-          Applications at the pilot clinic rose 325%, and recruiting time dropped by half. The dashed items are what they asked for next.
+          Applications at the clinic rose 325%, and recruiting time dropped by half. The dashed items are what they asked for next.
           We didn&apos;t build those while I was there.
         </p>
       </Chapter>
@@ -308,7 +308,7 @@ export function ClinicalHoursPage() {
         <StackLine items={chStack} />
       </div>
 
-      <NextCase projectId="temper" to="/work/temper" name="Temper" line="A live options strategy lab on a paper account." />
+      <NextCase projectId="zipline" to="/work/zipline" name="Zipline" line="Incoming: Commercial Strategy & Operations, Spring 2027." />
     </CaseLayout>
   );
 }

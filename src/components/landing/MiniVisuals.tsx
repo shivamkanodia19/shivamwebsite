@@ -77,7 +77,7 @@ export function ClinicalBars() {
         </div>
         <div className="bar-col">
           <motion.i className="bar bar-hi" initial={{ height: 0 }} whileInView={{ height: "93%" }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 1.1, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }} />
-          <span>After pilot</span>
+          <span>After launch</span>
         </div>
       </div>
       <span className="viz-note">applications</span>

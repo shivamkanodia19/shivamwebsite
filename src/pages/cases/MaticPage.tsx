@@ -320,7 +320,7 @@ export function MaticPage() {
         projectId="legends"
         to="/work/legends"
         name="Legends Global"
-        line="Pricing, menus and new concepts for AT&T Stadium."
+        line="Pricing, menus and new concepts for AT&T Stadium & the Dallas Cowboys."
       />
     </CaseLayout>
   );

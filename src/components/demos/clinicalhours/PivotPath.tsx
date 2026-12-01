@@ -7,12 +7,12 @@ const description =
   "Two pivots. ClinicalHours started in December 2025 as a marketplace where students find, apply to and track clinical volunteering. " +
   "After a hospital volunteer manager said big hospitals already run volunteer software, we turned to free clinics. " +
   "Free clinic discovery then showed that clinics, not students, were the real problem, so the product became workforce operations for clinics: recruit, screen, onboard, schedule and track hours. " +
-  "Timeline: rough MVP in December 2025, launch in January 2026, pilot clinic in spring 2026.";
+  "Timeline: rough MVP in December 2025, launch in January 2026, deployed at a partner clinic in spring 2026.";
 
 const axis = [
   { when: "Dec 2025", what: "rough MVP" },
   { when: "Jan 2026", what: "launch" },
-  { when: "Spring 2026", what: "pilot clinic" },
+  { when: "Spring 2026", what: "MVP deployed at a clinic" },
 ];
 
 /** FIG. 01 body: three stations, two insights that moved us between them, and a date axis. */

@@ -17,7 +17,6 @@ const ClinicalHoursPage = lazy(() => import("@/pages/cases/ClinicalHoursPage").t
 const ZiplinePage = lazy(() => import("@/pages/cases/ZiplinePage").then((m) => ({ default: m.ZiplinePage })));
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage").then((m) => ({ default: m.ProjectsPage })));
 const PitchPage = lazy(() => import("@/pages/PitchPage").then((m) => ({ default: m.PitchPage })));
-const TemperPage = lazy(() => import("@/pages/cases/TemperPage").then((m) => ({ default: m.TemperPage })));
 
 function useScrollToHash() {
   const { hash } = useLocation();
@@ -62,7 +61,6 @@ function App() {
           <Route path="/work/legends" element={<LegendsPage />} />
           <Route path="/work/clinicalhours" element={<ClinicalHoursPage />} />
           <Route path="/work/zipline" element={<ZiplinePage />} />
-          <Route path="/work/temper" element={<TemperPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/pitch" element={<PitchPage />} />
           <Route path="/admin" element={<AdminPage />} />
