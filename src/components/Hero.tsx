@@ -30,10 +30,10 @@ export function Hero() {
             <div className="hero-copy">
               <h1 id="hero-title" className="hero-title">Shivam Kanodia</h1>
               <p className="hero-statement">
-                I pick the problems worth solving. Then I build the fix.
+                Incoming @ Zipline.
               </p>
               <p className="hero-intro">
-                This year I worked on an AI inbox for physicians and modeled pricing for 1,400+ stadium items. Before that, I co-founded a startup. Next up: Zipline.
+                Commercial Strategy &amp; Operations, Spring 2027. Previously Matic and Legends Global. Co-founder of ClinicalHours.
               </p>
               <div className="hero-actions">
                 <TrackedLink href="#work" className="button button-light" tracking={{ eventName: "element_clicked", properties: { element_id: "hero-work", label: "Explore work", section_id: "hero", destination_type: "project" } }}>
@@ -53,7 +53,7 @@ export function Hero() {
             <img src="/headshot.jpg" alt="Shivam Kanodia" className="hero-portrait" />
             <span className="hero-pill">
               <i aria-hidden="true" />
-              Incoming at Zipline · Spring 2027
+              Texas A&amp;M · Class of 2029
             </span>
           </aside>
 
