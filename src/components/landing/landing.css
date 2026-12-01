@@ -338,3 +338,18 @@
 .cover-band-matic { --cover-hot: #A9ABFF; }
 .cover-band-clinical { --cover-hot: #6FE0B8; }
 .cover-band-legends { --cover-hot: var(--gold); }
+
+/* Hero, owner feedback 2026-12-01: no black block. A light Zipline-purple field with ink type. */
+.hero-main-zip { background: #EFEAFA; border: 1px solid #DCD2F1; color: var(--ink); }
+.hero-main-zip .hero-kicker { color: #5A3E91; }
+.hero-main-zip .hero-title { color: var(--ink); }
+.hero-main-zip .hero-statement { color: var(--ink); }
+.hero-main-zip .hero-intro { color: #4A4560; }
+.hero-main-zip :focus-visible { outline-color: var(--zipline); }
+.hero-zip { align-items: center; color: var(--zipline); display: inline-flex; gap: .28em; white-space: nowrap; }
+.hero-zip img { border-radius: 8px; height: .9em; width: .9em; }
+.hero-btn-primary { background: var(--zipline); border-color: var(--zipline); color: #FFFFFF; }
+.hero-btn-primary:hover, .hero-btn-primary:focus-visible { background: #5A3E91; border-color: #5A3E91; }
+.hero-btn-ghost { background: rgba(255, 255, 255, .55); border-color: #CFC2EA; color: var(--ink); }
+.hero-btn-ghost:hover, .hero-btn-ghost:focus-visible { background: #FFFFFF; border-color: var(--zipline); }
+.hero-pill i { background: var(--zipline); }
