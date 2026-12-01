@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { contactLinks } from "@/data/contact";
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { CaseLink, type CaseProjectId } from "@/components/CaseLink";
@@ -7,7 +8,8 @@ import { tileProps } from "@/components/board/tileProps";
 import { StatusStamp } from "@/components/board/StatusStamp";
 import { accentStyle } from "@/components/board/accents";
 import { useInViewLoop, useLoopTimer } from "@/components/board/useInViewLoop";
-import { ExperienceCards } from "@/components/landing/ExperienceCards";
+import { AnimatedBeam, type BeamNode } from "@/components/board/AnimatedBeam";
+import { ExperienceBlock } from "@/components/landing/ExperienceBlock";
 import "@/components/landing/landing.css";
 
 const trackedSections = [
@@ -30,17 +32,51 @@ const issueRows: IssueRow[] = [
   { n: "04", projectId: "zipline", to: "/work/zipline", company: "Zipline", role: "Commercial Strategy & Operations", line: "Starting this spring. How I'd think about growing a delivery business.", status: "Incoming", tone: "zipline" },
 ];
 
+const toneTint: Record<string, string> = {
+  matic: "var(--matic-tint)",
+  legends: "var(--gold-tint)",
+  clinical: "var(--clinical-tint)",
+  zipline: "var(--zipline-tint)",
+};
+
 function IssueToc() {
+  const [hot, setHot] = useState<number | null>(null);
+  const reduced = useReducedMotion();
   return (
     <nav className="issue" aria-label="In this issue">
       <div className="issue-head">
         <span className="kicker">In this issue</span>
         <span className="kicker">The short version</span>
       </div>
-      <ol>
-        {issueRows.map((row) => (
+      <ol
+        onMouseLeave={() => setHot(null)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHot(null);
+        }}
+      >
+        {issueRows.map((row, index) => (
           <li key={row.n}>
-            <CaseLink to={row.to} projectId={row.projectId} className={`issue-row issue-${row.tone}`}>
+            <CaseLink
+              to={row.to}
+              projectId={row.projectId}
+              className={`issue-row issue-${row.tone} ${hot === index ? "is-hot" : ""}`}
+              onMouseEnter={() => setHot(index)}
+              onFocus={() => setHot(index)}
+            >
+              <AnimatePresence>
+                {hot === index ? (
+                  <motion.span
+                    key="hl"
+                    layoutId="issue-highlight"
+                    className="issue-hl"
+                    aria-hidden="true"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1, backgroundColor: toneTint[row.tone] }}
+                    exit={{ opacity: 0 }}
+                    transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 40, mass: 0.9, opacity: { duration: 0.18 } }}
+                  />
+                ) : null}
+              </AnimatePresence>
               <span className="issue-num">{row.n}</span>
               <span className="issue-company">
                 <strong>{row.company}</strong>
@@ -78,6 +114,7 @@ type CoverStory = {
   kicker: string;
   title: string;
   body: string;
+  flow: { label: string; nodes: BeamNode[] };
   receipts: { value: string; label: string; status: string }[];
   questions: { q: string; a: string }[];
 };
@@ -91,6 +128,16 @@ const coverStories: CoverStory[] = [
     kicker: "The cover story · Matic × PulseMatic",
     title: "An AI inbox physicians can actually trust.",
     body: "Physicians lose hours to refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts the safe ones and sends the rest straight to a physician.",
+    flow: {
+      label: "How a PulseMatic reply flows: EHR inbox with refills and labs, then a rules-only safety gate, then retrieval of only the relevant chart sections, then an LLM draft, then a physician who approves every reply.",
+      nodes: [
+        { label: "EHR inbox", sub: "refills, labs" },
+        { label: "Safety gate", sub: "rules, no model" },
+        { label: "Retrieve", sub: "relevant sections" },
+        { label: "Draft", sub: "LLM" },
+        { label: "Physician", sub: "approves every reply" },
+      ],
+    },
     receipts: [
       { value: "~90 min", label: "a day it's built to give back to each physician", status: "Projected" },
       { value: "90%", label: "of drafts approved on the first pass", status: "In physician testing" },
@@ -110,6 +157,15 @@ const coverStories: CoverStory[] = [
     kicker: "The cover story · Legends Global × AT&T Stadium",
     title: "Three questions at AT&T Stadium.",
     body: "I spent the summer on food and beverage for AT&T Stadium & the Dallas Cowboys. Each project started with a question and ended with a recommendation.",
+    flow: {
+      label: "How the pricing work flows: 50,000+ POS transactions, then historical elasticity per SKU, then a break-even test for the lift needed, then an A/B pilot, designed.",
+      nodes: [
+        { label: "POS data", sub: "50,000+ transactions" },
+        { label: "Elasticity", sub: "per SKU" },
+        { label: "Break-even test", sub: "lift needed" },
+        { label: "A/B pilot", sub: "designed" },
+      ],
+    },
     receipts: [
       { value: "$3.6M", label: "annual uplift from fan-friendly pricing", status: "Projected" },
       { value: "1,400+", label: "SKUs in the pricing model", status: "Modeled" },
@@ -129,6 +185,15 @@ const coverStories: CoverStory[] = [
     kicker: "The cover story · ClinicalHours",
     title: "Students weren't the bottleneck. Clinics were.",
     body: "We started as an hour tracker for pre-health students. Free clinics were the ones drowning in volunteer paperwork, so we rebuilt it for the coordinator and deployed it at a clinic.",
+    flow: {
+      label: "How the volunteer desk flows: students apply with no account needed, the clinic reviews the full applicant history, then onboarding by position, then scheduling with hours tracked.",
+      nodes: [
+        { label: "Apply", sub: "no account needed" },
+        { label: "Review", sub: "full applicant history" },
+        { label: "Onboard", sub: "by position" },
+        { label: "Schedule", sub: "hours tracked" },
+      ],
+    },
     receipts: [
       { value: "1,000+", label: "students signed up", status: "MVP deployed" },
       { value: "+325%", label: "volunteer applications at our partner clinic", status: "MVP deployed" },
@@ -143,6 +208,7 @@ const coverStories: CoverStory[] = [
 ];
 
 const dotColor: Record<CoverStory["accent"], string> = { matic: "#8F92FF", legends: "#F2B33D", clinical: "#4FD1A5" };
+const beamColor: Record<CoverStory["accent"], string> = { matic: "#A9ABFF", legends: "var(--gold)", clinical: "#6FE0B8" };
 
 function CoverBand({ story }: { story: CoverStory }) {
   const titleId = `cover-${story.id}-title`;
@@ -154,6 +220,7 @@ function CoverBand({ story }: { story: CoverStory }) {
           <p className="kicker kicker-hot">{story.kicker}</p>
           <h2 id={titleId} className="cover-band-title">{story.title}</h2>
           <p className="cover-band-body">{story.body}</p>
+          <AnimatedBeam className="cover-band-flow" nodes={story.flow.nodes} ariaLabel={story.flow.label} color={beamColor[story.accent]} />
           <dl className="cover-band-receipts" aria-label="Status of the work">
             {story.receipts.map((r) => (
               <div key={r.label}>
@@ -425,7 +492,7 @@ export function ProfileSections() {
             <h2 id="work-title">Where I've done the work.</h2>
             <p>Two internships and a startup this year. Zipline next spring.</p>
           </div>
-          <ExperienceCards />
+          <ExperienceBlock />
         </div>
       </section>
 

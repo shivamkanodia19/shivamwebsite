@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { captureAnalyticsEvent } from "@/analytics/client";
+import { isApplePlatform, openCommandMenu } from "@/components/CommandMenu";
 
 type NavItem = { label: string; to: string; tracking: { element_id: string; label: string; section_id: string } };
 
@@ -20,6 +21,7 @@ export function Navbar() {
   const isHome = location.pathname === "/";
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLButtonElement>(null);
+  const [apple] = useState(isApplePlatform);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 16);
@@ -66,6 +68,10 @@ export function Navbar() {
           {links.map((item) => <button key={item.to} type="button" onClick={() => navigate(item)}>{item.label}</button>)}
         </nav>
         <div className="nav-actions">
+          <button type="button" className="nav-jump" onClick={openCommandMenu} aria-label="Jump to a page" aria-keyshortcuts={apple ? "Meta+K" : "Control+K"}>
+            Jump to
+            <span className="nav-jump-keys" aria-hidden="true">{apple ? <kbd>⌘K</kbd> : <><kbd>Ctrl</kbd><kbd>K</kbd></>}</span>
+          </button>
           <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span aria-hidden="true">↗</span></TrackedLink>
           <button
             ref={toggleRef}
@@ -86,6 +92,7 @@ export function Navbar() {
           ))}
           <button type="button" onClick={() => { setMenuOpen(false); captureAnalyticsEvent("element_clicked", { element_id: "nav-projects", label: "Projects", section_id: "projects", destination_type: "project" }); routerNavigate("/projects"); }}>Projects<span aria-hidden="true">→</span></button>
           <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span aria-hidden="true">↗</span></TrackedLink>
+          <button type="button" className="mobile-jump" onClick={() => { setMenuOpen(false); openCommandMenu(); }}>Jump to a page<span className="mobile-jump-hint" aria-hidden="true">Search</span></button>
         </nav>
       ) : null}
     </header>

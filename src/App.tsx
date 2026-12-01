@@ -6,6 +6,7 @@ import { AdminPage } from "@/admin/AdminPage";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
+import { CommandMenu } from "@/components/CommandMenu";
 import { ScrollProgress } from "@/components/Motion";
 import { ProfileSections } from "@/components/ProfileSections";
 import { NotFoundPage } from "@/pages/NotFoundPage";
@@ -67,6 +68,7 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
+      <CommandMenu />
     </MotionConfig>
   );
 }

@@ -1,0 +1,101 @@
+/* =====================================================================
+   Command menu (Cmd/Ctrl+K). Paper panel, hairline rules, mono hints.
+   One moving part: the active-row fill glides between rows.
+   ===================================================================== */
+
+.cmdk-root { inset: 0; position: fixed; z-index: 120; }
+.cmdk-backdrop { background: rgba(20, 19, 15, .32); inset: 0; position: absolute; }
+
+.cmdk-panel {
+  background: var(--canvas);
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -24px rgba(20, 19, 15, .35), 0 2px 0 rgba(20, 19, 15, .04);
+  display: flex;
+  flex-direction: column;
+  left: 50%;
+  max-height: min(560px, calc(100dvh - 160px));
+  overflow: hidden;
+  position: absolute;
+  top: min(14vh, 120px);
+  translate: -50% 0;
+  width: min(600px, calc(100% - 32px));
+}
+
+/* search row */
+.cmdk-search { align-items: center; border-bottom: 1px solid var(--line); display: flex; gap: 10px; padding: 0 12px 0 18px; }
+.cmdk-search-icon { color: var(--muted); flex: none; height: 18px; width: 18px; }
+.cmdk-input {
+  background: none; border: 0; color: var(--ink); flex: 1; font-family: var(--font-sans); font-size: 17px;
+  min-height: 58px; min-width: 0; outline: none; padding: 0;
+}
+.cmdk-input:focus, .cmdk-input:focus-visible { outline: none; }
+.cmdk-search:focus-within { border-bottom-color: var(--line-2); }
+.cmdk-input::placeholder { color: var(--faint); }
+.cmdk-esc {
+  background: var(--tile); border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer;
+  flex: none; font-family: var(--font-mono); font-size: 12px; line-height: 1; min-height: 28px; padding: 0 8px;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.cmdk-esc:hover, .cmdk-esc:focus-visible { border-color: var(--ink); color: var(--ink); }
+.cmdk-esc:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* list */
+.cmdk-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px 8px; scroll-padding: 36px 0 8px; }
+.cmdk-group + .cmdk-group { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 4px; }
+.cmdk-group-label {
+  color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .06em;
+  margin: 0; padding: 10px 10px 6px; text-transform: uppercase;
+}
+.cmdk-item {
+  align-items: center; border-radius: 10px; color: var(--ink); cursor: pointer; display: flex; gap: 12px;
+  isolation: isolate; min-height: 44px; padding: 0 12px; position: relative; user-select: none;
+}
+.cmdk-item-bg { background: var(--tile); border: 1px solid var(--line-2); border-radius: 10px; inset: 0; position: absolute; z-index: -1; }
+.cmdk-swatch { background: transparent; border: 1.5px solid var(--line-2); border-radius: 3px; flex: none; height: 10px; width: 10px; }
+.cmdk-swatch-matic { background: var(--matic); border-color: var(--matic); }
+.cmdk-swatch-legends { background: var(--gold); border-color: var(--legends); }
+.cmdk-swatch-clinical { background: var(--clinical); border-color: var(--clinical); }
+.cmdk-swatch-zipline { background: var(--zipline); border-color: var(--zipline); }
+.cmdk-label { flex: 1; font-size: 15px; font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmdk-hint { color: var(--muted); flex: none; font-family: var(--font-mono); font-size: 12px; }
+.cmdk-enter {
+  color: var(--ink); flex: none; font-family: var(--font-mono); font-size: 13px; opacity: 0; text-align: center;
+  transition: opacity var(--dur-fast) ease; width: 14px;
+}
+.cmdk-item.is-active .cmdk-enter { opacity: 1; }
+.cmdk-empty { color: var(--muted); font-size: 15px; margin: 0; padding: 28px 12px; text-align: center; }
+
+/* footer */
+.cmdk-foot {
+  align-items: center; background: var(--canvas-2); border-top: 1px solid var(--line); color: var(--muted); display: flex;
+  flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; gap: 6px 16px; padding: 10px 16px;
+}
+.cmdk-foot span { align-items: center; display: inline-flex; gap: 4px; }
+.cmdk-foot-shortcut { margin-left: auto; }
+.cmdk-foot kbd, .nav-jump kbd {
+  background: var(--tile); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; color: var(--ink);
+  font-family: var(--font-mono); font-size: 12px; line-height: 1; min-width: 20px; padding: 3px 5px; text-align: center;
+}
+
+/* programmatic focus after a jump should not draw a ring around a whole section */
+[data-cmdk-target]:focus, [data-cmdk-target]:focus-visible { outline: none; }
+
+/* ---------- navbar trigger ---------- */
+.nav-jump {
+  align-items: center; background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-pill); color: var(--muted);
+  cursor: pointer; display: inline-flex; font-size: 14px; font-weight: 500; gap: 8px; min-height: 38px; padding: 0 6px 0 14px;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.nav-jump:hover, .nav-jump:focus-visible { border-color: var(--ink); color: var(--ink); }
+.nav-jump-keys { display: inline-flex; gap: 3px; }
+@media (max-width: 900px) { .nav-jump { display: none; } }
+
+/* mobile menu entry: same row style as the other mobile links, with a quiet mono label */
+.mobile-nav .mobile-jump .mobile-jump-hint { color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0; }
+
+@media (max-width: 520px) {
+  .cmdk-panel { border-radius: 14px; max-height: calc(100dvh - 96px); top: 16px; width: calc(100% - 24px); }
+  .cmdk-foot { display: none; }
+  .cmdk-input { font-size: 16px; }
+}

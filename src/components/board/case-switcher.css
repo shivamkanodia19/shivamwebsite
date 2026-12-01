@@ -1,0 +1,10 @@
+/* Case switcher: one pill glides to the hovered/focused case and rests under the current one. */
+.case-switcher-glide a { isolation: isolate; position: relative; transition: color var(--dur-fast) ease; }
+.case-switcher-glide a,
+.case-switcher-glide a:hover,
+.case-switcher-glide a:focus-visible,
+.case-switcher-glide a[aria-current="page"] { background: transparent; border-color: transparent; color: var(--muted); }
+.case-switcher-glide a[data-lit] { color: var(--on-accent); }
+.case-switcher-glide a[aria-current="page"]:not([data-lit]) { color: var(--ink); }
+.case-switcher-pill { background: var(--accent); border-radius: var(--r-pill); inset: 0; position: absolute; z-index: -1; }
+.case-switcher-label { position: relative; }

@@ -1,6 +1,6 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { MotionConfig } from "framer-motion";
+import { MotionConfig, motion } from "framer-motion";
 import { captureAnalyticsEvent } from "@/analytics/client";
 import { CaseLink, type CaseProjectId } from "@/components/CaseLink";
 import { ScrollProgress } from "@/components/Motion";
@@ -8,6 +8,7 @@ import { Navbar } from "@/components/Navbar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { accentStyle, type AccentKey } from "./accents";
 import "./board.css";
+import "./case-switcher.css";
 
 const switcher: { id: CaseProjectId; label: string; to: string }[] = [
   { id: "matic", label: "Matic", to: "/work/matic" },
@@ -36,8 +37,14 @@ type CaseLayoutProps = {
  * and the per-page accent CSS variables.
  */
 export function CaseLayout({ accent, title, current, hideSwitcher, backTo = "/#work", backLabel = "All work", children }: CaseLayoutProps) {
+  const [hovered, setHovered] = useState<CaseProjectId | null>(null);
+  const highlighted = hovered ?? current;
+
   useEffect(() => {
-    window.scrollTo(0, 0);
+    /* arriving on a deep link like /work/legends#try-first lands on that section, otherwise start at the top */
+    const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (target) window.requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    else window.scrollTo(0, 0);
     const previous = document.title;
     document.title = title;
     return () => {
@@ -62,10 +69,22 @@ export function CaseLayout({ accent, title, current, hideSwitcher, backTo = "/#w
                 <span aria-hidden="true">←</span> {backLabel}
               </Link>
               {hideSwitcher ? null : (
-                <nav className="case-switcher" aria-label="Case studies">
+                <nav className="case-switcher case-switcher-glide" aria-label="Case studies" onMouseLeave={() => setHovered(null)}>
                   {switcher.map((item) => (
-                    <CaseLink key={item.id} projectId={item.id} to={item.to} aria-current={item.id === current ? "page" : undefined}>
-                      {item.label}
+                    <CaseLink
+                      key={item.id}
+                      projectId={item.id}
+                      to={item.to}
+                      aria-current={item.id === current ? "page" : undefined}
+                      data-lit={item.id === highlighted ? "" : undefined}
+                      onMouseEnter={() => setHovered(item.id)}
+                      onFocus={() => setHovered(item.id)}
+                      onBlur={() => setHovered(null)}
+                    >
+                      {item.id === highlighted ? (
+                        <motion.span layoutId="case-switcher-pill" className="case-switcher-pill" aria-hidden="true" transition={{ type: "spring", stiffness: 420, damping: 38, mass: 0.7 }} />
+                      ) : null}
+                      <span className="case-switcher-label">{item.label}</span>
                     </CaseLink>
                   ))}
                 </nav>

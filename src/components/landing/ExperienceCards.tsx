@@ -15,7 +15,14 @@ const visuals: Record<CaseSlug, ReactNode> = {
  * grid-template-rows: subgrid over 7 shared rows:
  * visual / logo + date / role / headline / summary / metrics / CTA.
  */
-export function ExperienceCards() {
+type ExperienceCardsProps = {
+  /** card to show as linked (hovered in the timeline) */
+  linked?: CaseSlug | null;
+  /** called with a slug on hover / focus, null on leave */
+  onLink?: (slug: CaseSlug | null) => void;
+};
+
+export function ExperienceCards({ linked = null, onLink }: ExperienceCardsProps = {}) {
   return (
     <div className="xp-grid">
       {experienceOrder.map((slug) => {
@@ -27,7 +34,11 @@ export function ExperienceCards() {
             id={slug}
             to={`/work/${slug}`}
             projectId={slug}
-            className={`xp-card xp-${slug}`}
+            className={`xp-card xp-${slug} ${linked === slug ? "is-linked" : ""}`}
+            onMouseEnter={() => onLink?.(slug)}
+            onMouseLeave={() => onLink?.(null)}
+            onFocus={() => onLink?.(slug)}
+            onBlur={() => onLink?.(null)}
             aria-label={incoming ? `${study.company}, incoming ${study.role}, ${study.when}. ${study.card.cta}.` : `${study.company}, ${study.role}. Read the case study.`}
           >
             <div className="xp-viz">{visuals[slug]}</div>
