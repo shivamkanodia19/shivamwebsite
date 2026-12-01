@@ -141,7 +141,8 @@ test("recognition lists selectivity and the strength record", async ({ page }) =
   await expect(page.getByRole("heading", { name: "Recognition." })).toBeVisible();
   await expect(page.getByRole("link", { name: /Three first-place USAPL meets/ })).toHaveAttribute("href", /openpowerlifting\.org/);
   await expect(page.getByText("152.5 kg competition bench")).toBeVisible();
-  await expect(page.getByText("Top 10% of Y Combinator applicants")).toBeVisible();
+  await expect(page.getByText("of Y Combinator applicants").first()).toBeVisible();
+  await expect(page.getByAltText("Y Combinator").first()).toBeVisible();
 });
 
 test("hero profile card is a primary visual element", async ({ page }) => {
@@ -155,7 +156,7 @@ test("hero profile card is a primary visual element", async ({ page }) => {
 test("landing page stays short", async ({ page }) => {
   for (const viewport of [
     { width: 1440, height: 900, maxPageHeight: 7000 },
-    { width: 390, height: 844, maxPageHeight: 13000 },
+    { width: 390, height: 844, maxPageHeight: 14000 },
   ]) {
     await page.setViewportSize(viewport);
     await page.goto("/");

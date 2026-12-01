@@ -17,6 +17,7 @@ import {
 import { DeskCompare } from "@/components/demos/clinicalhours/DeskCompare";
 import { GrowthLoop, PilotBars } from "@/components/demos/clinicalhours/ClinicalTiles";
 import { GrowthDemo } from "@/components/demos/clinicalhours/GrowthDemo";
+import { UserGrowth } from "@/components/demos/clinicalhours/UserGrowth";
 import { PivotPath } from "@/components/demos/clinicalhours/PivotPath";
 import { caseStudies } from "@/data/caseStudies";
 import {
@@ -235,6 +236,9 @@ export function ClinicalHoursPage() {
         }
         visual={
           <Board>
+            <Tile span={{ lg: 8, md: 6 }} className="chx-growth-tile">
+              <UserGrowth />
+            </Tile>
             <GrowthLoop />
           </Board>
         }

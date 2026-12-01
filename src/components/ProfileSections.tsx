@@ -9,6 +9,7 @@ import { StatusStamp } from "@/components/board/StatusStamp";
 import { accentStyle } from "@/components/board/accents";
 import { useInViewLoop, useLoopTimer } from "@/components/board/useInViewLoop";
 import { AnimatedBeam, type BeamNode } from "@/components/board/AnimatedBeam";
+import { UserGrowth } from "@/components/demos/clinicalhours/UserGrowth";
 import { ExperienceBlock } from "@/components/landing/ExperienceBlock";
 import { useSectionTint } from "@/components/landing/useSectionTint";
 import "@/components/landing/landing.css";
@@ -233,17 +234,24 @@ function CoverBand({ story }: { story: CoverStory }) {
             Read the full story <span aria-hidden="true">→</span>
           </CaseLink>
         </div>
-        <ol className="cover-band-questions">
-          {story.questions.map((item, index) => (
-            <li key={item.q}>
-              <span className="cover-q-num">Q{index + 1}</span>
-              <div>
-                <p className="cover-q">{item.q}</p>
-                <p className="cover-a">{item.a}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="cover-band-side">
+          {story.id === "clinicalhours" ? (
+            <div className="cover-growth">
+              <UserGrowth tone="dark" />
+            </div>
+          ) : null}
+          <ol className="cover-band-questions">
+            {story.questions.map((item, index) => (
+              <li key={item.q}>
+                <span className="cover-q-num">Q{index + 1}</span>
+                <div>
+                  <p className="cover-q">{item.q}</p>
+                  <p className="cover-a">{item.a}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -398,16 +406,20 @@ function Recognition() {
           <p>Pitch competitions and cohorts. Also powerlifting.</p>
         </div>
         <div className="board recog-board">
-          <div {...tileProps({ span: { lg: 4, md: 2 }, className: "award award-yc" })}>
-            <p className="kicker">ClinicalHours</p>
-            <p className="award-big">
-              <b>Top 10%</b> of Y Combinator applicants
+          <div {...tileProps({ span: { lg: 6, md: 6 }, className: "award award-yc" })}>
+            <div className="yc-head">
+              <img src="/brand/yc-logo.svg" alt="Y Combinator" className="yc-logo" width={64} height={64} />
+              <p className="kicker">ClinicalHours · Y Combinator</p>
+            </div>
+            <p className="award-big yc-big">
+              <b>Top 10%</b>
+              <span>of Y Combinator applicants</span>
             </p>
           </div>
-          <div {...tileProps({ span: { lg: 4, md: 2 }, flush: true, className: "award award-photo" })}>
+          <div {...tileProps({ span: { lg: 3, md: 3 }, flush: true, className: "award award-photo" })}>
             <img src="/img/aggies-invent-3rd.jpg" alt="Shivam holding the Aggies Invent 3rd place check" loading="lazy" width={499} height={890} />
           </div>
-          <div {...tileProps({ span: { lg: 4, md: 2 }, className: "award award-eh" })}>
+          <div {...tileProps({ span: { lg: 3, md: 3 }, className: "award award-eh" })}>
             <p className="kicker">EH EDGE · 2026 cohort</p>
             <p className="award-big">
               <b>1 of 35</b> selected for the cohort

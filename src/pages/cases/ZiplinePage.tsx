@@ -4,28 +4,18 @@ import {
   CaseCover,
   CaseLayout,
   Chapter,
-  ChapterNav,
   DecisionTable,
-  Figure,
   NextCase,
   NotClaiming,
-  PullQuote,
   StackLine,
-  SystemMap,
   Tile,
-  tileProps,
   TryFirst,
 } from "@/components/board";
-import { CaseLink } from "@/components/CaseLink";
 import { FlightPath } from "@/components/demos/zipline/FlightPath";
 import { LeverDemo } from "@/components/demos/zipline/LeverDemo";
 import { ELASTICITY, ORDERS_PER_MERCHANT, REF_PRICE } from "@/components/demos/zipline/model";
 import { caseStudies } from "@/data/caseStudies";
 import {
-  kpiTree,
-  methodSteps,
-  sameFirstMove,
-  ziplineChapters,
   ziplineCompanyLine,
   ziplineDecisions,
   ziplineFacts,
@@ -102,82 +92,9 @@ export function ZiplinePage() {
           </Board>
       </TryFirst>
 
-      <ChapterNav items={ziplineChapters} />
-
-      {/* 01 */}
-      <Chapter
-        id="walking-in"
-        number="01"
-        title="What I'm walking in with."
-        visual={
-          <Board>
-            <Tile span={12} tone="paper" className="zp-quote">
-              <PullQuote cite="Step one, every time">Name the problem first. Then find what drives it.</PullQuote>
-            </Tile>
-            {sameFirstMove.map((item) => (
-              <CaseLink key={item.projectId} projectId={item.projectId} to={item.to} {...tileProps({ span: { lg: 4, md: 6 }, lift: true, className: "zp-move" })}>
-                <p className="kicker kicker-accent">{item.company}</p>
-                <h3 className="zp-move-q">{item.question}</h3>
-                <p className="zp-move-line">{item.line}</p>
-                <span className="zp-move-cta">
-                  Read the case <span aria-hidden="true">→</span>
-                </span>
-              </CaseLink>
-            ))}
-          </Board>
-        }
-      >
-        <p>Every job this year started the same way: find the real problem before building anything.</p>
-        <p>For delivery, that means more orders, more merchants or cheaper deliveries. Then I'd test it small.</p>
-      </Chapter>
-
-      {/* 02 */}
-      <Chapter
-        id="framework"
-        number="02"
-        title="How I think about growing a delivery business."
-        visual={
-          <Board>
-            <Figure
-              span={12}
-              number="01"
-              label="MY FRAMEWORK"
-              title="A KPI tree for a delivery business"
-              description="My framework, not Zipline data."
-              badge="illustrative"
-              legend={[
-                { label: "drives (multiply or subtract)", kind: "solid" },
-                { label: "caps (sets a ceiling)", kind: "dashed" },
-                { label: "grow demand", kind: "dot", color: "var(--series-units)" },
-                { label: "grow supply", kind: "dot", color: "var(--clinical-text)" },
-                { label: "improve economics", kind: "dot", color: "var(--zipline-text)" },
-              ]}
-            >
-              <SystemMap config={kpiTree} filters />
-            </Figure>
-            <Tile span={12} tone="white" className="zp-method">
-              <p className="kicker kicker-accent">The method, in four steps</p>
-              <ol className="zp-steps">
-                {methodSteps.map((s) => (
-                  <li key={s.n}>
-                    <span className="zp-step-n" aria-hidden="true">{s.n}</span>
-                    <h3>{s.title}</h3>
-                    <p>{s.body}</p>
-                  </li>
-                ))}
-              </ol>
-            </Tile>
-          </Board>
-        }
-      >
-        <p>Delivery makes money when enough orders clear their margin and cover fixed costs. Orders stop at whichever runs out first: demand or merchants.</p>
-        <p>The tree tells you which one is the bottleneck before you spend money on the wrong thing.</p>
-      </Chapter>
-
-      {/* 03 */}
       <Chapter
         id="prove"
-        number="03"
+        kicker="If I were starting tomorrow"
         title="Prove it small, then scale."
         visual={<DecisionTable rows={ziplineDecisions} headers={["The call I'd make", "What I'd give up", "Why"]} />}
       >

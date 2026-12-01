@@ -1,0 +1,20 @@
+.ug { --ug-ink: var(--ink); --ug-muted: var(--muted); --ug-line: var(--clinical, #0E9B72); --ug-grid: var(--line); display: flex; flex-direction: column; gap: 10px; }
+.ug-dark { --ug-ink: var(--on-night); --ug-muted: var(--on-night-2); --ug-line: #6FE0B8; --ug-grid: rgba(255, 255, 255, .16); }
+.ug-head { align-items: baseline; display: flex; gap: 14px; justify-content: space-between; }
+.ug-kicker { color: var(--ug-muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; margin: 0; text-transform: uppercase; }
+.ug-big { color: var(--ug-ink); font-family: "Mona Sans", var(--font-sans); font-size: clamp(34px, 3.4vw, 48px); font-stretch: 112%; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: 0; }
+.ug-chart { display: block; height: auto; overflow: visible; width: 100%; }
+.ug-axis { stroke: var(--ug-grid); stroke-width: 1; }
+.ug-area { fill: color-mix(in srgb, var(--ug-line) 18%, transparent); }
+.ug-line { fill: none; stroke: var(--ug-line); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+.ug-line-dash { stroke-dasharray: 6 7; }
+.ug-band { fill: color-mix(in srgb, var(--ug-line) 10%, transparent); }
+.ug-dot { fill: var(--ug-line); stroke: var(--tile, #fff); stroke-width: 2; }
+.ug-dark .ug-dot { stroke: var(--accent-deep, #073D2E); }
+.ug-label { fill: var(--ug-ink); font-family: "Mona Sans", var(--font-sans); font-size: 18px; font-weight: 800; }
+.ug-tick { fill: var(--ug-muted); font-family: var(--font-mono); font-size: 13.5px; letter-spacing: .04em; }
+.ug-notes { color: var(--ug-muted); display: flex; flex-wrap: wrap; font-size: 14px; gap: 6px 18px; list-style: none; margin: 0; padding: 0; }
+.ug-notes b { color: var(--ug-ink); font-weight: 700; }
+.ug-dir { border-top: 1px solid var(--ug-grid); color: var(--ug-ink); font-size: 14px; line-height: 1.45; margin: 4px 0 0; padding-top: 10px; }
+.ug-dir span { color: var(--ug-muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; margin-right: 8px; text-transform: uppercase; }
+@media (max-width: 720px) { .ug-label { font-size: 28px; } .ug-tick { font-size: 21px; } }

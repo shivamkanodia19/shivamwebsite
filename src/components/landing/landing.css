@@ -401,3 +401,14 @@
 /* Canvas fills the lavender tile behind its text (the tile isolates, so z-index -1 stays inside it). */
 .hero-grid { display: block; inset: 0; pointer-events: none; position: absolute; z-index: -1; }
 @media print { .hero-grid { display: none; } }
+.cover-band-side { display: flex; flex-direction: column; gap: 16px; }
+.cover-growth { background: rgba(0, 0, 0, .28); border: 1px solid rgba(255, 255, 255, .1); border-radius: var(--r-tile); padding: 22px 26px; }
+/* YC, front and center */
+.award-yc { background: #FFF1E8; border: 1px solid #FFD2B3; color: var(--ink); min-height: 260px; }
+.award-yc .kicker { color: #B54700; }
+.award-yc .kicker::before { display: none; }
+.yc-head { align-items: center; display: flex; gap: 14px; }
+.yc-logo { border-radius: 10px; flex: none; height: 56px; width: 56px; }
+.yc-big { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.yc-big b { color: #FF6600; font-size: clamp(56px, 6vw, 88px); line-height: .95; }
+.yc-big span { font-size: 19px; font-weight: 600; }

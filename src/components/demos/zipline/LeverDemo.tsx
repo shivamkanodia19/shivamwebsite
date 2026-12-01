@@ -174,7 +174,11 @@ export function LeverDemo() {
               <li><i className="is-up" /> lever +10%</li>
             </ul>
           </div>
-          <ol className="zl-bars">
+          <ol
+            className="zl-bars"
+            role="img"
+            aria-label={`Profit change from a 10% move in each lever, largest first: ${sens.map((s) => `${leverByKey[s.key].short} ${signedMoney(s.down)} or ${signedMoney(s.up)}`).join("; ")}.`}
+          >
             {sens.map((s) => {
               const spec = leverByKey[s.key];
               const none = Math.abs(s.down) < 50 && Math.abs(s.up) < 50;
