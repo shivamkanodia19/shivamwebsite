@@ -87,7 +87,7 @@ test("project proof stays readable and reduced motion is respected", async ({ pa
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/projects");
   const project = page.locator(".project-card").filter({ hasText: "Clara" });
-  await expect(project.getByText("I designed the flow from conversation to structured clinical information.")).toBeVisible();
+  await expect(project.getByText("I designed the flow from a conversation to structured clinical info.")).toBeVisible();
   const resume = page.getByRole("link", { name: /Resume/ }).first();
   await resume.focus();
   const focusStyle = await resume.evaluate((el) => getComputedStyle(el).outlineStyle);

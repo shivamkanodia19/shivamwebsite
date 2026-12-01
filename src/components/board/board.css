@@ -216,8 +216,6 @@ p.kicker, div.kicker { display: flex; }
 .cover-logo-square { border-radius: 10px; height: 44px; width: 44px; }
 .cover-logo-invert { filter: brightness(0) invert(1); }
 .cover-thesis { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; margin: 0; max-width: 18ch; text-wrap: balance; }
-.cover-thesis em { color: var(--accent-hot); font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
-.cover-tint .cover-thesis em { color: var(--accent); }
 .cover-lede { font-size: var(--t-body-l); line-height: 1.55; margin: 0; max-width: 60ch; opacity: .88; }
 .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .cover-stamp { padding-top: 4px; }
@@ -269,7 +267,6 @@ p.kicker, div.kicker { display: flex; }
 .chapter { padding-top: var(--s-8); scroll-margin-top: 120px; }
 .chapter-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
 .chapter-title { font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; margin: 0; max-width: 22ch; text-wrap: balance; }
-.chapter-title em { color: var(--accent); font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
 .chapter-prose { display: flex; flex-direction: column; gap: 14px; max-width: 62ch; }
 .chapter-prose p { font-size: 17px; line-height: 1.65; margin: 0; }
 .chapter-visual { margin-top: 28px; }

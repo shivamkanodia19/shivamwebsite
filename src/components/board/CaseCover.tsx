@@ -14,7 +14,7 @@ type CaseCoverProps = {
   logo?: { src: string; alt: string; /** render white on the dark band */ invert?: boolean; /** square logos (ClinicalHours, Zipline) */ square?: boolean };
   /** meta line pieces, joined with " · ", e.g. ["Software Engineering Intern", "Matic", "Jun to Aug 2026", "Plano"] */
   meta: string[];
-  /** the page h1: one sentence, max ~14 words. Wrap one or two words in <em> for the serif-italic accent. */
+  /** the page h1: one sentence, max ~14 words. Plain text, no <em> emphasis. */
   thesis: ReactNode;
   /** 1 to 3 sentences under the thesis */
   lede?: ReactNode;

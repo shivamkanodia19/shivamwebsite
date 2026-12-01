@@ -494,7 +494,7 @@ describe("analytics boundary", () => {
   it("discloses anonymous masked analytics in the public footer", () => {
     render(<SiteFooter />);
 
-    expect(screen.getByText(/anonymous analytics measure visits and interactions/i)).toBeDefined();
+    expect(screen.getByText(/anonymous analytics track visits and clicks/i)).toBeDefined();
     expect(screen.getByText(/session replays mask page text and inputs/i)).toBeDefined();
   });
 });

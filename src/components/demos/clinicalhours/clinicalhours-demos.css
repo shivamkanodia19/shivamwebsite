@@ -17,7 +17,7 @@
 .chp-insight { align-items: center; display: flex; flex-direction: column; gap: 8px; justify-content: center; min-width: 0; padding: 0 14px; position: relative; text-align: center; }
 .chp-arrow { background: var(--ink); height: 1.5px; position: relative; width: 100%; }
 .chp-arrow::after { border-color: transparent transparent transparent var(--ink); border-style: solid; border-width: 5px 0 5px 8px; content: ""; position: absolute; right: -2px; top: -4.25px; }
-.chp-quote { font-family: var(--font-serif); font-size: 21px; font-style: italic; line-height: 1.2; quotes: "\201C" "\201D"; }
+.chp-quote { font-family: var(--font-display); font-size: 21px; font-style: normal; font-weight: 600; line-height: 1.2; quotes: "\201C" "\201D"; }
 .chp-source { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; }
 .chp-axis { border-top: 1px solid var(--line-2); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 14px 0 0; }
 .chp-axis li { align-items: center; color: var(--muted); display: flex; font-family: var(--font-mono); font-size: 12px; gap: 8px; letter-spacing: .04em; }
