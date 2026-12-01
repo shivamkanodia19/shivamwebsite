@@ -24,6 +24,7 @@ import {
   WriteBackTile,
 } from "@/components/demos/matic/MaticTiles";
 import { PanelsToPeople } from "@/components/demos/matic/PanelsToPeople";
+import { ProductTour } from "@/components/demos/matic/ProductTour";
 import { caseStudies } from "@/data/caseStudies";
 import {
   gateRules,
@@ -103,12 +104,9 @@ export function MaticPage() {
         }
         visual={
           <Board>
-            <Tile span={{ lg: 7, md: 6 }} className="mc-quote-tile">
-              <PullQuote cite="What I learned sitting with physicians">
-                Physicians cared more about whether they could trust the output,
-                whether it fit their workflow, and whether it actually saved
-                them time.
-              </PullQuote>
+            <Tile span={{ lg: 7, md: 6 }} className="mc-tour-tile">
+              <p className="kicker kicker-accent">The console, in one sweep</p>
+              <ProductTour />
             </Tile>
             <Tile span={{ lg: 5, md: 6 }} tone="paper" className="mc-scope">
               <p className="kicker kicker-accent">Where I drew the line</p>
@@ -133,6 +131,13 @@ export function MaticPage() {
                 The rule I designed around: a wrong message to a patient is
                 way worse than a slow one.
               </p>
+            </Tile>
+            <Tile span={{ lg: 12, md: 6 }} className="mc-quote-tile">
+              <PullQuote cite="What I learned sitting with physicians">
+                Physicians cared more about whether they could trust the output,
+                whether it fit their workflow, and whether it actually saved
+                them time.
+              </PullQuote>
             </Tile>
           </Board>
         }

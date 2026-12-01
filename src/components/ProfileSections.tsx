@@ -10,6 +10,7 @@ import { accentStyle } from "@/components/board/accents";
 import { useInViewLoop, useLoopTimer } from "@/components/board/useInViewLoop";
 import { AnimatedBeam, type BeamNode } from "@/components/board/AnimatedBeam";
 import { ExperienceBlock } from "@/components/landing/ExperienceBlock";
+import { useSectionTint } from "@/components/landing/useSectionTint";
 import "@/components/landing/landing.css";
 
 const trackedSections = [
@@ -211,7 +212,7 @@ const beamColor: Record<CoverStory["accent"], string> = { matic: "#A9ABFF", lege
 function CoverBand({ story }: { story: CoverStory }) {
   const titleId = `cover-${story.id}-title`;
   return (
-    <section className={`cover-band cover-band-${story.accent}`} aria-labelledby={titleId} style={accentStyle(story.accent)}>
+    <section className={`cover-band cover-band-${story.accent}`} data-tint={story.accent} aria-labelledby={titleId} style={accentStyle(story.accent)}>
       <DotField />
       <div className="site-container cover-band-grid">
         <div className="cover-band-main">
@@ -331,7 +332,7 @@ function TemperTile() {
 
 function BeyondInternships() {
   return (
-    <section id="selected" className="sec" aria-labelledby="selected-title">
+    <section id="selected" className="sec" data-tint="paper" aria-labelledby="selected-title">
       <div className="site-container">
         <div className="sec-head">
           <h2 id="selected-title">Beyond the internships.</h2>
@@ -390,7 +391,7 @@ const medals: { mark: string; title: string; detail: string }[] = [
 
 function Recognition() {
   return (
-    <section id="recognition" className="sec" aria-labelledby="recognition-title">
+    <section id="recognition" className="sec" data-tint="paper" aria-labelledby="recognition-title">
       <div className="site-container">
         <div className="sec-head">
           <h2 id="recognition-title">Recognition.</h2>
@@ -446,7 +447,7 @@ function Recognition() {
 
 function Contact() {
   return (
-    <section id="resume" className="sec" aria-labelledby="contact-title">
+    <section id="resume" className="sec" data-tint="paper" aria-labelledby="contact-title">
       <div className="site-container">
         <div className="contact-tile">
           <div>
@@ -480,10 +481,11 @@ function Contact() {
 
 export function ProfileSections() {
   useSectionTracking(trackedSections);
+  useSectionTint();
 
   return (
     <div className="page-sections">
-      <section id="work" className="sec sec-work" aria-labelledby="work-title">
+      <section id="work" className="sec sec-work" data-tint="paper" aria-labelledby="work-title">
         <div className="site-container">
           <IssueToc />
           <div className="sec-head xp-head">

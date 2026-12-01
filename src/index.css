@@ -302,3 +302,39 @@ button { color: inherit; }
   .footer-privacy { font-size: 14px; }
   .button, .pill-btn { min-height: 46px; }
 }
+
+/* ================= Background treatments (2026-12) ================= */
+/* 1. Section tints. useSectionTint (landing only) sets html[data-page-tint] to the section at
+   mid-viewport; the page canvas eases to a very pale version of that section's accent.
+   Every tint keeps --muted and --ink text above AA. Dark cover bands keep their own color. */
+:root { --page-bg: var(--canvas); }
+html[data-page-tint="zipline"] { --page-bg: #ECE8F6; }
+html[data-page-tint="matic"] { --page-bg: #ECEEF8; }
+html[data-page-tint="legends"] { --page-bg: #F3EEE0; }
+html[data-page-tint="clinical"] { --page-bg: #E8F2EC; }
+html[data-page-tint="paper"] { --page-bg: var(--canvas); }
+body { background-color: var(--page-bg); }
+.site-header { background: color-mix(in srgb, var(--page-bg) 97%, transparent); }
+html[data-tint-ready] body { transition: background-color .8s var(--ease-out); }
+html[data-tint-ready] .site-header { transition: background-color .8s var(--ease-out), border-color var(--dur-fast) ease; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-tint-ready] body, html[data-tint-ready] .site-header { transition: none; }
+}
+
+/* 2. Paper grain. One fixed, static layer of SVG turbulence under all content (z-index -1 on the
+   root stacking context), so it only shows on the page canvas, never over tiles or text. */
+body::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  content: "";
+  inset: 0;
+  mix-blend-mode: multiply;
+  opacity: .045;
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
+}
+@media print {
+  body::after { display: none; }
+  body { background: #FFFFFF; }
+}
