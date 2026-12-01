@@ -345,3 +345,14 @@ p.kicker, div.kicker { display: flex; }
   .sysmap-card-sub, .sysmap-card-next { font-size: 13px; }
   .demo-caption, .figure-caption { font-size: 14px; }
 }
+
+/* Owner feedback 2026-12-01: visuals were buried under words. On desktop the title and the
+   short prose sit side by side in one row, and the visual follows immediately, full width. */
+@media (min-width: 1024px) {
+  .chapter { column-gap: 56px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding-top: var(--s-7); }
+  .chapter-head { align-self: start; grid-column: 1; margin-bottom: 0; }
+  .chapter-prose { align-self: end; grid-column: 2; max-width: 60ch; padding-bottom: 4px; }
+  .chapter-prose p { font-size: 16px; line-height: 1.6; }
+  .chapter-visual { grid-column: 1 / -1; margin-top: 24px; }
+  .chapter:not(:has(.chapter-prose)) .chapter-head { grid-column: 1 / -1; }
+}

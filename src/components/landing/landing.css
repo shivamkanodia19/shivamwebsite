@@ -328,3 +328,13 @@
   .beyond-open, .projects-btn { align-items: center; display: inline-flex; min-height: 44px; }
   .projects-btn { padding: 0 18px; }
 }
+/* Three cover stories in a row: each band takes its company's deep color, separated by a hairline */
+.cover-band { background: var(--accent-deep, var(--night)); }
+.cover-band + .cover-band { margin-top: 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.cover-band-questions { background: rgba(0, 0, 0, .28); border-color: rgba(255, 255, 255, .1); }
+.cover-band-receipts { border-top-color: rgba(255, 255, 255, .14); }
+.cover-band-questions li { border-bottom-color: rgba(255, 255, 255, .1); }
+.cover-band .kicker-hot, .cover-band .cover-q-num { color: var(--cover-hot, var(--gold)); }
+.cover-band-matic { --cover-hot: #A9ABFF; }
+.cover-band-clinical { --cover-hot: #6FE0B8; }
+.cover-band-legends { --cover-hot: var(--gold); }

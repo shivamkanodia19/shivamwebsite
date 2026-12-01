@@ -5,7 +5,6 @@ import { CaseLink, type CaseProjectId } from "@/components/CaseLink";
 import { useSectionTracking } from "@/analytics/useSectionTracking";
 import { tileProps } from "@/components/board/tileProps";
 import { StatusStamp } from "@/components/board/StatusStamp";
-import { PullQuote } from "@/components/board/PullQuote";
 import { accentStyle } from "@/components/board/accents";
 import { useInViewLoop, useLoopTimer } from "@/components/board/useInViewLoop";
 import { ExperienceCards } from "@/components/landing/ExperienceCards";
@@ -62,62 +61,114 @@ function IssueToc() {
 /* Legends cover story band                                          */
 /* ---------------------------------------------------------------- */
 
-function VenueField() {
+function DotField({ dot }: { dot: string }) {
   return (
     <svg className="cover-field" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern id="venue-dot" width="20" height="20" patternUnits="userSpaceOnUse">
-          <circle cx="10" cy="10" r="2" fill="#2C2F36" />
-        </pattern>
-      </defs>
-      <rect width="400" height="400" fill="url(#venue-dot)" />
-      <circle cx="130" cy="190" r="4" fill="#F2B33D" />
+      <rect width="400" height="400" fill="url(#cover-dot)" />
+      <circle cx="130" cy="190" r="4" fill={dot} />
     </svg>
   );
 }
 
-const questions = [
-  { q: "Are we missing high-potential products?", a: "I benchmarked peer NFL venues and DFW fans, then recommended new concepts." },
-  { q: "Which items can we price down and still grow revenue?", a: "I used historical price elasticity to find them, then designed a pilot to test it." },
-  { q: "Can menu boards help fans decide faster and buy more?", a: "I built a working prototype that drafts a board from a stand's SKUs." },
+type CoverStory = {
+  id: string;
+  accent: "matic" | "legends" | "clinical";
+  projectId: CaseProjectId;
+  to: string;
+  kicker: string;
+  title: string;
+  body: string;
+  receipts: { value: string; label: string; status: string }[];
+  questions: { q: string; a: string }[];
+};
+
+const coverStories: CoverStory[] = [
+  {
+    id: "matic",
+    accent: "matic",
+    projectId: "matic",
+    to: "/work/matic",
+    kicker: "The cover story · Matic × PulseMatic",
+    title: "An AI inbox physicians can actually trust.",
+    body: "Physicians lose hours to refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts the safe ones and sends the rest straight to a physician.",
+    receipts: [
+      { value: "~90 min", label: "a day it's built to give back to each physician", status: "Projected" },
+      { value: "90%", label: "of drafts approved on the first pass", status: "In physician testing" },
+      { value: "50 to 100", label: "refill, lab and chart tasks a day", status: "In physician testing" },
+    ],
+    questions: [
+      { q: "What's safe to draft?", a: "Rules run before any model. Critical labs, ER red flags and controlled substances go straight to a physician, no draft." },
+      { q: "What does the model need to see?", a: "Only the chart sections a request touches. Retrieval instead of the full chart cut latency 64% and token cost 82%." },
+      { q: "How does a reply reach the patient?", a: "A physician approves every draft. Write-back happens once, then gets read back to confirm it landed." },
+    ],
+  },
+  {
+    id: "legends",
+    accent: "legends",
+    projectId: "legends",
+    to: "/work/legends",
+    kicker: "The cover story · Legends Global × AT&T Stadium",
+    title: "Three questions at AT&T Stadium.",
+    body: "I spent the summer on food and beverage for AT&T Stadium & the Dallas Cowboys. Each project started with a question and ended with a recommendation.",
+    receipts: [
+      { value: "$3.6M", label: "annual uplift from fan-friendly pricing", status: "Projected" },
+      { value: "1,400+", label: "SKUs in the pricing model", status: "Modeled" },
+      { value: "A/B pilot", label: "for targeted stands", status: "Designed" },
+    ],
+    questions: [
+      { q: "Are we missing high-potential products?", a: "I benchmarked peer NFL venues and DFW fans, then recommended new concepts." },
+      { q: "Which items can we price down and still grow revenue?", a: "I used historical price elasticity to find them, then designed a pilot to test it." },
+      { q: "Can menu boards help fans decide faster and buy more?", a: "I built a working prototype that drafts a board from a stand's SKUs." },
+    ],
+  },
+  {
+    id: "clinicalhours",
+    accent: "clinical",
+    projectId: "clinicalhours",
+    to: "/work/clinicalhours",
+    kicker: "The cover story · ClinicalHours",
+    title: "Students weren't the bottleneck. Clinics were.",
+    body: "We started as an hour tracker for pre-health students. Free clinics were the ones drowning in volunteer paperwork, so we rebuilt it for the coordinator and deployed it at a clinic.",
+    receipts: [
+      { value: "1,000+", label: "students signed up", status: "MVP deployed" },
+      { value: "+325%", label: "volunteer applications at our partner clinic", status: "MVP deployed" },
+      { value: "-50%", label: "recruiting time vs. the clinic's manual process", status: "MVP deployed" },
+    ],
+    questions: [
+      { q: "Who actually has the problem?", a: "Big hospitals already run volunteer software. Free clinics ran on email and spreadsheets, so we went to them." },
+      { q: "What should it cost?", a: "I set $750 to $1,250 per clinic per year, based on discovery calls with clinic admins." },
+      { q: "Where do users come from?", a: "SQL on signups and referrals pointed us to pre-health orgs and peer referrals: 300 users in 2 weeks, after 400 in the first 2.5 months." },
+    ],
+  },
 ];
 
-function LegendsCoverBand() {
+const dotColor: Record<CoverStory["accent"], string> = { matic: "#8F92FF", legends: "#F2B33D", clinical: "#4FD1A5" };
+
+function CoverBand({ story }: { story: CoverStory }) {
+  const titleId = `cover-${story.id}-title`;
   return (
-    <section className="cover-band" aria-labelledby="cover-band-title" style={accentStyle("legends")}>
-      <VenueField />
+    <section className={`cover-band cover-band-${story.accent}`} aria-labelledby={titleId} style={accentStyle(story.accent)}>
+      <DotField dot={dotColor[story.accent]} />
       <div className="site-container cover-band-grid">
         <div className="cover-band-main">
-          <p className="kicker kicker-hot">The cover story · Legends Global × AT&amp;T Stadium</p>
-          <h2 id="cover-band-title" className="cover-band-title">
-            Three questions at AT&amp;T Stadium.
-          </h2>
-          <p className="cover-band-body">
-            I spent the summer on food and beverage at the Dallas Cowboys' stadium. Each project started with a question and ended with a recommendation.
-          </p>
+          <p className="kicker kicker-hot">{story.kicker}</p>
+          <h2 id={titleId} className="cover-band-title">{story.title}</h2>
+          <p className="cover-band-body">{story.body}</p>
           <dl className="cover-band-receipts" aria-label="Status of the work">
-            <div>
-              <dt>$3.6M</dt>
-              <dd>annual uplift from fan-friendly pricing</dd>
-              <dd><StatusStamp status="Projected" variant="dark" /></dd>
-            </div>
-            <div>
-              <dt>1,400+</dt>
-              <dd>SKUs in the pricing model</dd>
-              <dd><StatusStamp status="Modeled" variant="dark" /></dd>
-            </div>
-            <div>
-              <dt>A/B pilot</dt>
-              <dd>for targeted stands</dd>
-              <dd><StatusStamp status="Designed" variant="dark" /></dd>
-            </div>
+            {story.receipts.map((r) => (
+              <div key={r.label}>
+                <dt>{r.value}</dt>
+                <dd>{r.label}</dd>
+                <dd><StatusStamp status={r.status} variant="dark" /></dd>
+              </div>
+            ))}
           </dl>
-          <CaseLink to="/work/legends" projectId="legends" className="button button-light cover-band-cta">
+          <CaseLink to={story.to} projectId={story.projectId} className="button button-light cover-band-cta">
             Read the full story <span aria-hidden="true">→</span>
           </CaseLink>
         </div>
         <ol className="cover-band-questions">
-          {questions.map((item, index) => (
+          {story.questions.map((item, index) => (
             <li key={item.q}>
               <span className="cover-q-num">Q{index + 1}</span>
               <div>
@@ -129,6 +180,21 @@ function LegendsCoverBand() {
         </ol>
       </div>
     </section>
+  );
+}
+
+function CoverStories() {
+  return (
+    <>
+      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
+        <defs>
+          <pattern id="cover-dot" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="10" cy="10" r="2" fill="rgba(255,255,255,.12)" />
+          </pattern>
+        </defs>
+      </svg>
+      {coverStories.map((story) => <CoverBand key={story.id} story={story} />)}
+    </>
   );
 }
 
@@ -363,15 +429,7 @@ export function ProfileSections() {
         </div>
       </section>
 
-      <LegendsCoverBand />
-
-      <section className="sec quote-sec" aria-label="What physicians taught me" style={accentStyle("matic")}>
-        <div className="site-container">
-          <PullQuote size="lg" cite="What physicians taught me · PulseMatic at Matic">
-            Physicians cared more about whether they could trust the output, whether it fit their workflow, and whether it actually saved them time.
-          </PullQuote>
-        </div>
-      </section>
+      <CoverStories />
 
       <BeyondInternships />
       <Recognition />
