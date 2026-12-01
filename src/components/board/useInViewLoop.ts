@@ -4,6 +4,8 @@ import { useReducedMotion } from "framer-motion";
 type Options = {
   /** Fraction of the element that must be visible (0 to 1). Default 0.15. */
   amount?: number;
+  /** Loops rest after this many ms on screen with no interaction; hover, focus, tap or re-entering view wakes them. Default 24000. */
+  restAfter?: number;
 };
 
 /**
@@ -16,7 +18,7 @@ type Options = {
  *   useLoopTimer(active, 1200, () => setStep((s) => (s + 1) % 4));
  *   // when `reduced` is true render the final static frame.
  */
-export function useInViewLoop<T extends Element>(ref: RefObject<T>, { amount = 0.15 }: Options = {}) {
+export function useInViewLoop<T extends Element>(ref: RefObject<T>, { amount = 0.15, restAfter = 24000 }: Options = {}) {
   const reduced = useReducedMotion() ?? false;
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(() => typeof document === "undefined" || document.visibilityState !== "hidden");
@@ -38,7 +40,41 @@ export function useInViewLoop<T extends Element>(ref: RefObject<T>, { amount = 0
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
 
-  return { active: inView && pageVisible && !reduced, inView, reduced };
+  const [resting, setResting] = useState(false);
+  const [wake, setWake] = useState(0);
+  const running = inView && pageVisible && !reduced;
+
+  // Re-entering the viewport wakes the loop.
+  useEffect(() => {
+    if (inView) setResting(false);
+  }, [inView]);
+
+  // Rest after `restAfter` ms of uninterrupted running.
+  useEffect(() => {
+    if (!running || resting || restAfter <= 0) return;
+    const id = window.setTimeout(() => setResting(true), restAfter);
+    return () => window.clearTimeout(id);
+  }, [running, resting, restAfter, wake]);
+
+  // Any interaction with the element wakes it and restarts the rest timer.
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const nudge = () => {
+      setResting(false);
+      setWake((w) => w + 1);
+    };
+    node.addEventListener("pointerenter", nudge);
+    node.addEventListener("pointerdown", nudge);
+    node.addEventListener("focusin", nudge);
+    return () => {
+      node.removeEventListener("pointerenter", nudge);
+      node.removeEventListener("pointerdown", nudge);
+      node.removeEventListener("focusin", nudge);
+    };
+  }, [ref]);
+
+  return { active: running && !resting, inView, reduced };
 }
 
 /** Calls `callback` every `ms` while `active` is true. The latest callback is always used. */

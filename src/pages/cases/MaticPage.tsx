@@ -104,7 +104,7 @@ export function MaticPage() {
         }
         visual={
           <Board>
-            <Tile span={{ lg: 7, md: 6 }} className="mc-tour-tile">
+            <Tile span={{ lg: 7, md: 6 }} rows={2} className="mc-tour-tile">
               <p className="kicker kicker-accent">The console, in one sweep</p>
               <ProductTour />
             </Tile>
@@ -132,7 +132,7 @@ export function MaticPage() {
                 way worse than a slow one.
               </p>
             </Tile>
-            <Tile span={{ lg: 12, md: 6 }} className="mc-quote-tile">
+            <Tile span={{ lg: 5, md: 6 }} className="mc-quote-tile">
               <PullQuote cite="What I learned sitting with physicians">
                 Physicians cared more about whether they could trust the output,
                 whether it fit their workflow, and whether it actually saved

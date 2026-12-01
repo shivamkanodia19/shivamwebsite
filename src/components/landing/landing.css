@@ -4,11 +4,6 @@
 .hero-shell { padding-top: 16px; }
 .hero-board { grid-template-rows: auto; }
 .hero-main { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 540px; padding: clamp(28px, 3.4vw, 48px); }
-.hero-dots { bottom: -10px; height: 78%; opacity: .9; pointer-events: none; position: absolute; right: -10px; width: 62%; z-index: -1;
-  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 100% 100%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 85% at 100% 100%, #000 45%, transparent 100%); }
-.hero-dot-gold { animation: hero-dot 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes hero-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.6); } }
 .hero-kicker { max-width: 72ch; }
 .hero-title { color: var(--on-night); font-family: var(--font-display); font-size: clamp(48px, 6.2vw, 92px); font-weight: 800; letter-spacing: -.045em; line-height: .92; margin: 0; }
 .hero-statement { color: var(--on-night); font-family: var(--font-display); font-size: clamp(24px, 2.5vw, 34px); font-weight: 700; letter-spacing: -.03em; line-height: 1.12; margin: 18px 0 0; max-width: 22ch; text-wrap: balance; }
@@ -22,18 +17,7 @@
 .hero-pill { align-items: center; backdrop-filter: blur(8px); background: rgba(255, 255, 255, .92); border-radius: var(--r-pill); bottom: 14px; color: var(--ink); display: inline-flex; font-size: 13px; font-weight: 600; gap: 8px; left: 14px; padding: 7px 12px; position: absolute; }
 .hero-pill i { background: var(--zipline); border-radius: 50%; display: block; height: 8px; width: 8px; }
 
-.hero-zipline { background: var(--zipline); border-color: transparent; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px; justify-content: space-between; padding: 22px; }
-.kicker.hero-zipline-kicker { color: rgba(255, 255, 255, .85); }
-.hero-zipline-name { font-family: var(--font-display); font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 8px 0 0; }
-.hero-zipline svg { height: 54px; width: 100%; }
-.hero-route { animation: route-march 2.4s linear infinite; stroke-dasharray: 4 7; }
-.hero-zipline-role { align-items: center; display: flex; font-size: 14px; font-weight: 600; gap: 8px; justify-content: space-between; margin: 0; }
-.hero-zipline:focus-visible { outline-color: var(--ink); }
 
-.hero-edu { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; padding: 22px; }
-.hero-edu-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.025em; line-height: 1.08; margin: 0; }
-.hero-edu-pills { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.hero-edu-pills li { background: var(--canvas); border-radius: var(--r-pill); font-size: 12px; font-weight: 600; padding: 5px 10px; }
 
 @keyframes route-march { to { stroke-dashoffset: -44; } }
 
@@ -47,11 +31,8 @@
   .hero-board > .tile { grid-column: span 2; }
 
   .hero-main { gap: 28px; }
-  .hero-dots { height: 46%; width: 90%; }
-  .hero-proof { min-height: 420px; }
+    .hero-proof { min-height: 420px; }
   .hero-pill { bottom: 10px; font-size: 12px; left: 10px; padding: 6px 10px; right: 10px; }
-  .hero-zipline { padding: 18px; }
-  .hero-zipline-name { font-size: 26px; }
   .hero-actions .button { flex: 1 1 auto; }
 }
 
@@ -419,5 +400,4 @@
 /* ================= Hero hairline grid (replaces the dot field) ================= */
 /* Canvas fills the lavender tile behind its text (the tile isolates, so z-index -1 stays inside it). */
 .hero-grid { display: block; inset: 0; pointer-events: none; position: absolute; z-index: -1; }
-.hero-dots { display: none; }
 @media print { .hero-grid { display: none; } }

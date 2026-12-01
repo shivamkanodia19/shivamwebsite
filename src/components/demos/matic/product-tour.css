@@ -51,7 +51,8 @@
 .pt-qhead { align-items: center; display: flex; gap: 10px; justify-content: space-between; margin-bottom: 2px; }
 .pt-label { color: var(--muted); white-space: nowrap; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; margin: 0; text-transform: uppercase; }
 
-.pt-bulk { display: grid; flex: none; opacity: calc(.4 + .6 * var(--swept-in)); }
+.pt-bulk { display: grid; flex: none; }
+.pt-bulk-a { filter: grayscale(calc(1 - var(--swept-in))); }
 .pt-bulk > .pt-x { border-radius: var(--r-pill); font-size: 13px; font-weight: 600; padding: 6px 12px; text-align: center; white-space: nowrap; }
 .pt-bulk-a { background: var(--accent); color: var(--on-accent); opacity: calc(1 - clamp(0, (var(--t) - var(--c-bulk) - .8) / .25, 1)); }
 .pt-bulk-b { background: var(--ok-tint); color: var(--ok); opacity: clamp(0, (var(--t) - var(--c-bulk) - .8) / .25, 1); }
@@ -164,3 +165,6 @@
 
 /* The tile that hosts the tour on the Matic page */
 .mc-tour-tile { display: flex; flex-direction: column; gap: 14px; }
+
+/* Touch devices have no cursor, so the scripted one would read as fake */
+@media (hover: none) { .pt-cursor, .pt-ring { display: none; } }
