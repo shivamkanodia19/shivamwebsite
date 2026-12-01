@@ -31,15 +31,22 @@
 .tool p { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 3px 0 0; }
 .tool-link { color: var(--zipline-text); flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 
-.featured-projects { display: grid; gap: var(--board-gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.featured-projects { display: grid; gap: var(--board-gap); grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .project-card { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 22px; transition: border-color var(--dur-fast) ease; }
 .project-card:hover { border-color: var(--ink); }
 .project-meta { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; margin: 0; text-transform: uppercase; }
 .project-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -.03em; line-height: 1.12; margin: 10px 0 0; }
 .project-description { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 10px 0 0; }
 .project-owned { border-top: 1px solid var(--line); font-size: 13px; line-height: 1.55; margin: 16px 0 0; padding-top: 12px; }
-.project-card > strong { color: var(--ink); display: block; font-size: 13px; margin-top: auto; padding-top: 14px; }
-@media (max-width: 960px) { .featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* outcome line: pinned to the card bottom with a fixed two-line box, so every outcome starts on one shared line per row */
+.project-card > strong { color: var(--ink); display: block; font-size: 13px; line-height: 1.4; margin-top: auto; min-height: calc(2 * 1.4em + 14px); padding-top: 14px; }
+@media (max-width: 1100px) { .featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
   .featured-projects, .tools-strip { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .build-receipts li, .project-owned, .project-card > strong, .tool p { font-size: 14px; }
+  .build-link, .tool-link { align-items: center; display: inline-flex; min-height: 44px; }
+  .build-link { margin-top: 4px; }
 }

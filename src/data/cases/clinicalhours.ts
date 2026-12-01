@@ -44,7 +44,7 @@ export const pivotStations: PivotStation[] = [
 
 export const pivotInsights: PivotInsight[] = [
   { quote: "Big hospitals already run volunteer software.", source: "a hospital volunteer manager, paraphrased" },
-  { quote: "Students aren't the bottleneck. Clinics are.", source: "what we took from free clinic discovery" },
+  { quote: "Clinics need help managing volunteers, not finding them.", source: "what we took from free clinic discovery" },
 ];
 
 /* ---------- FIG. 02: the volunteer desk, before and after ---------- */
@@ -103,7 +103,7 @@ export const chDecisions: DecisionRow[] = [
   {
     call: "Build for the clinic coordinator.",
     gaveUp: "The student marketplace as the center of the product.",
-    why: "Clinics weren't struggling to find students. They were struggling to manage them. So the product had to save coordinator time.",
+    why: "Coordinators were buried in email threads and spreadsheets. So the product had to save their time.",
   },
   {
     call: "One clinic, its whole program.",
@@ -124,4 +124,4 @@ export const chNotClaiming = [
   "The automations and the credential check in Fig. 02 are proposed or in development. We didn't ship them while I was there.",
 ];
 
-export const chStack = ["Customer discovery", "Pricing", "Go-to-market", "SQL", "React", "TypeScript", "Supabase", "Claude Code", "Codex"];
+export const chStack = ["Customer discovery", "Pricing", "Go-to-market", "SQL", "React", "TypeScript", "Supabase", "LLMs", "Automated outreach"];

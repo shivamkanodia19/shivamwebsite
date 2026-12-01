@@ -30,10 +30,10 @@ export function Hero() {
             <div className="hero-copy">
               <h1 id="hero-title" className="hero-title">Shivam Kanodia</h1>
               <p className="hero-statement">
-                I figure out which problems are worth solving. Then I build the thing that solves them.
+                I pick the problems worth solving. Then I build the fix.
               </p>
               <p className="hero-intro">
-                This year I worked on an AI inbox for physicians and pricing for 1,400+ stadium items. Before that, I co-founded a startup. Next up: Zipline.
+                This year I worked on an AI inbox for physicians and modeled pricing for 1,400+ stadium items. Before that, I co-founded a startup. Next up: Zipline.
               </p>
               <div className="hero-actions">
                 <TrackedLink href="#work" className="button button-light" tracking={{ eventName: "element_clicked", properties: { element_id: "hero-work", label: "Explore work", section_id: "hero", destination_type: "project" } }}>

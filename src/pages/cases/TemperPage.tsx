@@ -94,20 +94,20 @@ export function TemperPage() {
       <Chapter
         id="engine"
         number="02"
-        title="One writer per concern."
+        title="Each piece of data has one owner."
         visual={
           <Board>
             <Figure
               span={12}
               number="01"
               label="ENGINE ARCHITECTURE"
-              title="Four engines, one writer per concern."
-              description="Each role has its own schedule and lock, and only writes its own state. They share the database and the broker."
+              title="Four jobs, one owner per piece of data."
+              description="Each job has its own timer and lock, and only writes its own data. They share the database and the broker."
               badge="illustrative"
               legend={[
-                { label: "writes (one writer each)", kind: "solid", color: "var(--accent)" },
+                { label: "writes (one owner each)", kind: "solid", color: "var(--accent)" },
                 { label: "broker calls", kind: "dashed" },
-                { label: "lock row per role", kind: "dot", color: "var(--ink)" },
+                { label: "one lock per job", kind: "dot", color: "var(--ink)" },
               ]}
               caption="Cadences are the live engine's. State names are simplified."
             >
@@ -123,11 +123,11 @@ export function TemperPage() {
           blocks an urgent one. I designed around those.
         </p>
         <p>
-          It&apos;s one Supabase Edge Function running as four roles, each with its own cron and lock row.
+          It&apos;s one Supabase Edge Function running as four jobs on their own timers, each with a lock so two runs never overlap.
         </p>
         <p>
-          Each concern has one writer. Every state change is a compare-and-set, so a stale write fails instead of
-          overwriting newer data.
+          Each piece of data has one owner. An update checks the current value first, so an old update can&apos;t
+          overwrite a newer one.
         </p>
       </Chapter>
 
@@ -235,15 +235,15 @@ export function TemperPage() {
         }
       >
         <p>
-          Backtests are easy to fool yourself with. I built the harness around the specific ways they lie.
+          Backtests are easy to fool yourself with. I built the harness around the specific ways backtests go wrong.
         </p>
         <p>
           It uses real historical option chains. Exits are modeled with Black-Scholes, since the exit quote is often
           missing, and I checked that model against real quotes first.
         </p>
         <p>
-          Then a strategy has to beat a date-matched control, hold up clustered by week, survive the trials ledger, and pass
-          a one-shot out-of-sample exam.
+          Then it has to beat a control on the same dates. It has to hold up when trades from the same week count as one,
+          since they share a market. Last, it survives the trials ledger and gets one shot at data it has never seen.
         </p>
       </Chapter>
 

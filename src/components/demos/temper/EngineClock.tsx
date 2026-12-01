@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState } from "react";
 import { DemoReadouts, DemoTile, Segmented, useInViewLoop, useLoopTimer } from "@/components/board";
 import { engineRoles, type EngineRoleId } from "@/data/cases/temper";
+import "../demos-shared.css";
+import "./temper-demos.css";
 
 /*
  * LIVE DEMO 01: run the engine clock.
@@ -87,6 +89,15 @@ export function EngineClock() {
 
   const recent = inWindow.filter((p) => p.start <= t).slice(-5).reverse();
 
+  /** Per-role status label: "running" during a pass, else seconds until its next pass starts. */
+  const nextLabel = (role: EngineRoleId) => {
+    const mine = inWindow.filter((p) => p.role === role);
+    if (mine.some((p) => p.start <= t && t < p.end)) return "running now";
+    const next = mine.find((p) => p.start > t);
+    const wait = next ? next.start - t : mine.length ? WINDOW - t + mine[0].start : 0;
+    return `next run in ${Math.max(1, Math.ceil(wait))}s`;
+  };
+
   const reset = () => {
     setMode("roles");
     setPace("normal");
@@ -96,7 +107,7 @@ export function EngineClock() {
   };
 
   let verdict: string;
-  if (mode === "roles" && pace === "normal") verdict = "Orders runs every 30s. The other three run every 60s. Each role only writes its own concern.";
+  if (mode === "roles" && pace === "normal") verdict = "Orders runs every 30s. The other three run every 60s. Each one only changes its own data.";
   else if (mode === "roles") verdict = "Entries is slow, and nothing else notices. Exits still check every minute. Orders still runs every 30s.";
   else if (pace === "normal") verdict = `One loop works while everything is fast, but the stop check already waits ${exitDelay}s behind entries.`;
   else verdict = `One slow entries pass pushes the stop check back ${exitDelay}s and makes an orders pass ${ordersDelay}s late.${pushedOut ? " The last orders pass falls out of the window entirely." : ""}`;
@@ -151,6 +162,7 @@ export function EngineClock() {
             <span className="tp-lane-name">
               {role.id}
               <small>{mode === "roles" ? `every ${role.every}s` : role.id === "orders" ? "loop, 30s" : "loop, 60s"}</small>
+              <small className="tp-lane-next">{nextLabel(role.id)}</small>
             </span>
             <div className="tp-lane-track">
               {[30, 60, 90].map((s) => <i key={s} className="tp-lane-grid" style={{ left: pct(s) }} />)}
@@ -206,7 +218,7 @@ export function EngineClock() {
         items={[
           { label: "Worst stop-check delay", value: `${exitDelay}s`, tone: exitDelay > 0 ? "down" : "up" },
           { label: "Worst orders delay", value: `${ordersDelay}s`, tone: ordersDelay > 0 ? "down" : "up" },
-          { label: "Writers per concern", value: mode === "roles" ? "1 role" : "1 loop, all" },
+          { label: "Who can change an order", value: mode === "roles" ? "Orders job only" : "One loop, everything" },
         ]}
         verdict={verdict}
       />

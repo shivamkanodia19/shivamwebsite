@@ -68,3 +68,12 @@
   .lg-trip-q { font-size: 24px; }
   .lg-goals ul { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Dead space: side cards and stretched tiles size to content and sit at the top of their row. */
+.lg-questions, .lg-breadth, .lg-adhoc { align-self: start; }
+.tile:has(> .lg-trip) { align-self: start; }
+.lg-trip { height: auto; }
+
+@media (max-width: 720px) {
+  .lg-breadth-note { font-size: 14px; }
+}

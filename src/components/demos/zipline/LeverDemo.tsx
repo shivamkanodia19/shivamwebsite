@@ -18,6 +18,7 @@ import {
   type LeverKey,
 } from "./model";
 import "./zipline-demos.css";
+import "../demos-shared.css";
 
 /* SYNTHETIC - every number in this demo is made up. */
 
@@ -159,7 +160,7 @@ export function LeverDemo() {
           { label: "Orders / mo", value: formatInt(out.orders) },
           { label: "Margin / order", value: `$${out.marginPerOrder.toFixed(2)}`, tone: out.marginPerOrder > 0 ? "default" : "down" },
           { label: "Contribution", value: money(out.contribution) },
-          { label: "Op. profit / mo", value: money(out.profit), tone: out.profit >= 0 ? "up" : "down" },
+          { label: "Op. profit / mo", value: money(out.profit), tone: out.profit >= 0 ? "default" : "down" },
         ]}
         verdict={verdict}
       />

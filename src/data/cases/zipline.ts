@@ -48,7 +48,7 @@ export const sameFirstMove: { projectId: CaseProjectId; to: string; company: str
     to: "/work/clinicalhours",
     company: "ClinicalHours",
     question: "Who's actually the bottleneck?",
-    line: "Clinics weren't struggling to find students. They were struggling to manage them.",
+    line: "The real limit was the coordinator's time, so that's what we built for.",
   },
 ];
 
@@ -56,7 +56,7 @@ export const sameFirstMove: { projectId: CaseProjectId; to: string; company: str
 export const methodSteps = [
   { n: "1", title: "Name the problem", body: "Pick one outcome a number can answer." },
   { n: "2", title: "Diagnose the drivers", body: "Break it down until each piece is something a team can change." },
-  { n: "3", title: "Find the binding constraint", body: "What's limiting the outcome right now? Not what looks biggest." },
+  { n: "3", title: "Find the bottleneck", body: "What's limiting the outcome right now? Not what looks biggest." },
   { n: "4", title: "Prove it small", body: "One zone, one KPI set in advance, a matched control. Then scale." },
 ];
 
@@ -99,7 +99,7 @@ export const kpiTree: SystemMapConfig = {
     {
       id: "supply",
       label: "Grow supply",
-      color: "var(--clinical-text)",
+      color: "var(--ink)",
       caption: "More merchants raise the ceiling. Only pays if supply is the bottleneck.",
     },
     {
@@ -114,7 +114,7 @@ export const kpiTree: SystemMapConfig = {
 
 export const ziplineDecisions: DecisionRow[] = [
   {
-    call: "Start from the binding constraint, not the biggest-looking lever",
+    call: "Start from the bottleneck, not the biggest-looking lever",
     gaveUp: "Pushing on every lever at once",
     why: "If merchants cap orders, more demand just builds a waitlist.",
   },

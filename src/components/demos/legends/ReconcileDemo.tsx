@@ -2,6 +2,7 @@ import { useState } from "react";
 import { DemoReadouts, DemoTile } from "@/components/board";
 import { itemRows, orders } from "./data";
 import "./legendsDemos.css";
+import "../demos-shared.css";
 
 type Phase = "raw" | "flagged" | "fixed";
 

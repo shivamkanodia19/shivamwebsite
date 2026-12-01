@@ -4,6 +4,7 @@ import { DemoReadouts, DemoTile, Segmented, Slider, type Readout } from "@/compo
 import { useMeasuredWidth } from "./useMeasuredWidth";
 import { LAST_WEEK, SHIFT_WEEK, queries, seriesFor, type Choice, type QueryId } from "./growthData";
 import "./clinicalhours-demos.css";
+import "../demos-shared.css";
 
 const Y_MAX = 800;
 
@@ -253,7 +254,9 @@ export function GrowthDemo() {
 
       <div className="demo-panel chg-stage">
         <GrowthChart series={series} choice={choice} week={wk} />
-        <Slider label="Scrub the week" min={0} max={maxWeek} value={wk} onChange={setWeek} format={(v) => `Week ${v}`} />
+        {/* The scrubber spans the same weeks as the chart axis (0 to LAST_WEEK); weeks past the data stay locked until a focus is picked. */}
+        <Slider label="Scrub the week" min={0} max={LAST_WEEK} value={wk} onChange={(v) => setWeek(Math.min(v, maxWeek))} format={(v) => `Week ${v} of ${LAST_WEEK}`} />
+        {maxWeek < LAST_WEEK ? <p className="chg-scrub-note">Weeks {maxWeek + 1} and {LAST_WEEK} fill in once you pick where outreach goes.</p> : null}
       </div>
 
       <DemoReadouts items={readouts} verdict={verdict} />

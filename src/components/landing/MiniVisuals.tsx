@@ -85,18 +85,28 @@ export function ClinicalBars() {
   );
 }
 
+/* Zipline purple only. Dot positions and the purple wash are set inline here (landing.css carries the
+   older orange ring); the labels sit in clear space away from both dots at every card height. */
+const zlWash = "repeating-linear-gradient(45deg, rgba(107, 79, 160, .07) 0 1px, transparent 1px 10px)";
+
 export function ZiplineRoute() {
   const ref = useRef<HTMLDivElement>(null);
-  const { active } = useInViewLoop(ref);
+  const { active, reduced } = useInViewLoop(ref);
+  const endPos = { left: "92%", top: "36%" } as const;
   return (
-    <div ref={ref} className={`viz viz-zipline ${active ? "is-active" : ""}`} aria-hidden="true">
+    <div ref={ref} className={`viz viz-zipline ${active ? "is-active" : ""}`} aria-hidden="true" style={{ backgroundImage: zlWash }}>
       <svg viewBox="0 0 300 150" preserveAspectRatio="none">
-        <path className="route" d="M24 118 C 90 118, 110 40, 170 46 S 250 100, 276 38" fill="none" stroke="var(--zipline)" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path className="route" d="M24 106 C 90 106, 110 44, 170 50 S 250 104, 276 54" fill="none" stroke="var(--zipline)" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
-      <span className="route-start" />
-      <span className="route-end" />
-      <span className="route-label route-label-start">Texas A&amp;M</span>
-      <span className="route-label route-label-end">Spring 2027</span>
+      <span className="route-start" style={{ left: "8%", top: "70.7%" }} />
+      <motion.span
+        style={{ ...endPos, border: "1.5px solid var(--zipline)", borderRadius: "50%", height: 22, position: "absolute", width: 22, x: "-50%", y: "-50%" }}
+        animate={active && !reduced ? { opacity: [0.7, 0, 0.7], scale: [0.8, 1.5, 0.8] } : { opacity: 0.45, scale: 1 }}
+        transition={active && !reduced ? { duration: 2.4, ease: "easeOut", repeat: Infinity } : { duration: 0 }}
+      />
+      <span className="route-end" style={{ ...endPos, animation: "none", boxShadow: "0 0 0 5px rgba(107, 79, 160, .18)" }} />
+      <span className="route-label route-label-start" style={{ bottom: 8, left: 14 }}>Texas A&amp;M</span>
+      <span className="route-label route-label-end" style={{ right: 14, top: 8 }}>Spring 2027</span>
     </div>
   );
 }

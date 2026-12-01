@@ -39,7 +39,7 @@ export function EngineDiagram() {
   return (
     <div ref={ref} className="tp-engine">
       <svg className="tp-engine-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="tp-engine-title tp-engine-desc">
-        <title id="tp-engine-title">Temper engine: four roles, one writer per concern</title>
+        <title id="tp-engine-title">Temper engine: four jobs, each the only one that changes its own data</title>
         <desc id="tp-engine-desc">
           One edge function runs four roles on their own schedules. Orders runs every 30 seconds; exits, entries and the ledger run every 60 seconds. Each role holds its own lock row and is the only writer of its own concern in Postgres: working orders, exit plans, signals and entries, and account snapshots. All four talk to the Alpaca paper account.
         </desc>
@@ -88,7 +88,7 @@ export function EngineDiagram() {
               <rect x={CONCERN.x} y={y} width={CONCERN.w} height={ROW_H} rx="10" className="tp-svg-concern" />
               <Lock x={CONCERN.x + 18} y={cy - 14} color={role.color} />
               <text x={CONCERN.x + 50} y={cy - 4} className="tp-svg-concern-name">{role.concern}</text>
-              <text x={CONCERN.x + 50} y={cy + 18} className="tp-svg-sub">only writer: {role.id} · compare-and-set</text>
+              <text x={CONCERN.x + 50} y={cy + 18} className="tp-svg-sub">only {role.id} changes this</text>
             </g>
           );
         })}
@@ -112,7 +112,7 @@ export function EngineDiagram() {
         ))}
         <li className="tp-engine-list-shared">
           <span>Postgres on Supabase, RLS on every table</span>
-          <span>One lock row per role, compare-and-set writes</span>
+          <span>Each job has a lock. Stale updates are rejected.</span>
           <span>Alpaca paper account</span>
         </li>
       </ol>

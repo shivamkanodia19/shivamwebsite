@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { DemoReadouts, DemoTile, Segmented, Slider } from "@/components/board";
 import { priceItems, type PriceItem } from "./data";
 import "./legendsDemos.css";
+import "../demos-shared.css";
 
 type Mode = "margin" | "revenue";
 

@@ -96,7 +96,7 @@ p.kicker, div.kicker { display: flex; }
 .readout dt { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .readout dd { color: var(--on-night); font-family: var(--font-display); font-size: 28px; font-variant-numeric: tabular-nums lining-nums; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 4px 0 0; }
 .readout-up dd { color: var(--ok-on-night); }
-.readout-down dd { color: var(--warn-on-night); }
+.readout-down dd { color: var(--bad-on-night); }
 .readout-hot dd { color: var(--accent-hot); }
 .demo-verdict { color: var(--on-night); font-size: 16px; font-weight: 500; line-height: 1.45; margin: 12px 0 0; }
 @media (max-width: 720px) {
@@ -143,23 +143,23 @@ p.kicker, div.kicker { display: flex; }
 .legend-swatch { color: var(--ink); display: inline-block; flex: none; height: 0; width: 22px; }
 .legend-solid { border-top: 2px solid currentColor; }
 .legend-dashed { border-top: 2px dashed currentColor; }
-.legend-escalate { border-top: 2px dashed var(--warn); }
+.legend-escalate { border-top: 2px dashed var(--bad); }
 .legend-dot { background: currentColor; border-radius: 50%; height: 10px; width: 10px; }
 @media (max-width: 720px) { .figure-head { flex-direction: column; } }
 
 /* ---------- SystemMap ---------- */
-.sysmap { --sm-ink: var(--ink); --sm-line: var(--line-2); --sm-edge: var(--muted); --sm-edge-faint: var(--faint); --sm-fill: var(--canvas); --sm-text: var(--ink); --sm-sub: var(--muted); display: flex; flex-direction: column; gap: 14px; }
-.sysmap-dark { --sm-ink: var(--on-night); --sm-line: var(--night-line); --sm-edge: var(--on-night-2); --sm-edge-faint: #6E6A62; --sm-fill: var(--night-2); --sm-text: var(--on-night); --sm-sub: var(--on-night-2); }
+.sysmap { --sm-ink: var(--ink); --sm-line: var(--line-2); --sm-edge: var(--muted); --sm-edge-faint: var(--faint); --sm-fill: var(--canvas); --sm-pill: var(--canvas); --sm-text: var(--ink); --sm-sub: var(--muted); display: flex; flex-direction: column; gap: 14px; }
+.sysmap-dark { --sm-ink: var(--on-night); --sm-line: var(--night-line); --sm-edge: var(--on-night-2); --sm-edge-faint: #6E6A62; --sm-fill: var(--night-2); --sm-pill: var(--night-2); --sm-text: var(--on-night); --sm-sub: var(--on-night-2); }
 .sysmap-svg { display: block; height: auto; overflow: visible; width: 100%; }
 .sysmap-colhead { fill: var(--sm-sub); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; }
 .sysmap-node rect { fill: var(--sm-fill); transition: opacity var(--dur) ease; }
 .sysmap-node, .sysmap-edge { transition: opacity var(--dur) ease; }
 .sysmap-node-accent rect { fill: var(--accent-tint); }
 .sysmap-node-hot rect { fill: var(--accent-hot); }
-.sysmap-node-ok rect { fill: #E6F5EC; }
-.sysmap-node-escalate rect { fill: #FDECE8; }
-.sysmap-dark .sysmap-node-ok rect { fill: #12301F; }
-.sysmap-dark .sysmap-node-escalate rect { fill: #3A1A14; }
+.sysmap-node-ok rect { fill: var(--ok-tint); }
+.sysmap-node-escalate rect { fill: var(--bad-tint); }
+.sysmap-dark .sysmap-node-ok rect { fill: var(--ok-tint-night); }
+.sysmap-dark .sysmap-node-escalate rect { fill: var(--bad-tint-night); }
 .sysmap-dark .sysmap-node-accent rect { fill: var(--night); }
 .sysmap-label { fill: var(--sm-text); font-family: var(--font-sans); font-weight: 600; }
 .sysmap-node-hot .sysmap-label, .sysmap-node-hot .sysmap-sub { fill: var(--on-accent-hot, var(--on-accent)); }
@@ -168,8 +168,10 @@ p.kicker, div.kicker { display: flex; }
 .sysmap-node-dashed .sysmap-label, .sysmap-node-muted .sysmap-label { fill: var(--sm-sub); }
 .sysmap-sub { fill: var(--sm-sub); font-family: var(--font-mono); font-size: 12px; }
 .sysmap-tag { fill: var(--sm-sub); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
-.sysmap-edge-label { fill: var(--sm-sub); font-family: var(--font-mono); font-size: 12px; paint-order: stroke; stroke: var(--tile); stroke-width: 4px; }
-.sysmap-dark .sysmap-edge-label { stroke: var(--night); }
+.sysmap-edge-label { fill: var(--sm-sub); font-family: var(--font-mono); font-size: 12px; }
+/* Edge labels sit on a paper pill centered on the line, so they never collide with lines or boxes. */
+.sysmap-edge-pill { fill: var(--sm-pill); stroke: var(--sm-line); stroke-width: 1; }
+.sysmap-edge-label-wrap { transition: opacity var(--dur) ease; }
 .sysmap-flow { animation: sysmap-flow 1.1s linear infinite; fill: none; stroke-dasharray: 3 14; stroke-linecap: round; stroke-width: 4; }
 @keyframes sysmap-flow { to { stroke-dashoffset: -34; } }
 .sysmap-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -317,3 +319,29 @@ p.kicker, div.kicker { display: flex; }
 .next-case:hover, .next-case:focus-visible { box-shadow: var(--lift-shadow); transform: translateY(-4px); }
 .next-case:hover .next-case-arrow, .next-case:focus-visible .next-case-arrow { background: var(--accent-hot); transform: rotate(-45deg); }
 @media (max-width: 720px) { .next-case { padding: 22px; } .next-case-arrow { height: 44px; width: 44px; } }
+
+/* ---------- Mobile: 44px hit areas, no mid-pill wrapping, scroll-snapping chapter tabs ---------- */
+@media (max-width: 720px) {
+  .segmented button, .demo-reset, .demo-btn, .sysmap-chips button, .chapter-pills a, .case-back-pill, .case-switcher a { min-height: 44px; }
+  /* Segmented controls never wrap mid-pill: two options share one full-width row, three or more stack as full-width rows. */
+  .segmented { border-radius: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .segmented:has(> :nth-child(3)) { grid-template-columns: minmax(0, 1fr); }
+  .segmented button { border-radius: 12px; padding: 0 12px; white-space: nowrap; }
+  .segmented:has(> :nth-child(3)) button { text-align: left; padding: 0 16px; }
+
+  /* Chapter tabs: sticky under the header, horizontal scroll-snap, edge fade so clipped tabs read as "more this way". */
+  .chapter-pills {
+    margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter));
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 40px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 40px), transparent 100%);
+    overscroll-behavior-x: contain; padding: 8px var(--gutter); position: sticky; scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory; top: 64px;
+  }
+  .chapter-pills ol { padding-right: 32px; }
+  .chapter-pills li { flex: none; scroll-snap-align: start; }
+
+  /* Small labels: diagram sublabels and micro-labels stay >= 12px, body labels go to 14px. */
+  .sysmap-card strong { font-size: 16px; }
+  .sysmap-card-sub, .sysmap-card-next { font-size: 13px; }
+  .demo-caption, .figure-caption { font-size: 14px; }
+}

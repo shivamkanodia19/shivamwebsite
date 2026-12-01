@@ -40,3 +40,10 @@
 @media (max-width: 560px) {
   .mc-cover .cover-receipts { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
+
+/* Fig 02: the after-console panes size to their content instead of stretching into empty white columns. */
+.mc-stack .pp-console { align-content: start; align-items: start; }
+
+@media (max-width: 720px) {
+  .mc-site { min-height: 44px; }
+}

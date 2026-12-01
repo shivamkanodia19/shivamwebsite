@@ -212,8 +212,8 @@ export function ClinicalHoursPage() {
           existing volunteer, so they didn&apos;t start from zero.
         </p>
         <p>
-          In one cycle, applications rose 325% and recruiting time fell by half. Anything drawn dashed is what they asked for next. We
-          didn&apos;t build it.
+          Applications at the pilot clinic rose 325%, and recruiting time dropped by half. The dashed items are what they asked for next.
+          We didn&apos;t build those while I was there.
         </p>
       </Chapter>
 
@@ -260,12 +260,12 @@ export function ClinicalHoursPage() {
               <div>
                 <p className="kicker kicker-accent">Outreach</p>
                 <h3 className="chx-biz-title">A lead pipeline I built.</h3>
-                <p>Claude, a Gmail MCP integration and web scraping to find free clinics and email them. It sourced our clinic leads.</p>
+                <p>It used an LLM and web scraping to find free clinics, then emailed them automatically. It sourced our clinic leads.</p>
               </div>
               <div>
                 <p className="kicker kicker-accent">Product</p>
                 <h3 className="chx-biz-title">Two portals, one workflow.</h3>
-                <p>React, TypeScript and Supabase. Separate student and admin portals. Built with Claude Code and Codex.</p>
+                <p>React, TypeScript and Supabase. Separate student and admin portals.</p>
               </div>
             </Tile>
             <Tile span={{ lg: 7, md: 6 }} tone="paper" className="chx-recog">

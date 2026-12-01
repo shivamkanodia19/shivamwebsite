@@ -1,0 +1,4 @@
+/* Shared demo rules: every demo control is at least a 44px tap target. */
+.demo-tile .demo-reset,
+.demo-tile .demo-btn { min-height: 44px; padding-inline: 18px; }
+.demo-tile .segmented button { min-height: 44px; padding-inline: 16px; }

@@ -95,7 +95,9 @@ type SystemMapProps = {
 /* Geometry helpers                                                     */
 /* ------------------------------------------------------------------ */
 
-const HEADER = 34;
+const HEADER = 44;
+const PILL_H = 18;
+const PILL_CHAR = 7.3;
 const PAD_X = 12;
 const PAD_Y = 10;
 
@@ -148,10 +150,41 @@ function edgePath(a: Box, b: Box): string {
   return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
 }
 
+/** Path endpoints; the curves are symmetric cubics, so their t=0.5 point is the endpoints' midpoint. */
+function edgeMidpoint(a: Box, b: Box): { x: number; y: number } {
+  const sameColumn = Math.abs(a.x - b.x) < 1 || (b.x < a.x + a.w && b.x + b.w > a.x);
+  if (sameColumn) {
+    const down = b.y > a.y;
+    return { x: (a.x + a.w / 2 + b.x + b.w / 2) / 2, y: ((down ? a.y + a.h : a.y) + (down ? b.y : b.y + b.h)) / 2 };
+  }
+  const forward = b.x > a.x;
+  return { x: ((forward ? a.x + a.w : a.x) + (forward ? b.x : b.x + b.w)) / 2, y: (a.y + a.h / 2 + b.y + b.h / 2) / 2 };
+}
+
+function overlaps(r: Box, boxes: Box[]): boolean {
+  return boxes.some((o) => r.x < o.x + o.w && r.x + r.w > o.x && r.y < o.y + o.h && r.y + r.h > o.y);
+}
+
+/**
+ * Edge label pill: centered on the edge's midpoint. If that would sit on a box
+ * (same-row neighbours with a narrow gutter), slide it to the nearest row gutter.
+ */
+function labelPill(a: Box, b: Box, label: string, boxes: Box[], header: number, rowH: number, rows: number): Box {
+  const mid = edgeMidpoint(a, b);
+  const w = Math.ceil(label.length * PILL_CHAR + 16);
+  const at = (cy: number): Box => ({ x: mid.x - w / 2, y: cy - PILL_H / 2, w, h: PILL_H });
+  const gutters = Array.from({ length: rows + 1 }, (_, r) => header + r * rowH).sort((p, q) => Math.abs(p - mid.y) - Math.abs(q - mid.y));
+  for (const cy of [mid.y, ...gutters]) {
+    const r = at(cy);
+    if (!overlaps(r, boxes)) return r;
+  }
+  return at(mid.y);
+}
+
 const edgeColor: Record<MapEdgeVariant, string> = {
   solid: "var(--sm-edge)",
   dashed: "var(--sm-edge-faint)",
-  escalate: "var(--warn)",
+  escalate: "var(--bad)",
   hot: "var(--accent-hot)",
   muted: "var(--sm-edge-faint)",
 };
@@ -233,7 +266,7 @@ export function SystemMap({ config, filters, stepper, step, onStepChange, group,
 
   const nodeStroke = (node: MapNode) => {
     const g = groupsOf(node)[0];
-    if (node.variant === "escalate") return "var(--warn)";
+    if (node.variant === "escalate") return "var(--bad)";
     if (node.variant === "ok") return "var(--ok)";
     if (node.variant === "accent" || node.variant === "hot") return "var(--accent-hot)";
     if (node.variant === "spine") return "var(--sm-ink)";
@@ -372,13 +405,14 @@ export function SystemMap({ config, filters, stepper, step, onStepChange, group,
             const a = boxes.get(edge.from);
             const b = boxes.get(edge.to);
             if (!a || !b || !edge.label) return null;
-            const forward = b.x > a.x + a.w - 1;
-            const x = forward ? (a.x + a.w + b.x) / 2 : (a.x + a.w / 2 + b.x + b.w / 2) / 2;
-            const y = forward ? (a.y + a.h / 2 + b.y + b.h / 2) / 2 - 6 : (a.y + a.h + b.y) / 2 + 4;
+            const pill = labelPill(a, b, edge.label, Array.from(boxes.values()), header, rowH, rows);
             return (
-              <text key={`lbl-${index}`} className="sysmap-edge-label" x={x} y={y} textAnchor="middle" style={{ opacity: edgeLit(edge) ? 1 : 0.18 }}>
-                {edge.label}
-              </text>
+              <g key={`lbl-${index}`} className="sysmap-edge-label-wrap" style={{ opacity: edgeLit(edge) ? 1 : 0.18 }}>
+                <rect className="sysmap-edge-pill" x={pill.x} y={pill.y} width={pill.w} height={PILL_H} rx={PILL_H / 2} />
+                <text className="sysmap-edge-label" x={pill.x + pill.w / 2} y={pill.y + PILL_H / 2} textAnchor="middle" dominantBaseline="central">
+                  {edge.label}
+                </text>
+              </g>
             );
           })}
         </g>

@@ -46,7 +46,7 @@ export function ZiplinePage() {
           tone="tint"
           logo={{ src: study.logo, alt: "Zipline logo", square: true }}
           meta={ziplineMeta}
-          thesis="Next: helping drone delivery grow."
+          thesis="Next: commercial operations for drone delivery in Austin."
           lede={<>{ziplineCompanyLine} I join its Commercial Operations team in Austin this spring. I haven't started yet, so this page is how I'd think about the job.</>}
           stamp="Starts Spring 2027"
           actions={
@@ -86,7 +86,7 @@ export function ZiplinePage() {
         visual={
           <Board>
             <Tile span={12} tone="paper" className="zp-quote">
-              <PullQuote cite="Step one, every time">Identify the problem, then diagnose what drives it.</PullQuote>
+              <PullQuote cite="Step one, every time">Name the problem first. Then find what drives it.</PullQuote>
             </Tile>
             {sameFirstMove.map((item) => (
               <CaseLink key={item.projectId} projectId={item.projectId} to={item.to} {...tileProps({ span: { lg: 4, md: 6 }, lift: true, className: "zp-move" })}>
@@ -196,7 +196,7 @@ export function ZiplinePage() {
         <StackLine label="What I'm bringing" items={ziplineStack} />
       </div>
 
-      <NextCase projectId="matic" to="/work/matic" name="Matic" line="An AI inbox for physicians that knows when not to write." />
+      <NextCase projectId="matic" to="/work/matic" name="Matic" line="An AI inbox for physicians. Rules keep risky items out of the drafts." />
     </CaseLayout>
   );
 }

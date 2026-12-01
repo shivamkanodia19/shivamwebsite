@@ -61,8 +61,8 @@ export function LegendsPage() {
       <CaseCover
         logo={{ src: study.logo, alt: "Legends Global logo", invert: true }}
         meta={[study.role, "Hospitality & Merchandise", study.company, study.when, study.place]}
-        thesis="One stadium, three questions, and tools designed to scale to 400+ venues."
-        lede="I spent the summer on food and beverage at AT&T Stadium, home of the Dallas Cowboys. What should we sell, what should we charge, and how should we show it? Two of the answers became tools designed to scale across Legends' venues."
+        thesis="One stadium, three questions."
+        lede="I spent the summer on food and beverage at AT&T Stadium, home of the Dallas Cowboys. What should we sell, what should we charge, and how should we show it? Two of the answers became tools other venues could use."
         receipts={[
           { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing", status: "PROJECTED" },
           { value: "1,400+", label: "SKUs modeled from historical price elasticity", status: "MODELED" },
@@ -141,10 +141,10 @@ export function LegendsPage() {
           </Board>
         }
       >
-        <p>Legends' portfolio spans 400+ venues. AT&T Stadium is one of the biggest.</p>
+        <p>AT&T Stadium is one of the biggest venues Legends runs.</p>
         <p>
-          I took on three questions there, each answered the same way: question, method, recommendation. Two became tools designed to scale across the
-          portfolio.
+          I took on three questions there, each answered the same way: question, method, recommendation. Two became tools other venues could
+          use.
         </p>
         <p>Underneath all three: clean sales data. I also did ad hoc work, like validating POS-based stadium metrics used for FIFA match analysis.</p>
       </Chapter>
@@ -245,7 +245,7 @@ export function LegendsPage() {
               number="04"
               label="ARCHITECTURE"
               title="The rules get the final say."
-              description="An agentic workflow assigns roles and applies strategies. Deterministic rules get the final say on every draft."
+              description="An AI agent gives each product a job and drafts the board. Fixed rules check every draft and get the final say."
               badge="illustrative"
               legend={[
                 { label: "Agent step", kind: "solid" },
@@ -260,11 +260,11 @@ export function LegendsPage() {
       >
         <p>A menu board is the last thing a fan reads before ordering.</p>
         <p>
-          I researched behavioral merchandising strategies and gave every product a role. Then I built a working prototype that takes a stand's selected
-          SKUs and drafts a board.
+          I gave each product a job on the board. Then I built a working prototype that takes a stand's selected SKUs and drafts a
+          board.
         </p>
         <p>
-          It pairs graph-based agentic workflows with a rule-based system. Brand rules and price formatting can't be left to a model. I built it at AT&T
+          An AI agent drafts the board, and fixed rules check it. Brand rules and price formatting can't be left to a model. I built it at AT&T
           Stadium and designed it to scale across Legends' 400+ venues.
         </p>
       </Chapter>
@@ -287,7 +287,7 @@ export function LegendsPage() {
                 </li>
                 <li>
                   <strong>KPI and OKR dashboard</strong>
-                  <span>Contributed to a coworker's Claude-powered dashboard for tracking and updating targets.</span>
+                  <span>Contributed to the KPI and OKR dashboard.</span>
                   <StatusStamp status="CONTRIBUTED" dashed />
                 </li>
                 <li>
@@ -346,7 +346,7 @@ export function LegendsPage() {
         <StackLine items={legendsStack} />
       </div>
 
-      <NextCase projectId="clinicalhours" to="/work/clinicalhours" name="ClinicalHours" line="Students weren't the bottleneck. Clinics were." />
+      <NextCase projectId="clinicalhours" to="/work/clinicalhours" name="ClinicalHours" line="Volunteer software for free clinics." />
     </CaseLayout>
   );
 }

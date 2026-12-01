@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { DemoReadouts, DemoTile, Segmented } from "@/components/board";
 import { categoryOrder, strategies, venueLabels, venueSkus, venueStands, type BoardSku, type StrategyId, type VenueType } from "./data";
 import "./legendsDemos.css";
+import "../demos-shared.css";
 
 type Role = "Hero" | "Anchor" | "Workhorse" | "Add-on";
 type Tile = { kind: "sku"; sku: BoardSku; role: Role } | { kind: "combo"; id: string; name: string; price: number; parts: string };
@@ -139,7 +140,7 @@ export function MenuBoardBuilder() {
       span={12}
       id="menu-demo"
       kicker="LIVE DEMO · 02 · MENU-BOARD OPTIMIZER"
-      title="Behavioral merchandising, one toggle at a time."
+      title="Build a menu board, one rule at a time."
       description="Pick a stand's SKUs and flip strategies on or off. Rules assign the roles and the strategies rearrange the board. Swap venue loads a different menu with the same settings."
       tag="SYNTHETIC DATA · EXAMPLE STRATEGIES"
       onReset={reset}

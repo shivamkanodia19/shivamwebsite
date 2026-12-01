@@ -55,10 +55,10 @@ export function MaticPage() {
           meta={maticMeta}
           thesis={
             <>
-              An AI inbox for physicians that knows when not to write.
+              An AI inbox for physicians. Rules keep risky items out of the drafts.
             </>
           }
-          lede="Physicians spend a lot of their day on refill requests, lab results and chart updates. I led the build of PulseMatic to take that work off their plate. Rules decide what's safe to draft, and a physician approves every message."
+          lede="Physicians spend a lot of their day on refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts that work for them. Rules decide what's safe to draft, and a physician approves every message."
           receipts={maticReceipts}
           owned={{ items: maticOwned }}
           actions={
@@ -132,7 +132,7 @@ export function MaticPage() {
       >
         <p>
           Each refill or lab note is small. Together they eat hours. My job was
-          to build the part of Matic&apos;s Provider AI that takes the inbox on.
+          to build the part of Matic&apos;s Provider AI that drafts those replies.
         </p>
         <p>
           I came in focused on speed, reliability and cost. Then I sat with
@@ -320,7 +320,7 @@ export function MaticPage() {
         projectId="legends"
         to="/work/legends"
         name="Legends Global"
-        line="One stadium, three questions, and tools designed to scale to 400+ venues."
+        line="Pricing, menus and new concepts for AT&T Stadium."
       />
     </CaseLayout>
   );

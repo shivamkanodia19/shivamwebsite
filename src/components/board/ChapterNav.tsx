@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./board.css";
 
 export type ChapterItem = {
@@ -22,6 +22,17 @@ type ChapterNavProps = {
 /** "In this issue" style section links. */
 export function ChapterNav({ items, variant = "pills", label = "In this issue" }: ChapterNavProps) {
   const [active, setActive] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  // On narrow screens the tab row scrolls sideways: keep the active tab in view.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || !active || nav.scrollWidth <= nav.clientWidth) return;
+    const link = nav.querySelector<HTMLAnchorElement>(`a[href="#${CSS.escape(active)}"]`);
+    if (!link) return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    nav.scrollTo({ left: Math.max(0, link.offsetLeft - 16), behavior: reduced ? "auto" : "smooth" });
+  }, [active]);
 
   useEffect(() => {
     if (variant !== "pills" || typeof IntersectionObserver === "undefined") return;
@@ -60,7 +71,7 @@ export function ChapterNav({ items, variant = "pills", label = "In this issue" }
   }
 
   return (
-    <nav className="chapter-pills" aria-label={label}>
+    <nav ref={navRef} className="chapter-pills" aria-label={label}>
       <span className="kicker chapter-pills-label">{label}</span>
       <ol>
         {items.map((item) => (

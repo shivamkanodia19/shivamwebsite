@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { DemoReadouts, DemoTile, Segmented, Slider } from "@/components/board";
+import "../demos-shared.css";
 
 /*
  * LIVE DEMO 02: the reprice ladder, for an entry (buy) and an exit (sell).

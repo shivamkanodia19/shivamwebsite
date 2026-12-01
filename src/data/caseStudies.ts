@@ -50,7 +50,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
       summary: "I'm joining the Commercial Operations team in Austin this spring. Here's how I'd think about growing drone delivery.",
       metrics: [
         { value: "Spring '27", label: "start date" },
-        { value: "Commercial Ops", label: "team, Austin" },
+        { value: "Austin", label: "Commercial Operations team" },
       ],
       cta: "How I'm thinking about it",
     },
@@ -65,11 +65,11 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     site: "https://maticinside.ai/",
     siteLabel: "maticinside.ai",
     card: {
-      headline: "An AI inbox that drafts replies for physicians, and knows when not to.",
-      summary: "I led the build of PulseMatic. It handles 50 to 100 refill, lab, and chart tasks a day. It's integrated into Provider AI and now in physician testing.",
+      headline: "An AI inbox that drafts replies for physicians. Rules keep risky items out.",
+      summary: "I led the build of PulseMatic, built to handle 50 to 100 refill, lab, and chart tasks a day, now in physician testing. It's integrated into Provider AI.",
       metrics: [
-        { value: "~90 min", label: "a day it's built to give back to each physician" },
-        { value: "90%", label: "of drafts approved by physicians on first pass" },
+        { value: "~90 min", label: "projected time back per physician, per day" },
+        { value: "90%", label: "of drafts approved on first pass, in physician testing" },
       ],
       cta: "Read the case",
     },
@@ -85,10 +85,10 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     siteLabel: "legendsglobal.com",
     card: {
       headline: "Pricing and menus for AT&T Stadium, with tools designed to scale to 400+ venues.",
-      summary: "Three projects for the Dallas Cowboys' stadium, presented to venue and F&B stakeholders.",
+      summary: "Modeled fan-friendly pricing from historical elasticity, benchmarked 10+ NFL venues, recommended two new concepts and designed a pilot, for venue and F&B stakeholders.",
       metrics: [
         { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing" },
-        { value: "1,400+", label: "SKUs modeled in Databricks SQL" },
+        { value: "1,400+", label: "SKUs modeled from historical elasticity" },
       ],
       chips: ["Pricing", "Menu boards", "New concepts", "POS data"],
       cta: "Read the case",
@@ -107,7 +107,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
       headline: "Volunteer software for free clinics.",
       summary: "I owned partnerships, pricing, and go-to-market. 1,000+ students signed up, and our pilot clinic moved its whole volunteer program onto it.",
       metrics: [
-        { value: "+325%", label: "volunteer applications at the pilot clinic" },
+        { value: "+325%", label: "volunteer applications at one pilot clinic" },
         { value: "Top 10%", label: "of Y Combinator applicants" },
       ],
       cta: "Read the case",

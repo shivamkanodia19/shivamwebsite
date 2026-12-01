@@ -178,3 +178,4 @@
 .chl-steps { flex: 1; }
 .chl-steps li { flex: 1; }
 .chl-steps li:last-child { flex: 0 0 auto; }
+.chg-scrub-note { color: var(--on-night-2); font-size: 13px; line-height: 1.4; margin: -8px 0 0; }

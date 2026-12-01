@@ -27,7 +27,7 @@ type IssueRow = { n: string; projectId: CaseProjectId; to: string; company: stri
 const issueRows: IssueRow[] = [
   { n: "01", projectId: "matic", to: "/work/matic", company: "Matic", role: "Software Engineering Intern", line: "Drafts only pull the chart sections a request needs. A physician approves every reply.", status: "In physician testing", tone: "matic" },
   { n: "02", projectId: "legends", to: "/work/legends", company: "Legends Global", role: "Business Insights Intern", line: "Which stadium prices can drop while revenue still grows? I modeled it and designed a pilot to test it.", status: "Projected", tone: "legends" },
-  { n: "03", projectId: "clinicalhours", to: "/work/clinicalhours", company: "ClinicalHours", role: "Co-founder", line: "Students weren't the bottleneck. Clinics were. So we built for the clinic.", status: "Pilot", tone: "clinical" },
+  { n: "03", projectId: "clinicalhours", to: "/work/clinicalhours", company: "ClinicalHours", role: "Co-founder", line: "We built for the clinic coordinator, not the student.", status: "Pilot", tone: "clinical" },
   { n: "04", projectId: "temper", to: "/work/temper", company: "Temper", role: "Personal build", line: "My options strategy lab. It trades on a paper account and logs every trade it makes and skips.", status: "Paper only", tone: "temper" },
   { n: "05", projectId: "zipline", to: "/work/zipline", company: "Zipline", role: "Commercial Strategy & Operations", line: "Starting this spring. How I'd think about growing a delivery business.", status: "Incoming", tone: "zipline" },
 ];
@@ -91,7 +91,7 @@ function LegendsCoverBand() {
         <div className="cover-band-main">
           <p className="kicker kicker-hot">The cover story · Legends Global × AT&amp;T Stadium</p>
           <h2 id="cover-band-title" className="cover-band-title">
-            One stadium, three questions, and tools designed to scale to 400+ venues.
+            Three questions at AT&amp;T Stadium.
           </h2>
           <p className="cover-band-body">
             I spent the summer on food and beverage at the Dallas Cowboys' stadium. Each project started with a question and ended with a recommendation.
@@ -192,7 +192,7 @@ function TemperTile() {
         ))}
       </div>
       <p className="temper-foot">
-        <span>Four engine roles. Each piece of state has exactly one writer.</span>
+        <span>Four jobs on their own timers. Each piece of data has one owner.</span>
         <span className="beyond-open">See it live <span aria-hidden="true">→</span></span>
       </p>
     </CaseLink>
@@ -221,7 +221,7 @@ function BeyondInternships() {
               <p className="kicker">Research · Texas A&amp;M</p>
               <h3 className="beyond-title beyond-title-sm">Cattle futures forecasting</h3>
               <p>
-                A cattle-economics tool with 65 inputs, plus SARIMA and ensemble forecasts for CME cattle futures. I presented it at Student Research Week.
+                A cattle-economics tool with 65 inputs, plus forecasts for CME cattle futures. SARIMA is a model that learns seasonal price patterns. An ensemble blends it with other models. I presented it at Student Research Week.
               </p>
               <span className="beyond-open">View the poster <span aria-hidden="true">↗</span></span>
             </div>
@@ -263,8 +263,8 @@ function Recognition() {
     <section id="recognition" className="sec" aria-labelledby="recognition-title">
       <div className="site-container">
         <div className="sec-head">
-          <h2 id="recognition-title">Selected and placed.</h2>
-          <p>Pitch comps and cohorts. Also powerlifting.</p>
+          <h2 id="recognition-title">Recognition.</h2>
+          <p>Pitch competitions and cohorts. Also powerlifting.</p>
         </div>
         <div className="board recog-board">
           <div {...tileProps({ span: { lg: 4, md: 2 }, className: "award award-yc" })}>

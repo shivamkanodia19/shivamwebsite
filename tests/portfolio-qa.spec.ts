@@ -138,7 +138,7 @@ test("projects page shows builds with verifiable receipts", async ({ page }) => 
 test("recognition lists selectivity and the strength record", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#recognition");
-  await expect(page.getByRole("heading", { name: "Selected and placed." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Recognition." })).toBeVisible();
   await expect(page.getByRole("link", { name: /Three first-place USAPL meets/ })).toHaveAttribute("href", /openpowerlifting\.org/);
   await expect(page.getByText("152.5 kg competition bench")).toBeVisible();
   await expect(page.getByText("Top 10% of Y Combinator applicants")).toBeVisible();
@@ -200,11 +200,11 @@ for (const viewport of [
 }
 
 const casePages = [
-  { path: "/work/matic", h1: "An AI inbox for physicians that knows when not to write.", next: { name: "Legends Global", href: "/work/legends" } },
-  { path: "/work/legends", h1: "One stadium, three questions, and tools designed to scale to 400+ venues.", next: { name: "ClinicalHours", href: "/work/clinicalhours" } },
+  { path: "/work/matic", h1: "An AI inbox for physicians. Rules keep risky items out of the drafts.", next: { name: "Legends Global", href: "/work/legends" } },
+  { path: "/work/legends", h1: "One stadium, three questions.", next: { name: "ClinicalHours", href: "/work/clinicalhours" } },
   { path: "/work/clinicalhours", h1: "Students weren't the bottleneck. Clinics were.", next: { name: "Temper", href: "/work/temper" } },
   { path: "/work/temper", h1: "A strategy lab that trades options on a paper account.", next: { name: "Zipline", href: "/work/zipline" } },
-  { path: "/work/zipline", h1: "Next: helping drone delivery grow.", next: { name: "Matic", href: "/work/matic" } },
+  { path: "/work/zipline", h1: "Next: commercial operations for drone delivery in Austin.", next: { name: "Matic", href: "/work/matic" } },
 ];
 
 /* Never on the public site: confidential names, overclaims, stale facts, test or commit counts. */

@@ -40,7 +40,11 @@
   --gold: #F2B33D; --gold-tint: #FFF3D6; --gold-text: #8F6410;
   --clinical: #0E9B72; --clinical-tint: #E3F4EE; --clinical-text: #0A7A59;
   --zipline: #6B4FA0; --zipline-tint: #F1ECFA; --zipline-text: #5A3E91;
-  --temper: #0D0F0C; --lime: #C8F560;
+  /* Temper: calm sage (replaces the old acid lime). --sage on paper fills, --sage-on-night for marks/text on dark,
+     --sage-text for small text on paper (AA). --lime stays only as an alias so nothing renders acid green. */
+  --temper: #0D0F0C;
+  --sage: #6F8F5E; --sage-on-night: #9DB88B; --sage-text: #44603A; --sage-tint: #EDF1E8; --sage-line: #C9D6BF;
+  --lime: var(--sage-on-night);
   --yc: #FF6A00;
 
   /* data series (shared by every chart) */
@@ -53,10 +57,18 @@
 
   /* badges and states */
   --badge-synth-bg: #FFF4DB; --badge-synth-fg: #8A5A00;
-  --ok: #2E9E6A;
+  /* One semantic green and one red for pass/fail on every tile (AA on white and paper). */
+  --ok: #2A7050;
   --ok-on-night: #5FD39A;
-  --warn: #E5533D;          /* escalation / coral */
-  --warn-on-night: #FF8A73;
+  --ok-tint: #E6F2EB;
+  --ok-tint-night: #12301F;
+  --bad: #BF412C;
+  --bad-on-night: #FF8A73;
+  --bad-tint: #FBEAE6;
+  --bad-tint-night: #3A1A14;
+  /* legacy names: escalation reads as fail */
+  --warn: var(--bad);
+  --warn-on-night: var(--bad-on-night);
 
   /* per-page accent (CaseLayout overrides these; components read only these) */
   --accent: var(--zipline-text);
@@ -282,3 +294,11 @@ button { color: inherit; }
   color: inherit; font-family: inherit; font-size: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit;
 }
 .pullquote-mark { color: var(--accent); font-family: var(--font-display); font-style: normal; font-weight: 800; }
+
+/* Mobile: 44px hit areas and 14px body labels */
+@media (max-width: 720px) {
+  .wordmark { align-items: center; display: inline-flex; min-height: 44px; }
+  .footer-links a { align-items: center; display: inline-flex; min-height: 44px; padding: 0; }
+  .footer-privacy { font-size: 14px; }
+  .button, .pill-btn { min-height: 46px; }
+}

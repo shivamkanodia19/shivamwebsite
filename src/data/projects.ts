@@ -16,7 +16,7 @@ export const builds: Build[] = [
     id: "trader",
     kicker: "Autonomous trading",
     title: "A trader where the risk engine has the last word.",
-    line: "A stock and options trader I built. AI agents suggest trades. Fixed rules decide which ones go through.",
+    line: "A separate build from Temper: a stock and options trader. AI agents suggest trades. Fixed rules decide which ones go through.",
     receipts: ["Every order passes a deterministic risk check", "No live order without manual confirmation"],
     chips: ["Stocks + options", "Risk-gated", "Rules over the model"],
     diagram: true,
@@ -33,11 +33,11 @@ export const builds: Build[] = [
   {
     id: "alphaforge",
     kicker: "Social trading",
-    title: "Strava for paper trading.",
-    line: "AlphaForge is a social paper-trading app with a live feed. The leaderboard only counts verified accounts.",
+    title: "Temper's earlier social leaderboard.",
+    line: "Strava for paper trading, from back when Temper's repo was called AlphaForge. It had a live feed, and the leaderboard only counted verified accounts.",
     receipts: [],
     chips: ["Paper accounts", "Leaderboard", "Risk-adjusted"],
-    shot: { src: "/img/alphaforge-leaderboard.png", alt: "AlphaForge leaderboard" },
+    shot: { src: "/img/alphaforge-leaderboard.png", alt: "Temper's earlier social leaderboard" },
   },
   {
     id: "felt",
@@ -122,14 +122,14 @@ export type Tool = { name: string; blurb: string; mark: string; href?: string; l
 export const tools: Tool[] = [
   {
     name: "Sticky Markdown Notes",
-    blurb: "Desktop notes hooked into my agents, so any note becomes context they can act on.",
+    blurb: "Desktop notes my AI agents can read, so any note becomes context they can act on.",
     mark: "≡",
     href: "https://github.com/shivamkanodia19/sticky-markdown-note",
     linkLabel: "GitHub",
   },
   {
     name: "Google Tasks Sync",
-    blurb: "Syncs Google Tasks with cloud agents. Tag a task and an agent picks it up.",
+    blurb: "Syncs Google Tasks with my AI agents. Tag a task and an agent picks it up.",
     mark: "✓",
   },
 ];

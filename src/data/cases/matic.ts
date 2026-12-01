@@ -10,7 +10,7 @@ import type { DecisionRow, SystemMapConfig } from "@/components/board";
 export const maticMeta = ["Software Engineering Intern (part-time)", "Matic", "Jun to Aug 2026", "Plano"];
 
 export const maticReceipts = [
-  { value: "50 to 100", label: "refill, lab, and chart tasks a day it handles", status: "IN PHYSICIAN TESTING" },
+  { value: "50 to 100", label: "refill, lab, and chart tasks a day it's built to handle", status: "IN PHYSICIAN TESTING" },
   { value: "90%", label: "of drafts approved by physicians on first pass", status: "IN PHYSICIAN TESTING" },
   { value: "-64% / -82%", label: "latency and token cost, retrieval vs. full-chart prompts", status: "REPORTED" },
   { value: "~90 min", label: "a day it's built to give back to each physician", status: "PROJECTED" },

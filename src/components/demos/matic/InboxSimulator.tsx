@@ -3,6 +3,7 @@ import { useReducedMotion } from "framer-motion";
 import { DemoReadouts, DemoTile, Segmented, Slider } from "@/components/board";
 import { CHART_SECTIONS, DEFAULT_INPUTS, INBOX, INDEX, KIND_LABEL, REFILL_BANDS, triage, type DemoInputs, type InboxItem } from "./inboxData";
 import "./matic-demos.css";
+import "../demos-shared.css";
 
 type Mode = "retrieval" | "full";
 type Review = "approved" | "flagged";

@@ -1,7 +1,7 @@
 /**
  * Temper case page copy and diagram config.
  * Facts: review/temper-local.md (the real system: a paper-trading options strategy lab on Alpaca).
- * Page number budget (outside demos): 30s, 60s, 1 writer, ~4.7 points of premium.
+ * Page number budget (outside demos): 30s, 60s, ~4.7 points of premium. "One writer" is a label, not a number.
  * Never: commit counts, test counts, quote counts, "conflicts: 0". Paper trading only.
  * Never use the en dash or em dash characters in this file's strings.
  */
@@ -14,12 +14,12 @@ export const temperMeta = ["Personal build", "Live", "Paper trading only"];
 export const temperReceipts = [
   { value: "30s", label: "orders loop: syncs fills, reprices or cancels, recovers stuck orders", status: "PAPER ONLY" },
   { value: "60s", label: "entries, exits, and ledger loops, each with its own lock", status: "PAPER ONLY" },
-  { value: "1", label: "writer per concern. Once an order exists, only the orders loop touches it", status: "PAPER ONLY" },
+  { value: "One owner", label: "per piece of data. Once an order exists, only the orders job can change it", status: "PAPER ONLY" },
 ];
 
 export const temperOwned = [
   "Built the whole thing: engine, database, dashboard, research harness",
-  "Split the engine into four roles, one writer per concern",
+  "Split the engine into four jobs, and gave each piece of data one owner",
   "Made exits impossible to abandon. Entries are easy to drop",
   "Built a research harness to catch me fooling myself",
 ];
@@ -86,11 +86,11 @@ export const engineRoles: {
 export const temperFailureModes = [
   {
     risk: "A run overlaps the last one",
-    guard: "Each role has its own lock row. If the last pass is still running, the new one skips.",
+    guard: "Each job has its own lock. If the last run is still going, the new one skips.",
   },
   {
     risk: "Two roles race on the same row",
-    guard: "One writer per concern. Writes are compare-and-set, so a stale write fails instead of overwriting.",
+    guard: "Each piece of data has one owner. An update checks the current value first, so an old update can't overwrite a newer one.",
   },
   {
     risk: "A slow entries pass delays a stop",
@@ -110,7 +110,7 @@ export const temperFailureModes = [
 export const researchMap: SystemMapConfig = {
   title: "Temper research harness: four checks before I trust a backtest",
   desc:
-    "A strategy idea is backtested on real historical option chains, entering at the real ask and exiting through a validated Black-Scholes model. It then has to beat a date-matched control, hold up under inference clustered by week, survive a trials ledger with a Sidak correction for every attempt, and pass a one-shot out-of-sample exam before it can run on the paper account. Anything that fails is discarded.",
+    "A strategy idea is backtested on real historical option chains, entering at the real ask and exiting through a validated Black-Scholes model. It then has to beat a date-matched control, hold up when trades from the same week count as one, survive a trials ledger with a Sidak correction for every attempt, and pass a one-shot exam on data it has never seen before it can run on the paper account. Anything that fails is discarded.",
   columns: ["IDEA", "BACKTEST", "CONTROL", "INFERENCE", "LEDGER", "EXAM"],
   colWidth: 190,
   rowHeight: 104,
@@ -119,7 +119,7 @@ export const researchMap: SystemMapConfig = {
     { id: "chains", label: "Real option chains", sub: "historical, DoltHub", col: 1, row: 0, variant: "spine" },
     { id: "model", label: "Modeled exit", sub: "Black-Scholes, validated", col: 1, row: 1, variant: "dashed" },
     { id: "control", label: "Matched control", sub: "same dates, no signal", col: 2, row: 0, variant: "accent" },
-    { id: "cluster", label: "Clustered by week", sub: "no fake sample size", col: 3, row: 0, variant: "accent" },
+    { id: "cluster", label: "Clustered by week", sub: "same week counts once", col: 3, row: 0, variant: "accent" },
     { id: "ledger", label: "Trials ledger", sub: "Sidak: every try counts", col: 4, row: 0, variant: "accent" },
     { id: "exam", label: "One-shot exam", sub: "held-out window, once", col: 5, row: 0, variant: "hot" },
     { id: "paper", label: "Paper account", sub: "runs live, no money", col: 5, row: 1, variant: "ok" },
@@ -172,7 +172,7 @@ export const researchMap: SystemMapConfig = {
         "A held-out window gets opened once, at the end. If a strategy fails, I don't tune it and retry on the same window.",
     },
   ],
-  caption: "Step through the checks. Each one exists because of a specific way a backtest can lie.",
+  caption: "Step through the checks. Each one exists because of a specific way a backtest can go wrong.",
 };
 
 export const temperDecisions: DecisionRow[] = [
@@ -182,9 +182,9 @@ export const temperDecisions: DecisionRow[] = [
     why: "In one loop, a slow entries pass delays the stop check behind it. Separate roles never wait on each other.",
   },
   {
-    call: "One writer per concern, with compare-and-set state changes",
+    call: "One owner per piece of data, and updates that check first",
     gaveUp: "Convenience. A role can't just fix a row it doesn't own",
-    why: "Two roles can't race on the same row. A stale write fails loudly instead of quietly overwriting.",
+    why: "Two jobs can't race on the same row. An old update fails loudly instead of quietly overwriting a newer one.",
   },
   {
     call: "Exits are never abandoned. Entries are.",
@@ -202,9 +202,9 @@ export const temperDecisions: DecisionRow[] = [
     why: "Historical chains often miss the exit quote. A model with a known error beats pretending the data is complete.",
   },
   {
-    call: "A one-shot out-of-sample exam",
+    call: "One shot at data the strategy has never seen",
     gaveUp: "Tuning against the final window",
-    why: "Once I peek at a window, it isn't out of sample anymore.",
+    why: "Once I peek at that data, it isn't a fair test anymore.",
   },
 ];
 

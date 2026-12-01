@@ -78,3 +78,14 @@
 @media (max-width: 560px) {
   .chx-cover .cover-receipts { gap: 18px; grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Growth loop rail: steps sit close together instead of stretching to the demo's height. */
+.chl { align-self: start; }
+.chl .chl-steps, .chl .chl-steps li, .chl .chl-steps li:last-child { flex: 0 0 auto; }
+.chl .chl-steps li { padding-bottom: 22px; }
+.chl .chl-steps li:last-child { padding-bottom: 0; }
+.chl .chl-back { margin-top: 4px; }
+
+@media (max-width: 720px) {
+  .chx-site { min-height: 44px; }
+}

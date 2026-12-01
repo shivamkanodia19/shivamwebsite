@@ -59,3 +59,7 @@
   .zp-step-n { font-size: 32px; }
   .zp-formula { font-size: 14px; }
 }
+
+@media (max-width: 720px) {
+  .zp-site { min-height: 44px; }
+}

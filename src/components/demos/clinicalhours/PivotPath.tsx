@@ -6,7 +6,7 @@ import "./clinicalhours-demos.css";
 const description =
   "Two pivots. ClinicalHours started in December 2025 as a marketplace where students find, apply to and track clinical volunteering. " +
   "After a hospital volunteer manager said big hospitals already run volunteer software, we turned to free clinics. " +
-  "Free clinic discovery then showed that students aren't the bottleneck, clinics are, so the product became workforce operations for clinics: recruit, screen, onboard, schedule and track hours. " +
+  "Free clinic discovery then showed that clinics, not students, were the real problem, so the product became workforce operations for clinics: recruit, screen, onboard, schedule and track hours. " +
   "Timeline: rough MVP in December 2025, launch in January 2026, pilot clinic in spring 2026.";
 
 const axis = [
