@@ -14,7 +14,7 @@ import {
   Tile,
   TryFirst,
 } from "@/components/board";
-import { BeforeAfterFlow } from "@/components/demos/clinicalhours/BeforeAfterFlow";
+import { DeskCompare } from "@/components/demos/clinicalhours/DeskCompare";
 import { GrowthLoop, PilotBars } from "@/components/demos/clinicalhours/ClinicalTiles";
 import { GrowthDemo } from "@/components/demos/clinicalhours/GrowthDemo";
 import { PivotPath } from "@/components/demos/clinicalhours/PivotPath";
@@ -169,7 +169,7 @@ export function ClinicalHoursPage() {
               number="02"
               label="THE VOLUNTEER DESK"
               title="Spreadsheets in, one recruiting path out."
-              description="The same volunteer desk before and after we deployed. Solid is what we shipped. Dashed is proposed or in development."
+              description="The same volunteer desk before and after we deployed. Drag the handle to compare. Solid is what we shipped. Dashed is proposed or in development."
               badge="illustrative"
               legend={[
                 { label: "shipped workflow", kind: "solid", color: "var(--accent-hot)" },
@@ -179,7 +179,7 @@ export function ClinicalHoursPage() {
               ]}
               caption="Stage names are simplified. The before sources are illustrative of email-and-spreadsheet recruiting."
             >
-              <BeforeAfterFlow />
+              <DeskCompare />
             </Figure>
             <PilotBars />
             <Tile span={{ lg: 7, md: 6 }} className="chx-scope">

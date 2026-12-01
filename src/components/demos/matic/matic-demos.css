@@ -100,17 +100,25 @@
 .mx-actions .demo-btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
 
 /* ================= Panels to people (light figure) ================= */
-.pp { align-items: stretch; display: grid; gap: 18px; grid-template-columns: minmax(0, 0.85fr) auto minmax(0, 1.6fr); }
-.pp-col { background: var(--canvas); border: 1px solid var(--line); border-radius: var(--r-panel); display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; }
-.pp-label { align-items: baseline; color: var(--muted); display: flex; font-family: var(--font-mono); font-size: 12px; justify-content: space-between; letter-spacing: .06em; margin: 0; text-transform: uppercase; }
-.pp-label span:first-child { color: var(--ink); font-weight: 700; }
-.pp-rows { display: flex; flex-direction: column; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.pp-rows li { align-items: center; background: var(--tile); border: 1px solid var(--line); border-radius: 8px; display: flex; font-size: 13px; gap: 8px; justify-content: space-between; padding: 5px 8px; }
+.pp { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pp-win { display: flex; flex-direction: column; height: 100%; min-width: 0; }
+.pp-before { background: var(--canvas); }
+.pp-after { background: var(--tile); }
+.pp-bar { align-items: center; border-bottom: 1px solid var(--line); display: flex; gap: 12px; padding: 10px 16px; }
+.pp-dots { display: inline-flex; gap: 5px; }
+.pp-dots i { background: var(--line-2); border-radius: 50%; display: block; height: 8px; width: 8px; }
+.pp-bar-name { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pp-bar-note { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; margin-left: auto; text-transform: uppercase; }
+.pp-after .pp-bar-name { color: var(--accent); }
+.pp-win-body { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 16px; }
+.pp-rows { display: grid; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.pp-rows li { align-items: center; background: var(--tile); border: 1px solid var(--line); border-radius: 8px; display: flex; font-size: 13px; gap: 8px; justify-content: space-between; padding: 8px 10px; }
 .pp-draft { border: 1px solid var(--line-2); border-radius: 6px; color: var(--muted); font-family: var(--font-mono); font-size: 12px; padding: 1px 6px; }
 .pp-foot { border-top: 1px solid var(--line-2); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .04em; margin: auto 0 0; padding-top: 10px; }
 .pp-after .pp-foot { color: var(--accent); }
-.pp-arrow { align-items: center; align-self: center; color: var(--accent); display: flex; flex-direction: column; font-family: var(--font-mono); font-size: 12px; gap: 6px; letter-spacing: .04em; max-width: 110px; text-align: center; text-transform: uppercase; }
-.pp-console { display: grid; flex: 1; gap: 10px; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1fr); }
+.pp-note { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; margin: 0; text-transform: uppercase; }
+.pp-note span { color: var(--accent); font-weight: 700; margin-right: 6px; }
+.pp-console { align-content: start; align-items: start; display: grid; gap: 10px; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1fr); }
 .pp-patients { display: flex; flex-direction: column; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .pp-patients button {
   align-items: flex-start; background: var(--tile); border: 1px solid var(--line); border-left: 4px solid var(--line-2); border-radius: 8px;
@@ -136,17 +144,16 @@
 .pp-spark { color: var(--accent-hot); height: 24px; width: 100%; }
 .pp-chart-row.is-abn .pp-spark { color: var(--gold); }
 @media (max-width: 1100px) {
-  .pp { grid-template-columns: minmax(0, 1fr); }
-  .pp-arrow { flex-direction: row; max-width: none; }
-  .pp-arrow svg { transform: rotate(90deg); }
-  .pp-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
+  .pp-bar { padding: 10px 12px; }
+  .pp-bar-note { display: none; }
+  .pp-win-body { padding: 12px; }
   .pp-console { grid-template-columns: minmax(0, 1fr); }
   .pp-patients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-patients button { min-height: 44px; }
   .pp-rows { grid-template-columns: minmax(0, 1fr); }
-  .pp-rows li:nth-child(n + 7) { display: none; }
-  .pp-rows::after { color: var(--muted); content: "+ 6 more rows like these"; font-family: var(--font-mono); font-size: 12px; padding: 4px 2px; }
 }
 
 /* ================= Small tiles ================= */

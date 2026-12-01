@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CompareSlider } from "@/components/board";
 import "./matic-demos.css";
 
 // SYNTHETIC: 12 illustrative lab items across 4 made-up patients. Not real data.
@@ -56,19 +57,23 @@ function Spark({ values }: { values: number[] }) {
   );
 }
 
-/** FIG. 02 body: v1 lab-by-lab list vs. v2 patient-by-patient three-pane console. */
-export function PanelsToPeople() {
-  const sorted = [...PATIENTS].sort((a, b) => abnormal(b) - abnormal(a));
-  const [active, setActive] = useState("A");
-  const patient = PATIENTS.find((p) => p.id === active) ?? PATIENTS[0];
-
+function ConsoleBar({ version, note }: { version: string; note: string }) {
   return (
-    <div className="pp" role="group" aria-label="Before and after: the clinician console">
-      <p className="sr-only">
-        Before: twelve identical lab rows, each with its own draft button, so twelve items meant twelve separate messages. After: a three-pane console grouped by patient, abnormal patients first, so the same twelve items become four patients reviewed one at a time.
-      </p>
-      <div className="pp-col pp-before" aria-hidden="true">
-        <p className="pp-label"><span>Before · v1</span><span>lab by lab</span></p>
+    <div className="pp-bar" aria-hidden="true">
+      <span className="pp-dots"><i /><i /><i /></span>
+      <span className="pp-bar-name">Clinician console · {version}</span>
+      <span className="pp-bar-note">{note}</span>
+    </div>
+  );
+}
+
+/** v1: one lab, one message. Twelve identical rows, each with its own draft button. */
+export function ConsoleBefore() {
+  return (
+    <div className="pp-win pp-before">
+      <ConsoleBar version="v1" note="lab by lab" />
+      <div className="pp-win-body">
+        <p className="pp-pane-label">Inbox · one row per result</p>
         <ul className="pp-rows">
           {BEFORE_ROWS.map((row) => (
             <li key={row}>
@@ -79,14 +84,20 @@ export function PanelsToPeople() {
         </ul>
         <p className="pp-foot">12 items → 12 messages</p>
       </div>
+    </div>
+  );
+}
 
-      <div className="pp-arrow" aria-hidden="true">
-        <span>after physician and team review</span>
-        <svg viewBox="0 0 40 16" width="40" height="16"><path d="M0 8h36M30 2l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
-      </div>
+/** v2: grouped by patient, abnormal first, three panes. Pick a patient to see their results. */
+export function ConsoleAfter() {
+  const sorted = [...PATIENTS].sort((a, b) => abnormal(b) - abnormal(a));
+  const [active, setActive] = useState("A");
+  const patient = PATIENTS.find((p) => p.id === active) ?? PATIENTS[0];
 
-      <div className="pp-col pp-after">
-        <p className="pp-label"><span>After · v2</span><span>patient by patient</span></p>
+  return (
+    <div className="pp-win pp-after">
+      <ConsoleBar version="v2" note="patient by patient" />
+      <div className="pp-win-body">
         <div className="pp-console">
           <ul className="pp-patients" aria-label="Patients, abnormal first">
             {sorted.map((p) => {
@@ -128,6 +139,25 @@ export function PanelsToPeople() {
         </div>
         <p className="pp-foot">12 items → 4 patients</p>
       </div>
+    </div>
+  );
+}
+
+/** FIG. 02 body: v1 lab-by-lab list and v2 patient-by-patient console in one frame, compared with a drag handle. */
+export function PanelsToPeople() {
+  return (
+    <div className="pp" role="group" aria-label="Before and after: the clinician console">
+      <p className="sr-only">
+        Before: twelve identical lab rows, each with its own draft button, so twelve items meant twelve separate messages. After: a three-pane console grouped by patient, abnormal patients first, so the same twelve items become four patients reviewed one at a time.
+      </p>
+      <CompareSlider
+        label="Compare the lab-by-lab console with the patient-by-patient console"
+        before={{ label: "Before", detail: "v1 · lab by lab", content: <ConsoleBefore /> }}
+        after={{ label: "After", detail: "v2 · patient by patient", content: <ConsoleAfter /> }}
+      />
+      <p className="pp-note">
+        <span>v1 → v2</span> rebuilt after physician and team review
+      </p>
     </div>
   );
 }

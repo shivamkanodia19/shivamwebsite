@@ -287,3 +287,44 @@ test("mobile menu works on case pages", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
 });
+
+test("command menu opens with Control+K and navigates to Legends", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.keyboard.press("Control+K");
+  const dialog = page.getByRole("dialog", { name: "Jump to a page" });
+  await expect(dialog).toBeVisible();
+  const input = dialog.getByRole("combobox", { name: "Search pages, demos and links" });
+  await expect(input).toBeFocused();
+  await input.fill("Legends");
+  await expect(dialog.getByRole("option").first()).toContainText("Legends");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/work\/legends$/);
+  await expect(dialog).toBeHidden();
+});
+
+test("compare slider moves with the keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/work/matic");
+  const handle = page.locator(".compare-handle[role='slider']").first();
+  await handle.scrollIntoViewIfNeeded();
+  const before = Number(await handle.getAttribute("aria-valuenow"));
+  await handle.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(async () => Number(await handle.getAttribute("aria-valuenow"))).toBe(before + 10);
+  await page.keyboard.press("Home");
+  await expect(handle).toHaveAttribute("aria-valuenow", "0");
+});
+
+test("not claiming section expands on click", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/work/matic");
+  const toggle = page.locator(".nc-toggle").first();
+  await toggle.scrollIntoViewIfNeeded();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator(".nc-body")).toHaveCount(0);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(".nc-body li").first()).toBeVisible();
+});

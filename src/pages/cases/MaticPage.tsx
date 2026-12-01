@@ -219,7 +219,7 @@ export function MaticPage() {
                 number="02"
                 label="CONSOLE REDESIGN"
                 title="One patient at a time, not one lab at a time."
-                description="Same twelve results, before and after. Pick a patient in the new console."
+                description="Same twelve results, before and after. Drag the handle to compare, then pick a patient in the new console."
                 badge="synthetic"
                 caption="Synthetic patients and results. The physician's job went from writing messages to approving them."
               >
