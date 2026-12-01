@@ -91,7 +91,7 @@ export function ZiplineRoute() {
   return (
     <div ref={ref} className={`viz viz-zipline ${active ? "is-active" : ""}`} aria-hidden="true">
       <svg viewBox="0 0 300 150" preserveAspectRatio="none">
-        <path className="route" d="M24 118 C 90 118, 110 40, 170 46 S 250 100, 276 38" fill="none" stroke="#F25C2A" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path className="route" d="M24 118 C 90 118, 110 40, 170 46 S 250 100, 276 38" fill="none" stroke="var(--zipline)" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
       <span className="route-start" />
       <span className="route-end" />

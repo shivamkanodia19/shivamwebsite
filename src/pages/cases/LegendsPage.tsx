@@ -61,8 +61,8 @@ export function LegendsPage() {
       <CaseCover
         logo={{ src: study.logo, alt: "Legends Global logo", invert: true }}
         meta={[study.role, "Hospitality & Merchandise", study.company, study.when, study.place]}
-        thesis={<>One stadium, <em>three questions,</em> and tools designed to scale to 400+ venues.</>}
-        lede="I spent the summer on food and beverage decisions for AT&T Stadium, home of the Dallas Cowboys: what to sell, what to charge, and how to show it. Two of the answers became tools designed to scale across the Legends portfolio."
+        thesis="One stadium, three questions, and tools designed to scale to 400+ venues."
+        lede="I spent the summer on food and beverage at AT&T Stadium, home of the Dallas Cowboys. What should we sell, what should we charge, and how should we show it? Two of the answers became tools designed to scale across Legends' venues."
         receipts={[
           { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing", status: "PROJECTED" },
           { value: "1,400+", label: "SKUs modeled from historical price elasticity", status: "MODELED" },
@@ -71,10 +71,10 @@ export function LegendsPage() {
         note="Presented to AT&T Stadium venue and F&B stakeholders"
         owned={{
           items: [
-            "New concepts: benchmarked peer NFL venues and DFW demographics, then recommended two rice-bowl concepts",
+            "New concepts: benchmarked peer NFL venues and DFW demographics, recommended two rice-bowl concepts",
             "Fan-friendly pricing: modeled historical price elasticity and designed an A/B pilot for targeted stands",
-            "Menu boards: built a working prototype that drafts a board from a stand's selected SKUs",
-            "The data underneath: reconciled the sales tables and validated stadium POS metrics",
+            "Menu boards: built a working prototype that drafts a board from a stand's SKUs",
+            "Data: reconciled the sales tables and validated stadium POS metrics",
           ],
         }}
       />
@@ -85,7 +85,7 @@ export function LegendsPage() {
       <Chapter
         id="brief"
         number="01"
-        title={<>Three questions, <em>one</em> data spine</>}
+        title="Three questions, one set of sales data"
         visual={
           <Board>
             <Tile span={{ lg: 7, md: 6 }} className="lg-questions">
@@ -119,14 +119,14 @@ export function LegendsPage() {
                 ))}
               </ul>
               <p className="lg-breadth-aud">
-                <strong>Audience:</strong> venue and F&B stakeholders at AT&T Stadium, then the Legends Hospitality & Merchandise team.
+                <strong>Presented to:</strong> venue and F&B stakeholders at AT&T Stadium, and the Legends Hospitality & Merchandise team.
               </p>
             </Tile>
             <Figure
               number="01"
               label="SYSTEM MAP"
-              title="Four subsystems, one data spine."
-              description="Pricing and the stadium metrics read from the same reconciled sales data. Pick a subsystem to trace it from input to output."
+              title="Four pieces of work, one sales dataset."
+              description="Pricing and the stadium metrics use the same reconciled sales data. Pick one to trace it."
               badge="illustrative"
               legend={[
                 { label: "Pricing", kind: "solid", color: "var(--gold-text)" },
@@ -141,21 +141,19 @@ export function LegendsPage() {
           </Board>
         }
       >
+        <p>Legends' portfolio spans 400+ venues. AT&T Stadium is one of the biggest.</p>
         <p>
-          Legends' portfolio spans 400+ venues. AT&T Stadium, home of the Dallas Cowboys, is one of the biggest. I spent the summer on three questions
-          there, each framed the same way: the question, the method, the recommendation. Two of the answers became tools designed to scale across the portfolio.
+          I worked on three questions there and answered each one the same way: question, method, recommendation. Two of the answers became tools
+          designed to scale across the portfolio.
         </p>
-        <p>
-          Around those three projects sat the work that made them trustworthy: a reconciled data foundation and ad hoc analyses, including POS-based
-          stadium metrics used for FIFA match analysis. The audience was venue and F&B stakeholders.
-        </p>
+        <p>Under all of it sat clean sales data and some ad hoc work, like POS-based stadium metrics used for FIFA match analysis.</p>
       </Chapter>
 
       {/* 02 NEW CONCEPTS */}
       <Chapter
         id="concepts"
         number="02"
-        title={<>What is <em>missing</em> from the menu?</>}
+        title="What's missing from the menu?"
         visual={
           <Board>
             <Tile span={{ lg: 7, md: 6 }}>
@@ -185,27 +183,24 @@ export function LegendsPage() {
         }
       >
         <p>
-          I audited the stadium's current menu, benchmarked a peer NFL stadium's lineup and nearby DFW restaurants, and layered on DFW fan demographics.
-          Then I checked each candidate's ingredients against what the stadium already stocks, flagging the few that would need sourcing.
+          I audited the stadium's menu, benchmarked a peer NFL stadium and nearby DFW restaurants, and layered on DFW fan demographics. Then I checked
+          each candidate's ingredients against what the stadium already stocks.
         </p>
-        <p>
-          Two rice-bowl concepts came out on top, and I recommended them for a concert menu launch. I treated sourcing as the main failure mode: a concept
-          that needs ingredients the stadium doesn't carry is harder to launch on time, so I named those gaps instead of hiding them.
-        </p>
+        <p>Two rice-bowl concepts came out on top. I recommended them for a concert menu launch and flagged the few ingredients that would need sourcing.</p>
       </Chapter>
 
       {/* 03 PRICING */}
       <Chapter
         id="pricing"
         number="03"
-        title={<>Which items can we price down and <em>still</em> grow revenue?</>}
+        title="Which items can we price down and still grow revenue?"
         visual={
           <Board>
             <Figure
               number="03"
               label="DATA FLOW"
               title="From receipts to a pilot."
-              description="The recommendation came from a reconciled data foundation and a falsifiable test, not a guess."
+              description="Clean data first, then a test every item has to pass."
               badge="illustrative"
               legend={[
                 { label: "Data", kind: "solid" },
@@ -219,19 +214,14 @@ export function LegendsPage() {
           </Board>
         }
       >
+        <p>Fans notice prices. So where does a lower price bring in enough extra sales to pay for itself?</p>
         <p>
-          Fans notice prices. The question was where a lower price would bring in enough extra sales to pay for itself, and where it would just give
-          margin away.
+          I reconciled 50,000+ transactions in Databricks SQL, then modeled fan-friendly pricing for 1,400+ SKUs from historical price elasticity and
+          sales heatmaps.
         </p>
         <p>
-          I reconciled 50,000+ transactions across order- and item-level sales tables in Databricks SQL, then modeled fan-friendly pricing for 1,400+ SKUs
-          from historical price elasticity and sales heatmaps. The heatmaps showed the stands where a change would matter most. For every candidate I
-          computed the unit lift needed to break even at the lower price, advanced only the items whose predicted lift cleared that bar, and designed an
-          A/B pilot on targeted stands to test them. The model projects a $3.6M annual uplift over current pricing.
-        </p>
-        <p>
-          Other venues have cut concession prices publicly and seen per-fan spend rise. I built our playbook from two venue case studies like that, then
-          made the model prove it item by item for this building.
+          For each item I worked out the lift it needed to break even at the lower price. Only the items that cleared it moved on, into an A/B pilot I
+          designed for targeted stands. The model projects a $3.6M annual uplift over current pricing.
         </p>
       </Chapter>
 
@@ -239,7 +229,7 @@ export function LegendsPage() {
       <Chapter
         id="menus"
         number="04"
-        title={<>How can a menu board help fans <em>decide</em> faster?</>}
+        title="How can a menu board help fans decide faster?"
         visual={
           <Board>
             <Tile span={12} tone="paper" className="lg-goals">
@@ -255,7 +245,7 @@ export function LegendsPage() {
               number="04"
               label="ARCHITECTURE"
               title="The model proposes. The rules decide."
-              description="An agentic workflow assigns product roles and applies merchandising strategies; a deterministic rule layer has the final say on every draft."
+              description="An agentic workflow assigns roles and applies strategies. Deterministic rules get the final say on every draft."
               badge="illustrative"
               legend={[
                 { label: "Agent step", kind: "solid" },
@@ -268,14 +258,14 @@ export function LegendsPage() {
           </Board>
         }
       >
+        <p>A menu board is the last thing a fan reads before ordering, usually while standing in line.</p>
         <p>
-          Menu boards are the last thing a fan reads before ordering, often while standing in line. I researched behavioral merchandising strategies,
-          defined a role for every product and a visual rule for every role, and built a working prototype that takes a stand's selected SKUs and drafts a
-          board: placement, sizing and layout.
+          I researched behavioral merchandising strategies and gave every product a role. Then I built a working prototype that takes a stand's selected
+          SKUs and drafts a board.
         </p>
         <p>
-          Under the hood it pairs graph-based agentic workflows with a rule-based system, because some constraints (brand rules, price formatting) can't be
-          left to a model. I built it at AT&T Stadium and designed it to scale across Legends' 400+ venues.
+          It pairs graph-based agentic workflows with a rule-based system. Brand rules and price formatting can't be left to a model. I built it at AT&T
+          Stadium and designed it to scale across Legends' 400+ venues.
         </p>
       </Chapter>
 
@@ -283,7 +273,7 @@ export function LegendsPage() {
       <Chapter
         id="foundation"
         number="05"
-        title={<>None of this works on numbers that <em>don't</em> add up</>}
+        title="None of this works if the numbers don't add up"
         visual={
           <Board>
             <ReconcileDemo />
@@ -297,7 +287,7 @@ export function LegendsPage() {
                 </li>
                 <li>
                   <strong>KPI and OKR dashboard</strong>
-                  <span>Contributed to a coworker's Claude-powered dashboard that makes targets easy to track and update, designed to scale across venues.</span>
+                  <span>Contributed to a coworker's Claude-powered dashboard for tracking and updating targets.</span>
                   <StatusStamp status="CONTRIBUTED" dashed />
                 </li>
                 <li>
@@ -310,17 +300,16 @@ export function LegendsPage() {
         }
       >
         <p>
-          I reconciled revenue, units, transactions and average order value across order- and item-level sales tables, 50,000+ transactions, and validated
-          POS-based stadium metrics used for FIFA match analysis.
+          I reconciled revenue, units, transactions and average order value across the order and item sales tables. That's 50,000+ transactions.
         </p>
-        <p>I also contributed to a Claude-powered KPI and OKR dashboard that makes targets easy to track and update, designed to scale across venues.</p>
+        <p>I also validated POS-based stadium metrics used for FIFA match analysis.</p>
       </Chapter>
 
       {/* 06 PRESENTED */}
       <Chapter
         id="presented"
         number="06"
-        title={<>Question, method, <em>recommendation</em></>}
+        title="Question, method, recommendation"
         visual={
           <Board>
             <Figure
@@ -340,17 +329,15 @@ export function LegendsPage() {
           </Board>
         }
       >
-        <p>
-          Every project followed the same shape: the question, the method, the recommendation. That made it easy for venue and F&B stakeholders to say yes
-          or no. I closed the summer with an end-of-internship presentation to the Legends Hospitality & Merchandise team.
-        </p>
+        <p>Every project had the same shape, so venue and F&B stakeholders could say yes or no fast.</p>
+        <p>I wrapped up with an end-of-internship presentation to the Legends Hospitality & Merchandise team.</p>
       </Chapter>
 
       <section className="chapter lg-tradeoffs" aria-labelledby="tradeoffs-title">
         <div className="chapter-head">
           <p className="kicker kicker-accent">Trade-offs</p>
           <h2 id="tradeoffs-title" className="chapter-title">
-            The calls I made, and <em>what they cost</em>
+            The calls I made, and what they cost
           </h2>
         </div>
         <DecisionTable rows={legendsDecisions} />

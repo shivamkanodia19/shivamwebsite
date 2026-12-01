@@ -63,7 +63,7 @@ export function RetrievalTile() {
           </div>
         ))}
       </div>
-      <p className="mt-foot">Bar lengths scaled to the reported results. Smaller context also makes each draft easier to check against its sources.</p>
+      <p className="mt-foot">Bars scaled to the reported results. Less context also means each draft is easier to check.</p>
     </Tile>
   );
 }
@@ -85,7 +85,7 @@ export function WriteBackTile({ steps }: { steps: Step[] }) {
           </li>
         ))}
       </ol>
-      <p className="mt-foot">A double-click or restart can&apos;t double-message a patient, and nothing is marked sent until a read-back confirms it landed.</p>
+      <p className="mt-foot">A double-click or a restart can&apos;t message a patient twice.</p>
     </Tile>
   );
 }

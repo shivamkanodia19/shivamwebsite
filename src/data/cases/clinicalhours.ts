@@ -14,14 +14,13 @@ export const chReceipts: Receipt[] = [
   { value: "1,000+", label: "students signed up" },
   { value: "+325%", label: "volunteer applications at our pilot clinic, vs. its manual process", status: "PILOT" },
   { value: "-50%", label: "recruiting time vs. the clinic's manual process", status: "PILOT" },
-  
 ];
 
 export const chOwned = [
-  "Clinic partnerships, from discovery calls to our first pilot clinic",
-  "Pricing, set from customer discovery with clinic admins",
-  "Go-to-market, including the SQL analysis that refocused our growth",
-  "The roadmap, rebuilt around how a clinic actually runs its volunteers",
+  "Clinic partnerships, from discovery calls to our first pilot",
+  "Pricing, set from what clinic admins told us",
+  "Go-to-market, including the SQL work that refocused our growth",
+  "The roadmap, rebuilt around how clinics run their volunteers",
 ];
 
 export const chChapters: ChapterItem[] = [
@@ -78,7 +77,7 @@ export const shippedToPilot = [
 ];
 
 export const askedNext = [
-  "Trigger, condition, action automations (route, remind, evaluate)",
+  "Automations that route, remind and evaluate",
   "Per-role onboarding checklists",
   "Monthly volunteer evaluations",
 ];
@@ -99,30 +98,30 @@ export const chDecisions: DecisionRow[] = [
   {
     call: "Free clinics, not hospitals.",
     gaveUp: "Bigger budgets and bigger names.",
-    why: "A hospital volunteer manager told us big hospitals already run legacy volunteer software. Our first free clinic was still recruiting over email threads and spreadsheets.",
+    why: "A hospital volunteer manager told us big hospitals already have volunteer software. Our first free clinic was still on email and spreadsheets.",
   },
   {
     call: "Build for the clinic, not the student.",
     gaveUp: "The student marketplace as the center of the product.",
-    why: "Clinics told us they weren't short on students. They were drowning in managing them. The constraint was coordinator time, so that's what the product had to give back.",
+    why: "Clinics weren't struggling to find students. They were struggling to manage them. So the product had to save coordinator time.",
   },
   {
     call: "One clinic, its whole program.",
-    gaveUp: "A faster headline with many clinics each trying a slice.",
-    why: "Running one clinic's full volunteer program end to end exposed every handoff that breaks. The clinic's next requests became the roadmap.",
+    gaveUp: "A bigger headline: lots of clinics each trying a piece.",
+    why: "Running one clinic's whole program showed us every handoff that breaks. Their next asks became the roadmap.",
   },
   {
     call: "Narrow marketing to pre-health orgs and peer referrals.",
     gaveUp: "Reach across every channel at once.",
-    why: "SQL on our signup, referral and retention data pointed there. The growth curve bent within two weeks.",
+    why: "SQL on signups, referrals and retention pointed there. Growth picked up within two weeks.",
   },
 ];
 
 export const chNotClaiming = [
-  "ClinicalHours was pre-revenue while I was there. The price range is what discovery supported, not signed contracts.",
+  "ClinicalHours was pre-revenue while I was there. The price range came from discovery, not signed contracts.",
   "The pilot numbers come from one clinic, measured against its own manual process.",
   "1,000+ is students who signed up, not clinics.",
-  "The automations and the credential check in Fig. 02 are proposed or in development. They were not shipped while I was there.",
+  "The automations and the credential check in Fig. 02 are proposed or in development. We didn't ship them while I was there.",
 ];
 
 export const chStack = ["Customer discovery", "Pricing", "Go-to-market", "SQL", "React", "TypeScript", "Supabase", "Claude Code", "Codex"];

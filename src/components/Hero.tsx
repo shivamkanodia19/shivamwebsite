@@ -22,7 +22,7 @@ export function Hero() {
     <section id="hero" className="hero-shell" aria-labelledby="hero-title">
       <div className="site-container">
         <div className="board hero-board">
-          <div {...tileProps({ span: { lg: 8, md: 6 }, rows: 2, tone: "dark", className: "hero-main" })}>
+          <div {...tileProps({ span: { lg: 7, md: 6 }, tone: "dark", className: "hero-main" })}>
             <DotField />
             <p className="kicker kicker-on-dark hero-kicker">
               Texas A&amp;M · Industrial &amp; Systems Engineering · Engineering Honors · Integrated M.S. Finance (in progress)
@@ -30,10 +30,10 @@ export function Hero() {
             <div className="hero-copy">
               <h1 id="hero-title" className="hero-title">Shivam Kanodia</h1>
               <p className="hero-statement">
-                I find the problem <em>worth solving,</em> then build the tool, model, or pilot that solves it.
+                I figure out which problems are worth solving. Then I build the thing that solves them.
               </p>
               <p className="hero-intro">
-                This year: an AI inbox built to give physicians back about 90 minutes a day, a pricing model for 1,400+ stadium items, and a clinic volunteer platform 1,000+ students signed up for. Next, commercial strategy at Zipline.
+                This year I worked on an AI inbox for physicians and pricing for 1,400+ stadium items. Before that, I co-founded a startup. Next up: Zipline.
               </p>
               <div className="hero-actions">
                 <TrackedLink href="#work" className="button button-light" tracking={{ eventName: "element_clicked", properties: { element_id: "hero-work", label: "Explore work", section_id: "hero", destination_type: "project" } }}>
@@ -49,44 +49,14 @@ export function Hero() {
             </div>
           </div>
 
-          <aside {...tileProps({ span: { lg: 4, md: 2 }, flush: true, className: "hero-proof" })} aria-label="Profile">
+          <aside {...tileProps({ span: { lg: 5, md: 6 }, flush: true, className: "hero-proof" })} aria-label="Profile">
             <img src="/headshot.jpg" alt="Shivam Kanodia" className="hero-portrait" />
             <span className="hero-pill">
               <i aria-hidden="true" />
-              Incoming · Zipline, Spring 2027
+              Incoming at Zipline · Spring 2027
             </span>
           </aside>
 
-          <TrackedLink
-            href="https://www.zipline.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            {...tileProps({ span: { lg: 2, md: 2 }, lift: true, className: "hero-zipline" })}
-            aria-label="Zipline, incoming Commercial Strategy and Operations Intern, Spring 2027. Opens zipline.com"
-            tracking={{ eventName: "element_clicked", properties: { element_id: "hero-zipline", label: "Zipline", section_id: "hero", destination_type: "external" } }}
-          >
-            <div>
-              <p className="kicker hero-zipline-kicker">Incoming</p>
-              <p className="hero-zipline-name">Zipline</p>
-            </div>
-            <svg viewBox="0 0 200 60" aria-hidden="true" preserveAspectRatio="none">
-              <path className="hero-route" d="M6 50 C 50 50, 60 12, 100 14 S 160 44, 192 16" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-            </svg>
-            <p className="hero-zipline-role">
-              <span>Commercial Strategy &amp; Ops</span>
-              <span aria-hidden="true">↗</span>
-            </p>
-          </TrackedLink>
-
-          <div {...tileProps({ span: { lg: 2, md: 2 }, className: "hero-edu" })}>
-            <p className="kicker">Texas A&amp;M</p>
-            <p className="hero-edu-title">Industrial &amp; Systems Engineering</p>
-            <ul className="hero-edu-pills">
-              <li>Class of May 2029</li>
-              <li>Engineering Honors</li>
-              <li>Integrated M.S. Finance</li>
-            </ul>
-          </div>
         </div>
       </div>
     </section>

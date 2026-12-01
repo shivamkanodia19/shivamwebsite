@@ -55,10 +55,10 @@ export function MaticPage() {
           meta={maticMeta}
           thesis={
             <>
-              An AI inbox for physicians that knows when <em>not to write.</em>
+              An AI inbox for physicians that knows when not to write.
             </>
           }
-          lede="Physicians end their day in an inbox of refill requests, lab results, and chart updates. I led the build of PulseMatic, integrated into Provider AI to take that inbox on: rules decide what is safe to draft, retrieval keeps the model on the chart sections that matter, and a physician approves every message."
+          lede="Physicians end their day buried in refill requests, lab results and chart updates. I led the build of PulseMatic, integrated into Provider AI, to take that inbox on. Rules decide what's safe to draft, and a physician approves every message."
           receipts={maticReceipts}
           owned={{ items: maticOwned }}
           actions={
@@ -91,13 +91,13 @@ export function MaticPage() {
         number="01"
         title={
           <>
-            Small tasks, <em>hours</em> of them.
+            Small tasks, hours of them.
           </>
         }
         visual={
           <Board>
             <Tile span={{ lg: 7, md: 6 }} className="mc-quote-tile">
-              <PullQuote cite="What physician discovery taught me">
+              <PullQuote cite="What I learned sitting with physicians">
                 Physicians cared more about whether they could trust the output,
                 whether it fit their workflow, and whether it actually saved
                 them time.
@@ -118,30 +118,25 @@ export function MaticPage() {
                   <dt>Held back</dt>
                   <dd>
                     Open-ended patient cases. Customer-ops walkthroughs showed
-                    they branch in too many directions to automate safely.
+                    they branch too many ways to automate safely.
                   </dd>
                 </div>
               </dl>
               <p className="mc-tile-foot">
-                The constraint I designed around: a wrong message to a patient
-                costs far more than a slow one.
+                The rule I designed around: a wrong message to a patient is
+                way worse than a slow one.
               </p>
             </Tile>
           </Board>
         }
       >
         <p>
-          Physicians end their day in an inbox: refill requests, lab results
-          that need a note to the patient, chart updates. Each one is small.
-          Together they eat hours. Matic already builds Provider AI, an AI layer
-          on top of the EHR. My job was to build the piece that takes the inbox
-          on.
+          Each refill or lab note is small. Together they eat hours. My job was
+          to build the part of Matic&apos;s Provider AI that takes the inbox on.
         </p>
         <p>
-          I started out optimizing for speed, reliability and cost. Sitting with
-          physicians changed that. They cared more about whether they could
-          trust the output, whether it fit the way they already work, and
-          whether it actually saved them time.
+          I came in focused on speed, reliability and cost. Then I sat with
+          physicians, and that changed. They wanted to trust it first.
         </p>
       </Chapter>
 
@@ -151,7 +146,7 @@ export function MaticPage() {
         number="02"
         title={
           <>
-            Rules first. <em>Then</em> the model.
+            Rules first. Then the model.
           </>
         }
         visual={
@@ -160,7 +155,7 @@ export function MaticPage() {
               number="01"
               label="SYSTEM MAP"
               title="One sweep through the inbox."
-              description="Every item takes the same path. Safety is decided before generation, and a physician always sits between the model and the patient."
+              description="Every item takes the same path. Safety is decided before the model writes anything. A physician always sits between the model and the patient."
               badge="illustrative"
               legend={[
                 { label: "automated", kind: "solid" },
@@ -188,18 +183,16 @@ export function MaticPage() {
         }
       >
         <p>
-          PulseMatic is a scheduled sweep, not a chatbot. Each run finds new lab
-          results and refill requests in the EHR and walks each one through the
-          same five stages: detect, gate, retrieve, draft, then review and write
-          back.
+          PulseMatic is a scheduled sweep, not a chatbot. Every new lab result
+          and refill request goes through the same five steps.
         </p>
         <p>
-          Two choices carry the design. Safety is decided by deterministic rules
-          before any model runs, so a critical value can never get a routine
-          reply. And the model never sees the whole chart. I retrieve only the
-          sections a request touches, because that is all the draft needs, and a
-          smaller context is faster, cheaper, and easier to check against its
-          sources.
+          Rules decide safety before any model runs. A critical value never
+          gets a routine reply.
+        </p>
+        <p>
+          The model only sees the chart sections a request touches. That&apos;s
+          faster, cheaper, and easier to check against the sources.
         </p>
       </Chapter>
 
@@ -209,7 +202,7 @@ export function MaticPage() {
         number="03"
         title={
           <>
-            Triage the <em>inbox.</em>
+            Triage the inbox.
           </>
         }
         visual={
@@ -220,10 +213,11 @@ export function MaticPage() {
       >
         <p>
           This is the call PulseMatic makes on every item: draft it, or send it
-          straight to a physician. Run the sweep, then change the inputs. Push a
-          potassium value out of range, mark a refill as a controlled substance,
-          or let a refill go long past the last visit, and watch the gate take
-          the item away from the model.
+          to a physician.
+        </p>
+        <p>
+          Run the sweep, then push potassium out of range or mark a refill as
+          controlled. Watch the gate take it away from the model.
         </p>
       </Chapter>
 
@@ -233,7 +227,7 @@ export function MaticPage() {
         number="04"
         title={
           <>
-            From panels to <em>people.</em>
+            Physicians think in patients.
           </>
         }
         visual={
@@ -243,16 +237,16 @@ export function MaticPage() {
                 number="02"
                 label="CONSOLE REDESIGN"
                 title="One patient at a time, not one lab at a time."
-                description="The same twelve results, before and after review. Pick a patient in the new console."
+                description="Same twelve results, before and after. Pick a patient in the new console."
                 badge="synthetic"
-                caption="Synthetic patients and results. The product decision moved the physician's work from composing messages to approving them."
+                caption="Synthetic patients and results. The physician's job went from writing messages to approving them."
               >
                 <PanelsToPeople />
               </Figure>
             </Board>
             <div className="mc-decisions">
               <p className="kicker kicker-accent">
-                The calls, and what they cost
+                The calls I made, and what they cost
               </p>
               <DecisionTable rows={maticDecisions} />
             </div>
@@ -261,16 +255,12 @@ export function MaticPage() {
       >
         <p>
           The first console went lab by lab: one result, one message. In review,
-          physicians and the team pushed back. Physicians think in patients, not
-          panels.
+          physicians and the team pushed back.
         </p>
         <p>
-          We rebuilt it around the patient. Everything abnormal floats up, and
-          results are grouped by patient, so the physician reviews one patient
-          at a time instead of one lab at a time. The console has three panes:
-          patients, the results with the draft and a one-line summary, and the
-          chart. From there a physician can approve, edit, flag, dismiss, or
-          bulk-approve the routine ones.
+          So we rebuilt it around the patient. Abnormal results go to the top,
+          and everything is grouped by patient. A physician can approve, edit,
+          flag, dismiss, or bulk-approve the routine ones.
         </p>
       </Chapter>
 
@@ -280,7 +270,7 @@ export function MaticPage() {
         number="05"
         title={
           <>
-            From prototype to <em>physician testing.</em>
+            From prototype to physician testing.
           </>
         }
         visual={
@@ -296,7 +286,7 @@ export function MaticPage() {
               <ShippingStrip stops={shippingStops} />
             </Tile>
             <Tile span={{ lg: 4, md: 6 }} tone="paper" className="mc-handoff">
-              <p className="kicker kicker-accent">What I left behind</p>
+              <p className="kicker kicker-accent">What I handed off</p>
               <ul>
                 {handoff.map((item) => (
                   <li key={item}>{item}</li>
@@ -307,17 +297,17 @@ export function MaticPage() {
         }
       >
         <p>
-          I turned physician feedback into user stories and acceptance criteria,
-          worked in Agile sprints, and shipped through CI/CD on GCP Cloud Run
-          with automated accuracy checks. We demoed it at Matic&apos;s
-          company-wide sprint reviews, integrated it into Provider AI, and moved
-          it from prototype into physician testing.
+          I turned what physicians told me into user stories and acceptance
+          criteria, and we built in Agile sprints. It shipped through CI/CD on
+          GCP Cloud Run with automated accuracy checks.
         </p>
         <p>
-          Before I left, I handed off architecture decision docs, a logic graph
-          of the drafting system, and research on every message type in the EHR
-          inbox, so the next engineer starts from the reasoning, not just the
-          code.
+          We demoed it at Matic&apos;s company-wide sprint reviews, integrated
+          it into Provider AI, and got it into physician testing.
+        </p>
+        <p>
+          Before I left, I wrote down the why behind it, so the next engineer
+          isn&apos;t stuck reading code to figure it out.
         </p>
       </Chapter>
 

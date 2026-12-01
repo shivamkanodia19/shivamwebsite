@@ -25,11 +25,11 @@ const trackedSections = [
 type IssueRow = { n: string; projectId: CaseProjectId; to: string; company: string; role: string; line: string; status: string; tone: string };
 
 const issueRows: IssueRow[] = [
-  { n: "01", projectId: "matic", to: "/work/matic", company: "Matic", role: "Software Engineering Intern", line: "Retrieve, don't dump: drafts built only from the chart sections a request touches, and a physician approves every reply.", status: "In physician testing", tone: "matic" },
-  { n: "02", projectId: "legends", to: "/work/legends", company: "Legends Global", role: "Business Insights Intern", line: "Which stadium prices can come down while total revenue grows? A model, a pilot design, and a menu-board optimizer.", status: "Projected", tone: "legends" },
-  { n: "03", projectId: "clinicalhours", to: "/work/clinicalhours", company: "ClinicalHours", role: "Co-founder", line: "Students weren't the bottleneck. Clinics were. So we rebuilt it as the system a clinic runs its volunteers on.", status: "Pilot", tone: "clinical" },
-  { n: "04", projectId: "temper", to: "/work/temper", company: "Temper", role: "Personal build", line: "A live options strategy lab on a paper account: four engine roles, one writer per concern.", status: "Paper only", tone: "temper" },
-  { n: "05", projectId: "zipline", to: "/work/zipline", company: "Zipline", role: "Commercial Strategy & Operations", line: "Next stop. How I'd break down growing a delivery business: demand, supply, unit economics.", status: "Incoming", tone: "zipline" },
+  { n: "01", projectId: "matic", to: "/work/matic", company: "Matic", role: "Software Engineering Intern", line: "Drafts only pull the chart sections a request needs. A physician approves every reply.", status: "In physician testing", tone: "matic" },
+  { n: "02", projectId: "legends", to: "/work/legends", company: "Legends Global", role: "Business Insights Intern", line: "Which stadium prices can drop while revenue still grows? I modeled it and designed a pilot to test it.", status: "Projected", tone: "legends" },
+  { n: "03", projectId: "clinicalhours", to: "/work/clinicalhours", company: "ClinicalHours", role: "Co-founder", line: "Students weren't the bottleneck. Clinics were. So we built for the clinic.", status: "Pilot", tone: "clinical" },
+  { n: "04", projectId: "temper", to: "/work/temper", company: "Temper", role: "Personal build", line: "My options strategy lab. It trades on a paper account and logs every trade it makes and skips.", status: "Paper only", tone: "temper" },
+  { n: "05", projectId: "zipline", to: "/work/zipline", company: "Zipline", role: "Commercial Strategy & Operations", line: "Starting this spring. How I'd think about growing a delivery business.", status: "Incoming", tone: "zipline" },
 ];
 
 function IssueToc() {
@@ -37,7 +37,7 @@ function IssueToc() {
     <nav className="issue" aria-label="In this issue">
       <div className="issue-head">
         <span className="kicker">In this issue</span>
-        <span className="kicker">The 10-second version</span>
+        <span className="kicker">The short version</span>
       </div>
       <ol>
         {issueRows.map((row) => (
@@ -78,9 +78,9 @@ function VenueField() {
 }
 
 const questions = [
-  { q: "Are we missing high-potential products?", a: "Benchmarked peer NFL venues and DFW fan demographics, then recommended new concepts." },
-  { q: "Which items can we price down while growing total revenue?", a: "Modeled fan-friendly pricing from historical price elasticity, and designed a pilot to test it." },
-  { q: "How do menu boards help fans decide faster and buy more?", a: "Built a working prototype that drafts a board from a stand's selected SKUs." },
+  { q: "Are we missing high-potential products?", a: "I benchmarked peer NFL venues and DFW fans, then recommended new concepts." },
+  { q: "Which items can we price down and still grow revenue?", a: "I used historical price elasticity to find them, then designed a pilot to test it." },
+  { q: "Can menu boards help fans decide faster and buy more?", a: "I built a working prototype that drafts a board from a stand's SKUs." },
 ];
 
 function LegendsCoverBand() {
@@ -91,10 +91,10 @@ function LegendsCoverBand() {
         <div className="cover-band-main">
           <p className="kicker kicker-hot">The cover story · Legends Global × AT&amp;T Stadium</p>
           <h2 id="cover-band-title" className="cover-band-title">
-            One stadium, <em>three questions,</em> and tools designed to scale to 400+ venues.
+            One stadium, three questions, and tools designed to scale to 400+ venues.
           </h2>
           <p className="cover-band-body">
-            I spent the summer on food and beverage decisions for the Dallas Cowboys' stadium. Every project ran Question, then Method, then Recommendation. The pricing model stood on sales data I reconciled in Databricks SQL.
+            I spent the summer on food and beverage at the Dallas Cowboys' stadium. Each project started with a question and ended with a recommendation.
           </p>
           <dl className="cover-band-receipts" aria-label="Status of the work">
             <div>
@@ -166,7 +166,7 @@ function TemperTile() {
       <p className="kicker temper-kicker"><i className="kicker-dot" aria-hidden="true" />Live · paper trading only</p>
       <h3 className="beyond-title">Temper</h3>
       <p className="temper-copy">
-        A strategy lab that tests options swing strategies live on an Alpaca paper account. It shows every trade: the fill, the exit plan, the exit reason, and why a signal did not become an order.
+        My options strategy lab. It runs live on an Alpaca paper account and shows every trade, plus why a signal didn't become an order.
       </p>
       <div ref={ref} className="temper-log" aria-hidden="true">
         <p className="kicker">Engine log · illustrative, event types only</p>
@@ -192,7 +192,7 @@ function TemperTile() {
         ))}
       </div>
       <p className="temper-foot">
-        <span>Four engine roles, one writer per concern, compare-and-set state changes.</span>
+        <span>Four engine roles. Each piece of state has exactly one writer.</span>
         <span className="beyond-open">See it live <span aria-hidden="true">→</span></span>
       </p>
     </CaseLink>
@@ -204,8 +204,8 @@ function BeyondInternships() {
     <section id="selected" className="sec" aria-labelledby="selected-title">
       <div className="site-container">
         <div className="sec-head">
-          <h2 id="selected-title">Beyond the <em>internships.</em></h2>
-          <p>A system I run on my own time, research I presented, and the things I build for fun.</p>
+          <h2 id="selected-title">Beyond the internships.</h2>
+          <p>Stuff I build on my own time, plus research I presented.</p>
         </div>
         <div className="board">
           <TemperTile />
@@ -221,7 +221,7 @@ function BeyondInternships() {
               <p className="kicker">Research · Texas A&amp;M</p>
               <h3 className="beyond-title beyond-title-sm">Cattle futures forecasting</h3>
               <p>
-                A cattle-economics decision tool with 65 inputs across 6 cost categories, plus walk-forward SARIMA and ensemble forecasts of CME cattle futures. Presented at Student Research Week.
+                A cattle-economics tool with 65 inputs, plus SARIMA and ensemble forecasts for CME cattle futures. I presented it at Student Research Week.
               </p>
               <span className="beyond-open">View the poster <span aria-hidden="true">↗</span></span>
             </div>
@@ -232,7 +232,7 @@ function BeyondInternships() {
 
           <CaseLink to="/projects" projectId="projects" {...tileProps({ span: { lg: 5, md: 3 }, tone: "dark", lift: true, className: "projects-tile" })}>
             <p className="kicker kicker-on-dark">Builds + competitions</p>
-            <h3 className="beyond-title beyond-title-sm">Games, trading tools, and hackathon builds.</h3>
+            <h3 className="beyond-title beyond-title-sm">Side projects and hackathon builds.</h3>
             <div className="projects-stack" aria-hidden="true">
               <img src="/img/sideline-saturday-catch.png" alt="" loading="lazy" />
               <img src="/img/felt-blackjack.png" alt="" loading="lazy" />
@@ -263,20 +263,17 @@ function Recognition() {
     <section id="recognition" className="sec" aria-labelledby="recognition-title">
       <div className="site-container">
         <div className="sec-head">
-          <h2 id="recognition-title">Selected and <em>placed.</em></h2>
-          <p>Competitions, cohorts, and the occasional barbell.</p>
+          <h2 id="recognition-title">Selected and placed.</h2>
+          <p>Pitch comps and cohorts. Also powerlifting.</p>
         </div>
         <div className="board recog-board">
-          <div {...tileProps({ span: { lg: 4, md: 2 }, className: "award award-yc" })}>
+          <div {...tileProps({ span: { lg: 6, md: 3 }, className: "award award-yc" })}>
             <p className="kicker">ClinicalHours</p>
             <p className="award-big">
               <b>Top 10%</b> of Y Combinator applicants
             </p>
           </div>
-          <div {...tileProps({ span: { lg: 4, md: 2 }, flush: true, className: "award award-photo" })}>
-            <img src="/img/clinicalhours-win.jpg" alt="ClinicalHours team at Good Bull Pitch" loading="lazy" />
-          </div>
-          <div {...tileProps({ span: { lg: 4, md: 2 }, className: "award award-eh" })}>
+          <div {...tileProps({ span: { lg: 6, md: 3 }, className: "award award-eh" })}>
             <p className="kicker">EH EDGE · 2026 cohort</p>
             <p className="award-big">
               <b>1 of 35</b> selected for the cohort
@@ -322,9 +319,9 @@ function Contact() {
           <div>
             <p className="kicker kicker-on-dark">Contact</p>
             <h2 id="contact-title" className="contact-title">
-              Let's <em>talk.</em>
+              Let's talk.
             </h2>
-            <p className="contact-line">Questions about a case, or a system you're building? Email is the fastest way to reach me.</p>
+            <p className="contact-line">Want to talk about any of this, or something you're building? Email me.</p>
           </div>
           <div className="contact-links">
             <TrackedLink href={`mailto:${contactLinks.email}`} tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>
@@ -357,8 +354,8 @@ export function ProfileSections() {
         <div className="site-container">
           <IssueToc />
           <div className="sec-head xp-head">
-            <h2 id="work-title">Where I've done the <em>work.</em></h2>
-            <p>Two internships and a startup this year, and one more internship next spring.</p>
+            <h2 id="work-title">Where I've done the work.</h2>
+            <p>Two internships and a startup this year. Zipline next spring.</p>
           </div>
           <ExperienceCards />
         </div>
@@ -368,7 +365,7 @@ export function ProfileSections() {
 
       <section className="sec quote-sec" aria-label="What physicians taught me" style={accentStyle("matic")}>
         <div className="site-container">
-          <PullQuote size="lg" cite="What sitting with physicians changed · PulseMatic at Matic">
+          <PullQuote size="lg" cite="What physicians taught me · PulseMatic at Matic">
             Physicians cared more about whether they could trust the output, whether it fit their workflow, and whether it actually saved them time.
           </PullQuote>
         </div>

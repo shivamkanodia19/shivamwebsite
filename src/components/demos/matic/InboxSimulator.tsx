@@ -135,12 +135,12 @@ export function InboxSimulator() {
       span={12}
       kicker="LIVE DEMO · 01 · TRIAGE THE INBOX"
       title="Draft it, or hand it to a physician?"
-      description="Run the morning sweep, then change the inputs. The gate is a set of rules, so you can predict every call it makes."
+      description="Run the sweep, then change the inputs. The gate is just rules, so you can predict every call it makes."
       tag="SYNTHETIC DATA · RATIOS AS REPORTED"
       onReset={reset}
       caption={
         <>
-          What this shows: the gate is rules, not a model; retrieval sends only the sections a draft needs; the physician approves instead of composing. Synthetic patients and values, and an illustrative refill protocol. Token and latency indexes are scaled to the reported results (82% and 64% lower).
+          The gate is rules, not a model, and the physician approves instead of writing. Synthetic patients, an illustrative refill protocol, and token and latency bars scaled to the reported 82% and 64% cuts.
         </>
       }
       className="mx-demo"

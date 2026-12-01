@@ -46,13 +46,13 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     site: "https://www.zipline.com/",
     siteLabel: "zipline.com",
     card: {
-      headline: "Next: commercial strategy for drone delivery.",
-      summary: "I'm joining Zipline's Commercial Operations team this spring. How I'd think about growing drone delivery: more orders, more merchants, better unit economics.",
+      headline: "Next up: commercial strategy at Zipline.",
+      summary: "I'm joining the Commercial Operations team in Austin this spring. Here's how I'd think about growing drone delivery.",
       metrics: [
         { value: "Spring '27", label: "start date" },
         { value: "Commercial Ops", label: "team, Austin" },
       ],
-      cta: "What I'm walking in with",
+      cta: "How I'm thinking about it",
     },
   },
   matic: {
@@ -65,8 +65,8 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     site: "https://maticinside.ai/",
     siteLabel: "maticinside.ai",
     card: {
-      headline: "An AI inbox that drafts physicians' replies, and knows when not to.",
-      summary: "I led the build of PulseMatic, which handles 50 to 100 refill, lab, and chart tasks a day and is integrated into Provider AI, Matic's flagship product, now in physician testing.",
+      headline: "An AI inbox that drafts physicians' replies. And knows when not to.",
+      summary: "I led the build of PulseMatic. It handles 50 to 100 refill, lab, and chart tasks a day. It's integrated into Provider AI and now in physician testing.",
       metrics: [
         { value: "~90 min", label: "a day it's built to give back to each physician" },
         { value: "90%", label: "of drafts approved by physicians on first pass" },
@@ -84,8 +84,8 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     site: "https://legendsglobal.com/",
     siteLabel: "legendsglobal.com",
     card: {
-      headline: "Pricing, menus, and new concepts for AT&T Stadium, with tools designed to scale to 400+ venues.",
-      summary: "Three projects for the Dallas Cowboys' stadium, from a pricing model to a menu-board optimizer, presented to venue and F&B stakeholders.",
+      headline: "Pricing and menus for AT&T Stadium, with tools designed to scale to 400+ venues.",
+      summary: "Three projects for the Dallas Cowboys' stadium, presented to venue and F&B stakeholders.",
       metrics: [
         { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing" },
         { value: "1,400+", label: "SKUs modeled in Databricks SQL" },
@@ -105,7 +105,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     siteLabel: "clinicalhours.org",
     card: {
       headline: "The software a free clinic runs its volunteers on.",
-      summary: "I co-founded ClinicalHours and led partnerships, pricing, and go-to-market. 1,000+ students signed up, and our pilot clinic moved its whole volunteer program onto it.",
+      summary: "I owned partnerships, pricing, and go-to-market. 1,000+ students signed up, and our pilot clinic moved its whole volunteer program onto it.",
       metrics: [
         { value: "+325%", label: "volunteer applications at the pilot clinic" },
         { value: "Top 10%", label: "of Y Combinator applicants" },

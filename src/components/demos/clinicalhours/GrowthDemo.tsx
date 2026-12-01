@@ -182,13 +182,13 @@ export function GrowthDemo() {
       span={{ lg: 8, md: 6 }}
       kicker="LIVE DEMO · 01 · WHERE THE GROWTH CAME FROM"
       title="Read the queries. Then make the call."
-      description="Signups were steady but slow. Query the data the way I did, choose where the next two weeks of outreach go, and watch the curve."
+      description="Query the data like I did. Then pick where the next two weeks of outreach go."
       onReset={reset}
       className="chg-demo"
       caption={
         <>
-          What this shows: the real milestones (400 users in the first 2.5 months, then +300 in the 2 weeks after the refocus). The weekly shape,
-          the query results and the dashed line are synthetic. The 1,000+ total came after this window.
+          Real: 400 users in the first 2.5 months, then +300 in the 2 weeks after the refocus. The weekly shape, query results and dashed line
+          are synthetic. The 1,000+ total came later.
         </>
       }
     >
@@ -245,7 +245,7 @@ export function GrowthDemo() {
             {choice === "none"
               ? "Social posts bring the most signups. Check who refers friends and who stays before you pick."
               : choice === "focus"
-                ? "Fewer signups per post, but these students bring friends and stay. That compounds."
+                ? "Fewer signups, but these students bring friends and stick around."
                 : "Volume stays spread across channels, including the ones that don't refer or retain."}
           </p>
         </section>

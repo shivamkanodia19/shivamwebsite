@@ -18,8 +18,8 @@ export const maticReceipts = [
 
 export const maticOwned = [
   "Led the build of PulseMatic, from physician discovery to integration into Provider AI",
-  "Put deterministic safety rules in front of any model, so risky items skip the draft",
-  "Chose retrieval of the relevant chart sections over full-chart prompts",
+  "Put deterministic safety rules in front of the model, so risky items never get a draft",
+  "Chose to retrieve only the relevant chart sections instead of sending the full chart",
   "Shipped through CI/CD on Cloud Run with automated accuracy checks",
 ];
 
@@ -73,43 +73,43 @@ export const maticFlow: SystemMapConfig = {
       id: "detect",
       label: "Detect",
       nodes: ["inbox", "sweep"],
-      caption: "On a schedule, a sweep finds new lab results and refill requests in the EHR. A sweep instead of a chatbot means every item gets the same treatment, in the same order.",
+      caption: "On a schedule, a sweep pulls new lab results and refill requests from the EHR. Every item gets the same treatment, in the same order.",
     },
     {
       id: "gate",
       label: "Gate",
       nodes: ["sweep", "gate", "esc", "console"],
       edges: [["sweep", "gate"], ["gate", "esc"], ["esc", "console"]],
-      caption: "Before any model runs, deterministic rules check for critical lab values, red-flag symptoms and controlled substances. If one fires, nothing is drafted. The item goes straight to the clinician.",
+      caption: "Before any model runs, rules check for critical lab values, red-flag symptoms and controlled substances. If one fires, nothing gets drafted. It goes straight to a clinician.",
     },
     {
       id: "retrieve",
       label: "Retrieve",
       nodes: ["gate", "full", "rag", "draft"],
       edges: [["gate", "rag"], ["rag", "draft"], ["full", "draft"]],
-      caption: "Instead of sending the whole chart, I retrieve only the sections a request touches: the result's history, the last note's plan, the med list. That cut latency 64% and token cost 82%.",
+      caption: "I send only the sections a request touches: the result's history, the last plan, the med list. That cut latency 64% and token cost 82%.",
     },
     {
       id: "draft",
       label: "Draft",
       nodes: ["rag", "draft", "checks", "staged"],
       edges: [["rag", "draft"], ["checks", "draft"], ["draft", "staged"]],
-      caption: "An LLM on Vertex AI writes the reply and cites what it was based on. Automated accuracy checks run as a release gate in CI/CD, and drafts the sources don't support are flagged for the physician.",
+      caption: "An LLM on Vertex AI writes the reply and cites its sources. Automated accuracy checks gate releases in CI/CD. Drafts the sources don't back up get flagged for the physician.",
     },
     {
       id: "review",
       label: "Review + write back",
       nodes: ["staged", "console", "write", "pai"],
       edges: [["staged", "console"], ["console", "write"], ["write", "pai"]],
-      caption: "Drafts wait for a physician. Nothing reaches the EHR without approval. Approved notes are written back exactly once, then read back to confirm they landed.",
+      caption: "Drafts wait for a physician. Nothing hits the EHR without approval. Approved notes get written once, then read back to confirm they landed.",
     },
   ],
-  caption: "Step through the sweep. The gate decides before the model; retrieval decides what the model sees; a physician decides what goes out.",
+  caption: "Step through the sweep. The gate decides before the model does, and a physician decides what goes out.",
 };
 
 export const gateRules = [
   { name: "Critical lab flag", body: "A result flagged critical high, critical low or abnormal never gets a routine reply." },
-  { name: "Red-flag symptoms", body: "An ER red-flag screen pulls out messages that need a clinician now." },
+  { name: "Red-flag symptoms", body: "An ER red-flag screen pulls messages that need a clinician now." },
   { name: "Controlled substances", body: "Refill requests for controlled substances fail closed." },
 ];
 
@@ -134,12 +134,12 @@ export const maticDecisions: DecisionRow[] = [
   {
     call: "Focus on lab results and refills",
     gaveUp: "Patient cases, which branch into too many paths",
-    why: "Ship the high-volume, well-defined work first",
+    why: "Do the high-volume, well-defined work first",
   },
   {
     call: "Stage everything for physician approval",
     gaveUp: "Full automation",
-    why: "Trust comes first; automation can ramp later",
+    why: "Physicians have to trust it first. More automation can come later.",
   },
 ];
 
@@ -161,9 +161,9 @@ export const handoff = [
 ];
 
 export const maticNotClaiming = [
-  "The 90 minutes is a projection of the time this workflow is built to give back, not a measured result. The 90% is first-pass approval in physician testing.",
-  "I led the build of PulseMatic. The console redesign was team work, so I write it as \"we\".",
-  "No patient data appears anywhere on this page. Every patient, value and message in the demos is synthetic.",
+  "The 90 minutes is a projection, not a measured result. The 90% is first-pass approval in physician testing.",
+  "I led the build of PulseMatic. The console redesign was a team effort, so I say \"we\".",
+  "No patient data here. Every patient, value and message in the demos is synthetic.",
 ];
 
 export const maticStack = ["Python", "Google ADK", "RAG", "LLMs on Vertex AI", "Cloud Run", "Firestore", "Cloud Scheduler", "CI/CD"];

@@ -49,10 +49,10 @@ export function ClinicalHoursPage() {
           meta={chMeta}
           thesis={
             <>
-              Students weren&apos;t the bottleneck. <em>Clinics were.</em>
+              Students weren&apos;t the bottleneck. Clinics were.
             </>
           }
-          lede="We started with a way for pre-health students to find clinical volunteering. Talking to hospitals and clinics changed it twice, and we rebuilt ClinicalHours as the system a free clinic runs its volunteers on. I owned how we found customers, priced it and grew it."
+          lede="We started as a way for pre-health students to find clinical volunteering. Talking to clinics changed it twice. I owned how we found customers, priced it and grew it."
           receipts={chReceipts}
           owned={{ items: chOwned }}
           actions={
@@ -85,7 +85,7 @@ export function ClinicalHoursPage() {
         number="01"
         title={
           <>
-            Two pivots, both from <em>listening.</em>
+            Two pivots, both from talking to people.
           </>
         }
         visual={
@@ -94,7 +94,7 @@ export function ClinicalHoursPage() {
               number="01"
               label="CUSTOMER DISCOVERY"
               title="Who told us we were wrong, and what we built instead."
-              description="Each move came from a conversation, not a dashboard. The quote on each arrow is the reason we moved."
+              description="Each move came from a conversation. The quote on each arrow is why we moved."
               caption="Dashed: where we started. Filled: what ClinicalHours became."
             >
               <PivotPath />
@@ -117,7 +117,7 @@ export function ClinicalHoursPage() {
                   height={1039}
                 />
               </div>
-              <p className="chx-shot-note">A map of clinical opportunities near you. It answered the student&apos;s question. The clinic&apos;s question was harder.</p>
+              <p className="chx-shot-note">A map of clinical opportunities near you. It worked for students. It didn&apos;t help clinics.</p>
             </Tile>
             <Tile span={{ lg: 5, md: 6 }} tone="paper" className="chx-shift">
               <p className="kicker kicker-accent">What the pivots changed</p>
@@ -134,22 +134,16 @@ export function ClinicalHoursPage() {
                   </div>
                 ))}
               </dl>
-              <p className="chx-foot">The constraint I designed around: coordinator time, not student interest.</p>
+              <p className="chx-foot">What we designed around: the coordinator&apos;s time.</p>
             </Tile>
           </Board>
         }
       >
+        <p>My co-founder brought me a rough MVP in December 2025. It helped pre-health students find clinical volunteering. We launched in January.</p>
+        <p>Then a hospital volunteer manager told us big hospitals already have volunteer software. So we went to free clinics.</p>
         <p>
-          My co-founder brought me a rough MVP in December 2025: a way for pre-health students to find clinical volunteering. We launched in
-          January. Then talking to people changed it twice.
-        </p>
-        <p>
-          A hospital volunteer manager told us big hospitals already run legacy volunteer software, so we turned to free clinics. The free
-          clinics told us the real problem: they weren&apos;t short on students. They were drowning in managing them.
-        </p>
-        <p>
-          That moved the constraint. The scarce resource wasn&apos;t student interest, it was the coordinator&apos;s time. So we rebuilt
-          ClinicalHours as the system a clinic runs its volunteers on.
+          Clinics weren&apos;t struggling to find students. They were struggling to manage them. So we rebuilt ClinicalHours for the
+          coordinator.
         </p>
       </Chapter>
 
@@ -159,7 +153,7 @@ export function ClinicalHoursPage() {
         number="02"
         title={
           <>
-            One clinic, its <em>whole</em> volunteer program.
+            One clinic, its whole volunteer program.
           </>
         }
         visual={
@@ -183,7 +177,7 @@ export function ClinicalHoursPage() {
             <PilotBars />
             <Tile span={{ lg: 7, md: 6 }} className="chx-scope">
               <p className="kicker kicker-accent">Shipped vs. asked for next</p>
-              <h3 className="chx-tile-title">The pilot wrote the roadmap.</h3>
+              <h3 className="chx-tile-title">The clinic told us what to build next.</h3>
               <div className="chx-scope-grid">
                 <div>
                   <p className="chx-scope-head">Shipped to the pilot</p>
@@ -212,17 +206,14 @@ export function ClinicalHoursPage() {
           </Board>
         }
       >
+        <p>BCS Free Health Clinic was our first pilot. Their recruiting ran on email threads and spreadsheets.</p>
         <p>
-          BCS Free Health Clinic was our first pilot. Before us, recruiting ran on email threads and spreadsheets, stitched together by hand.
+          We moved their whole volunteer program onto one workflow: intake, review, interviews, onboarding. A CSV import brought in every
+          existing volunteer, so they didn&apos;t start from zero.
         </p>
         <p>
-          We moved the clinic&apos;s full volunteer program onto one role-based workflow: intake, review, interviews, onboarding. Students join a
-          waitlist without making an account. Interviews sync to the clinic&apos;s calendar. Emails go out from templates by position, and a
-          CSV import brought in every existing volunteer, so the clinic didn&apos;t start its roster from zero.
-        </p>
-        <p>
-          In one cycle, applications rose 325%, and recruiting time fell by half. Then the clinic told us what it wanted next:
-          automations, onboarding checklists and monthly evaluations. Those are drawn dashed, because they were proposed, not built.
+          In one cycle, applications rose 325% and recruiting time fell by half. Anything drawn dashed is what they asked for next. We
+          didn&apos;t build it.
         </p>
       </Chapter>
 
@@ -232,7 +223,7 @@ export function ClinicalHoursPage() {
         number="03"
         title={
           <>
-            Where the growth <em>came from.</em>
+            Where the growth came from.
           </>
         }
         visual={
@@ -242,13 +233,10 @@ export function ClinicalHoursPage() {
           </Board>
         }
       >
+        <p>Signups were steady but slow. Instead of guessing, I ran SQL on our signup, referral and retention data.</p>
         <p>
-          Early signups came steadily, but slowly. Instead of guessing which channel to push, I ran SQL over our signup, referral and retention
-          data: where students came from, which ones brought friends, and which ones stayed.
-        </p>
-        <p>
-          The answer pointed at pre-health student orgs and peer referrals, so we refocused our marketing there. The curve bent within two
-          weeks. Make the same call below.
+          It pointed at pre-health student orgs and peer referrals, so we put our marketing there. Growth picked up within two weeks. Try the
+          call yourself below.
         </p>
       </Chapter>
 
@@ -258,7 +246,7 @@ export function ClinicalHoursPage() {
         number="04"
         title={
           <>
-            Pricing and outreach, from <em>discovery.</em>
+            Pricing and outreach came from talking to clinics.
           </>
         }
         visual={
@@ -267,17 +255,17 @@ export function ClinicalHoursPage() {
               <div>
                 <p className="kicker kicker-accent">Pricing</p>
                 <h3 className="chx-biz-title">Per clinic, per year.</h3>
-                <p>Set at $750 to $1,250 from discovery with clinic admins, not from a guess about what software should cost.</p>
+                <p>$750 to $1,250, based on what clinic admins told us in discovery.</p>
               </div>
               <div>
                 <p className="kicker kicker-accent">Outreach</p>
                 <h3 className="chx-biz-title">A lead pipeline I built.</h3>
-                <p>Claude, a Gmail MCP integration and web scraping, built to find free clinics and reach them. It sourced our clinic leads.</p>
+                <p>Claude, a Gmail MCP integration and web scraping to find free clinics and email them. It sourced our clinic leads.</p>
               </div>
               <div>
                 <p className="kicker kicker-accent">Product</p>
                 <h3 className="chx-biz-title">Two portals, one workflow.</h3>
-                <p>React, TypeScript and Supabase, with separate student and admin portals. We shipped it with Claude Code and Codex.</p>
+                <p>React, TypeScript and Supabase. Separate student and admin portals. Built with Claude Code and Codex.</p>
               </div>
             </Tile>
             <Tile span={{ lg: 7, md: 6 }} tone="paper" className="chx-recog">
@@ -293,20 +281,14 @@ export function ClinicalHoursPage() {
               </ul>
             </Tile>
             <Tile span={{ lg: 5, md: 6 }} flush className="chx-photo" as="figure">
-              <img src="/img/clinicalhours-pitch.jpg" alt="The ClinicalHours team pitching to judges" loading="lazy" width={480} height={320} />
-              <figcaption>Pitching ClinicalHours.</figcaption>
+              <img src="/img/clinicalhours-product.png" alt="ClinicalHours opportunity map interface" loading="lazy" width={1800} height={1039} />
+              <figcaption>The live product: the student opportunity map.</figcaption>
             </Tile>
           </Board>
         }
       >
-        <p>
-          I owned clinic partnerships, pricing, go-to-market and the roadmap. From discovery with clinic admins, I set pricing at $750 to $1,250
-          per clinic per year.
-        </p>
-        <p>
-          For outreach, I built tooling with Claude, a Gmail MCP integration and web scraping that sourced our clinic leads. We built the
-          product itself with Claude Code and Codex on React, TypeScript and Supabase.
-        </p>
+        <p>I owned clinic partnerships, pricing, go-to-market and the roadmap.</p>
+        <p>I set the price after talking to clinic admins. I also built the outreach tool that found our clinic leads.</p>
       </Chapter>
 
       {/* 05 */}
@@ -315,7 +297,7 @@ export function ClinicalHoursPage() {
         number="05"
         title={
           <>
-            The calls, and what they <em>cost.</em>
+            The calls, and what they cost.
           </>
         }
         visual={<DecisionTable rows={chDecisions} />}
