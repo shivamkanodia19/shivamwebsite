@@ -8,7 +8,7 @@
 .chp-station-0 .chp-title { color: var(--muted); }
 .chp-station-1 { background: var(--tile); }
 .chp-station-2 { background: var(--accent-tint); border-color: var(--accent-hot); }
-.chp-step { color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.chp-step { color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0; }
 .chp-station-2 .chp-step { color: var(--accent); }
 .chp-title { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.008em; line-height: 1.15; }
 .chp-sub { color: var(--muted); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; }
@@ -16,9 +16,9 @@
 .chp-arrow { background: var(--ink); height: 1.5px; position: relative; width: 100%; }
 .chp-arrow::after { border-color: transparent transparent transparent var(--ink); border-style: solid; border-width: 5px 0 5px 8px; content: ""; position: absolute; right: -2px; top: -4.25px; }
 .chp-quote { font-family: var(--font-display); font-size: 21px; font-style: normal; font-weight: 600; line-height: 1.2; quotes: "\201C" "\201D"; }
-.chp-source { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; }
+.chp-source { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
 .chp-axis { border-top: 1px solid var(--line-2); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 14px 0 0; }
-.chp-axis li { align-items: center; color: var(--muted); display: flex; font-family: var(--font-mono); font-size: 12px; gap: 8px; letter-spacing: .04em; }
+.chp-axis li { align-items: center; color: var(--muted); display: flex; font-family: var(--font-mono); font-size: 12px; gap: 8px; letter-spacing: 0; }
 .chp-axis li:nth-child(2) { justify-content: center; }
 .chp-axis li:nth-child(3) { justify-content: flex-end; }
 .chp-axis i { background: var(--accent-hot); border-radius: 50%; display: inline-block; height: 8px; width: 8px; }
@@ -45,7 +45,7 @@
 }
 .chg-top { display: grid; gap: 12px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 .chg-panel { background: var(--night-2); border-radius: var(--r-chart); display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; }
-.chg-step { align-items: center; color: var(--on-night); display: flex; font-family: var(--font-mono); font-size: 12px; font-weight: 700; gap: 10px; letter-spacing: .08em; margin: 0; text-transform: uppercase; }
+.chg-step { align-items: center; color: var(--on-night); display: flex; font-family: var(--font-mono); font-size: 12px; font-weight: 700; gap: 10px; letter-spacing: 0; margin: 0; }
 .chg-step span { align-items: center; border: 1.5px solid var(--accent-hot); border-radius: 50%; color: var(--accent-hot); display: inline-flex; height: 24px; justify-content: center; width: 24px; }
 .chg-sql { margin: 0; }
 .chg-sql code { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; }
@@ -109,7 +109,7 @@
 .chd { display: flex; flex-direction: column; gap: 18px; height: 100%; padding: 22px 24px 24px; }
 .chd-before { background: var(--canvas); }
 .chd-after { background: var(--tile); }
-.chd-head { color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; margin: 0; text-transform: uppercase; }
+.chd-head { color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0; margin: 0; }
 .chd-head-accent { color: var(--accent); }
 
 .chd-tangle { align-items: center; display: grid; flex: 1; gap: 0; grid-template-columns: minmax(0, 200px) minmax(80px, 1fr) minmax(0, 240px); }
@@ -129,7 +129,7 @@
   background: var(--accent-hot); content: ""; height: 2px; position: absolute; right: -14px; top: 50%; width: 14px;
 }
 .chd-stage-student { background: var(--accent-tint); border-color: var(--accent-hot); }
-.chd-portal { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.chd-portal { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
 .chd-stage-student .chd-portal { color: var(--accent); }
 .chd-stage strong { font-size: 15px; font-weight: 600; line-height: 1.25; }
 .chd-sub { color: var(--muted); font-family: var(--font-mono); font-size: 12px; line-height: 1.4; }
@@ -144,7 +144,7 @@
 
 .chd-proposed { border: 1.5px dashed var(--muted); border-radius: 12px; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; }
 .chd-proposed-head { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; }
-.chd-proposed-head p { color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; margin: 0; text-transform: uppercase; }
+.chd-proposed-head p { color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0; margin: 0; }
 .chd-proposed ul { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
 .chd-proposed li { display: flex; flex-direction: column; font-family: var(--font-mono); font-size: 12px; gap: 2px; }
 .chd-proposed li span + span { color: var(--muted); }

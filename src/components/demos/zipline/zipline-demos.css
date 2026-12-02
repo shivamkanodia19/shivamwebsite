@@ -10,7 +10,7 @@
 .zl-flight-dest { fill: var(--zipline); }
 .zl-flight-ring { fill: none; stroke: var(--zipline); stroke-opacity: .45; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
 .zl-flight.is-active .zl-flight-ring { animation: zl-pulse 2.4s ease-out infinite; }
-.zl-flight-label { fill: var(--muted); font-family: var(--font-mono); font-size: 15px; letter-spacing: .06em; }
+.zl-flight-label { fill: var(--muted); font-family: var(--font-mono); font-size: 15px; letter-spacing: 0; }
 .zl-flight-label-hot { fill: var(--zipline-text); font-weight: 600; }
 .zl-drone path { fill: var(--ink); }
 @keyframes zl-march { to { stroke-dashoffset: -24; } }
@@ -19,13 +19,13 @@
 /* ---------- Lever demo ---------- */
 .zl-demo { --zl-p-strong: #8E72C9; --zl-p-soft: #CDBEEB; --zl-p-wash: rgba(142, 114, 201, .16); }
 .zl-presets { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 14px; }
-.zl-presets-label { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.zl-presets-label { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
 
 .zl-lab { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
 
 .zl-controls { display: flex; flex-direction: column; gap: 12px; }
 .zl-group { border: 1px solid var(--night-line); border-left: 3px solid var(--zl-branch, var(--accent-hot)); border-radius: var(--r-chart); margin: 0; min-width: 0; padding: 8px 16px 6px; }
-.zl-group legend { color: var(--on-night); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; padding: 0 6px; text-transform: uppercase; }
+.zl-group legend { color: var(--on-night); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0; padding: 0 6px; }
 .zl-group-demand { --zl-branch: var(--zl-p-soft); }
 .zl-group-supply { --zl-branch: var(--zl-p-strong); }
 .zl-group-economics { --zl-branch: var(--zipline); }
@@ -41,7 +41,7 @@
 .zl-live { background: var(--night-2); border-radius: var(--r-chart); display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px 18px; }
 .zl-live-head { align-items: center; display: flex; gap: 10px; justify-content: space-between; }
 .zl-live-head .kicker { margin: 0; }
-.zl-chip { border: 1px solid currentColor; border-radius: var(--r-pill); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; padding: 4px 10px; text-transform: uppercase; white-space: nowrap; }
+.zl-chip { border: 1px solid currentColor; border-radius: var(--r-pill); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0; padding: 4px 10px; white-space: nowrap; }
 .zl-chip.is-demand { color: var(--zl-p-soft); }
 .zl-chip.is-supply { color: var(--zl-p-soft); background: var(--zl-p-wash); }
 
@@ -55,7 +55,7 @@
 .zl-node.is-lit { background: var(--zl-p-wash); border-color: var(--zl-p-strong); }
 .zl-node.is-dim { opacity: .72; }
 .zl-node-label { align-items: center; color: var(--on-night-2); display: flex; flex-wrap: wrap; font-size: 14px; gap: 4px 8px; line-height: 1.3; min-width: 0; }
-.zl-node-tag { border: 1px solid var(--zl-p-soft); border-radius: 4px; color: var(--zl-p-soft); font-family: var(--font-mono); font-size: 12px; font-style: normal; letter-spacing: .04em; padding: 0 5px; text-transform: uppercase; white-space: nowrap; }
+.zl-node-tag { border: 1px solid var(--zl-p-soft); border-radius: 4px; color: var(--zl-p-soft); font-family: var(--font-mono); font-size: 12px; font-style: normal; letter-spacing: 0; padding: 0 5px; white-space: nowrap; }
 .zl-node-value { color: var(--on-night); font-family: var(--font-mono); font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 .zl-node-value.is-up { color: var(--on-night); }
 .zl-node-value.is-down { color: var(--warn-on-night); }

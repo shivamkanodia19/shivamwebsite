@@ -15,7 +15,7 @@
 .lgd-price-row[aria-pressed="true"] { background: #222630; border-color: var(--accent-hot); }
 .lgd-price-name { display: flex; flex-direction: column; font-size: 15px; font-weight: 600; gap: 2px; min-width: 0; }
 .lgd-price-was { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
-.lgd-badge { border-radius: var(--r-pill); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 4px 9px; text-transform: uppercase; }
+.lgd-badge { border-radius: var(--r-pill); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0; padding: 4px 9px; }
 .lgd-badge-go { background: #12301F; color: var(--ok-on-night); }
 .lgd-badge-hold { background: #2A2C32; color: var(--on-night-2); }
 .lgd-bar { background: #2A2D35; border-radius: 4px; grid-column: 1 / -1; height: 8px; position: relative; }
@@ -32,7 +32,7 @@
 .lgd-pilot-items { color: var(--on-night); font-size: 15px; margin: 0; }
 .lgd-stands { display: flex; flex-wrap: wrap; gap: 14px 24px; }
 .lgd-stands > div { display: flex; flex-direction: column; gap: 6px; }
-.lgd-stand-label { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.lgd-stand-label { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
 .lgd-stand-row { display: flex; gap: 6px; }
 .lgd-stand { align-items: center; border: 1.5px solid var(--on-night-2); border-radius: 8px; color: var(--on-night-2); display: inline-flex; font-family: var(--font-mono); font-size: 12px; font-weight: 700; height: 44px; justify-content: center; min-width: 48px; padding: 0 6px; }
 .lgd-stand.is-test { background: var(--accent-hot); border-color: var(--accent-hot); color: var(--night); }
@@ -71,20 +71,20 @@
 .lgd-strat[aria-pressed="true"] .lgd-switch::after { background: var(--night); transform: translateX(18px); }
 .lgd-mb-stage { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .lgd-mb-stagehead { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
-.lgd-mb-stand { color: var(--accent-hot); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.lgd-mb-stand { color: var(--accent-hot); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0; }
 .lgd-strip { display: inline-flex; gap: 3px; }
 .lgd-strip i { background: #2A2D35; border-radius: 2px; display: block; height: 12px; width: 14px; }
 .lgd-strip i.is-on { background: var(--accent-hot); }
 .lgd-screens { align-items: stretch; display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lgd-screen { background: #08090B; border: 6px solid #24272E; border-radius: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 300px; min-width: 0; padding: 10px; }
-.lgd-screen-label { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; margin: 0; text-transform: uppercase; }
+.lgd-screen-label { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; margin: 0; }
 .lgd-screen-empty { color: var(--on-night-2); font-size: 13px; margin: 0; }
 .lgd-screen ul { display: grid; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
 .lgd-item { background: var(--night-2); border: 1.5px solid transparent; border-radius: 8px; display: grid; gap: 2px 6px; grid-column: span 2; grid-template-columns: minmax(0, 1fr) auto; padding: 7px 9px; }
 .lgd-item-name { align-items: center; color: var(--on-night); display: flex; flex-wrap: wrap; font-size: 13px; font-weight: 600; gap: 6px; line-height: 1.25; min-width: 0; }
 .lgd-item-price { color: var(--on-night); font-family: var(--font-display); font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 800; }
 .lgd-item-desc, .lgd-item-role { color: var(--on-night-2); font-size: 12px; grid-column: 1 / -1; line-height: 1.3; }
-.lgd-item-role { font-family: var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.lgd-item-role { font-family: var(--font-mono); letter-spacing: 0; }
 .lgd-item-hero { background: #1F2A3F; padding: 12px; }
 .lgd-item-hero .lgd-item-name { font-size: 17px; }
 .lgd-item-hero .lgd-item-price { color: var(--accent-hot); font-size: 22px; }
@@ -92,7 +92,7 @@
 .lgd-item-anchor .lgd-item-role { color: var(--accent-hot); }
 .lgd-item-combo { background: transparent; border: 1.5px dashed var(--accent-hot); }
 .lgd-item-combo .lgd-item-name { color: var(--accent-hot); }
-.lgd-chip { background: var(--accent-hot); border-radius: 999px; color: var(--night); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .04em; line-height: 1; padding: 3px 6px; text-transform: uppercase; }
+.lgd-chip { background: var(--accent-hot); border-radius: 999px; color: var(--night); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0; line-height: 1; padding: 3px 6px; }
 @media (max-width: 1100px) {
   .lgd-mb { grid-template-areas: "stage" "strats" "controls"; grid-template-columns: minmax(0, 1fr); }
 }
@@ -118,7 +118,7 @@
 @media (max-width: 1023px) { .lgd-recon-grid { grid-template-columns: minmax(0, 1fr); } }
 .lgd-recon-table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; }
 .lgd-recon-table th, .lgd-recon-table td { border-bottom: 1px solid var(--night-line); color: var(--on-night); font-size: 14px; padding: 7px 8px; text-align: left; }
-.lgd-recon-table thead th { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.lgd-recon-table thead th { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0; }
 .lgd-recon-table tbody th { font-family: var(--font-mono); font-size: 13px; font-weight: 500; }
 .lgd-recon-table tr { transition: background-color var(--dur) ease; }
 .lgd-recon-table tr.is-bad td, .lgd-recon-table tr.is-bad th { background: #3A1A14; color: var(--warn-on-night); }

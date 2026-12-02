@@ -2,8 +2,7 @@
 
 .mc-site {
   align-items: center; border: 1px solid rgba(255, 255, 255, .28); border-radius: var(--r-pill); color: var(--on-night);
-  display: inline-flex; font-family: var(--font-mono); font-size: 12px; gap: 8px; letter-spacing: .06em; min-height: 36px; padding: 0 14px;
-  text-transform: uppercase; transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  display: inline-flex; font-family: var(--font-mono); font-size: 12px; gap: 8px; letter-spacing: 0; min-height: 36px; padding: 0 14px; transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 .mc-site:hover, .mc-site:focus-visible { background: rgba(255, 255, 255, .08); border-color: var(--on-night); }
 
@@ -24,7 +23,7 @@
 .mc-scope { border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; margin: 4px 0 0; max-width: 60ch; padding-top: 20px; }
 .mc-scope div { border-left: 3px solid var(--accent-hot); padding: 1px 0 1px 14px; }
 .mc-scope div.is-out { border-left-color: var(--line-2); }
-.mc-scope dt { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.mc-scope dt { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
 .mc-scope dd { font-size: 16px; line-height: 1.5; margin: 4px 0 0; }
 
 /* The full system map, one click away. */
@@ -34,7 +33,7 @@
 }
 .mc-map > summary::-webkit-details-marker { display: none; }
 .mc-map > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-panel); }
-.mc-map-title { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.mc-map-title { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0; }
 .mc-map-note { color: var(--muted); font-size: 14px; }
 .mc-map-icon { border: 1.5px solid var(--line-2); border-radius: 50%; height: 26px; margin-left: auto; position: relative; width: 26px; flex: none; }
 .mc-map-icon::before, .mc-map-icon::after { background: var(--ink); content: ""; height: 1.5px; left: 7px; position: absolute; top: 11px; width: 9px; }

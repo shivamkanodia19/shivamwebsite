@@ -1,4 +1,5 @@
 import "./board.css";
+import { sentence } from "./sentence";
 
 /** Honest status vocabulary. Prefer these exact words. */
 export type StatusWord =
@@ -35,7 +36,7 @@ type StatusStampProps = {
 export function StatusStamp({ status, variant = "light", dashed, className }: StatusStampProps) {
   return (
     <span className={["stamp", `stamp-${variant}`, dashed ? "stamp-dashed" : "", className].filter(Boolean).join(" ")}>
-      {status}
+      {sentence(status)}
     </span>
   );
 }

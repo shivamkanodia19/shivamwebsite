@@ -12,8 +12,7 @@ export function TryFirst({ lead, children }: TryFirstProps) {
   return (
     <section id="try-first" className="try-first" aria-labelledby="try-first-title">
       <div className="try-first-head">
-        <p id="try-first-title" className="kicker kicker-accent">Try it first</p>
-        <p className="try-first-lead">{lead}</p>
+        <p id="try-first-title" className="try-first-lead">{lead}</p>
       </div>
       {children}
     </section>

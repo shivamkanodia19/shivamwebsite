@@ -29,7 +29,7 @@ type FigureProps = {
   children: ReactNode;
 };
 
-const badgeText = { synthetic: "ILLUSTRATIVE · SYNTHETIC DATA", illustrative: "ILLUSTRATIVE", real: "REAL FIGURES" } as const;
+const badgeText = { synthetic: "Illustrative, synthetic data", illustrative: "Illustrative", real: "Real figures" } as const;
 
 /** Diagram frame: FIG. label, title, badge, the diagram, legend, caption. Light tile by rule. */
 export function Figure({ number, label, title, description, badge, legend, caption, tone = "white", span = 12, id, className, children }: FigureProps) {
@@ -38,7 +38,6 @@ export function Figure({ number, label, title, description, badge, legend, capti
     <figure {...t} id={id}>
       <header className="figure-head">
         <div>
-          <p className="kicker kicker-accent">FIG. {number}{label ? ` · ${label}` : ""}</p>
           <h3 className="figure-title">{title}</h3>
           {description ? <p className="figure-desc">{description}</p> : null}
         </div>

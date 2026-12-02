@@ -1,4 +1,5 @@
 import { useId, useMemo, useState, type ReactNode } from "react";
+import { sentence } from "./sentence";
 import { motion, useReducedMotion } from "framer-motion";
 import "./board.css";
 
@@ -317,8 +318,8 @@ export function SystemMap({ config, filters, stepper, step, onStepChange, group,
         </defs>
 
         {config.columns?.map((label, c) => (
-          <text key={label + c} className="sysmap-colhead" x={c * colW + PAD_X} y={20}>
-            {label}
+          <text key={label + c} className="sysmap-colhead" x={c * colW + PAD_X} y={20} >
+            {sentence(label)}
           </text>
         ))}
 
@@ -425,7 +426,7 @@ export function SystemMap({ config, filters, stepper, step, onStepChange, group,
           if (!nodes.length) return null;
           return (
             <li key={c} className="sysmap-list-col">
-              {config.columns?.[c] ? <p className="kicker">{config.columns[c]}</p> : null}
+              {config.columns?.[c] ? <p className="kicker">{sentence(config.columns[c])}</p> : null}
               <ul>
                 {nodes.map((node) => {
                   const next = outgoing(node.id);

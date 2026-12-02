@@ -10,18 +10,18 @@ export function TradingDiagram() {
       aria-label="An agent proposes a trade, a risk engine decides, and it becomes an order or a no-trade"
     >
       <div className="bd-row" aria-hidden="true">
-        <span className="bd-node">AGENT</span>
+        <span className="bd-node">Agent</span>
         <span className="bd-arrow">→</span>
-        <span className="bd-node bd-gate">RISK ENGINE</span>
+        <span className="bd-node bd-gate">Risk engine</span>
       </div>
       <div className="bd-split" aria-hidden="true">
         <span className="bd-branch">
-          <span className="bd-tag">PASS ↓</span>
-          <span className="bd-node">ORDER</span>
+          <span className="bd-tag">Pass ↓</span>
+          <span className="bd-node">Order</span>
         </span>
         <span className="bd-branch bd-faint">
-          <span className="bd-tag">BLOCK ↓</span>
-          <span className="bd-node">NO-TRADE</span>
+          <span className="bd-tag">Block ↓</span>
+          <span className="bd-node">No trade</span>
         </span>
       </div>
     </div>

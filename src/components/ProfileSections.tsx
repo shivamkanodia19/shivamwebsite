@@ -46,11 +46,7 @@ function IssueToc() {
   const [hot, setHot] = useState<number | null>(null);
   const reduced = useReducedMotion();
   return (
-    <nav className="issue" aria-label="In this issue">
-      <div className="issue-head">
-        <span className="kicker">In this issue</span>
-        <span className="kicker">The short version</span>
-      </div>
+    <nav className="issue" aria-label="Experience at a glance">
       <ol
         onMouseLeave={() => setHot(null)}
         onBlur={(event) => {

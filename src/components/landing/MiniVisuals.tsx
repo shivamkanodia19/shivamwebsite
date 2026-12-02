@@ -6,9 +6,9 @@ import { useInViewLoop, useLoopTimer } from "@/components/board/useInViewLoop";
    final static frame under prefers-reduced-motion. All decorative: aria-hidden. */
 
 const inboxRows = [
-  { label: "Refill request", final: "APPROVED" },
-  { label: "Lab result note", final: "APPROVED" },
-  { label: "Chart question", final: "ESCALATED" },
+  { label: "Refill request", final: "Approved" },
+  { label: "Lab result note", final: "Approved" },
+  { label: "Chart question", final: "Escalated" },
 ] as const;
 
 export function MaticInbox() {
@@ -22,7 +22,7 @@ export function MaticInbox() {
       <div className="inbox">
         {inboxRows.map((row, index) => {
           const done = shown > index;
-          const status = done ? row.final : "DRAFT";
+          const status = done ? row.final : "Draft";
           return (
             <div key={row.label} className={`inbox-row ${done ? `is-${row.final.toLowerCase()}` : ""}`}>
               <span>{row.label}</span>

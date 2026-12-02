@@ -1,4 +1,5 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
+import { sentence } from "./sentence";
 import { tileProps, type TileSpan } from "./tileProps";
 import "./board.css";
 
@@ -29,19 +30,18 @@ type DemoTileProps = {
  * Dark "try it" tile. Header = kicker + title + SYNTHETIC DATA tag + Reset slot.
  * Put controls, the stage, and <DemoReadouts> inside as children.
  */
-export function DemoTile({ kicker, title, description, tag = "SYNTHETIC DATA", onReset, resetLabel = "Reset", headerSlot, caption, span = 8, rows, id, className, children }: DemoTileProps) {
+export function DemoTile({ kicker, title, description, tag = "Synthetic data", onReset, resetLabel = "Reset", headerSlot, caption, span = 8, rows, id, className, children }: DemoTileProps) {
   const titleId = useId();
   const t = tileProps({ span, rows, tone: "dark", className: ["demo-tile", className].filter(Boolean).join(" ") });
   return (
     <section {...t} id={id} aria-labelledby={titleId}>
       <header className="demo-head">
         <div className="demo-head-copy">
-          {kicker ? <p className="kicker kicker-on-dark">{kicker}</p> : null}
           <h3 id={titleId} className="demo-title">{title}</h3>
           {description ? <p className="demo-desc">{description}</p> : null}
         </div>
         <div className="demo-head-actions">
-          <span className="badge badge-synth">{tag}</span>
+          <span className="badge badge-synth">{sentence(tag)}</span>
           {headerSlot}
           {onReset ? (
             <button type="button" className="demo-reset" onClick={onReset}>

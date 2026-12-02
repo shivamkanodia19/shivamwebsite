@@ -179,7 +179,7 @@ export function InboxSimulator() {
               const r = results[row.id];
               const done = processed.has(row.id);
               const rv = review[row.id];
-              const status = !done ? (sweep && INBOX[sweep.index]?.id === row.id ? "SWEEPING" : "NEW") : r.outcome === "escalate" ? "ESCALATED" : rv === "approved" ? "APPROVED" : rv === "flagged" ? "FLAGGED" : "DRAFTED";
+              const status = !done ? (sweep && INBOX[sweep.index]?.id === row.id ? "SWEEPING" : "NEW") : r.outcome === "escalate" ? "Escalated" : rv === "approved" ? "Approved" : rv === "flagged" ? "FLAGGED" : "Drafted";
               return (
                 <li key={row.id}>
                   <button

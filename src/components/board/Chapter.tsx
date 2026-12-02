@@ -20,7 +20,7 @@ export function Chapter({ id, number, kicker, title, children, visual, className
   return (
     <section id={id} className={["chapter", className].filter(Boolean).join(" ")} aria-labelledby={`${id}-title`}>
       <div className="chapter-head">
-        <p className="kicker kicker-accent">{kicker ?? (number ? `Chapter ${number}` : "")}</p>
+        {kicker ? <p className="kicker kicker-accent">{kicker}</p> : null}
         <h2 id={`${id}-title`} className="chapter-title">{title}</h2>
       </div>
       {children ? <div className="chapter-prose">{children}</div> : null}

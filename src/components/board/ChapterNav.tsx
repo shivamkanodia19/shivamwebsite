@@ -20,7 +20,7 @@ type ChapterNavProps = {
 };
 
 /** "In this issue" style section links. */
-export function ChapterNav({ items, variant = "pills", label = "In this issue" }: ChapterNavProps) {
+export function ChapterNav({ items, variant = "pills", label = "" }: ChapterNavProps) {
   const [active, setActive] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
@@ -52,13 +52,12 @@ export function ChapterNav({ items, variant = "pills", label = "In this issue" }
 
   if (variant === "toc") {
     return (
-      <nav className="toc" aria-label={label}>
-        <div className="toc-head"><span className="kicker">{label}</span></div>
+      <nav className="toc" aria-label={label || "Chapters"}>
+        {label ? <div className="toc-head"><span className="kicker">{label}</span></div> : null}
         <ol>
           {items.map((item) => (
             <li key={item.id}>
               <a href={`#${item.id}`}>
-                <span className="toc-num">{item.number}</span>
                 <span className="toc-title">{item.title}</span>
                 {item.note ? <span className="toc-note">{item.note}</span> : null}
                 <span className="toc-arrow" aria-hidden="true">↓</span>
@@ -71,13 +70,13 @@ export function ChapterNav({ items, variant = "pills", label = "In this issue" }
   }
 
   return (
-    <nav ref={navRef} className="chapter-pills" aria-label={label}>
-      <span className="kicker chapter-pills-label">{label}</span>
+    <nav ref={navRef} className="chapter-pills" aria-label={label || "Chapters"}>
+      {label ? <span className="kicker chapter-pills-label">{label}</span> : null}
       <ol>
         {items.map((item) => (
           <li key={item.id}>
             <a href={`#${item.id}`} aria-current={active === item.id ? "location" : undefined}>
-              {item.number ? <span className="chapter-pill-num">{item.number}</span> : null}
+              
               {item.title}
             </a>
           </li>

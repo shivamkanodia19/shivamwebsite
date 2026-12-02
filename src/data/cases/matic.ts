@@ -33,7 +33,7 @@ export const maticFlow: SystemMapConfig = {
   title: "PulseMatic pipeline: one sweep through the inbox",
   desc:
     "A scheduled sweep pulls lab results and refill requests from the EHR inbox. A rules-only safety gate runs first; if a rule fires, the item goes to a clinician with no draft. Otherwise only the relevant chart sections are retrieved, an LLM on Vertex AI drafts a reply that cites its sources, the draft is staged, and a physician approves it before it is written back once and read back to confirm.",
-  columns: ["INTAKE", "GATE", "CONTEXT", "DRAFT", "REVIEW", "WRITE-BACK"],
+  columns: ["INTAKE", "GATE", "CONTEXT", "Draft", "REVIEW", "WRITE-BACK"],
   colWidth: 196,
   rowHeight: 100,
   nodes: [
@@ -61,7 +61,7 @@ export const maticFlow: SystemMapConfig = {
     { from: "draft", to: "staged" },
     { from: "draft", to: "console", label: "flag unsupported", variant: "escalate" },
     { from: "staged", to: "console" },
-    { from: "esc", to: "console", label: "ESCALATE · no draft", variant: "escalate" },
+    { from: "esc", to: "console", label: "Escalate, no draft", variant: "escalate" },
     { from: "console", to: "write", variant: "dashed" },
     { from: "write", to: "pai" },
   ],

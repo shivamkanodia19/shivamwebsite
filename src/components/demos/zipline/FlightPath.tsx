@@ -24,8 +24,8 @@ export function FlightPath() {
         <circle cx="34" cy="112" r="5" className="zl-flight-origin" />
         <circle cx="286" cy="44" r="7" className="zl-flight-dest" />
         <circle cx="286" cy="44" r="13" className="zl-flight-ring" />
-        <text x="22" y="138" className="zl-flight-label">TEXAS A&amp;M</text>
-        <text x="298" y="22" textAnchor="end" className="zl-flight-label zl-flight-label-hot">AUSTIN · SPRING 2027</text>
+        <text x="22" y="138" className="zl-flight-label">Texas A&amp;M</text>
+        <text x="298" y="22" textAnchor="end" className="zl-flight-label zl-flight-label-hot">Austin, spring 2027</text>
         {active ? (
           <g className="zl-drone">
             <path d="M -9 0 Q 0 -5 9 0 Q 0 5 -9 0 Z" />

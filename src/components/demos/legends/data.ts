@@ -51,8 +51,8 @@ export const venueLabels: Record<VenueType, string> = {
 };
 
 export const venueStands: Record<VenueType, string> = {
-  stadium: "STAND 112",
-  arena: "STAND 08",
+  stadium: "Stand 112",
+  arena: "Stand 08",
   amphitheater: "LAWN BAR",
 };
 

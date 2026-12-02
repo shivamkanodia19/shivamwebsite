@@ -2,7 +2,7 @@
 
 .zp-site {
   align-items: center; background: var(--tile); border: 1px solid var(--line-2); border-radius: var(--r-pill); color: var(--ink); display: inline-flex;
-  font-family: var(--font-mono); font-size: 12px; gap: 8px; letter-spacing: .06em; min-height: 40px; padding: 0 16px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; gap: 8px; letter-spacing: 0; min-height: 40px; padding: 0 16px;
   transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 .zp-site:hover, .zp-site:focus-visible { border-color: var(--accent); color: var(--accent); }
@@ -11,7 +11,7 @@
 .zp-role { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-panel); display: flex; flex-direction: column; gap: 14px; padding: 14px; }
 .zp-facts { display: grid; gap: 0; margin: 0; }
 .zp-facts div { align-items: baseline; border-top: 1px solid var(--line); display: grid; gap: 12px; grid-template-columns: 72px minmax(0, 1fr); padding: 9px 6px; }
-.zp-facts dt { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.zp-facts dt { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
 .zp-facts dd { font-size: 15px; font-weight: 600; line-height: 1.35; margin: 0; }
 .zp-cover .cover-lede { max-width: 56ch; }
 
@@ -21,7 +21,7 @@
 .zp-move .kicker { margin: 0; }
 .zp-move-q { font-family: var(--font-display); font-size: var(--t-h2); font-weight: 700; letter-spacing: -.012em; line-height: 1.15; margin: 0; }
 .zp-move-line { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0; }
-.zp-move-cta { color: var(--accent); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; margin-top: auto; padding-top: 8px; text-transform: uppercase; }
+.zp-move-cta { color: var(--accent); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; margin-top: auto; padding-top: 8px; }
 .zp-move-cta span { display: inline-block; transition: transform var(--dur-fast) ease; }
 .zp-move:hover .zp-move-cta span, .zp-move:focus-visible .zp-move-cta span { transform: translateX(4px); }
 

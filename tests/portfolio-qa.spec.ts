@@ -258,7 +258,7 @@ for (const viewport of [
 
     await page.goto("/work/legends");
     await expect(page.getByText(/\$3\.6M/).first()).toBeVisible();
-    await expect(page.getByText("PROJECTED", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("Projected", { exact: true }).first()).toBeVisible();
     await page.getByRole("link", { name: "All work" }).click();
     await expect(page).toHaveURL(/\/#work$/);
   });
