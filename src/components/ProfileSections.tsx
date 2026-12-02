@@ -10,6 +10,7 @@ import { accentStyle } from "@/components/board/accents";
 import { useInViewLoop, useLoopTimer } from "@/components/board/useInViewLoop";
 import { AnimatedBeam, type BeamNode } from "@/components/board/AnimatedBeam";
 import { UserGrowth } from "@/components/demos/clinicalhours/UserGrowth";
+import { AvfTile, VeloTile } from "@/components/landing/AvfVelo";
 import { ExperienceBlock } from "@/components/landing/ExperienceBlock";
 import { useSectionTint } from "@/components/landing/useSectionTint";
 import "@/components/landing/landing.css";
@@ -344,9 +345,11 @@ function BeyondInternships() {
       <div className="site-container">
         <div className="sec-head">
           <h2 id="selected-title">Beyond the internships.</h2>
-          <p>Stuff I build on my own time, plus research I presented.</p>
+          <p>Investing, a hackathon win, research I presented, and the stuff I build on my own time.</p>
         </div>
         <div className="board">
+          <AvfTile />
+          <VeloTile />
           <TemperTile />
 
           <TrackedLink
@@ -416,9 +419,13 @@ function Recognition() {
               <span>of Y Combinator applicants</span>
             </p>
           </div>
-          <div {...tileProps({ span: { lg: 3, md: 3 }, flush: true, className: "award award-photo" })}>
-            <img src="/img/aggies-invent-3rd.jpg" alt="Shivam holding the Aggies Invent 3rd place check" loading="lazy" width={499} height={890} />
-          </div>
+          <a href="#selected" {...tileProps({ span: { lg: 3, md: 3 }, lift: true, className: "award award-invent" })}>
+            <p className="kicker">Aggies Invent · Velo</p>
+            <p className="award-big">
+              <b>3rd</b> overall, plus Most Feasible
+            </p>
+            <span className="award-link">See Velo <span aria-hidden="true">↑</span></span>
+          </a>
           <div {...tileProps({ span: { lg: 3, md: 3 }, className: "award award-eh" })}>
             <p className="kicker">EH EDGE · 2026 cohort</p>
             <p className="award-big">

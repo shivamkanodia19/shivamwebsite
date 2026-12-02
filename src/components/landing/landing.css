@@ -412,3 +412,65 @@
 .yc-big { display: flex; flex-direction: column; gap: 6px; margin: 0; }
 .yc-big b { color: #FF6600; font-size: clamp(56px, 6vw, 88px); line-height: .95; }
 .yc-big span { font-size: 19px; font-weight: 600; }
+
+/* ---------- Aggie Venture Fund tile ---------- */
+.avf-tile { display: flex; flex-direction: column; gap: 16px; padding: 28px; }
+.avf-copy { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0; max-width: 64ch; }
+.avf-board { background: var(--canvas-2, #F2EEE6); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.avf-controls { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; margin-bottom: 10px; }
+.avf-synth { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; }
+.avf-grid { border-collapse: separate; border-spacing: 0 4px; width: 100%; }
+.avf-grid thead th { color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; padding: 0 4px 4px; text-align: center; }
+.avf-grid thead th:first-child { text-align: left; }
+.avf-grid td, .avf-grid tbody th { padding: 0 3px; transition: opacity .2s ease; }
+.avf-grid tbody tr:not(.is-pitched) { opacity: .62; }
+.avf-grid tbody tr.is-focus { opacity: 1; }
+.avf-name { align-items: baseline; background: none; border: 0; cursor: pointer; display: flex; gap: 8px; padding: 6px 4px; text-align: left; white-space: nowrap; }
+.avf-name b { font-size: 14px; font-weight: 700; }
+.avf-name small { color: var(--muted); font-size: 12px; }
+.avf-cell { align-items: center; border-radius: 6px; display: flex; font-family: "Mona Sans", var(--font-sans); font-size: 13px; font-weight: 700; height: 30px; justify-content: center; transition: background-color .35s ease, color .35s ease; }
+.avf-cell[data-v="1"] { background: #E9E4EF; color: #6E6680; }
+.avf-cell[data-v="2"] { background: #DCD2EE; color: #4E4470; }
+.avf-cell[data-v="3"] { background: #C3B2E6; color: #382A63; }
+.avf-cell[data-v="4"] { background: #9A82D6; color: #FFFFFF; }
+.avf-cell[data-v="5"] { background: var(--zipline, #6B4FA0); color: #FFFFFF; }
+.avf-total { font-family: "Mona Sans", var(--font-sans); font-size: 15px; font-weight: 800; text-align: right; white-space: nowrap; }
+.avf-tag { background: var(--ink); border-radius: 999px; color: var(--canvas); font-family: var(--font-mono); font-size: 12px; font-weight: 500; margin-left: 8px; padding: 3px 8px; }
+.avf-tag-soft { background: transparent; border: 1px solid var(--line-2); color: var(--muted); }
+.avf-grid tr.is-grant .avf-name b { color: var(--zipline); }
+.avf-note { border-top: 1px solid var(--line); font-size: 14px; margin: 10px 0 0; min-height: 2.6em; padding-top: 10px; }
+.avf-funnel { display: grid; gap: 8px; grid-template-columns: 1fr .7fr .4fr; list-style: none; margin: 0; padding: 0; }
+.avf-funnel li { background: #EFEAFA; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; }
+.avf-funnel li:last-child { background: var(--ink); color: var(--canvas); }
+.avf-funnel b { font-family: "Mona Sans", var(--font-sans); font-size: 28px; font-stretch: 112%; font-weight: 800; line-height: 1; }
+.avf-funnel span { font-size: 13px; line-height: 1.3; }
+.avf-funnel li:last-child span { color: var(--on-night-2); }
+
+/* ---------- Velo tile ---------- */
+.velo-tile { background: #1E1638; border-color: transparent; color: var(--on-night); display: flex; flex-direction: column; gap: 16px; padding: 28px; }
+.velo-copy { color: #C9C1DD; font-size: 15px; line-height: 1.55; margin: 0; }
+.velo-flow { margin: 4px 0; }
+.velo-bottom { align-items: stretch; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) 150px; margin-top: auto; }
+.velo-stats { display: grid; gap: 10px; margin: 0; }
+.velo-stats div { border-top: 1px solid rgba(255, 255, 255, .14); padding-top: 10px; }
+.velo-stats dt { color: #C9B8F2; font-family: "Mona Sans", var(--font-sans); font-size: 28px; font-stretch: 112%; font-weight: 800; line-height: 1; }
+.velo-stats dd { color: #C9C1DD; font-size: 13px; margin: 4px 0 0; }
+.velo-photo { border-radius: 12px; margin: 0; overflow: hidden; }
+.velo-photo img { height: 100%; object-fit: cover; object-position: 50% 45%; width: 100%; }
+.velo-tile .kicker-on-dark { color: #C9B8F2; }
+
+/* ---------- Recognition: Aggies Invent tile (links up to Velo) ---------- */
+.award-invent { background: #1E1638; border-color: transparent; color: var(--on-night); text-decoration: none; }
+.award-invent .kicker { color: #C9B8F2; }
+.award-invent .award-big b { color: #C9B8F2; }
+.award-link { color: #C9B8F2; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+
+@media (max-width: 720px) {
+  .avf-tile, .velo-tile { padding: 20px; }
+  .avf-grid thead th:not(:first-child):not(:last-child) { font-size: 0; }
+  .avf-grid thead th:not(:first-child):not(:last-child)::after { content: attr(data-short); font-size: 12px; }
+  .avf-name small { display: none; }
+  .avf-cell { height: 28px; }
+  .avf-funnel { grid-template-columns: 1fr; }
+  .velo-bottom { grid-template-columns: minmax(0, 1fr) 120px; }
+}
