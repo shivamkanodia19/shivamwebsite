@@ -38,7 +38,7 @@ function weight(x: number, y: number, w: number, h: number) {
  */
 export function HeroGrid() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { active, reduced } = useInViewLoop(canvasRef, { amount: 0.05 });
+  const { active, reduced } = useInViewLoop(canvasRef, { amount: 0.35 });
   const lit = useRef(new Map<number, Lit>());
   const size = useRef({ w: 0, h: 0, dpr: 1, cols: 0, rows: 0 });
   const time = useRef(0);
@@ -166,6 +166,7 @@ export function HeroGrid() {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     let raf = 0;
     let prev = performance.now();
+    let lastDraw = 0;
     const tick = (now: number) => {
       const dt = Math.min(64, now - prev);
       prev = now;
@@ -174,7 +175,11 @@ export function HeroGrid() {
         cell.life *= DECAY;
         if (cell.life < 0.02) lit.current.delete(key);
       }
-      drawRef.current();
+      // The drift is slow enough that ~10 redraws a second look smooth; go full rate only while cursor cells are fading.
+      if (lit.current.size > 0 || now - lastDraw > 100) {
+        lastDraw = now;
+        drawRef.current();
+      }
       raf = window.requestAnimationFrame(tick);
     };
     raf = window.requestAnimationFrame(tick);

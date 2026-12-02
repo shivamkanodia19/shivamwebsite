@@ -64,7 +64,7 @@ export function LeverDemo() {
   const bodyRef = useRef<HTMLDivElement>(null);
   const glide = useRef({ target: 1, hold: 0 });
   // Autoplay: glide the levers from one scenario to the next, hold, then move on.
-  const { playing, resume } = useAutoplay(bodyRef, 110, () => {
+  const { playing, resume } = useAutoplay(bodyRef, 160, () => {
     const g = glide.current;
     if (g.hold > 0) {
       g.hold -= 1;

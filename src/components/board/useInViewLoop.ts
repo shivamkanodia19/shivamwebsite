@@ -92,25 +92,35 @@ export function useLoopTimer(active: boolean, ms: number, callback: () => void) 
 
 /**
  * Autoplay for interactive demos: calls `step` every `ms` while the element is on screen, until the
- * visitor takes over: a click, tap or key press inside hands control to them. Reduced motion: never runs.
+ * visitor takes over: hovering pauses it (so nothing moves under the cursor), and a click, tap or key
+ * press inside hands control to them. Reduced motion: never runs.
  */
 export function useAutoplay<T extends HTMLElement>(ref: RefObject<T>, ms: number, step: () => void, { amount = 0.3 }: { amount?: number } = {}) {
   const { active } = useInViewLoop(ref, { amount });
   const [taken, setTaken] = useState(false);
+  const [hover, setHover] = useState(false);
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    const enter = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") setHover(true);
+    };
+    const leave = () => setHover(false);
+    node.addEventListener("pointerenter", enter);
+    node.addEventListener("pointerleave", leave);
     const take = (e: Event) => {
       if (e.isTrusted) setTaken(true);
     };
     node.addEventListener("pointerdown", take);
     node.addEventListener("keydown", take);
     return () => {
+      node.removeEventListener("pointerenter", enter);
+      node.removeEventListener("pointerleave", leave);
       node.removeEventListener("pointerdown", take);
       node.removeEventListener("keydown", take);
     };
   }, [ref]);
-  const playing = active && !taken;
+  const playing = active && !taken && !hover;
   useLoopTimer(playing, ms, step);
   return { playing, taken, resume: () => setTaken(false) };
 }

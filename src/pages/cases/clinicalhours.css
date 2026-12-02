@@ -7,7 +7,7 @@
 .chx-site:hover, .chx-site:focus-visible { background: rgba(255, 255, 255, .08); border-color: var(--on-night); }
 
 /* the square logo reads better on a white chip on the deep green band */
-.chx-cover .cover-logo-square { background: #fff; padding: 4px; }
+.chx-cover .cover-logo-square { background: #fff; padding: 6px; }
 
 /* calmer rhythm: more air between chapters on this page */
 

@@ -19,6 +19,6 @@
 .ug-dir span { color: var(--ug-muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; margin-right: 8px; }
 @media (max-width: 720px) { .ug-label { font-size: 28px; } .ug-tick { font-size: 21px; } }
 
-.ug-spark { fill: var(--ug-line); filter: drop-shadow(0 0 6px var(--ug-line)); }
+.ug-spark { fill: var(--ug-line); }
 .ug-ring { animation: ug-breathe 2.4s ease-out infinite; fill: none; stroke: var(--ug-line); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
 @keyframes ug-breathe { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }

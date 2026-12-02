@@ -14,7 +14,7 @@
 .hero-proof { min-height: 560px; }
 .hero-portrait { height: 100%; inset: 0; object-fit: cover; object-position: 50% 22%; position: absolute; transition: transform .6s var(--ease-out); width: 100%; }
 
-.hero-pill { align-items: center; backdrop-filter: blur(8px); background: rgba(255, 255, 255, .92); border-radius: var(--r-pill); bottom: 14px; color: var(--ink); display: inline-flex; font-size: 13px; font-weight: 600; gap: 8px; left: 14px; padding: 7px 12px; position: absolute; }
+.hero-pill { align-items: center; background: rgba(255, 255, 255, .95); border-radius: var(--r-pill); bottom: 14px; color: var(--ink); display: inline-flex; font-size: 13px; font-weight: 600; gap: 8px; left: 14px; padding: 7px 12px; position: absolute; }
 .hero-pill i { background: var(--zipline); border-radius: 50%; display: block; height: 8px; width: 8px; }
 
 
@@ -98,7 +98,7 @@
 .xp-logo img { height: 28px; max-width: 120px; object-fit: contain; width: auto; }
 .xp-logo strong { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.008em; white-space: nowrap; }
 .xp-logo-zipline img, .xp-logo-clinicalhours img { border-radius: 8px; height: 32px; width: 32px; }
-.xp-logo-clinicalhours img { background: var(--ink); padding: 4px; }
+.xp-logo-clinicalhours img { background: #fff; box-shadow: 0 0 0 1px var(--line); padding: 4px; }
 .xp-when { background: var(--canvas); flex: none; border-radius: var(--r-pill); color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0; padding: 5px 9px; white-space: nowrap; }
 .xp-incoming { background: var(--zipline); color: #FFFFFF; }
 .xp-role { color: var(--xp-accent); font-size: 13px; font-weight: 600; line-height: 1.35; margin: 14px 0 0; }
@@ -512,10 +512,14 @@
 .cover-band-questions li > div { transition: transform .45s var(--ease-out); }
 .cover-band-questions.is-playing li:not(.is-on) { opacity: .55; }
 .cover-band-questions li.is-on > div { transform: translateX(14px); }
-.cover-band-questions li::before { background: var(--cover-hot, var(--gold)); border-radius: 2px; content: ""; height: 0; left: -2px; position: absolute; top: 22px; transition: height .45s ease; width: 3px; }
+.cover-band-questions li::before { background: var(--cover-hot, var(--gold)); border-radius: 2px; bottom: 22px; content: ""; left: -2px; position: absolute; top: 22px; transform: scaleY(0); transform-origin: top; width: 3px; }
 .cover-band-questions.is-playing li.is-on::before { animation: cover-q-fill 3.6s linear forwards; }
-@keyframes cover-q-fill { from { height: 0; } to { height: calc(100% - 44px); } }
+@keyframes cover-q-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .cover-band-questions.is-playing li:not(.is-on) { opacity: 1; } .cover-band-questions li.is-on > div { transform: none; } }
 
 /* AVF board: focused row is lifted. */
 .avf-grid tbody tr { transition: background-color .3s ease; }
+
+/* Performance: every looping piece paints on its own layer, so a moving dot repaints the dot, not the whole band. */
+.hero-grid, .cover-band-flow, .velo-flow, .ug-chart, .xp-viz, .cover-band-questions li::before { will-change: transform; }
+.hero-grid, .xp-viz { contain: paint; }
