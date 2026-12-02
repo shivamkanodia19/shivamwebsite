@@ -67,7 +67,7 @@
 .zl-bottom { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 .zl-tornado, .zl-pilot { background: var(--night-2); border-radius: var(--r-chart); display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px 18px; }
 .zl-sub-head { align-items: baseline; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
-.zl-sub-head h4 { color: var(--on-night); font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+.zl-sub-head h4 { color: var(--on-night); font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.008em; margin: 0; }
 .zl-tornado-legend { color: var(--on-night-2); display: flex; font-family: var(--font-mono); font-size: 12px; gap: 14px; list-style: none; margin: 0; padding: 0; }
 .zl-tornado-legend li { align-items: center; display: inline-flex; gap: 6px; }
 .zl-tornado-legend i { border-radius: 2px; display: inline-block; height: 10px; width: 14px; }

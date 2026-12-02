@@ -5,10 +5,10 @@
 .lg-questions li + li { border-top: 1px solid var(--line); }
 .lg-q { align-items: center; border-radius: 10px; display: grid; gap: 16px; grid-template-columns: 44px minmax(0, 1fr) auto; padding: 16px 6px; transition: background-color var(--dur-fast) ease; }
 .lg-q:hover, .lg-q:focus-visible { background: var(--canvas); }
-.lg-q-num { color: var(--accent); font-family: var(--font-display); font-size: 30px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.lg-q-num { color: var(--accent); font-family: var(--font-display); font-size: 30px; font-weight: 800; letter-spacing: -.012em; line-height: 1; }
 .lg-q-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .lg-q-project { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-.lg-q-question { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.lg-q-question { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.008em; line-height: 1.2; }
 
 /* Breadth tile */
 .lg-breadth { display: flex; flex-direction: column; gap: 14px; }
@@ -32,12 +32,12 @@
 .lg-trip-method { display: flex; flex-direction: column; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .lg-trip-method li { border-left: 2px solid var(--line-2); color: var(--ink); font-family: var(--font-mono); font-size: 12px; line-height: 1.45; padding-left: 10px; }
 .lg-trip-rec { align-items: flex-start; }
-.lg-trip-r { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; margin: 0; }
+.lg-trip-r { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.008em; line-height: 1.2; margin: 0; }
 
 /* Goals strip */
 .lg-goals ul { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 14px 0 0; padding: 0; }
 .lg-goals li { border-top: 3px solid var(--accent-hot); display: flex; flex-direction: column; gap: 4px; padding-top: 12px; }
-.lg-goals strong { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.lg-goals strong { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -.008em; }
 .lg-goals span { color: var(--muted); font-size: 14px; }
 
 /* Ad hoc tile */

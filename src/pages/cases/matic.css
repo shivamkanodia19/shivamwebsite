@@ -8,7 +8,7 @@
 .mc-site:hover, .mc-site:focus-visible { background: rgba(255, 255, 255, .08); border-color: var(--on-night); }
 
 .mc-quote-tile { align-items: center; display: flex; padding-block: 36px; }
-.mc-tile-title { font-family: var(--font-display); font-size: var(--t-h2); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; margin: 8px 0 0; }
+.mc-tile-title { font-family: var(--font-display); font-size: var(--t-h2); font-weight: 700; letter-spacing: -.012em; line-height: 1.15; margin: 8px 0 0; }
 .mc-scope { display: flex; flex-direction: column; gap: 14px; }
 .mc-scope-list { display: flex; flex-direction: column; gap: 10px; margin: 0; }
 .mc-scope-list div { background: var(--tile); border: 1px solid var(--line); border-left: 4px solid var(--accent-hot); border-radius: 10px; padding: 10px 14px; }

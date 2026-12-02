@@ -65,7 +65,7 @@
 
 .mx-item-head { display: flex; flex-direction: column; gap: 4px; }
 .mx-item-kicker { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; margin: 0; text-transform: uppercase; }
-.mx-item-title { color: var(--on-night); font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+.mx-item-title { color: var(--on-night); font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.008em; margin: 0; }
 .mx-item-summary { color: var(--on-night); font-size: 15px; line-height: 1.45; margin: 0; opacity: .9; }
 
 .mx-control { border: 1px solid var(--night-line); border-radius: 10px; margin: 0; min-width: 0; padding: 4px 12px 10px; }
@@ -159,7 +159,7 @@
 /* ================= Small tiles ================= */
 .mt-tile { display: flex; flex-direction: column; gap: 14px; }
 .mt-head-row { align-items: center; display: flex; gap: 10px; justify-content: space-between; }
-.mt-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.025em; line-height: 1.2; margin: 0; text-wrap: balance; }
+.mt-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.008em; line-height: 1.2; margin: 0; text-wrap: balance; }
 .mt-foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.5; margin: auto 0 0; padding-top: 12px; }
 .mt-foot-warn { border-top-color: var(--warn); color: var(--ink); font-weight: 500; }
 .mt-rules { display: flex; flex-direction: column; gap: 12px; list-style: none; margin: 0; padding: 0; }
@@ -172,7 +172,7 @@
 .mt-bars { display: flex; flex-direction: column; gap: 16px; }
 .mt-bar-group { display: flex; flex-direction: column; gap: 6px; }
 .mt-bar-name { align-items: baseline; display: flex; font-size: 15px; font-weight: 600; justify-content: space-between; margin: 0; }
-.mt-bar-name b { color: var(--accent); font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.mt-bar-name b { color: var(--accent); font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -.008em; }
 .mt-bar-row { align-items: center; display: grid; gap: 10px; grid-template-columns: 76px minmax(0, 1fr); }
 .mt-bar-key { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
 .mt-bar-track { background: var(--canvas); border-radius: 4px; display: block; height: 14px; overflow: hidden; }

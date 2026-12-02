@@ -24,7 +24,7 @@
 .lgd-bar-tick { background: var(--on-night); border-radius: 1px; height: 16px; position: absolute; top: -4px; transform: translateX(-1px); transition: left var(--dur) var(--ease-out); width: 3px; }
 .lgd-price-detail { background: var(--night-2); border-radius: var(--r-panel); display: flex; flex-direction: column; gap: 12px; padding: 18px; }
 .lgd-price-detail .readout { background: var(--night); }
-.lgd-price-title { color: var(--on-night); font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -.03em; margin: -4px 0 0; }
+.lgd-price-title { color: var(--on-night); font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -.012em; margin: -4px 0 0; }
 .lgd-pilot { display: flex; flex-direction: column; gap: 12px; }
 .lgd-pilot-head { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; }
 .lgd-pilot-items { color: var(--on-night); font-size: 15px; margin: 0; }

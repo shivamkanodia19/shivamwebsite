@@ -165,7 +165,7 @@ button { color: inherit; }
 .site-container { margin: 0 auto; width: min(calc(100% - 2 * var(--gutter)), var(--page-max)); }
 
 /* Display helpers */
-.display { font-family: var(--font-display); font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums lining-nums; }
+.display { font-family: var(--font-display); font-weight: 700; letter-spacing: -.012em; font-variant-numeric: tabular-nums lining-nums; }
 .serif-accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
 .eyebrow, .card-kicker, .kicker {
   color: var(--muted);
@@ -181,7 +181,7 @@ button { color: inherit; }
 /* Section head ("Where I've done the work.") */
 .sec { padding-top: var(--section-gap); scroll-margin-top: 80px; }
 .sec-head { align-items: end; display: flex; gap: 24px; justify-content: space-between; margin-bottom: 20px; }
-.sec-head h2 { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; margin: 0; text-wrap: balance; }
+.sec-head h2 { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 700; letter-spacing: -.012em; line-height: 1.02; margin: 0; text-wrap: balance; }
 .sec-head p { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0; max-width: 380px; }
 @media (max-width: 720px) { .sec-head { align-items: start; flex-direction: column; gap: 10px; } }
 
@@ -225,7 +225,7 @@ button { color: inherit; }
 }
 .site-header-solid { border-bottom-color: var(--line); }
 .nav-inner { align-items: center; display: flex; gap: 16px; height: 64px; justify-content: space-between; margin: 0 auto; width: min(calc(100% - 2 * var(--gutter)), var(--page-max)); }
-.wordmark { background: none; border: 0; color: var(--ink); cursor: pointer; font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.02em; padding: 4px 0; white-space: nowrap; }
+.wordmark { background: none; border: 0; color: var(--ink); cursor: pointer; font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.008em; padding: 4px 0; white-space: nowrap; }
 .desktop-nav { background: rgba(255, 255, 255, .7); border: 1px solid var(--line); border-radius: var(--r-pill); display: flex; gap: 2px; padding: 4px; }
 .desktop-nav button { background: none; border: 0; border-radius: var(--r-pill); color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; padding: 7px 14px; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
 .desktop-nav button:hover, .desktop-nav button:focus-visible, .desktop-nav button[aria-current="page"] { background: var(--ink); color: var(--canvas); }
@@ -237,7 +237,7 @@ button { color: inherit; }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
 .mobile-nav { background: var(--canvas); border-top: 1px solid var(--line); display: none; padding: 8px var(--gutter) 20px; }
-.mobile-nav button, .mobile-nav > a { align-items: center; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; font-family: var(--font-display); font-size: 22px; font-weight: 700; justify-content: space-between; letter-spacing: -.02em; min-height: 56px; padding: 0 2px; width: 100%; }
+.mobile-nav button, .mobile-nav > a { align-items: center; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; font-family: var(--font-display); font-size: 22px; font-weight: 700; justify-content: space-between; letter-spacing: -.008em; min-height: 56px; padding: 0 2px; width: 100%; }
 @media (max-width: 900px) {
   .desktop-nav { display: none; }
   .menu-toggle { display: block; }
@@ -251,7 +251,7 @@ button { color: inherit; }
 /* ===== Footer ===== */
 .site-footer { color: var(--muted); padding: var(--s-8) 0 var(--s-6); }
 .footer-grid { align-items: end; border-top: 1px solid var(--line); display: flex; gap: 24px; justify-content: space-between; padding-top: var(--s-6); }
-.footer-name { color: var(--ink); font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+.footer-name { color: var(--ink); font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.008em; margin: 0; }
 .footer-position { font-size: 14px; line-height: 1.5; margin: 6px 0 0; max-width: 460px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .footer-links a { font-size: 14px; font-weight: 500; padding: 8px 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease; }
@@ -265,7 +265,7 @@ button { color: inherit; }
 
 /* ===== 404 ===== */
 .not-found-page { padding: 96px 0 40px; }
-.not-found-page h1 { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 800; letter-spacing: -.035em; margin: 12px 0 0; }
+.not-found-page h1 { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 800; letter-spacing: -.012em; margin: 12px 0 0; }
 .not-found-page p { color: var(--muted); font-size: 17px; margin: 16px 0 28px; max-width: 420px; }
 
 /* ===== Shared chips ===== */
@@ -346,10 +346,17 @@ body { font-family: var(--font-sans); font-feature-settings: normal; letter-spac
 .cover-band-receipts dt, .xp-metrics dt, .award-big b, .tabular { font-variant-numeric: lining-nums; }
 .hero-title, .cover-band-title, .chapter-title, .sec-head h2, .xp-card h3, .cover-thesis, .case-hero h1,
 .cover-band-receipts dt, .xp-metrics dt, .issue-company strong, .cover-q, .beyond-title, .award-big b {
-  font-family: var(--font-display); font-stretch: 105%; letter-spacing: -.02em;
+  font-family: var(--font-display); font-stretch: 105%; letter-spacing: -.008em;
 }
-.hero-title { font-stretch: 110%; letter-spacing: -.03em; }
+.hero-title { font-stretch: 110%; letter-spacing: -.012em; }
 /* Hubot's heavy zero has an inner slash; set numerals in Mona Sans (plain zero), same weight and width */
 .cover-band-receipts dt, .xp-metrics dt, .award-big b, .cover-receipt-value, .receipt-value, .demo-readout-value, .readout-value {
-  font-family: "Mona Sans", var(--font-sans); font-stretch: 112%; font-weight: 800; letter-spacing: -.02em;
+  font-family: "Mona Sans", var(--font-sans); font-stretch: 112%; font-weight: 800; letter-spacing: -.008em;
 }
+
+/* Owner feedback 2026-12-02: type felt too compressed. Open up tracking, ease weight and leading. */
+.hero-title, .cover-band-title, .chapter-title, .sec-head h2, .case-hero h1, .cover-thesis { font-weight: 700; font-stretch: 100%; letter-spacing: -.01em; line-height: 1.08; }
+.hero-title { line-height: 1.02; }
+.xp-card h3, .cover-q, .beyond-title, .issue-company strong, .demo-title, .tile h3 { font-weight: 700; font-stretch: 100%; letter-spacing: -.005em; line-height: 1.18; }
+body { letter-spacing: .008em; line-height: 1.65; }
+p { line-height: 1.65; }

@@ -5,8 +5,8 @@
 .hero-board { grid-template-rows: auto; }
 .hero-main { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 540px; padding: clamp(28px, 3.4vw, 48px); }
 .hero-kicker { max-width: 72ch; }
-.hero-title { color: var(--on-night); font-family: var(--font-display); font-size: clamp(48px, 6.2vw, 92px); font-weight: 800; letter-spacing: -.045em; line-height: .92; margin: 0; }
-.hero-statement { color: var(--on-night); font-family: var(--font-display); font-size: clamp(24px, 2.5vw, 34px); font-weight: 700; letter-spacing: -.03em; line-height: 1.12; margin: 18px 0 0; max-width: 22ch; text-wrap: balance; }
+.hero-title { color: var(--on-night); font-family: var(--font-display); font-size: clamp(48px, 6.2vw, 92px); font-weight: 800; letter-spacing: -.012em; line-height: .92; margin: 0; }
+.hero-statement { color: var(--on-night); font-family: var(--font-display); font-size: clamp(24px, 2.5vw, 34px); font-weight: 700; letter-spacing: -.012em; line-height: 1.12; margin: 18px 0 0; max-width: 22ch; text-wrap: balance; }
 .hero-intro { color: var(--on-night-2); font-size: 17px; line-height: 1.55; margin: 18px 0 0; max-width: 54ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .hero-main :focus-visible { outline-color: var(--gold); }
@@ -46,7 +46,7 @@
 .issue-row:hover, .issue-row:focus-visible { background: var(--canvas-2); padding-left: 8px; padding-right: 8px; }
 .issue-num { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
 .issue-company { display: flex; flex-direction: column; min-width: 0; }
-.issue-company strong { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+.issue-company strong { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.008em; line-height: 1.1; }
 .issue-company small { color: var(--muted); font-size: 13px; }
 .issue-line { color: var(--ink); font-size: 15px; line-height: 1.45; }
 .issue-arrow { color: var(--muted); font-size: 18px; transition: transform var(--dur-fast) ease; }
@@ -96,14 +96,14 @@
 .xp-top { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: space-between; padding-top: 20px; }
 .xp-logo { align-items: center; display: inline-flex; gap: 8px; min-height: 34px; min-width: 0; }
 .xp-logo img { height: 28px; max-width: 120px; object-fit: contain; width: auto; }
-.xp-logo strong { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.xp-logo strong { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.008em; white-space: nowrap; }
 .xp-logo-zipline img, .xp-logo-clinicalhours img { border-radius: 8px; height: 32px; width: 32px; }
 .xp-logo-clinicalhours img { background: var(--ink); padding: 4px; }
 .xp-when { background: var(--canvas); flex: none; border-radius: var(--r-pill); color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; padding: 5px 9px; text-transform: uppercase; white-space: nowrap; }
 .xp-incoming { background: var(--zipline); color: #FFFFFF; }
 .xp-role { color: var(--xp-accent); font-size: 13px; font-weight: 600; line-height: 1.35; margin: 14px 0 0; }
 .xp-place { color: var(--muted); font-weight: 500; }
-.xp-card h3 { font-family: var(--font-display); font-size: clamp(20px, 1.55vw, 22px); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; margin: 8px 0 0; text-wrap: balance; }
+.xp-card h3 { font-family: var(--font-display); font-size: clamp(20px, 1.55vw, 22px); font-weight: 800; letter-spacing: -.012em; line-height: 1.08; margin: 8px 0 0; text-wrap: balance; }
 .xp-summary { color: var(--muted); font-size: 14px; line-height: 1.5; padding-top: 10px; }
 .xp-summary p { margin: 0; }
 .xp-chips { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 12px 0 0; padding: 0; }
@@ -112,7 +112,7 @@
 /* the dl spans two card rows (values, labels) shared across every card; each metric spans both, so values and labels line up even when a value wraps */
 .xp-metrics div { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; }
 .xp-metrics dt { align-self: end; }
-.xp-metrics dt { color: var(--xp-accent); font-family: var(--font-display); font-size: clamp(24px, 2vw, 30px); font-variant-numeric: tabular-nums lining-nums; font-weight: 800; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.xp-metrics dt { color: var(--xp-accent); font-family: var(--font-display); font-size: clamp(24px, 2vw, 30px); font-variant-numeric: tabular-nums lining-nums; font-weight: 800; letter-spacing: -.012em; line-height: 1; white-space: nowrap; }
 .xp-metrics dd { color: var(--muted); font-size: 13px; line-height: 1.35; margin: 6px 0 0; }
 .xp-open { align-items: center; display: flex; font-size: 14px; font-weight: 600; justify-content: space-between; margin: 0; padding-bottom: 20px; padding-top: 16px; }
 .xp-open i { align-items: center; background: var(--canvas); border-radius: 50%; display: flex; font-style: normal; height: 32px; justify-content: center; transition: transform var(--dur) var(--ease-out), background-color var(--dur) ease, color var(--dur) ease; width: 32px; }
@@ -182,11 +182,11 @@
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 45%); }
 .cover-band-grid { align-items: center; display: grid; gap: 56px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); position: relative; }
-.cover-band-title { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; margin: 18px 0 0; max-width: 17ch; text-wrap: balance; }
+.cover-band-title { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 800; letter-spacing: -.012em; line-height: 1.02; margin: 18px 0 0; max-width: 17ch; text-wrap: balance; }
 .cover-band-body { color: var(--on-night-2); font-size: 17px; line-height: 1.6; margin: 20px 0 0; max-width: 56ch; }
 .cover-band-receipts { border-top: 1px solid var(--night-line); display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 28px 0 0; padding-top: 22px; }
 .cover-band-receipts div { display: flex; flex-direction: column; gap: 6px; }
-.cover-band-receipts dt { font-family: var(--font-display); font-size: clamp(26px, 2.4vw, 34px); font-variant-numeric: tabular-nums lining-nums; font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+.cover-band-receipts dt { font-family: var(--font-display); font-size: clamp(26px, 2.4vw, 34px); font-variant-numeric: tabular-nums lining-nums; font-weight: 800; letter-spacing: -.012em; line-height: 1; }
 .cover-band-receipts dd { color: var(--on-night-2); font-size: 13px; line-height: 1.35; margin: 0; }
 .cover-band-receipts dd:last-child { margin-top: 4px; }
 .cover-band-cta { margin-top: 30px; }
@@ -195,7 +195,7 @@
 .cover-band-questions li { border-bottom: 1px solid var(--night-line); display: grid; gap: 18px; grid-template-columns: 40px minmax(0, 1fr); padding: 22px 0; }
 .cover-band-questions li:last-child { border-bottom: 0; }
 .cover-q-num { color: var(--gold); font-family: var(--font-mono); font-size: 13px; font-weight: 700; padding-top: 4px; }
-.cover-q { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; margin: 0; }
+.cover-q { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.008em; line-height: 1.2; margin: 0; }
 .cover-a { color: var(--on-night-2); font-size: 15px; line-height: 1.5; margin: 6px 0 0; }
 @media (max-width: 960px) { .cover-band-grid { gap: 36px; grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {
@@ -212,7 +212,7 @@
 .quote-sec .pullquote blockquote p { max-width: 30ch; }
 
 /* ================= Beyond the internships ================= */
-.beyond-title { font-family: var(--font-display); font-size: 34px; font-weight: 700; letter-spacing: -.03em; line-height: 1.02; margin: 10px 0 8px; }
+.beyond-title { font-family: var(--font-display); font-size: 34px; font-weight: 700; letter-spacing: -.012em; line-height: 1.02; margin: 10px 0 8px; }
 .beyond-title-sm { font-size: 26px; line-height: 1.08; }
 .beyond-open { font-size: 14px; font-weight: 600; white-space: nowrap; }
 .temper-tile { background: var(--temper); border-color: transparent; color: #E9EEE4; display: flex; flex-direction: column; gap: 4px; }
@@ -265,7 +265,7 @@
 /* ================= Recognition ================= */
 .award { display: flex; flex-direction: column; gap: 14px; justify-content: space-between; min-height: 168px; }
 .award-big { font-size: 15px; line-height: 1.4; margin: 0; }
-.award-big b { display: block; font-family: var(--font-display); font-size: 44px; font-variant-numeric: tabular-nums lining-nums; font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-bottom: 6px; }
+.award-big b { display: block; font-family: var(--font-display); font-size: 44px; font-variant-numeric: tabular-nums lining-nums; font-weight: 800; letter-spacing: -.012em; line-height: 1; margin-bottom: 6px; }
 .award-yc { background: var(--ink); border-color: transparent; color: var(--on-night); }
 .award-yc .kicker { color: var(--on-night-2); }
 .award-yc .kicker::before { background: var(--yc); border-radius: 50%; content: ""; display: inline-block; flex: none; height: 8px; width: 8px; }
@@ -275,7 +275,7 @@
 .award-photo img { height: 100%; inset: 0; object-fit: cover; object-position: 50% 60%; position: absolute; width: 100%; }
 .award-medal { gap: 12px; justify-content: flex-start; min-height: 0; padding: 20px; }
 .medal { align-items: center; background: var(--canvas); border-radius: 12px; display: inline-flex; font-family: var(--font-mono); font-size: 13px; font-weight: 700; height: 40px; justify-content: center; width: 44px; }
-.award-medal strong { display: block; font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; min-height: 2.3em; }
+.award-medal strong { display: block; font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.008em; line-height: 1.15; min-height: 2.3em; }
 .award-medal div > span { color: var(--muted); display: block; font-size: 13px; line-height: 1.35; margin-top: 4px; }
 .award-medal strong span { display: inline; white-space: nowrap; }
 @media (max-width: 720px) {
@@ -285,7 +285,7 @@
 
 /* ================= Contact ================= */
 .contact-tile { align-items: end; background: var(--night); border-radius: var(--r-tile); color: var(--on-night); display: grid; gap: 32px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); padding: clamp(28px, 4vw, 56px); }
-.contact-title { font-family: var(--font-display); font-size: var(--t-hero); font-weight: 800; letter-spacing: -.045em; line-height: .95; margin: 14px 0 0; }
+.contact-title { font-family: var(--font-display); font-size: var(--t-hero); font-weight: 800; letter-spacing: -.012em; line-height: .95; margin: 14px 0 0; }
 .contact-line { color: var(--on-night-2); font-size: 16px; line-height: 1.5; margin: 18px 0 0; max-width: 44ch; }
 .contact-links { display: flex; flex-direction: column; gap: 10px; }
 .contact-links a { align-items: center; background: rgba(255, 255, 255, .05); border: 1px solid var(--night-line); border-radius: 18px; display: flex; font-weight: 500; gap: 12px; justify-content: space-between; min-height: 64px; padding: 14px 20px; transition: background-color var(--dur) ease, color var(--dur) ease, transform var(--dur) var(--ease-out); }
