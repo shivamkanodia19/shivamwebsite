@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { DemoReadouts, DemoTile, Segmented, Slider } from "@/components/board";
+import { DemoReadouts, DemoTile, Segmented, Slider, useAutoplay } from "@/components/board";
 import { CHART_SECTIONS, DEFAULT_INPUTS, INBOX, INDEX, KIND_LABEL, REFILL_BANDS, triage, type DemoInputs, type InboxItem } from "./inboxData";
 import "./matic-demos.css";
 import "../demos-shared.css";
@@ -64,7 +64,21 @@ export function InboxSimulator() {
     setSweep({ index: 0, stage: 0 });
   };
 
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const idle = useRef(0);
+  // Autoplay: run the sweep, let the finished inbox sit for a few seconds, run it again.
+  const { playing, resume } = useAutoplay(bodyRef, 1000, () => {
+    if (sweep) return;
+    idle.current += 1;
+    if (idle.current >= 4) {
+      idle.current = 0;
+      runSweep();
+    }
+  });
+
   const reset = () => {
+    idle.current = 0;
+    resume();
     setSweep(null);
     setMode("retrieval");
     setInputs(DEFAULT_INPUTS);
@@ -134,7 +148,7 @@ export function InboxSimulator() {
   return (
     <DemoTile
       span={12}
-      kicker="LIVE DEMO · 01 · TRIAGE THE INBOX"
+      bodyRef={bodyRef}
       title="Draft it, or hand it to a physician?"
       description="The gate is just rules, so you can predict every call it makes."
       tag="SYNTHETIC DATA · RATIOS AS REPORTED"
@@ -204,7 +218,7 @@ export function InboxSimulator() {
             <button type="button" className="demo-btn" onClick={approveAllRoutine} disabled={!!sweep || routinePending.length === 0}>
               Approve all routine
             </button>
-            <p className="mx-approved" aria-live="polite">
+            <p className="mx-approved" aria-live={playing ? "off" : "polite"}>
               Approved instead of written: <b>{approvedCount}</b>
             </p>
           </div>
@@ -289,7 +303,7 @@ export function InboxSimulator() {
         </div>
       </div>
 
-      <DemoReadouts items={readouts} verdict={verdict} />
+      <DemoReadouts items={readouts} verdict={verdict} quiet={playing} />
     </DemoTile>
   );
 }

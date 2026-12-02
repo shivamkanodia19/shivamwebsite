@@ -1,4 +1,4 @@
-import { useId, type CSSProperties, type ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode, type Ref } from "react";
 import { sentence } from "./sentence";
 import { tileProps, type TileSpan } from "./tileProps";
 import "./board.css";
@@ -23,6 +23,8 @@ type DemoTileProps = {
   rows?: number;
   id?: string;
   className?: string;
+  /** ref on the stage, e.g. for useAutoplay */
+  bodyRef?: Ref<HTMLDivElement>;
   children: ReactNode;
 };
 
@@ -30,7 +32,7 @@ type DemoTileProps = {
  * Dark "try it" tile. Header = kicker + title + SYNTHETIC DATA tag + Reset slot.
  * Put controls, the stage, and <DemoReadouts> inside as children.
  */
-export function DemoTile({ kicker, title, description, tag = "Synthetic data", onReset, resetLabel = "Reset", headerSlot, caption, span = 8, rows, id, className, children }: DemoTileProps) {
+export function DemoTile({ kicker, title, description, tag = "Synthetic data", onReset, resetLabel = "Reset", headerSlot, caption, span = 8, rows, id, className, bodyRef, children }: DemoTileProps) {
   const titleId = useId();
   const t = tileProps({ span, rows, tone: "dark", className: ["demo-tile", className].filter(Boolean).join(" ") });
   return (
@@ -50,7 +52,7 @@ export function DemoTile({ kicker, title, description, tag = "Synthetic data", o
           ) : null}
         </div>
       </header>
-      <div className="demo-body">{children}</div>
+      <div ref={bodyRef} className="demo-body">{children}</div>
       {caption ? <p className="demo-caption">{caption}</p> : null}
     </section>
   );
@@ -64,9 +66,9 @@ export type Readout = {
 };
 
 /** 3 or 4 readout cells + a one-line verdict, inside aria-live="polite". */
-export function DemoReadouts({ items, verdict, className }: { items: Readout[]; verdict?: ReactNode; className?: string }) {
+export function DemoReadouts({ items, verdict, className, quiet = false }: { items: Readout[]; verdict?: ReactNode; className?: string; quiet?: boolean }) {
   return (
-    <div className={["demo-readouts", className].filter(Boolean).join(" ")} aria-live="polite">
+    <div className={["demo-readouts", className].filter(Boolean).join(" ")} aria-live={quiet ? "off" : "polite"}>
       <dl style={{ gridTemplateColumns: `repeat(${Math.min(items.length, 4)}, minmax(0, 1fr))` }}>
         {items.map((item) => (
           <div key={item.label} className={`readout readout-${item.tone ?? "default"}`}>

@@ -4,7 +4,7 @@ import { useReducedMotion } from "framer-motion";
 type Options = {
   /** Fraction of the element that must be visible (0 to 1). Default 0.15. */
   amount?: number;
-  /** Loops rest after this many ms on screen with no interaction; hover, focus, tap or re-entering view wakes them. Default 24000. */
+  /** Loops rest after this many ms on screen with no interaction. Default 0: they run continuously while on screen. */
   restAfter?: number;
 };
 
@@ -18,7 +18,7 @@ type Options = {
  *   useLoopTimer(active, 1200, () => setStep((s) => (s + 1) % 4));
  *   // when `reduced` is true render the final static frame.
  */
-export function useInViewLoop<T extends Element>(ref: RefObject<T>, { amount = 0.15, restAfter = 24000 }: Options = {}) {
+export function useInViewLoop<T extends Element>(ref: RefObject<T>, { amount = 0.15, restAfter = 0 }: Options = {}) {
   const reduced = useReducedMotion() ?? false;
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(() => typeof document === "undefined" || document.visibilityState !== "hidden");
@@ -88,4 +88,29 @@ export function useLoopTimer(active: boolean, ms: number, callback: () => void) 
     const id = window.setInterval(() => saved.current(), ms);
     return () => window.clearInterval(id);
   }, [active, ms]);
+}
+
+/**
+ * Autoplay for interactive demos: calls `step` every `ms` while the element is on screen, until the
+ * visitor takes over: a click, tap or key press inside hands control to them. Reduced motion: never runs.
+ */
+export function useAutoplay<T extends HTMLElement>(ref: RefObject<T>, ms: number, step: () => void, { amount = 0.3 }: { amount?: number } = {}) {
+  const { active } = useInViewLoop(ref, { amount });
+  const [taken, setTaken] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const take = (e: Event) => {
+      if (e.isTrusted) setTaken(true);
+    };
+    node.addEventListener("pointerdown", take);
+    node.addEventListener("keydown", take);
+    return () => {
+      node.removeEventListener("pointerdown", take);
+      node.removeEventListener("keydown", take);
+    };
+  }, [ref]);
+  const playing = active && !taken;
+  useLoopTimer(playing, ms, step);
+  return { playing, taken, resume: () => setTaken(false) };
 }

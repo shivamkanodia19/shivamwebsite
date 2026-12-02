@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { DemoReadouts, DemoTile, Segmented } from "@/components/board";
+import { DemoReadouts, DemoTile, Segmented, useAutoplay } from "@/components/board";
 import { categoryOrder, strategies, venueLabels, venueSkus, venueStands, type BoardSku, type StrategyId, type VenueType } from "./data";
 import "./legendsDemos.css";
 import "../demos-shared.css";
@@ -59,9 +59,21 @@ export function MenuBoardBuilder() {
       else next.add(id);
       return next;
     });
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const tick = useRef(0);
+  // Autoplay: flip one strategy at a time, and swap venue after each full round.
+  const { resume } = useAutoplay(bodyRef, 2000, () => {
+    const n = strategies.length;
+    const i = tick.current % (n * 2);
+    tick.current += 1;
+    if (i === n * 2 - 1) swapVenue();
+    else toggleStrategy(strategies[i % n].id);
+  });
   const reset = () => {
     loadVenue("stadium");
     setOn(new Set<StrategyId>(["hero", "anchor"]));
+    tick.current = 0;
+    resume();
   };
 
   const board = useMemo(() => {
@@ -139,11 +151,11 @@ export function MenuBoardBuilder() {
     <DemoTile
       span={12}
       id="menu-demo"
-      kicker="LIVE DEMO · 02 · MENU-BOARD OPTIMIZER"
       title="Build a menu board, one rule at a time."
       description="Flip strategies on or off and watch the board rearrange. Swap venue to run the same rules on a different menu."
       tag="SYNTHETIC DATA · EXAMPLE STRATEGIES"
       onReset={reset}
+      bodyRef={bodyRef}
       headerSlot={
         <button type="button" className="demo-btn" onClick={swapVenue}>
           Swap venue

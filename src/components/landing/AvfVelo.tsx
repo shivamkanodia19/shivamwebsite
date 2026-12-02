@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { tileProps } from "@/components/board/tileProps";
 import { AnimatedBeam } from "@/components/board/AnimatedBeam";
 import { Segmented } from "@/components/board/DemoTile";
+import { useAutoplay } from "@/components/board/useInViewLoop";
 
 /* ---------------------------------------------------------------- */
 /* Aggie Venture Fund: scoring board                                 */
@@ -36,6 +38,15 @@ export function AvfTile() {
   const rows = STARTUPS.map((s) => ({ ...s, scores: stage === "qa" && s.afterQA ? s.afterQA : s.first }))
     .sort((a, b) => sum(b.scores) - sum(a.scores));
   const picked = rows.find((r) => r.id === focus) ?? rows[0];
+  const boardRef = useRef<HTMLDivElement>(null);
+  const tick = useRef(0);
+  // Autoplay: walk the four pitched startups, then flip to the re-score after founder Q&A and back.
+  const order = ["A", "B", "C", "D"];
+  const { playing } = useAutoplay(boardRef, 1900, () => {
+    const t = tick.current++;
+    if (t % 5 === 4) setStage((s) => (s === "first" ? "qa" : "first"));
+    else setFocus(order[t % 5]);
+  });
 
   return (
     <div {...tileProps({ span: { lg: 7, md: 6 }, className: "avf-tile" })}>
@@ -51,7 +62,7 @@ export function AvfTile() {
         the investment committee.
       </p>
 
-      <div className="avf-board">
+      <div ref={boardRef} className="avf-board">
         <div className="avf-controls">
           <Segmented
             label="Scoring round"
@@ -77,7 +88,9 @@ export function AvfTile() {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr
+              <motion.tr
+                layout="position"
+                transition={{ type: "spring", stiffness: 260, damping: 30 }}
                 key={r.id}
                 className={[r.pitched ? "is-pitched" : "", r.grant ? "is-grant" : "", focus === r.id ? "is-focus" : ""].join(" ")}
                 onMouseEnter={() => setFocus(r.id)}
@@ -97,12 +110,12 @@ export function AvfTile() {
                   {sum(r.scores)}
                   {r.grant ? <span className="avf-tag">$10K rec.</span> : r.pitched ? <span className="avf-tag avf-tag-soft">pitched</span> : null}
                 </td>
-              </tr>
+              </motion.tr>
             ))}
           </tbody>
         </table>
 
-        <p className="avf-note" aria-live="polite">
+        <p className="avf-note" aria-live={playing ? "off" : "polite"}>
           <b>Startup {picked.id}</b> · {picked.sector} · {sum(picked.scores)} of 25
           {picked.grant
             ? ". The one we recommended for the $10K grant."

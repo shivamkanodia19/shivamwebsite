@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useAutoplay } from "@/components/board";
 import { CompareSlider } from "@/components/board";
 import "./matic-demos.css";
 
@@ -93,9 +94,15 @@ export function ConsoleAfter() {
   const sorted = [...PATIENTS].sort((a, b) => abnormal(b) - abnormal(a));
   const [active, setActive] = useState("A");
   const patient = PATIENTS.find((p) => p.id === active) ?? PATIENTS[0];
+  const ref = useRef<HTMLDivElement>(null);
+  // Autoplay: walk the patient list top to bottom until someone picks one.
+  const { playing } = useAutoplay(ref, 2400, () => {
+    const i = sorted.findIndex((p) => p.id === active);
+    setActive(sorted[(i + 1) % sorted.length].id);
+  });
 
   return (
-    <div className="pp-win pp-after">
+    <div ref={ref} className="pp-win pp-after">
       <ConsoleBar version="v2" note="patient by patient" />
       <div className="pp-win-body">
         <div className="pp-console">
@@ -112,7 +119,7 @@ export function ConsoleAfter() {
               );
             })}
           </ul>
-          <div className="pp-results" aria-live="polite">
+          <div className="pp-results" aria-live={playing ? "off" : "polite"}>
             <p className="pp-pane-label">{patient.name} · grouped results</p>
             <ul>
               {patient.results.map((r) => (

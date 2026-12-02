@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { DemoReadouts, DemoTile } from "@/components/board";
+import { useRef, useState } from "react";
+import { DemoReadouts, DemoTile, useAutoplay } from "@/components/board";
 import { itemRows, orders } from "./data";
 import "./legendsDemos.css";
 import "../demos-shared.css";
@@ -26,7 +26,9 @@ export function ReconcileDemo() {
   const aov = revenue / txns;
   const agree = Math.abs(revenue - orderTotal) < 0.001;
 
+  const bodyRef = useRef<HTMLDivElement>(null);
   const next = () => setPhase((p) => (p === "raw" ? "flagged" : p === "flagged" ? "fixed" : "raw"));
+  const { playing } = useAutoplay(bodyRef, 2800, next);
   const label = phase === "raw" ? "Find mismatches" : phase === "flagged" ? "Fix them" : "Start over";
 
   const verdict =
@@ -40,7 +42,7 @@ export function ReconcileDemo() {
     <DemoTile
       span={12}
       id="reconcile-demo"
-      kicker="MINI DEMO · RECONCILE IT"
+      bodyRef={bodyRef}
       title="Make the two tables agree first."
       description={`8 orders on one side, ${itemRows.length} item lines on the other. They should add up to the same revenue.`}
       headerSlot={
@@ -89,6 +91,7 @@ export function ReconcileDemo() {
             { label: "AOV", value: money(aov), tone: agree ? "up" : "default" },
           ]}
           verdict={verdict}
+          quiet={playing}
         />
       </div>
     </DemoTile>

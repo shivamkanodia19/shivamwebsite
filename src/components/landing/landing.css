@@ -506,3 +506,16 @@
 .viz-legends svg { bottom: auto; height: calc(100% - 22px); }
 .viz-legends .viz-peak { top: calc((100% - 22px) * .2667); }
 .viz-legends .viz-axis { bottom: 4px; }
+
+/* Cover questions loop: one question lit at a time; a thin bar fills down its left edge. */
+.cover-band-questions li { position: relative; transition: opacity .45s ease; }
+.cover-band-questions li > div { transition: transform .45s var(--ease-out); }
+.cover-band-questions.is-playing li:not(.is-on) { opacity: .55; }
+.cover-band-questions li.is-on > div { transform: translateX(14px); }
+.cover-band-questions li::before { background: var(--cover-hot, var(--gold)); border-radius: 2px; content: ""; height: 0; left: -2px; position: absolute; top: 22px; transition: height .45s ease; width: 3px; }
+.cover-band-questions.is-playing li.is-on::before { animation: cover-q-fill 3.6s linear forwards; }
+@keyframes cover-q-fill { from { height: 0; } to { height: calc(100% - 44px); } }
+@media (prefers-reduced-motion: reduce) { .cover-band-questions.is-playing li:not(.is-on) { opacity: 1; } .cover-band-questions li.is-on > div { transform: none; } }
+
+/* AVF board: focused row is lifted. */
+.avf-grid tbody tr { transition: background-color .3s ease; }

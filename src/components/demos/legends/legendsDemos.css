@@ -142,3 +142,13 @@
   .lgd-funnel-bar { flex: none; width: calc(var(--w, 100%) * .68); }
   .lgd-funnel-note { font-size: 13px; min-width: 0; padding-left: 0; }
 }
+
+/* Funnel loop: each stage lights in turn; a sheen runs across the lit bar. */
+.lgd-funnel-bar { overflow: hidden; position: relative; transition: background-color .35s ease, border-color .35s ease, transform .35s var(--ease-out); }
+.lgd-funnel-note { transition: color .35s ease; }
+.lgd-funnel.is-playing .lgd-funnel-row:not(.is-on):not(.is-past) .lgd-funnel-bar:not(.is-last) { opacity: .72; }
+.lgd-funnel-row.is-on .lgd-funnel-bar { border-left-color: var(--legends); transform: translateX(4px); }
+.lgd-funnel-row.is-on .lgd-funnel-note { color: var(--ink); }
+.lgd-funnel-row.is-on .lgd-funnel-bar::after { animation: lgd-sheen 1.1s ease-out; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); content: ""; inset: 0; position: absolute; transform: translateX(-100%); }
+@keyframes lgd-sheen { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .lgd-funnel-row.is-on .lgd-funnel-bar::after { animation: none; } .lgd-funnel-row.is-on .lgd-funnel-bar { transform: none; } }

@@ -1,6 +1,6 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { DemoReadouts, DemoTile, Segmented, Slider, type Readout } from "@/components/board";
+import { DemoReadouts, DemoTile, Segmented, Slider, useAutoplay, type Readout } from "@/components/board";
 import { useMeasuredWidth } from "./useMeasuredWidth";
 import { LAST_WEEK, SHIFT_WEEK, queries, seriesFor, type Choice, type QueryId } from "./growthData";
 import "./clinicalhours-demos.css";
@@ -155,10 +155,31 @@ export function GrowthDemo() {
     setWeek(LAST_WEEK);
   }, []);
 
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const tick = useRef(0);
+  // Autoplay: read each query, try the broad push, then the refocus, then start over.
+  const script: (() => void)[] = [
+    () => setQuery("referral"),
+    () => setQuery("retention"),
+    () => choose("broad"),
+    () => choose("focus"),
+    () => {
+      setQuery("signups");
+      setChoice("none");
+      setWeek(SHIFT_WEEK);
+    },
+  ];
+  const { playing, resume } = useAutoplay(bodyRef, 2800, () => {
+    script[tick.current % script.length]();
+    tick.current += 1;
+  });
+
   const reset = () => {
     setQuery("signups");
     setChoice("none");
     setWeek(SHIFT_WEEK);
+    tick.current = 0;
+    resume();
   };
 
   const q = queries[query];
@@ -181,7 +202,7 @@ export function GrowthDemo() {
   return (
     <DemoTile
       span={12}
-      kicker="LIVE DEMO · WHERE THE GROWTH CAME FROM"
+      bodyRef={bodyRef}
       title="Read the queries. Then make the call."
       onReset={reset}
       className="chg-demo"
@@ -271,7 +292,7 @@ export function GrowthDemo() {
             ) : null}
           </div>
 
-          <DemoReadouts items={readouts} verdict={verdict} />
+          <DemoReadouts items={readouts} verdict={verdict} quiet={playing} />
         </div>
       </div>
     </DemoTile>

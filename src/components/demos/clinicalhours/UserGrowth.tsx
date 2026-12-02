@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useInViewLoop } from "@/components/board/useInViewLoop";
 import "./user-growth.css";
 
 /**
@@ -43,6 +44,8 @@ export function UserGrowth({ tone = "light", showDirectory = true }: Props) {
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const reduced = useReducedMotion() ?? false;
   const draw = reduced || inView;
+  const { active } = useInViewLoop(ref, { amount: 0.3 });
+  const live = draw && active && !reduced;
   return (
     <div ref={ref} className={`ug ug-${tone}`}>
       <div className="ug-head">
@@ -62,6 +65,16 @@ export function UserGrowth({ tone = "light", showDirectory = true }: Props) {
             {i < 2 ? <text className="ug-label" x={x(m.d) - 10} y={y(m.u) - 12} textAnchor="end">{m.label}</text> : null}
           </motion.g>
         ))}
+        {live ? (
+          <g aria-hidden="true">
+            {/* a spark rides the growth line on a loop */}
+            <circle className="ug-spark" r={4}>
+              <animateMotion dur="3.2s" repeatCount="indefinite" path={path([...solid, ...dashed.slice(1)])} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1" />
+            </circle>
+            {/* "today" breathes */}
+            <circle className="ug-ring" cx={x(130)} cy={y(1000)} r={6} />
+          </g>
+        ) : null}
         <text className="ug-tick" x={x(0)} y={H - 10}>Jan 2026 launch</text>
         <text className="ug-tick" x={x(82)} y={H - 10} textAnchor="middle">refocus</text>
         <text className="ug-tick" x={W - PAD.r} y={H - 10} textAnchor="end">today</text>

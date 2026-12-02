@@ -196,6 +196,26 @@ const coverStories: CoverStory[] = [
   },
 ];
 
+/** The three questions; one is lit at a time and the light steps down the list on a loop. */
+function CoverQuestions({ questions }: { questions: CoverStory["questions"] }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const { active } = useInViewLoop(ref, { amount: 0.4 });
+  const [on, setOn] = useState(0);
+  useLoopTimer(active, 3600, () => setOn((i) => (i + 1) % questions.length));
+  return (
+    <ol ref={ref} className={`cover-band-questions ${active ? "is-playing" : ""}`}>
+      {questions.map((item, i) => (
+        <li key={item.q} className={i === on ? "is-on" : ""} onPointerEnter={() => setOn(i)}>
+          <div>
+            <p className="cover-q">{item.q}</p>
+            <p className="cover-a">{item.a}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 const beamColor: Record<CoverStory["accent"], string> = { matic: "#A9ABFF", legends: "var(--gold)", clinical: "#6FE0B8" };
 
 function CoverBand({ story }: { story: CoverStory }) {
@@ -227,16 +247,7 @@ function CoverBand({ story }: { story: CoverStory }) {
               <UserGrowth tone="dark" />
             </div>
           ) : null}
-          <ol className="cover-band-questions">
-            {story.questions.map((item) => (
-              <li key={item.q}>
-                <div>
-                  <p className="cover-q">{item.q}</p>
-                  <p className="cover-a">{item.a}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <CoverQuestions questions={story.questions} />
         </div>
       </div>
     </section>

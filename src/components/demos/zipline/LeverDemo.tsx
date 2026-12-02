@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { DemoReadouts, DemoTile, Segmented, Slider } from "@/components/board";
+import { useMemo, useRef, useState } from "react";
+import { DemoReadouts, DemoTile, Segmented, Slider, useAutoplay } from "@/components/board";
 import {
   ELASTICITY,
   REF_PRICE,
@@ -61,10 +61,47 @@ export function LeverDemo() {
     setInputs((prev) => ({ ...prev, [key]: value }));
     setMoved(key);
   };
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const glide = useRef({ target: 1, hold: 0 });
+  // Autoplay: glide the levers from one scenario to the next, hold, then move on.
+  const { playing, resume } = useAutoplay(bodyRef, 110, () => {
+    const g = glide.current;
+    if (g.hold > 0) {
+      g.hold -= 1;
+      return;
+    }
+    const target = presets[g.target].inputs;
+    let done = true;
+    let biggest: LeverKey | null = null;
+    let gap = 0;
+    const next = { ...inputs };
+    for (const spec of levers) {
+      const k = spec.key;
+      const diff = target[k] - inputs[k];
+      const span = spec.max - spec.min;
+      if (Math.abs(diff) > span * 0.004) {
+        done = false;
+        const stepped = inputs[k] + diff * 0.14;
+        next[k] = Math.abs(target[k] - stepped) < span * 0.004 ? target[k] : stepped;
+        if (Math.abs(diff) / span > gap) {
+          gap = Math.abs(diff) / span;
+          biggest = k;
+        }
+      } else next[k] = target[k];
+    }
+    setInputs(next);
+    if (biggest) setMoved(biggest);
+    if (done) {
+      g.target = (g.target + 1) % presets.length;
+      g.hold = 22;
+    }
+  });
   const reset = () => {
     setInputs(defaultInputs);
     setMoved(null);
     setPilotOn(true);
+    glide.current = { target: 1, hold: 0 };
+    resume();
   };
 
   const verdict = supplyBinds
@@ -86,7 +123,7 @@ export function LeverDemo() {
   return (
     <DemoTile
       span={12}
-      kicker="LIVE DEMO · 01 · MOVE A LEVER"
+      bodyRef={bodyRef}
       title="Move a lever. See what it actually changes."
       description="Six illustrative inputs, same tree as Fig. 01."
       onReset={reset}
@@ -126,7 +163,7 @@ export function LeverDemo() {
         <div className="zl-live">
           <div className="zl-live-head">
             <p className="kicker kicker-on-dark">The tree, live</p>
-            <span className={`zl-chip ${supplyBinds ? "is-supply" : "is-demand"}`} aria-live="polite">
+            <span className={`zl-chip ${supplyBinds ? "is-supply" : "is-demand"}`} aria-live={playing ? "off" : "polite"}>
               {supplyBinds ? "supply-limited" : "demand-limited"}
             </span>
           </div>
@@ -157,6 +194,7 @@ export function LeverDemo() {
       </div>
 
       <DemoReadouts
+        quiet={playing}
         items={[
           { label: "Orders / mo", value: formatInt(out.orders) },
           { label: "Margin / order", value: `$${out.marginPerOrder.toFixed(2)}`, tone: out.marginPerOrder > 0 ? "default" : "down" },
@@ -213,7 +251,7 @@ export function LeverDemo() {
           <button type="button" className="zl-pilot-btn" aria-pressed={pilotOn} onClick={() => setPilotOn((v) => !v)}>
             {pilotOn ? "Hide the pilot" : "Pilot it"}
           </button>
-          <div className="zl-pilot-out" aria-live="polite">
+          <div className="zl-pilot-out" aria-live={playing ? "off" : "polite"}>
             {pilotOn ? (
               <>
                 <p className="zl-pilot-lever">
