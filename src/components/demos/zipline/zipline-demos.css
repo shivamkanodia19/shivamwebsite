@@ -56,7 +56,7 @@
 .zl-node.is-dim { opacity: .72; }
 .zl-node-label { align-items: center; color: var(--on-night-2); display: flex; flex-wrap: wrap; font-size: 14px; gap: 4px 8px; line-height: 1.3; min-width: 0; }
 .zl-node-tag { border: 1px solid var(--zl-p-soft); border-radius: 4px; color: var(--zl-p-soft); font-family: var(--font-mono); font-size: 12px; font-style: normal; letter-spacing: 0; padding: 0 5px; white-space: nowrap; }
-.zl-node-value { color: var(--on-night); font-family: var(--font-mono); font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.zl-node-value { color: var(--on-night); font-family: var(--font-mono); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .zl-node-value.is-up { color: var(--on-night); }
 .zl-node-value.is-down { color: var(--warn-on-night); }
 .zl-tree > .zl-node { padding-block: 9px; }
@@ -82,7 +82,7 @@
 .zl-bar.is-right { left: 50%; }
 .zl-bar.is-left { right: 50%; }
 .zl-bar-axis { background: var(--on-night-2); height: 26px; left: 50%; position: absolute; top: -4px; width: 1px; }
-.zl-bar-value { color: var(--on-night); font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.zl-bar-value { color: var(--on-night); font-family: var(--font-mono); font-size: 13px; text-align: right; white-space: nowrap; }
 .zl-bars li.is-none .zl-bar-label, .zl-bars li.is-none .zl-bar-value { color: var(--on-night-2); }
 .zl-bars li.is-none .zl-bar-value { font-style: italic; }
 .zl-sub-note { color: var(--on-night-2); font-size: 13px; line-height: 1.5; margin: 0; }

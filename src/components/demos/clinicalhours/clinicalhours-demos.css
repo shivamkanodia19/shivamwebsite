@@ -57,7 +57,7 @@
 .chg-row-bar i { background: var(--on-night-2); border-radius: 3px; display: block; height: 100%; opacity: .55; transition: width var(--dur) var(--ease-out); }
 .chg-table tr.is-picked th, .chg-table tr.is-picked td { color: var(--on-night); }
 .chg-table tr.is-picked .chg-row-bar i { background: var(--accent-hot); opacity: 1; }
-.chg-row-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.chg-row-val { font-family: var(--font-mono); }
 .chg-unit { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; margin: 0; }
 .chg-call-q { color: var(--on-night); font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -.008em; line-height: 1.2; margin: 0; }
 .chg-call .segmented { align-self: flex-start; }

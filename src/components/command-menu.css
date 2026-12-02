@@ -75,7 +75,7 @@
 .cmdk-foot-shortcut { margin-left: auto; }
 .cmdk-foot kbd, .nav-jump kbd {
   background: var(--tile); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; color: var(--ink);
-  font-family: var(--font-mono); font-size: 12px; line-height: 1; min-width: 20px; padding: 3px 5px; text-align: center;
+  font-family: var(--font-code); font-size: 12px; line-height: 1; min-width: 20px; padding: 3px 5px; text-align: center;
 }
 
 /* programmatic focus after a jump should not draw a ring around a whole section */

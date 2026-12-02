@@ -26,13 +26,13 @@ const trackedSections = [
 /* In this issue                                                     */
 /* ---------------------------------------------------------------- */
 
-type IssueRow = { n: string; projectId: CaseProjectId; to: string; company: string; role: string; line: string; status: string; tone: string };
+type IssueRow = { projectId: CaseProjectId; to: string; company: string; role: string; line: string; status: string; tone: string };
 
 const issueRows: IssueRow[] = [
-  { n: "01", projectId: "matic", to: "/work/matic", company: "Matic", role: "Software Engineering Intern", line: "Drafts only pull the chart sections a request needs. A physician approves every reply.", status: "In physician testing", tone: "matic" },
-  { n: "02", projectId: "legends", to: "/work/legends", company: "Legends Global", role: "Business Insights Intern", line: "AT&T Stadium & the Dallas Cowboys. Which prices can drop while revenue still grows? I modeled it and designed a test.", status: "Projected", tone: "legends" },
-  { n: "03", projectId: "clinicalhours", to: "/work/clinicalhours", company: "ClinicalHours", role: "Co-founder", line: "We built for the clinic coordinator, not the student.", status: "MVP deployed", tone: "clinical" },
-  { n: "04", projectId: "zipline", to: "/work/zipline", company: "Zipline", role: "Commercial Strategy & Operations", line: "Starting spring 2027. How I'd think about growing a delivery business.", status: "Incoming", tone: "zipline" },
+  { projectId: "matic", to: "/work/matic", company: "Matic", role: "Software Engineering Intern", line: "Drafts only pull the chart sections a request needs. A physician approves every reply.", status: "In physician testing", tone: "matic" },
+  { projectId: "legends", to: "/work/legends", company: "Legends Global", role: "Business Insights Intern", line: "AT&T Stadium & the Dallas Cowboys. Which prices can drop while revenue still grows? I modeled it and designed a test.", status: "Projected", tone: "legends" },
+  { projectId: "clinicalhours", to: "/work/clinicalhours", company: "ClinicalHours", role: "Co-founder", line: "We built for the clinic coordinator, not the student.", status: "MVP deployed", tone: "clinical" },
+  { projectId: "zipline", to: "/work/zipline", company: "Zipline", role: "Commercial Strategy & Operations", line: "Starting spring 2027. How I'd think about growing a delivery business.", status: "Incoming", tone: "zipline" },
 ];
 
 const toneTint: Record<string, string> = {
@@ -76,7 +76,6 @@ function IssueToc() {
                   />
                 ) : null}
               </AnimatePresence>
-              <span className="issue-num">{row.n}</span>
               <span className="issue-company">
                 <strong>{row.company}</strong>
                 <small>{row.role}</small>
@@ -96,14 +95,6 @@ function IssueToc() {
 /* Legends cover story band                                          */
 /* ---------------------------------------------------------------- */
 
-function DotField() {
-  return (
-    <svg className="cover-field" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-      <rect width="400" height="400" fill="url(#cover-dot)" />
-    </svg>
-  );
-}
-
 type CoverStory = {
   id: string;
   accent: "matic" | "legends" | "clinical";
@@ -113,7 +104,7 @@ type CoverStory = {
   title: string;
   body: string;
   flow: { label: string; nodes: BeamNode[] };
-  receipts: { value: string; label: string; status: string }[];
+  receipts: { value: string; label: string; status?: string }[];
   questions: { q: string; a: string }[];
 };
 
@@ -138,8 +129,8 @@ const coverStories: CoverStory[] = [
     },
     receipts: [
       { value: "~90 min", label: "a day it's built to give back to each physician", status: "Projected" },
-      { value: "90%", label: "of drafts approved on the first pass", status: "In physician testing" },
-      { value: "50 to 100", label: "refill, lab and chart tasks a day it's built to handle", status: "In physician testing" },
+      { value: "90%", label: "of drafts approved on the first pass in physician testing" },
+      { value: "50 to 100", label: "refill, lab and chart tasks a day it's built to handle" },
     ],
     questions: [
       { q: "What's safe to draft?", a: "Rules run before any model. Critical labs, ER red flags and controlled substances go straight to a physician, no draft." },
@@ -193,9 +184,9 @@ const coverStories: CoverStory[] = [
       ],
     },
     receipts: [
-      { value: "1,000+", label: "students signed up", status: "MVP deployed" },
-      { value: "+325%", label: "volunteer applications at our partner clinic", status: "MVP deployed" },
-      { value: "-50%", label: "recruiting time vs. the clinic's manual process", status: "MVP deployed" },
+      { value: "1,000+", label: "students signed up" },
+      { value: "+325%", label: "volunteer applications at our partner clinic" },
+      { value: "-50%", label: "recruiting time vs. the clinic's manual process" },
     ],
     questions: [
       { q: "Who actually has the problem?", a: "Big hospitals already run volunteer software. Free clinics ran on email and spreadsheets, so we went to them." },
@@ -211,7 +202,6 @@ function CoverBand({ story }: { story: CoverStory }) {
   const titleId = `cover-${story.id}-title`;
   return (
     <section className={`cover-band cover-band-${story.accent}`} data-tint={story.accent} aria-labelledby={titleId} style={accentStyle(story.accent)}>
-      <DotField />
       <div className="site-container cover-band-grid">
         <div className="cover-band-main">
           <p className="kicker kicker-hot">{story.kicker}</p>
@@ -223,7 +213,7 @@ function CoverBand({ story }: { story: CoverStory }) {
               <div key={r.label}>
                 <dt>{r.value}</dt>
                 <dd>{r.label}</dd>
-                <dd><StatusStamp status={r.status} variant="dark" /></dd>
+                {r.status ? <dd><StatusStamp status={r.status} variant="dark" /></dd> : null}
               </div>
             ))}
           </dl> : null}
@@ -238,9 +228,8 @@ function CoverBand({ story }: { story: CoverStory }) {
             </div>
           ) : null}
           <ol className="cover-band-questions">
-            {story.questions.map((item, index) => (
+            {story.questions.map((item) => (
               <li key={item.q}>
-                <span className="cover-q-num">Q{index + 1}</span>
                 <div>
                   <p className="cover-q">{item.q}</p>
                   <p className="cover-a">{item.a}</p>
@@ -257,13 +246,6 @@ function CoverBand({ story }: { story: CoverStory }) {
 function CoverStories() {
   return (
     <>
-      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
-        <defs>
-          <pattern id="cover-dot" width="20" height="20" patternUnits="userSpaceOnUse">
-            <circle cx="10" cy="10" r="2" fill="rgba(255,255,255,.12)" />
-          </pattern>
-        </defs>
-      </svg>
       {coverStories.map((story) => <CoverBand key={story.id} story={story} />)}
     </>
   );

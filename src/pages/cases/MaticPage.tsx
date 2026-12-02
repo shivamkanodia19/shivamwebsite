@@ -89,7 +89,6 @@ export function MaticPage() {
       <section id="how" className="chapter mc-chapter mc-split" aria-labelledby="how-title">
         <div className="mc-split-text">
           <div className="chapter-head">
-            <p className="kicker kicker-accent">Chapter 01</p>
             <h2 id="how-title" className="chapter-title">Rules first. Then the model.</h2>
           </div>
           <div className="chapter-prose">
@@ -182,7 +181,6 @@ export function MaticPage() {
       <section id="shipping" className="chapter mc-chapter mc-split" aria-labelledby="shipping-title">
         <div className="mc-split-text">
           <div className="chapter-head">
-            <p className="kicker kicker-accent">Chapter 03</p>
             <h2 id="shipping-title" className="chapter-title">From prototype to physician testing.</h2>
           </div>
           <div className="chapter-prose">

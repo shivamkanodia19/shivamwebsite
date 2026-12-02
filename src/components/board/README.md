@@ -59,8 +59,8 @@ export function LegendsPage() {
 | `Figure` | `number` ("02"), `label?`, `title`, `description?`, `badge?: "synthetic" \| "illustrative" \| "real"`, `legend?: { label, kind?: "solid" \| "dashed" \| "escalate" \| "dot", color? }[]`, `caption?`, `tone?: "white" \| "paper"`, `span?` (12) | Light diagram frame: `FIG. 02 · LABEL`, title, badge, body, legend + caption. |
 | `SystemMap` | `config: SystemMapConfig`, `filters?`, `stepper?`, `step?`/`onStepChange?` (controlled), `group?`/`onGroupChange?`, `theme?: "light" \| "dark"` | See below. |
 | `CaseCover` | `logo?: { src, alt, invert?, square? }`, `meta: string[]`, `thesis` (the h1; plain text, no `<em>` emphasis), `lede?`, `receipts?: { value, label, status? }[]`, `note?`, `owned?: { title?, items }`, `aside?`, `stamp?`, `actions?`, `tone?: "dark" \| "tint"` | Dark band uses `--accent-deep`, tint band uses `--accent-tint`. `owned` is the "What I owned" tile (replaces the old hero-metric tile). |
-| `ChapterNav` | `items: { id, number?, title, note? }[]`, `variant?: "pills" \| "toc"`, `label?` ("In this issue") | Pills = sticky bar under the nav that highlights the chapter in view. |
-| `Chapter` | `id`, `number?` or `kicker?`, `title`, `children` (prose), `visual?` | Section with kicker `CHAPTER 01`, display title, prose (62ch), then visual. |
+| `ChapterNav` | `items: { id, number?, title, note? }[]`, `variant?: "pills" \| "toc"`, `label?`  | Pills = sticky bar under the nav that highlights the chapter in view. |
+| `Chapter` | `id`, `number?` or `kicker?`, `title`, `children` (prose), `visual?` | Section with an optional kicker, display title, prose (62ch), then visual. |
 | `DecisionTable` | `rows: { call, gaveUp, why }[]`, `caption?`, `headers?` | The call / What I gave up / Why. Stacks on mobile. |
 | `PullQuote` | `children`, `cite?`, `size?: "md" \| "lg"` | Serif quote mark in `--accent-hot`. |
 | `NotClaiming` | `items: ReactNode[]`, `title?` | Dashed box. |

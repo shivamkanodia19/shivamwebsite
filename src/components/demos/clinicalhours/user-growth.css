@@ -2,7 +2,7 @@
 .ug-dark { --ug-ink: var(--on-night); --ug-muted: var(--on-night-2); --ug-line: #6FE0B8; --ug-grid: rgba(255, 255, 255, .16); }
 .ug-head { align-items: baseline; display: flex; gap: 14px; justify-content: space-between; }
 .ug-kicker { color: var(--ug-muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; margin: 0; }
-.ug-big { color: var(--ug-ink); font-family: "Mona Sans", var(--font-sans); font-size: clamp(34px, 3.4vw, 48px); font-stretch: 112%; font-weight: 800; letter-spacing: -.012em; line-height: 1; margin: 0; }
+.ug-big { color: var(--ug-ink); font-family: var(--font-display); font-size: clamp(34px, 3.4vw, 48px); font-stretch: 100%; font-weight: 800; letter-spacing: -.012em; line-height: 1; margin: 0; }
 .ug-chart { display: block; height: auto; overflow: visible; width: 100%; }
 .ug-axis { stroke: var(--ug-grid); stroke-width: 1; }
 .ug-area { fill: color-mix(in srgb, var(--ug-line) 18%, transparent); }

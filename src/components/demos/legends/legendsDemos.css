@@ -82,7 +82,7 @@
 .lgd-screen ul { display: grid; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
 .lgd-item { background: var(--night-2); border: 1.5px solid transparent; border-radius: 8px; display: grid; gap: 2px 6px; grid-column: span 2; grid-template-columns: minmax(0, 1fr) auto; padding: 7px 9px; }
 .lgd-item-name { align-items: center; color: var(--on-night); display: flex; flex-wrap: wrap; font-size: 13px; font-weight: 600; gap: 6px; line-height: 1.25; min-width: 0; }
-.lgd-item-price { color: var(--on-night); font-family: var(--font-display); font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 800; }
+.lgd-item-price { color: var(--on-night); font-family: var(--font-display); font-size: 15px; font-weight: 800; }
 .lgd-item-desc, .lgd-item-role { color: var(--on-night-2); font-size: 12px; grid-column: 1 / -1; line-height: 1.3; }
 .lgd-item-role { font-family: var(--font-mono); letter-spacing: 0; }
 .lgd-item-hero { background: #1F2A3F; padding: 12px; }
@@ -116,7 +116,7 @@
 .lgd-recon-grid .demo-readouts dl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .lgd-recon-grid .demo-verdict { margin-top: 16px; }
 @media (max-width: 1023px) { .lgd-recon-grid { grid-template-columns: minmax(0, 1fr); } }
-.lgd-recon-table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; }
+.lgd-recon-table { border-collapse: collapse; width: 100%; }
 .lgd-recon-table th, .lgd-recon-table td { border-bottom: 1px solid var(--night-line); color: var(--on-night); font-size: 14px; padding: 7px 8px; text-align: left; }
 .lgd-recon-table thead th { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0; }
 .lgd-recon-table tbody th { font-family: var(--font-mono); font-size: 13px; font-weight: 500; }
