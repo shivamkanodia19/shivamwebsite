@@ -19,15 +19,13 @@ export const maticReceipts = [
 export const maticOwned = [
   "Led the build of PulseMatic, from physician discovery to integration into Provider AI",
   "Put deterministic safety rules in front of the model, so risky items never get a draft",
-  "Chose to retrieve only the relevant chart sections instead of sending the full chart",
-  "Shipped through CI/CD on Cloud Run with automated accuracy checks",
+  "Sent only the relevant chart sections instead of the full chart",
 ];
 
 export const maticChapters = [
-  { id: "problem", number: "01", title: "The problem" },
-  { id: "how", number: "02", title: "How it works" },
-  { id: "redesign", number: "03", title: "The redesign" },
-  { id: "shipping", number: "04", title: "Shipping it" },
+  { id: "how", number: "01", title: "How it works" },
+  { id: "redesign", number: "02", title: "The redesign" },
+  { id: "shipping", number: "03", title: "Shipping it" },
 ];
 
 /** FIG. 01: the pipeline. Six columns x 3 rows; viewBox ~1176 wide so SVG text stays at 12px+ on desktop. */
@@ -106,34 +104,16 @@ export const maticFlow: SystemMapConfig = {
   caption: "Step through the sweep. The gate decides before the model does, and a physician decides what goes out.",
 };
 
-export const gateRules = [
-  { name: "Critical lab flag", body: "A result flagged critical high, critical low or abnormal never gets a routine reply." },
-  { name: "Red-flag symptoms", body: "An ER red-flag screen pulls messages that need a clinician now." },
-  { name: "Controlled substances", body: "Refill requests for controlled substances fail closed." },
-];
-
-export const writeBackSteps = [
-  { name: "Claim", body: "One worker owns the item" },
-  { name: "Write", body: "Send the approved note" },
-  { name: "Read back", body: "Confirm it landed" },
-  { name: "Mark synced", body: "Only now is it sent" },
-];
-
 export const maticDecisions: DecisionRow[] = [
-  {
-    call: "Retrieve relevant chart sections instead of sending the full chart",
-    gaveUp: "The simplicity of one big prompt",
-    why: "64% lower latency, 82% lower token cost, and drafts cite what they used",
-  },
   {
     call: "Rules decide draft vs. escalate before any model runs",
     gaveUp: "Some items a model could have handled",
     why: "A critical value should never get a routine message",
   },
   {
-    call: "Focus on lab results and refills",
-    gaveUp: "Patient cases, which branch into too many paths",
-    why: "Do the high-volume, well-defined work first",
+    call: "Retrieve relevant chart sections instead of sending the full chart",
+    gaveUp: "The simplicity of one big prompt",
+    why: "Faster, cheaper, and drafts cite what they used",
   },
   {
     call: "Stage everything for physician approval",

@@ -3,6 +3,7 @@
  * Every number here comes from the fact base (review/BRIEF.md section 1.3) with the
  * corrected wording from DECISIONS / OVERRIDES / verify-accuracy / verify-confidentiality.
  * Page number budget (outside demos): $3.6M (projected), 1,400+ SKUs, 50,000+ transactions, 400+ venues (menu-board chapter only).
+ * Owner feedback 2026-12-02: keep the page calm. Three decision rows, five chapters.
  * Never use the en dash or em dash characters in this file's strings.
  */
 import type { DecisionRow, SystemMapConfig } from "@/components/board";
@@ -13,81 +14,10 @@ export const legendsChapters = [
   { id: "pricing", number: "03", title: "Fan-friendly pricing" },
   { id: "menus", number: "04", title: "Menu boards" },
   { id: "foundation", number: "05", title: "Data foundation" },
-  { id: "presented", number: "06", title: "How I presented it" },
-];
-
-export const legendsQuestions = [
-  { id: "concepts", number: "01", project: "New concepts", question: "Are we missing high-potential products?", status: "PRESENTED" },
-  { id: "pricing", number: "02", project: "Fan-friendly pricing", question: "Which items can we price down while growing total revenue?", status: "PROJECTED" },
-  { id: "menus", number: "03", project: "Menu boards", question: "How can menu boards speed up decisions and lift sales?", status: "IN PROGRESS" },
-];
-
-/** Breadth tile: every workstream, with an honest status. */
-export const legendsWorkstreams = [
-  { label: "New concepts and assortment", note: "recommendation", status: "PRESENTED" },
-  { label: "Fan-friendly pricing model", note: "plus an A/B pilot design", status: "PROJECTED" },
-  { label: "Menu-board optimizer", note: "working prototype", status: "IN PROGRESS" },
-  { label: "Sales data reconciliation", note: "Databricks SQL", status: "VALIDATED" },
-  { label: "POS metrics for FIFA match analysis", note: "ad hoc analysis", status: "VALIDATED" },
-  { label: "KPI and OKR dashboard", note: "tracking targets", status: "CONTRIBUTED" },
 ];
 
 /* ------------------------------------------------------------------ */
-/* FIG. 01: the whole summer as one system                              */
-/* ------------------------------------------------------------------ */
-export const legendsMap: SystemMapConfig = {
-  title: "Four subsystems over one data spine",
-  desc:
-    "Peer NFL venue sales and DFW fan demographics feed benchmarking and new-concept recommendations. POS order and item tables are reconciled in Databricks SQL, which feeds both the pricing model (historical elasticity, an A/B pilot design, a projected $3.6M a year) and validated stadium metrics. Stand SKU lists feed an AI agent that drafts menu boards, with fixed rules that check every draft, designed to scale across the venue portfolio.",
-  columns: ["INPUTS", "VALIDATE", "ANALYZE", "DECIDE", "OUTPUT"],
-  colWidth: 228,
-  rowHeight: 92,
-  nodes: [
-    { id: "nfl", label: "Peer NFL venue sales", col: 0, row: 0, group: "s01" },
-    { id: "dfw", label: "DFW fan demographics", col: 0, row: 1, group: "s01" },
-    { id: "pos", label: "POS order + item tables", sub: "sales tables", col: 0, row: 2, group: ["s02", "s04"] },
-    { id: "menus", label: "Stand SKU lists", sub: "selected per stand", col: 0, row: 4, group: "s03" },
-    { id: "bench", label: "Peer benchmarking", sub: "venues + local comps", col: 1, row: 0, rowSpan: 2, group: "s01" },
-    { id: "sql", label: "Databricks SQL validation", sub: "revenue · units · txns · AOV", col: 1, row: 2, rowSpan: 2, group: ["s02", "s04"], variant: "spine", tag: "the spine" },
-    { id: "assort", label: "Assortment gaps", sub: "new concepts", col: 2, row: 0, rowSpan: 2, group: "s01" },
-    { id: "elast", label: "Historical elasticity", sub: "+ sales heatmaps · 1,400+ SKUs", col: 2, row: 2, group: "s02" },
-    { id: "fifa", label: "Stadium POS metrics", sub: "FIFA match analysis", col: 2, row: 3, group: "s04" },
-    { id: "agent", label: "AI agent + fixed rules", sub: "product jobs · strategies · rule checks", col: 1, row: 4, colSpan: 2, group: "s03" },
-    { id: "ab", label: "A/B pilot design", sub: "matched stands", col: 3, row: 2, group: "s02" },
-    { id: "kpi", label: "KPI / OKR dashboard", sub: "contributed", col: 3, row: 3, group: "s04", variant: "dashed" },
-    { id: "opt", label: "Board drafts", sub: "placement · sizing · layout", col: 3, row: 4, group: "s03" },
-    { id: "recs", label: "Concept recommendation", sub: "venue + F&B stakeholders", col: 4, row: 0, rowSpan: 2, group: "s01" },
-    { id: "uplift", label: "$3.6M a year", sub: "model projection, pilot not run", col: 4, row: 2, group: "s02", variant: "accent" },
-    { id: "truth", label: "Numbers that agree", sub: "one source of truth", col: 4, row: 3, group: "s04" },
-    { id: "venues", label: "Designed to scale", sub: "across the venue portfolio", col: 4, row: 4, group: "s03", variant: "accent" },
-  ],
-  edges: [
-    { from: "nfl", to: "bench", group: "s01" },
-    { from: "dfw", to: "bench", group: "s01" },
-    { from: "bench", to: "assort", group: "s01" },
-    { from: "assort", to: "recs", group: "s01" },
-    { from: "pos", to: "sql", group: "s02" },
-    { from: "sql", to: "elast", group: "s02" },
-    { from: "elast", to: "ab", group: "s02" },
-    { from: "ab", to: "uplift", group: "s02" },
-    { from: "sql", to: "fifa", group: "s04" },
-    { from: "fifa", to: "kpi", group: "s04", variant: "dashed" },
-    { from: "fifa", to: "truth", group: "s04" },
-    { from: "menus", to: "agent", group: "s03" },
-    { from: "agent", to: "opt", group: "s03" },
-    { from: "opt", to: "venues", group: "s03" },
-  ],
-  groups: [
-    { id: "s02", label: "Pricing", color: "var(--gold-text)", caption: "Pricing: clean sales data, historical elasticity and heatmaps, a break-even test per item, then an A/B pilot design. The model projects $3.6M a year." },
-    { id: "s03", label: "Menu boards", color: "var(--clinical-text)", caption: "Menu boards: each product gets a job, an AI agent drafts the board, and fixed rules check it." },
-    { id: "s04", label: "Data foundation", color: "var(--matic-text)", caption: "Data foundation: the order and item tables have to agree on revenue, units, transactions and AOV before anything gets modeled." },
-    { id: "s01", label: "New concepts", color: "var(--series-units)", caption: "New concepts: peer venues, local restaurants and DFW demographics, narrowed to two rice-bowl concepts for a concert menu." },
-  ],
-  caption: "The same validated sales data feeds two of the four. Pick one to trace it.",
-};
-
-/* ------------------------------------------------------------------ */
-/* FIG. 03: from receipts to a pilot                                    */
+/* FIG. 02: from receipts to a pilot                                    */
 /* ------------------------------------------------------------------ */
 export const pricingFlow: SystemMapConfig = {
   title: "From receipts to a pilot",
@@ -128,35 +58,6 @@ export const pricingFlow: SystemMapConfig = {
   caption: "Step through it or read left to right. Every item has to pass a test before I'd recommend it.",
 };
 
-/* ------------------------------------------------------------------ */
-/* FIG. 04: how a board gets drafted                                    */
-/* ------------------------------------------------------------------ */
-export const boardFlow: SystemMapConfig = {
-  title: "How a board gets drafted",
-  desc:
-    "A stand's selected SKUs, ranked by sales, go to a role-assignment step. A strategy layer and fixed rules both feed an LLM board draft. The rules have the final say. The output is a proposed board: placement, sizing and layout.",
-  columns: ["INPUT", "ROLES", "STRATEGY + RULES", "DRAFT", "OUTPUT"],
-  colWidth: 228,
-  rowHeight: 92,
-  nodes: [
-    { id: "skus", label: "Stand SKU list", sub: "selected SKUs · sales rank", col: 0, row: 0, rowSpan: 2 },
-    { id: "roles", label: "Role assignment", sub: "AI agent", col: 1, row: 0, rowSpan: 2, tag: "example roles" },
-    { id: "strat", label: "Strategy layer", sub: "how fans read a board", col: 2, row: 0 },
-    { id: "rules", label: "Fixed rules", sub: "checked every time", col: 2, row: 1, variant: "spine" },
-    { id: "draft", label: "LLM board draft", sub: "maps SKUs to a board", col: 3, row: 0, rowSpan: 2 },
-    { id: "out", label: "Proposed board", sub: "placement · sizing · layout", col: 4, row: 0, rowSpan: 2, variant: "ok" },
-  ],
-  edges: [
-    { from: "skus", to: "roles" },
-    { from: "roles", to: "strat" },
-    { from: "roles", to: "rules" },
-    { from: "strat", to: "draft" },
-    { from: "rules", to: "draft", variant: "hot" },
-    { from: "draft", to: "out" },
-  ],
-  caption: "The LLM drafts the board. If a draft breaks a rule, it doesn't go up.",
-};
-
 export const legendsDecisions: DecisionRow[] = [
   {
     call: "Reconcile the sales tables before modeling anything",
@@ -169,26 +70,15 @@ export const legendsDecisions: DecisionRow[] = [
     why: "A lower price has to earn its volume. If the predicted lift can't clear break-even, the cut is just a giveaway.",
   },
   {
-    call: "Design a pilot on matched stands instead of recommending a rollout",
-    gaveUp: "A faster, bigger recommendation",
-    why: "Historical elasticity is an estimate. A pilot against matched control stands tests it before the venue bets on it.",
-  },
-  {
     call: "Give fixed rules the final say over the LLM draft",
     gaveUp: "Some layout freedom in the drafts",
     why: "Brand rules and price formatting can't be left to chance. The model drafts the layout. The rules keep every draft usable.",
-  },
-  {
-    call: "Recommend concepts the stadium can mostly make already",
-    gaveUp: "More novel dishes that need more sourcing",
-    why: "New ingredients are where menu launches usually slip. I flagged the few that needed sourcing up front.",
   },
 ];
 
 export const legendsNotClaiming = [
   "The $3.6M is a model projection. The A/B pilot was designed, not run while I was there.",
   "The menu-board optimizer is a working prototype built at AT&T Stadium and designed to scale across Legends' venues. Rolling it out was the next step.",
-  "Contributed to the KPI and OKR dashboard. I didn't build it.",
   "Strategy names and product roles here are examples, not the production rule set.",
   "No real prices, elasticities, stand sales or venue results here. Every demo uses synthetic data.",
 ];

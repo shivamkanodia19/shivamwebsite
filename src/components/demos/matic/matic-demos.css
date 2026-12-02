@@ -1,4 +1,4 @@
-/* Matic page demos and tiles. Prefixes: mx- (inbox demo), pp- (panels to people), mt- (tiles). */
+/* Matic page demos and tiles. Prefixes: mx- (inbox demo), pp- (panels to people), mt- (shipping strip). */
 
 /* ================= Inbox simulator (dark) ================= */
 .mx-controls { align-items: center; display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; }
@@ -156,39 +156,7 @@
   .pp-rows { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* ================= Small tiles ================= */
-.mt-tile { display: flex; flex-direction: column; gap: 14px; }
-.mt-head-row { align-items: center; display: flex; gap: 10px; justify-content: space-between; }
-.mt-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.008em; line-height: 1.2; margin: 0; text-wrap: balance; }
-.mt-foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.5; margin: auto 0 0; padding-top: 12px; }
-.mt-foot-warn { border-top-color: var(--warn); color: var(--ink); font-weight: 500; }
-.mt-rules { display: flex; flex-direction: column; gap: 12px; list-style: none; margin: 0; padding: 0; }
-.mt-rules li { display: grid; gap: 12px; grid-template-columns: 28px minmax(0, 1fr); font-size: 15px; line-height: 1.45; }
-.mt-rules b { display: block; font-weight: 600; }
-.mt-num { color: var(--warn); font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding-top: 3px; }
-.mt-rules li span:last-child { color: var(--muted); }
-.mt-rules li span:last-child b { color: var(--ink); }
-
-.mt-bars { display: flex; flex-direction: column; gap: 16px; }
-.mt-bar-group { display: flex; flex-direction: column; gap: 6px; }
-.mt-bar-name { align-items: baseline; display: flex; font-size: 15px; font-weight: 600; justify-content: space-between; margin: 0; }
-.mt-bar-name b { color: var(--accent); font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -.008em; }
-.mt-bar-row { align-items: center; display: grid; gap: 10px; grid-template-columns: 76px minmax(0, 1fr); }
-.mt-bar-key { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
-.mt-bar-track { background: var(--canvas); border-radius: 4px; display: block; height: 14px; overflow: hidden; }
-.mt-bar { border-radius: 4px; display: block; height: 100%; }
-.mt-bar-before { background: repeating-linear-gradient(135deg, var(--line-2) 0 6px, var(--canvas-2) 6px 12px); }
-.mt-bar-after { background: var(--accent-hot); }
-
-.mt-seq { display: flex; flex-direction: column; gap: 0; list-style: none; margin: 0; padding: 0; }
-.mt-seq li { display: grid; gap: 12px; grid-template-columns: 28px minmax(0, 1fr); padding-bottom: 12px; position: relative; font-size: 15px; line-height: 1.4; }
-.mt-seq li:not(:last-child)::before { background: var(--line-2); bottom: 0; content: ""; left: 13px; position: absolute; top: 28px; width: 2px; }
-.mt-seq li span:last-child { color: var(--muted); }
-.mt-seq b { color: var(--ink); display: block; font-weight: 600; }
-.mt-seq-dot { align-items: center; background: var(--accent-tint); border: 1.5px solid var(--accent-hot); border-radius: 50%; color: var(--accent); display: flex; font-family: var(--font-mono); font-size: 12px; font-weight: 700; height: 28px; justify-content: center; width: 28px; }
-.mt-seq li:last-child .mt-seq-dot { background: var(--accent-hot); color: #fff; }
-
-/* process strip */
+/* ================= Shipping strip ================= */
 .mt-strip { display: grid; gap: 0; grid-template-columns: repeat(7, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
 .mt-strip li { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-right: 10px; position: relative; }
 .mt-strip li::before { background: var(--line-2); content: ""; height: 2px; left: 0; position: absolute; right: 0; top: 7px; }

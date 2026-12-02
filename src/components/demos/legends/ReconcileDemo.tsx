@@ -38,7 +38,7 @@ export function ReconcileDemo() {
 
   return (
     <DemoTile
-      span={{ lg: 7, md: 6 }}
+      span={12}
       id="reconcile-demo"
       kicker="MINI DEMO · RECONCILE IT"
       title="Make the two tables agree first."
@@ -48,47 +48,49 @@ export function ReconcileDemo() {
           {label}
         </button>
       }
-      caption="What this shows: the check that has to pass before any model runs. Synthetic rows. The real work covered 50,000+ transactions."
+      caption="Synthetic rows. This check has to pass before any model runs."
     >
-      <div className="lgd-recon demo-panel">
-        <table className="lgd-recon-table">
-          <caption className="sr-only">Order revenue compared with the sum of item lines, per order</caption>
-          <thead>
-            <tr>
-              <th scope="col">order</th>
-              <th scope="col">order table</th>
-              <th scope="col">item lines</th>
-              <th scope="col">item sum</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rollup.map((row) => {
-              const state = phase === "raw" ? "" : row.issue ? (phase === "flagged" ? "is-bad" : "is-fixed") : "";
-              return (
-                <tr key={row.id} className={state}>
-                  <th scope="row">{row.id}</th>
-                  <td>{money(row.revenue)}</td>
-                  <td>{row.lines}</td>
-                  <td>
-                    {money(row.sum)}
-                    {state === "is-bad" ? <span className="lgd-recon-flag">{row.issue === "refund" ? "refund still counted" : "duplicate line"}</span> : null}
-                    {state === "is-fixed" ? <span className="lgd-recon-flag">fixed</span> : null}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+      <div className="lgd-recon-grid">
+        <div className="lgd-recon demo-panel">
+          <table className="lgd-recon-table">
+            <caption className="sr-only">Order revenue compared with the sum of item lines, per order</caption>
+            <thead>
+              <tr>
+                <th scope="col">order</th>
+                <th scope="col">order table</th>
+                <th scope="col">item lines</th>
+                <th scope="col">item sum</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rollup.map((row) => {
+                const state = phase === "raw" ? "" : row.issue ? (phase === "flagged" ? "is-bad" : "is-fixed") : "";
+                return (
+                  <tr key={row.id} className={state}>
+                    <th scope="row">{row.id}</th>
+                    <td>{money(row.revenue)}</td>
+                    <td>{row.lines}</td>
+                    <td>
+                      {money(row.sum)}
+                      {state === "is-bad" ? <span className="lgd-recon-flag">{row.issue === "refund" ? "refund still counted" : "duplicate line"}</span> : null}
+                      {state === "is-fixed" ? <span className="lgd-recon-flag">fixed</span> : null}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <DemoReadouts
+          items={[
+            { label: "Revenue", value: money(revenue), tone: agree ? "up" : phase === "flagged" ? "down" : "default" },
+            { label: "Units", value: units, tone: agree ? "up" : "default" },
+            { label: "Transactions", value: txns },
+            { label: "AOV", value: money(aov), tone: agree ? "up" : "default" },
+          ]}
+          verdict={verdict}
+        />
       </div>
-      <DemoReadouts
-        items={[
-          { label: "Revenue", value: money(revenue), tone: agree ? "up" : phase === "flagged" ? "down" : "default" },
-          { label: "Units", value: units, tone: agree ? "up" : "default" },
-          { label: "Transactions", value: txns },
-          { label: "AOV", value: money(aov), tone: agree ? "up" : "default" },
-        ]}
-        verdict={verdict}
-      />
     </DemoTile>
   );
 }

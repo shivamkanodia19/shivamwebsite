@@ -141,7 +141,7 @@ export function MenuBoardBuilder() {
       id="menu-demo"
       kicker="LIVE DEMO · 02 · MENU-BOARD OPTIMIZER"
       title="Build a menu board, one rule at a time."
-      description="Pick a stand's SKUs and flip strategies on or off. Rules assign the roles and the strategies rearrange the board. Swap venue loads a different menu with the same settings."
+      description="Flip strategies on or off and watch the board rearrange. Swap venue to run the same rules on a different menu."
       tag="SYNTHETIC DATA · EXAMPLE STRATEGIES"
       onReset={reset}
       headerSlot={
@@ -149,7 +149,7 @@ export function MenuBoardBuilder() {
           Swap venue
         </button>
       }
-      caption="What this shows: strategies as roles plus rules, and the same engine working at another venue. Role and strategy names are examples, not the production rule set. The meters are rough heuristics."
+      caption="Role and strategy names are examples, not the production rule set. The meters are rough heuristics."
     >
       <div className="lgd-mb">
         <div className="lgd-mb-controls">
@@ -169,23 +169,22 @@ export function MenuBoardBuilder() {
               ))}
             </div>
           </fieldset>
-
-          <fieldset className="lgd-mb-group lgd-fieldset">
-            <legend className="kicker kicker-on-dark">Examples of the strategy types</legend>
-            <div className="lgd-strats">
-              {strategies.map((s, i) => (
-                <button key={s.id} type="button" className="lgd-strat" aria-pressed={on.has(s.id)} onClick={() => toggleStrategy(s.id)}>
-                  <span className="lgd-strat-num">S{String(i + 1).padStart(2, "0")}</span>
-                  <span className="lgd-strat-copy">
-                    <span className="lgd-strat-label">{s.label}</span>
-                    <span className="lgd-strat-effect">{s.effect}</span>
-                  </span>
-                  <span className="lgd-switch" aria-hidden="true" />
-                </button>
-              ))}
-            </div>
-          </fieldset>
         </div>
+
+        <fieldset className="lgd-mb-group lgd-fieldset lgd-mb-strats">
+          <legend className="kicker kicker-on-dark">Examples of the strategy types</legend>
+          <div className="lgd-strats">
+            {strategies.map((s) => (
+              <button key={s.id} type="button" className="lgd-strat" aria-pressed={on.has(s.id)} onClick={() => toggleStrategy(s.id)}>
+                <span className="lgd-strat-copy">
+                  <span className="lgd-strat-label">{s.label}</span>
+                  <span className="lgd-strat-effect">{s.effect}</span>
+                </span>
+                <span className="lgd-switch" aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        </fieldset>
 
         <div className="lgd-mb-stage">
           <div className="lgd-mb-stagehead">

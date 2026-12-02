@@ -9,7 +9,6 @@ import {
   Figure,
   NextCase,
   NotClaiming,
-  PullQuote,
   StackLine,
   StatusStamp,
   SystemMap,
@@ -17,17 +16,11 @@ import {
   TryFirst,
 } from "@/components/board";
 import { InboxSimulator } from "@/components/demos/matic/InboxSimulator";
-import {
-  GateTile,
-  RetrievalTile,
-  ShippingStrip,
-  WriteBackTile,
-} from "@/components/demos/matic/MaticTiles";
 import { PanelsToPeople } from "@/components/demos/matic/PanelsToPeople";
 import { ProductTour } from "@/components/demos/matic/ProductTour";
+import { ShippingStrip } from "@/components/demos/matic/ShippingStrip";
 import { caseStudies } from "@/data/caseStudies";
 import {
-  gateRules,
   handoff,
   maticChapters,
   maticDecisions,
@@ -38,7 +31,6 @@ import {
   maticReceipts,
   maticStack,
   shippingStops,
-  writeBackSteps,
 } from "@/data/cases/matic";
 import "./matic.css";
 
@@ -85,7 +77,7 @@ export function MaticPage() {
         />
       </div>
 
-      <TryFirst lead="Run the sweep, then push potassium out of range or mark a refill as controlled. Watch the safety gate take it away from the model.">
+      <TryFirst lead="Run the sweep. Then push potassium out of range or mark a refill as controlled, and watch the gate take it from the model.">
         <Board>
           <InboxSimulator />
         </Board>
@@ -93,210 +85,145 @@ export function MaticPage() {
 
       <ChapterNav items={maticChapters} />
 
-      {/* 01 */}
-      <Chapter
-        id="problem"
-        number="01"
-        title={
-          <>
-            Small tasks, hours of them.
-          </>
-        }
-        visual={
+      {/* 01: text beside the console tour; the full system map sits one click away. */}
+      <section id="how" className="chapter mc-chapter mc-split" aria-labelledby="how-title">
+        <div className="mc-split-text">
+          <div className="chapter-head">
+            <p className="kicker kicker-accent">Chapter 01</p>
+            <h2 id="how-title" className="chapter-title">Rules first. Then the model.</h2>
+          </div>
+          <div className="chapter-prose">
+            <p>
+              Each refill or lab note is small. Together they eat hours. I came
+              in focused on speed and cost, but physicians wanted to trust it
+              first.
+            </p>
+            <p>
+              So PulseMatic is a scheduled sweep, not a chatbot. Rules decide
+              safety before any model runs, and the model only sees the chart
+              sections a request touches.
+            </p>
+          </div>
+          <dl className="mc-scope">
+            <div>
+              <dt>In scope</dt>
+              <dd>Lab results, refill requests, chart updates</dd>
+            </div>
+            <div className="is-out">
+              <dt>Held back</dt>
+              <dd>Open-ended patient cases. They branch too many ways to automate safely.</dd>
+            </div>
+          </dl>
+        </div>
+        <div className="mc-split-visual">
           <Board>
-            <Tile span={{ lg: 7, md: 6 }} rows={2} className="mc-tour-tile">
+            <Tile span={{ lg: 12, md: 6 }} className="mc-tour-tile">
               <p className="kicker kicker-accent">The console, in one sweep</p>
               <ProductTour />
             </Tile>
-            <Tile span={{ lg: 5, md: 6 }} tone="paper" className="mc-scope">
-              <p className="kicker kicker-accent">Where I drew the line</p>
-              <h3 className="mc-tile-title">Labs and refills first.</h3>
-              <dl className="mc-scope-list">
-                <div>
-                  <dt>In scope</dt>
-                  <dd>
-                    Lab results that need a note to the patient, refill
-                    requests, chart updates
-                  </dd>
-                </div>
-                <div className="is-out">
-                  <dt>Held back</dt>
-                  <dd>
-                    Open-ended patient cases. Customer-ops walkthroughs showed
-                    they branch too many ways to automate safely.
-                  </dd>
-                </div>
-              </dl>
-              <p className="mc-tile-foot">
-                The rule I designed around: a wrong message to a patient is
-                way worse than a slow one.
-              </p>
-            </Tile>
-            <Tile span={{ lg: 5, md: 6 }} className="mc-quote-tile">
-              <PullQuote cite="What I learned sitting with physicians">
-                Physicians cared more about whether they could trust the output,
-                whether it fit their workflow, and whether it actually saved
-                them time.
-              </PullQuote>
-            </Tile>
           </Board>
-        }
-      >
-        <p>
-          Each refill or lab note is small. Together they eat hours. My job was
-          to build the part of Matic&apos;s Provider AI that drafts those replies.
-        </p>
-        <p>
-          I came in focused on speed, reliability and cost. Then I sat with
-          physicians, and that changed. They wanted to trust it first.
-        </p>
-      </Chapter>
-
-      {/* 02 */}
-      <Chapter
-        id="how"
-        number="02"
-        title={
-          <>
-            Rules first. Then the model.
-          </>
-        }
-        visual={
+        </div>
+        <details className="mc-map">
+          <summary>
+            <span className="mc-map-title">See the full system map</span>
+            <span className="mc-map-note">gate, retrieval, review, exactly-once write-back</span>
+            <span className="mc-map-icon" aria-hidden="true" />
+          </summary>
           <Board>
             <Figure
               number="01"
               label="SYSTEM MAP"
               title="One sweep through the inbox."
-              description="Every item takes the same path. Safety is decided before the model writes anything. A physician always sits between the model and the patient."
               badge="illustrative"
               legend={[
                 { label: "automated", kind: "solid" },
-                {
-                  label: "retrieval path",
-                  kind: "solid",
-                  color: "var(--accent-hot)",
-                },
+                { label: "retrieval path", kind: "solid", color: "var(--accent-hot)" },
                 { label: "human decision / before", kind: "dashed" },
                 { label: "escalation", kind: "escalate" },
               ]}
             >
               <SystemMap config={maticFlow} stepper />
-              <p className="mc-rail">
-                <span>
-                  Integrated into Provider AI, Matic&apos;s flagship product
-                </span>
-                <span>Shipped through CI/CD on Cloud Run</span>
-              </p>
             </Figure>
-            <GateTile rules={gateRules} />
-            <RetrievalTile />
-            <WriteBackTile steps={writeBackSteps} />
+          </Board>
+        </details>
+      </section>
+
+      {/* 02 */}
+      <Chapter
+        id="redesign"
+        number="02"
+        className="mc-chapter"
+        title={<>Physicians think in patients.</>}
+        visual={
+          <Board>
+            <Figure
+              number="02"
+              label="CONSOLE REDESIGN"
+              title="One patient at a time, not one lab at a time."
+              description="Same twelve synthetic results, before and after. Compare the two, then pick a patient."
+              badge="synthetic"
+            >
+              <PanelsToPeople />
+            </Figure>
           </Board>
         }
       >
         <p>
-          PulseMatic is a scheduled sweep, not a chatbot. Every new lab result
-          and refill request goes through the same five steps.
+          The first console went lab by lab: one result, one message.
+          Physicians and the team pushed back in review.
         </p>
         <p>
-          Rules decide safety before any model runs. A critical value never
-          gets a routine reply.
-        </p>
-        <p>
-          The model only sees the chart sections a request touches. That&apos;s
-          faster, cheaper, and easier to check against the sources.
+          So we rebuilt it around the patient. The physician&apos;s job went
+          from writing messages to approving them.
         </p>
       </Chapter>
 
       {/* 03 */}
-      <Chapter
-        id="redesign"
-        number="03"
-        title={
-          <>
-            Physicians think in patients.
-          </>
-        }
-        visual={
-          <div className="mc-stack">
-            <Board>
-              <Figure
-                number="02"
-                label="CONSOLE REDESIGN"
-                title="One patient at a time, not one lab at a time."
-                description="Same twelve results, before and after. Compare the two, then pick a patient in the new console."
-                badge="synthetic"
-                caption="Synthetic patients and results. The physician's job went from writing messages to approving them."
-              >
-                <PanelsToPeople />
-              </Figure>
-            </Board>
-            <div className="mc-decisions">
-              <p className="kicker kicker-accent">
-                The calls I made, and what they cost
-              </p>
-              <DecisionTable rows={maticDecisions} />
-            </div>
+      <section id="shipping" className="chapter mc-chapter mc-split" aria-labelledby="shipping-title">
+        <div className="mc-split-text">
+          <div className="chapter-head">
+            <p className="kicker kicker-accent">Chapter 03</p>
+            <h2 id="shipping-title" className="chapter-title">From prototype to physician testing.</h2>
           </div>
-        }
-      >
-        <p>
-          The first console went lab by lab: one result, one message. In review,
-          physicians and the team pushed back.
-        </p>
-        <p>
-          So we rebuilt it around the patient. Abnormal results go to the top,
-          and everything is grouped by patient. A physician can approve, edit,
-          flag, dismiss, or bulk-approve the routine ones.
-        </p>
-      </Chapter>
-
-      {/* 05 */}
-      <Chapter
-        id="shipping"
-        number="04"
-        title={
-          <>
-            From prototype to physician testing.
-          </>
-        }
-        visual={
+          <div className="chapter-prose">
+            <p>
+              I turned what physicians told me into user stories, and we
+              shipped in Agile sprints through CI/CD on Cloud Run, with
+              automated accuracy checks.
+            </p>
+            <p>
+              Before I left, I wrote down the why behind it, so the next
+              engineer isn&apos;t stuck reading code.
+            </p>
+          </div>
+        </div>
+        <div className="mc-split-visual">
           <Board>
-            <Tile span={{ lg: 8, md: 6 }} className="mc-ship">
+            <Tile span={{ lg: 12, md: 6 }} className="mc-ship">
               <div className="mc-ship-head">
                 <p className="kicker kicker-accent">How it shipped</p>
                 <StatusStamp status="IN PHYSICIAN TESTING" />
               </div>
-              <h3 className="mc-tile-title">
-                Discovery to physician testing, in one internship.
-              </h3>
               <ShippingStrip stops={shippingStops} />
-            </Tile>
-            <Tile span={{ lg: 4, md: 6 }} tone="paper" className="mc-handoff">
-              <p className="kicker kicker-accent">What I handed off</p>
-              <ul>
-                {handoff.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <div className="mc-handoff">
+                <p className="kicker">What I handed off</p>
+                <ul>
+                  {handoff.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             </Tile>
           </Board>
-        }
-      >
-        <p>
-          I turned what physicians told me into user stories and acceptance
-          criteria, and we built in Agile sprints. It shipped through CI/CD on
-          GCP Cloud Run with automated accuracy checks.
-        </p>
-        <p>
-          We demoed it at Matic&apos;s company-wide sprint reviews, integrated
-          it into Provider AI, and got it into physician testing.
-        </p>
-        <p>
-          Before I left, I wrote down the why behind it, so the next engineer
-          isn&apos;t stuck reading code to figure it out.
-        </p>
-      </Chapter>
+        </div>
+      </section>
+
+      <section className="mc-decisions" aria-labelledby="mc-decisions-title">
+        <h2 id="mc-decisions-title" className="kicker kicker-accent">
+          The calls I made, and what they cost
+        </h2>
+        <DecisionTable rows={maticDecisions} />
+      </section>
 
       <div className="mc-closing">
         <NotClaiming items={maticNotClaiming} />

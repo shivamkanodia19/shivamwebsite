@@ -58,7 +58,8 @@ export function UserGrowth({ tone = "light", showDirectory = true }: Props) {
         {marks.map((m, i) => (
           <motion.g key={m.label} initial={{ opacity: reduced ? 1 : 0 }} animate={{ opacity: draw ? 1 : 0 }} transition={{ duration: 0.4, delay: 0.9 + i * 0.3 }}>
             <circle className="ug-dot" cx={x(m.d)} cy={y(m.u)} r={5} />
-            <text className="ug-label" x={x(m.d) - (i === 2 ? 4 : 10)} y={y(m.u) - 12} textAnchor={i === 2 ? "end" : "end"}>{m.label}</text>
+            {/* the last point's value is already the big number in the header */}
+            {i < 2 ? <text className="ug-label" x={x(m.d) - 10} y={y(m.u) - 12} textAnchor="end">{m.label}</text> : null}
           </motion.g>
         ))}
         <text className="ug-tick" x={x(0)} y={H - 10}>Jan 2026 launch</text>

@@ -26,7 +26,7 @@ export const chOwned = [
 export const chChapters: ChapterItem[] = [
   { id: "pivots", number: "01", title: "Two pivots" },
   { id: "pilot", number: "02", title: "Deployed at a clinic" },
-  { id: "growth", number: "03", title: "Try it: growth" },
+  { id: "growth", number: "03", title: "Growth" },
   { id: "business", number: "04", title: "The business" },
   { id: "calls", number: "05", title: "The calls" },
 ];
@@ -68,20 +68,6 @@ export const proposedRules = [
   { trigger: "month end", condition: "active?", action: "send evaluation" },
 ];
 
-export const shippedToPilot = [
-  "A waitlist that needs no account",
-  "Interview scheduling synced to the clinic's calendar",
-  "Templated bulk email by position",
-  "CSV import of every existing volunteer",
-  "Full applicant history in one place",
-];
-
-export const askedNext = [
-  "Automations that route, remind and evaluate",
-  "Per-role onboarding checklists",
-  "Monthly volunteer evaluations",
-];
-
 /* ---------- 04: recognition ---------- */
 
 export const chRecognition = [
@@ -99,11 +85,6 @@ export const chDecisions: DecisionRow[] = [
     call: "Free clinics, not hospitals.",
     gaveUp: "Bigger budgets and bigger names.",
     why: "A hospital volunteer manager told us big hospitals already have volunteer software. Our first free clinic was still on email and spreadsheets.",
-  },
-  {
-    call: "Build for the clinic coordinator.",
-    gaveUp: "The student marketplace as the center of the product.",
-    why: "Coordinators were buried in email threads and spreadsheets. So the product had to save their time.",
   },
   {
     call: "One clinic, its whole program.",

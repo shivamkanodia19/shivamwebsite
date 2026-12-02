@@ -180,86 +180,100 @@ export function GrowthDemo() {
 
   return (
     <DemoTile
-      span={{ lg: 8, md: 6 }}
-      kicker="LIVE DEMO · 01 · WHERE THE GROWTH CAME FROM"
+      span={12}
+      kicker="LIVE DEMO · WHERE THE GROWTH CAME FROM"
       title="Read the queries. Then make the call."
-      description="Query the data like I did. Then pick where the next two weeks of outreach go."
       onReset={reset}
       className="chg-demo"
       caption={
         <>
-          Real: 400 users in the first 2.5 months, then +300 in the 2 weeks after the refocus. The weekly shape, query results and dashed line
-          are synthetic. The 1,000+ total came later.
+          Real: 400 users in the first 2.5 months, then +300 in the 2 weeks after the refocus. The weekly shape, query results and dashed line are synthetic.
+          The 1,000+ total came later.
         </>
       }
     >
-      <div className="chg-top">
-        <section className="chg-panel" aria-labelledby="chg-q-title">
-          <p id="chg-q-title" className="chg-step">
-            <span>1</span> Query the data
-          </p>
-          <Segmented<QueryId>
-            label="Query"
-            options={(Object.keys(queries) as QueryId[]).map((id) => ({ value: id, label: queries[id].label }))}
-            value={query}
-            onChange={setQuery}
-          />
-          <p className="chg-sql">
-            <code>{q.sql}</code>
-          </p>
-          <table className="chg-table">
-            <caption className="sr-only">
-              {q.label} by source, {q.unit}. Synthetic.
-            </caption>
-            <tbody>
-              {q.rows.map((row) => (
-                <tr key={row.source} className={row.picked ? "is-picked" : undefined}>
-                  <th scope="row">{row.source}</th>
-                  <td>
-                    <span className="chg-row-bar" aria-hidden="true">
-                      <i style={{ width: `${(row.value / maxVal) * 100}%` }} />
-                    </span>
-                  </td>
-                  <td className="chg-row-val">{row.value}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="chg-unit">{q.unit}</p>
-        </section>
+      <div className="chg-layout">
+        <div className="chg-top">
+          <section className="chg-panel" aria-labelledby="chg-q-title">
+            <p id="chg-q-title" className="chg-step">
+              <span>1</span> Query the data
+            </p>
+            <Segmented<QueryId>
+              label="Query"
+              options={(Object.keys(queries) as QueryId[]).map((id) => ({ value: id, label: queries[id].label }))}
+              value={query}
+              onChange={setQuery}
+            />
+            <p className="chg-sql">
+              <code>{q.sql}</code>
+            </p>
+            <table className="chg-table">
+              <caption className="sr-only">
+                {q.label} by source, {q.unit}. Synthetic.
+              </caption>
+              <tbody>
+                {q.rows.map((row) => (
+                  <tr key={row.source} className={row.picked ? "is-picked" : undefined}>
+                    <th scope="row">{row.source}</th>
+                    <td>
+                      <span className="chg-row-bar" aria-hidden="true">
+                        <i style={{ width: `${(row.value / maxVal) * 100}%` }} />
+                      </span>
+                    </td>
+                    <td className="chg-row-val">{row.value}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="chg-unit">{q.unit}</p>
+          </section>
 
-        <section className="chg-panel chg-call" aria-labelledby="chg-call-title">
-          <p id="chg-call-title" className="chg-step">
-            <span>2</span> Make the call
-          </p>
-          <p className="chg-call-q">Where do the next two weeks of outreach go?</p>
-          <Segmented<Choice>
-            label="Outreach focus for weeks 12 and 13"
-            options={[
-              { value: "broad", label: "Keep it broad" },
-              { value: "focus", label: "Pre-health orgs + referrals" },
-            ]}
-            value={choice}
-            onChange={choose}
-          />
-          <p className="chg-call-note">
-            {choice === "none"
-              ? "Social posts bring the most signups. Check who refers friends and who stays before you pick."
-              : choice === "focus"
-                ? "Fewer signups, but these students bring friends and stick around."
-                : "Volume stays spread across channels, including the ones that don't refer or retain."}
-          </p>
-        </section>
+          <section className="chg-panel chg-call" aria-labelledby="chg-call-title">
+            <p id="chg-call-title" className="chg-step">
+              <span>2</span> Make the call
+            </p>
+            <p className="chg-call-q">Where do the next two weeks of outreach go?</p>
+            <Segmented<Choice>
+              label="Outreach focus for weeks 12 and 13"
+              options={[
+                { value: "broad", label: "Keep it broad" },
+                { value: "focus", label: "Pre-health orgs + referrals" },
+              ]}
+              value={choice}
+              onChange={choose}
+            />
+            <p className="chg-call-note">
+              {choice === "none"
+                ? "Social posts bring the most signups. Check who refers friends and who stays before you pick."
+                : choice === "focus"
+                  ? "Fewer signups, but these students bring friends and stick around."
+                  : "Volume stays spread across channels, including the ones that don't refer or retain."}
+            </p>
+          </section>
+        </div>
+
+        <div className="chg-results">
+          <div className="demo-panel chg-stage">
+            <GrowthChart series={series} choice={choice} week={wk} />
+            {/* The scrubber spans the same weeks as the chart axis (0 to LAST_WEEK); weeks past the data stay locked until a focus is picked. */}
+            <Slider
+              label="Scrub the week"
+              min={0}
+              max={LAST_WEEK}
+              value={wk}
+              onChange={(v) => setWeek(Math.min(v, maxWeek))}
+              format={(v) => `Week ${v} of ${LAST_WEEK}`}
+            />
+            {maxWeek < LAST_WEEK ? (
+              <p className="chg-scrub-note">
+                Weeks {maxWeek + 1} and {LAST_WEEK} fill in once you pick where outreach goes.
+              </p>
+            ) : null}
+          </div>
+
+          <DemoReadouts items={readouts} verdict={verdict} />
+        </div>
       </div>
-
-      <div className="demo-panel chg-stage">
-        <GrowthChart series={series} choice={choice} week={wk} />
-        {/* The scrubber spans the same weeks as the chart axis (0 to LAST_WEEK); weeks past the data stay locked until a focus is picked. */}
-        <Slider label="Scrub the week" min={0} max={LAST_WEEK} value={wk} onChange={(v) => setWeek(Math.min(v, maxWeek))} format={(v) => `Week ${v} of ${LAST_WEEK}`} />
-        {maxWeek < LAST_WEEK ? <p className="chg-scrub-note">Weeks {maxWeek + 1} and {LAST_WEEK} fill in once you pick where outreach goes.</p> : null}
-      </div>
-
-      <DemoReadouts items={readouts} verdict={verdict} />
     </DemoTile>
   );
 }

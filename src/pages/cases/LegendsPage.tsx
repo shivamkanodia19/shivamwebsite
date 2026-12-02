@@ -9,53 +9,23 @@ import {
   Kicker,
   NextCase,
   NotClaiming,
-  PullQuote,
   StackLine,
   StatusStamp,
   SystemMap,
   Tile,
   TryFirst,
 } from "@/components/board";
-import { ConceptFunnel, DeckStrip, MenuBoardBuilder, PricingSimulator, ReconcileDemo } from "@/components/demos/legends";
+import { ConceptFunnel, MenuBoardBuilder, PricingSimulator, ReconcileDemo } from "@/components/demos/legends";
 import { caseStudies } from "@/data/caseStudies";
-import {
-  boardFlow,
-  legendsChapters,
-  legendsDecisions,
-  legendsMap,
-  legendsNotClaiming,
-  legendsQuestions,
-  legendsStack,
-  legendsWorkstreams,
-  pricingFlow,
-} from "@/data/cases/legends";
+import { legendsChapters, legendsDecisions, legendsNotClaiming, legendsStack, pricingFlow } from "@/data/cases/legends";
 import "./legends.css";
 
 const study = caseStudies.legends;
 
-/** Question, method, recommendation: the shape every project followed. */
-function Triptych({ question, method, recommendation, status }: { question: string; method: string[]; recommendation: string; status: string }) {
-  return (
-    <ol className="lg-trip" aria-label="Question, method, recommendation">
-      <li className="lg-trip-col">
-        <Kicker tone="accent">Question</Kicker>
-        <p className="lg-trip-q">{question}</p>
-      </li>
-      <li className="lg-trip-col">
-        <Kicker tone="accent">Method</Kicker>
-        <ul className="lg-trip-method">
-          {method.map((m) => <li key={m}>{m}</li>)}
-        </ul>
-      </li>
-      <li className="lg-trip-col lg-trip-rec">
-        <Kicker tone="accent">Recommendation</Kicker>
-        <p className="lg-trip-r">{recommendation}</p>
-        <StatusStamp status={status} />
-      </li>
-    </ol>
-  );
-}
-
+/*
+ * Owner feedback 2026-12-02: "too much stuff, hard to read". One primary visual per chapter,
+ * at most one small tile beside it, and two short paragraphs of prose.
+ */
 export function LegendsPage() {
   return (
     <CaseLayout accent="legends" current="legends" title="Legends Global case study | Shivam Kanodia">
@@ -88,254 +58,109 @@ export function LegendsPage() {
 
       <ChapterNav items={legendsChapters} />
 
-      {/* 01 THE BRIEF */}
-      <Chapter
-        id="brief"
-        number="01"
-        title="Three questions, one set of sales data"
-        visual={
-          <Board>
-            <Tile span={{ lg: 7, md: 6 }} className="lg-questions">
-              <Kicker tone="accent">The three headline projects</Kicker>
-              <ol>
-                {legendsQuestions.map((q) => (
-                  <li key={q.id}>
-                    <a href={`#${q.id}`} className="lg-q">
-                      <span className="lg-q-num">{q.number}</span>
-                      <span className="lg-q-copy">
-                        <span className="lg-q-project">{q.project}</span>
-                        <span className="lg-q-question">{q.question}</span>
-                      </span>
-                      <StatusStamp status={q.status} />
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </Tile>
-            <Tile span={{ lg: 5, md: 6 }} tone="tint" className="lg-breadth">
-              <Kicker tone="accent">Everything I worked on</Kicker>
-              <ul>
-                {legendsWorkstreams.map((w) => (
-                  <li key={w.label}>
-                    <span className="lg-breadth-label">
-                      {w.label}
-                      <span className="lg-breadth-note">{w.note}</span>
-                    </span>
-                    <span className="lg-breadth-status">{w.status}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="lg-breadth-aud">
-                <strong>Presented to:</strong> venue and F&B stakeholders at AT&T Stadium, and the Legends Hospitality & Merchandise team.
-              </p>
-            </Tile>
-            <Figure
-              number="01"
-              label="SYSTEM MAP"
-              title="Four pieces of work, one sales dataset."
-              description="Pricing and the stadium metrics use the same reconciled sales data. Pick one to trace it."
-              badge="illustrative"
-              legend={[
-                { label: "Pricing", kind: "solid", color: "var(--gold-text)" },
-                { label: "Menu boards", kind: "solid", color: "var(--clinical-text)" },
-                { label: "Data foundation", kind: "solid", color: "var(--matic-text)" },
-                { label: "New concepts", kind: "solid", color: "var(--series-units)" },
-                { label: "Contributed", kind: "dashed" },
-              ]}
-            >
-              <SystemMap config={legendsMap} filters />
-            </Figure>
-          </Board>
-        }
-      >
-        <p>AT&T Stadium is one of the biggest venues Legends runs.</p>
-        <p>
-          I took on three questions there, each answered the same way: question, method, recommendation. Two became tools other venues could
-          use.
-        </p>
-        <p>Underneath all three: clean sales data. I also did ad hoc work, like validating POS-based stadium metrics used for FIFA match analysis.</p>
-      </Chapter>
+      <div className="lg-chapters">
+        {/* 01 THE BRIEF */}
+        <Chapter
+          id="brief"
+          number="01"
+          title="Three questions, one set of sales data"
+        >
+          <p>AT&T Stadium is one of the biggest venues Legends runs. I took on three questions there: what to sell, what to charge, and how to show it.</p>
+          <p>Each got the same treatment: question, method, recommendation. Underneath all three sat one reconciled sales dataset.</p>
+        </Chapter>
 
-      {/* 02 NEW CONCEPTS */}
-      <Chapter
-        id="concepts"
-        number="02"
-        title="What's missing from the menu?"
-        visual={
-          <Board>
-            <Tile span={{ lg: 7, md: 6 }}>
-              <Triptych
-                question="Are we missing high-potential products?"
-                method={[
-                  "audit current SKUs",
-                  "benchmark a peer NFL stadium + nearby DFW restaurants",
-                  "layer on DFW fan demographics",
-                  "ingredient check vs. existing stadium menu",
+        {/* 02 NEW CONCEPTS */}
+        <Chapter
+          id="concepts"
+          number="02"
+          title="What's missing from the menu?"
+          visual={
+            <Board>
+              <Figure
+                span={{ lg: 7, md: 6 }}
+                number="01"
+                label="CONCEPT FUNNEL"
+                title="Lots of candidates, two picks."
+                badge="illustrative"
+                caption="Stage widths are illustrative. Only the final count is real."
+              >
+                <ConceptFunnel />
+              </Figure>
+              <Tile span={{ lg: 5, md: 6 }} tone="tint" className="lg-rec">
+                <Kicker tone="accent">Recommendation</Kicker>
+                <p className="lg-rec-title">Two rice-bowl concepts for a concert menu launch.</p>
+                <p className="lg-rec-note">Built mostly from ingredients the stadium already stocks. I flagged the few that needed sourcing.</p>
+                <StatusStamp status="PRESENTED" />
+              </Tile>
+            </Board>
+          }
+        >
+          <p>
+            I audited the stadium's menu, benchmarked a peer NFL stadium and nearby DFW restaurants, and layered on DFW fan demographics. Then I checked
+            ingredients against what the stadium already stocks.
+          </p>
+        </Chapter>
+
+        {/* 03 PRICING */}
+        <Chapter
+          id="pricing"
+          number="03"
+          title="Which items can we price down and still grow revenue?"
+          visual={
+            <Board>
+              <Figure
+                number="02"
+                label="DATA FLOW"
+                title="From receipts to a pilot."
+                badge="illustrative"
+                legend={[
+                  { label: "Data", kind: "solid" },
+                  { label: "Advance path", kind: "solid", color: "var(--gold)" },
+                  { label: "Held", kind: "solid", color: "var(--faint)" },
                 ]}
-                recommendation="Two rice-bowl concepts for a concert menu launch"
-                status="PRESENTED"
-              />
-            </Tile>
-            <Figure
-              span={{ lg: 5, md: 6 }}
-              number="02"
-              label="CONCEPT FUNNEL"
-              title="Lots of candidates, two picks."
-              badge="illustrative"
-              caption="Stage widths are illustrative. Only the final count is real."
-            >
-              <ConceptFunnel />
-            </Figure>
-          </Board>
-        }
-      >
-        <p>
-          I audited the stadium's menu, benchmarked a peer NFL stadium and nearby DFW restaurants, and added DFW fan demographics. Then I checked
-          ingredients against what the stadium already stocks.
-        </p>
-        <p>Two rice-bowl concepts came out on top. I recommended them for a concert menu launch and flagged the few ingredients that would need sourcing.</p>
-      </Chapter>
+              >
+                <SystemMap config={pricingFlow} stepper />
+              </Figure>
+            </Board>
+          }
+        >
+          <p>Fans notice prices. So where does a lower price bring in enough extra sales to pay for itself?</p>
+          <p>
+            I modeled 1,400+ SKUs from historical price elasticity and sales heatmaps, then set a break-even bar for each item. Items that cleared it went
+            into an A/B pilot I designed for targeted stands.
+          </p>
+        </Chapter>
 
-      {/* 03 PRICING */}
-      <Chapter
-        id="pricing"
-        number="03"
-        title="Which items can we price down and still grow revenue?"
-        visual={
-          <Board>
-            <Figure
-              number="03"
-              label="DATA FLOW"
-              title="From receipts to a pilot."
-              description="Clean data first, then a test every item has to pass."
-              badge="illustrative"
-              legend={[
-                { label: "Data", kind: "solid" },
-                { label: "Advance path", kind: "solid", color: "var(--gold)" },
-                { label: "Held", kind: "solid", color: "var(--faint)" },
-              ]}
-            >
-              <SystemMap config={pricingFlow} stepper />
-            </Figure>
-          </Board>
-        }
-      >
-        <p>Fans notice prices. So where does a lower price bring in enough extra sales to pay for itself?</p>
-        <p>
-          I reconciled 50,000+ transactions in Databricks SQL, then modeled fan-friendly pricing for 1,400+ SKUs from historical price elasticity and
-          sales heatmaps.
-        </p>
-        <p>
-          For each item I worked out the lift needed to break even at the lower price. Items that cleared it went into an A/B pilot I designed for
-          targeted stands. The model projects a $3.6M annual uplift.
-        </p>
-      </Chapter>
+        {/* 04 MENU BOARDS */}
+        <Chapter
+          id="menus"
+          number="04"
+          title="How can a menu board help fans decide faster?"
+          visual={
+            <Board>
+              <MenuBoardBuilder />
+            </Board>
+          }
+        >
+          <p>A menu board is the last thing a fan reads before ordering. I gave each product a job, then built a working prototype that drafts a board from a stand's SKUs.</p>
+          <p>An AI agent drafts the board and fixed rules check it, because brand rules and price formatting can't be left to a model. Built at AT&T Stadium, designed to scale across Legends' 400+ venues.</p>
+        </Chapter>
 
-      {/* 04 MENU BOARDS */}
-      <Chapter
-        id="menus"
-        number="04"
-        title="How can a menu board help fans decide faster?"
-        visual={
-          <Board>
-            <Tile span={12} tone="paper" className="lg-goals">
-              <Kicker tone="accent">What the board is for</Kicker>
-              <ul>
-                <li><strong>Faster decisions</strong><span>and shorter lines at the stand</span></li>
-                <li><strong>A sales lift</strong><span>from what fans see first</span></li>
-                <li><strong>Happier guests</strong><span>who find what they want</span></li>
-                <li><strong>Less cannibalization</strong><span>between similar items</span></li>
-              </ul>
-            </Tile>
-            <Figure
-              number="04"
-              label="ARCHITECTURE"
-              title="The rules get the final say."
-              description="An AI agent gives each product a job and drafts the board. Fixed rules check every draft and get the final say."
-              badge="illustrative"
-              legend={[
-                { label: "Agent step", kind: "solid" },
-                { label: "Rules have the final say", kind: "solid", color: "var(--gold)" },
-              ]}
-            >
-              <SystemMap config={boardFlow} />
-            </Figure>
-            <MenuBoardBuilder />
-          </Board>
-        }
-      >
-        <p>A menu board is the last thing a fan reads before ordering.</p>
-        <p>
-          I gave each product a job on the board. Then I built a working prototype that takes a stand's selected SKUs and drafts a
-          board.
-        </p>
-        <p>
-          An AI agent drafts the board, and fixed rules check it. Brand rules and price formatting can't be left to a model. I built it at AT&T
-          Stadium and designed it to scale across Legends' 400+ venues.
-        </p>
-      </Chapter>
-
-      {/* 05 FOUNDATION */}
-      <Chapter
-        id="foundation"
-        number="05"
-        title="None of this works if the numbers don't add up"
-        visual={
-          <Board>
-            <ReconcileDemo />
-            <Tile span={{ lg: 5, md: 6 }} className="lg-adhoc">
-              <Kicker tone="accent">Ad hoc analyses</Kicker>
-              <ul>
-                <li>
-                  <strong>Stadium POS metrics for FIFA match analysis</strong>
-                  <span>Validated revenue, units, transactions and AOV from point-of-sale data.</span>
-                  <StatusStamp status="VALIDATED" />
-                </li>
-                <li>
-                  <strong>KPI and OKR dashboard</strong>
-                  <span>Contributed to the KPI and OKR dashboard.</span>
-                  <StatusStamp status="CONTRIBUTED" dashed />
-                </li>
-                <li>
-                  <strong>One source of truth</strong>
-                  <span>The same reconciled tables fed the pricing model and the match analysis.</span>
-                </li>
-              </ul>
-            </Tile>
-          </Board>
-        }
-      >
-        <p>I reconciled 50,000+ transactions so revenue, units, transactions and AOV matched across both sales tables.</p>
-        <p>I also validated POS-based stadium metrics used for FIFA match analysis.</p>
-      </Chapter>
-
-      {/* 06 PRESENTED */}
-      <Chapter
-        id="presented"
-        number="06"
-        title="Question, method, recommendation"
-        visual={
-          <Board>
-            <Figure
-              number="05"
-              label="DECK STRUCTURE"
-              title="Every project, the same shape."
-              description="Wireframes of the structure, not the real slides."
-              badge="illustrative"
-            >
-              <DeckStrip />
-            </Figure>
-            <Tile span={12} tone="paper" className="lg-quote">
-              <PullQuote cite="From my notes" size="lg">
-                The story often goes beyond the numbers.
-              </PullQuote>
-            </Tile>
-          </Board>
-        }
-      >
-        <p>Every project had the same shape, so venue and F&B stakeholders could say yes or no fast.</p>
-        <p>I wrapped up with an end-of-internship presentation to the Legends Hospitality & Merchandise team.</p>
-      </Chapter>
+        {/* 05 FOUNDATION */}
+        <Chapter
+          id="foundation"
+          number="05"
+          title="None of this works if the numbers don't add up"
+          visual={
+            <Board>
+              <ReconcileDemo />
+            </Board>
+          }
+        >
+          <p>I reconciled 50,000+ transactions in Databricks SQL so revenue, units, transactions and AOV matched across both sales tables.</p>
+          <p>The same tables fed the pricing model and the POS-based stadium metrics I validated for FIFA match analysis.</p>
+        </Chapter>
+      </div>
 
       <section className="chapter lg-tradeoffs" aria-labelledby="tradeoffs-title">
         <div className="chapter-head">

@@ -355,8 +355,9 @@ body { font-family: var(--font-sans); font-feature-settings: normal; letter-spac
 }
 
 /* Owner feedback 2026-12-02: type felt too compressed. Open up tracking, ease weight and leading. */
-.hero-title, .cover-band-title, .chapter-title, .sec-head h2, .case-hero h1, .cover-thesis { font-weight: 700; font-stretch: 100%; letter-spacing: -.01em; line-height: 1.08; }
+.hero-title, .cover-band-title, .chapter-title, .sec-head h2, .case-hero h1, .cover-thesis { font-weight: 700; font-stretch: 100%; letter-spacing: -.004em; line-height: 1.1; }
+.chapter-title, .sec-head h2 { font-weight: 600; letter-spacing: 0; line-height: 1.12; }
 .hero-title { line-height: 1.02; }
-.xp-card h3, .cover-q, .beyond-title, .issue-company strong, .demo-title, .tile h3 { font-weight: 700; font-stretch: 100%; letter-spacing: -.005em; line-height: 1.18; }
+.xp-card h3, .cover-q, .beyond-title, .issue-company strong, .demo-title, .figure-title, .tile h3 { font-weight: 650; font-stretch: 100%; letter-spacing: 0; line-height: 1.2; }
 body { letter-spacing: .008em; line-height: 1.65; }
 p { line-height: 1.65; }

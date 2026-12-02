@@ -7,7 +7,6 @@ import "../demos-shared.css";
 type Mode = "margin" | "revenue";
 
 const SCALE = 0.6; // bars run from 0% to 60% lift
-const SIGMA = 0.15; // synthetic per-stand-game noise
 
 const roundQuarter = (value: number) => Math.round(value * 4) / 4;
 const defaultPrices = () => Object.fromEntries(priceItems.map((item) => [item.id, roundQuarter(item.p0 * 0.85)])) as Record<string, number>;
@@ -34,12 +33,10 @@ export function PricingSimulator() {
   const [prices, setPrices] = useState<Record<string, number>>(defaultPrices);
   const [selected, setSelected] = useState<string>("nachos");
   const [mode, setMode] = useState<Mode>("margin");
-  const [mde, setMde] = useState(5);
 
   const results = useMemo(() => priceItems.map((item) => ({ item, p1: prices[item.id], r: evaluate(item, prices[item.id], mode) })), [prices, mode]);
   const current = results.find((row) => row.item.id === selected) ?? results[0];
   const advanced = results.filter((row) => row.r.advance);
-  const games = Math.ceil((16 * SIGMA * SIGMA) / Math.pow(mde / 100, 2));
   const { item, p1, r } = current;
   const cut = 1 - p1 / item.p0;
 
@@ -47,7 +44,6 @@ export function PricingSimulator() {
     setPrices(defaultPrices());
     setSelected("nachos");
     setMode("margin");
-    setMde(5);
   };
 
   let verdict: string;
@@ -63,9 +59,9 @@ export function PricingSimulator() {
       id="pricing-demo"
       kicker="LIVE DEMO · 01 · FAN-FRIENDLY PRICING"
       title="A price cut has to earn its volume."
-      description="Pick an item and lower its price. The black tick is the extra volume it needs to break even. The gold bar is what historical elasticity predicts. If the bar passes the tick, the item goes to the pilot."
+      description="The white tick is the extra volume a cut needs to break even. The bar is what historical elasticity predicts. Bar past the tick: it advances."
       onReset={reset}
-      caption="What this shows: the call I made for every item. Synthetic prices, costs and elasticities. The real model covered 1,400+ SKUs and projected $3.6M a year. None of its numbers are here."
+      caption="Synthetic prices, costs and elasticities. None of the real model's numbers are here."
     >
       <div className="lgd-price-top">
         <Segmented<Mode>
@@ -147,31 +143,22 @@ export function PricingSimulator() {
             {advanced.length ? `Testing: ${advanced.map((row) => row.item.name).join(", ")}` : "No item clears the bar yet, so there is nothing to pilot."}
           </p>
         </div>
-        <div className="lgd-pilot-body">
-          <div className="lgd-stands" aria-label="Three treatment stands at the new prices, three matched control stands at today's prices">
-            <div>
-              <span className="lgd-stand-label">Treatment</span>
-              <span className="lgd-stand-row">
-                {["T1", "T2", "T3"].map((s) => (
-                  <span key={s} className={`lgd-stand is-test ${advanced.length ? "" : "is-off"}`}>{s}</span>
-                ))}
-              </span>
-            </div>
-            <div>
-              <span className="lgd-stand-label">Matched control</span>
-              <span className="lgd-stand-row">
-                {["C1", "C2", "C3"].map((s) => (
-                  <span key={s} className="lgd-stand">{s}</span>
-                ))}
-              </span>
-            </div>
+        <div className="lgd-stands" aria-label="Three treatment stands at the new prices, three matched control stands at today's prices">
+          <div>
+            <span className="lgd-stand-label">Treatment</span>
+            <span className="lgd-stand-row">
+              {["T1", "T2", "T3"].map((s) => (
+                <span key={s} className={`lgd-stand is-test ${advanced.length ? "" : "is-off"}`}>{s}</span>
+              ))}
+            </span>
           </div>
-          <div className="lgd-pilot-mde">
-            <Slider label="Smallest effect worth detecting" min={2} max={10} value={mde} onChange={setMde} format={(value) => `${value}%`} />
-            <p className="lgd-pilot-games" aria-live="polite">
-              About <strong>{games.toLocaleString("en-US")}</strong> stand-games per arm to see it
-              <span className="lgd-pilot-note"> (games = 16 x noise squared / effect squared, noise 0.15)</span>
-            </p>
+          <div>
+            <span className="lgd-stand-label">Matched control</span>
+            <span className="lgd-stand-row">
+              {["C1", "C2", "C3"].map((s) => (
+                <span key={s} className="lgd-stand">{s}</span>
+              ))}
+            </span>
           </div>
         </div>
       </div>

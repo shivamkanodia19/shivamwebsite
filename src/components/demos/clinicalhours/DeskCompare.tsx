@@ -32,7 +32,6 @@ export function DeskBefore() {
           <span>every step, by hand</span>
         </div>
       </div>
-      <p className="chd-aside">Recruiting ran on email threads and spreadsheets, stitched together by hand.</p>
     </div>
   );
 }
@@ -41,10 +40,7 @@ export function DeskBefore() {
 export function DeskAfter() {
   return (
     <div className="chd chd-after">
-      <div className="chd-headrow">
-        <p className="chd-head chd-head-accent">After · one role-based workflow</p>
-        <p className="chd-where">BCS Free Health Clinic moved its full program here</p>
-      </div>
+      <p className="chd-head chd-head-accent">After · one role-based workflow</p>
       <ol className="chd-stages">
         {pipeline.map((stage) => (
           <li key={stage.id} className={`chd-stage chd-stage-${stage.portal}`}>
