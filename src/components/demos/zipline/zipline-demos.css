@@ -53,7 +53,7 @@
 }
 .zl-branch > .zl-node::before { border-top: 1px dashed var(--night-line); content: ""; left: -9px; position: absolute; top: 50%; width: 8px; }
 .zl-node.is-lit { background: var(--zl-p-wash); border-color: var(--zl-p-strong); }
-.zl-node.is-dim { opacity: .55; }
+.zl-node.is-dim { opacity: .72; }
 .zl-node-label { align-items: center; color: var(--on-night-2); display: flex; flex-wrap: wrap; font-size: 14px; gap: 4px 8px; line-height: 1.3; min-width: 0; }
 .zl-node-tag { border: 1px solid var(--zl-p-soft); border-radius: 4px; color: var(--zl-p-soft); font-family: var(--font-mono); font-size: 12px; font-style: normal; letter-spacing: .04em; padding: 0 5px; text-transform: uppercase; white-space: nowrap; }
 .zl-node-value { color: var(--on-night); font-family: var(--font-mono); font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
@@ -82,7 +82,7 @@
 .zl-bar.is-right { left: 50%; }
 .zl-bar.is-left { right: 50%; }
 .zl-bar-axis { background: var(--on-night-2); height: 26px; left: 50%; position: absolute; top: -4px; width: 1px; }
-.zl-bar-value { color: var(--on-night); font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.zl-bar-value { color: var(--on-night); font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .zl-bars li.is-none .zl-bar-label, .zl-bars li.is-none .zl-bar-value { color: var(--on-night-2); }
 .zl-bars li.is-none .zl-bar-value { font-style: italic; }
 .zl-sub-note { color: var(--on-night-2); font-size: 13px; line-height: 1.5; margin: 0; }
@@ -96,6 +96,9 @@
 .zl-pilot-out { display: flex; flex-direction: column; gap: 10px; }
 .zl-pilot-out p { margin: 0; }
 .zl-pilot-empty { color: var(--on-night-2); font-size: 14px; line-height: 1.5; }
+/* Before the pilot runs, a dashed slot holds the space the plan will fill. */
+.zl-pilot-out { flex: 1 1 auto; }
+.zl-pilot-out .zl-pilot-empty { align-items: center; border: 1px dashed var(--night-line); border-radius: 10px; display: flex; flex: 1 1 auto; justify-content: center; min-height: 96px; padding: 14px 16px; text-align: center; }
 .zl-pilot-lever { color: var(--on-night-2); font-size: 14px; line-height: 1.5; }
 .zl-pilot-lever strong { color: var(--on-night); }
 .zl-pilot-note { border-left: 2px solid var(--warn-on-night); color: var(--on-night-2); font-size: 14px; line-height: 1.5; padding-left: 10px; }
@@ -104,6 +107,12 @@
   font-size: 13px; line-height: 1.6; padding: 12px 14px;
 }
 
+/* Side by side, the tree breathes to match the slider column instead of leaving a dead band under it. */
+@media (min-width: 1101px) {
+  .zl-tree, .zl-branch { gap: 8px; }
+  .zl-node { padding-block: 10px; }
+  .zl-tree > .zl-node { padding-block: 12px; }
+}
 @media (max-width: 1100px) {
   .zl-lab, .zl-bottom { grid-template-columns: minmax(0, 1fr); }
 }

@@ -47,7 +47,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     siteLabel: "zipline.com",
     card: {
       headline: "Next up: commercial strategy at Zipline.",
-      summary: "I'm joining the Commercial Operations team in Austin this spring. Here's how I'd think about growing drone delivery.",
+      summary: "I'm joining the Commercial Operations team in Austin in spring 2027. Here's how I'd think about growing drone delivery.",
       metrics: [
         { value: "Spring '27", label: "start date" },
         { value: "Austin", label: "Commercial Operations team" },
@@ -65,7 +65,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     site: "https://maticinside.ai/",
     siteLabel: "maticinside.ai",
     card: {
-      headline: "An AI inbox that drafts replies for physicians. Rules keep risky items out.",
+      headline: "An AI inbox that drafts replies for physicians.",
       summary: "I led the build of PulseMatic, built to handle 50 to 100 refill, lab, and chart tasks a day, now in physician testing. It's integrated into Provider AI.",
       metrics: [
         { value: "~90 min", label: "projected time back per physician, per day" },
@@ -84,8 +84,8 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     site: "https://legendsglobal.com/",
     siteLabel: "legendsglobal.com",
     card: {
-      headline: "Pricing and menus for AT&T Stadium & the Dallas Cowboys, with tools designed to scale to 400+ venues.",
-      summary: "Modeled fan-friendly pricing from historical elasticity, benchmarked 10+ NFL venues, recommended two new concepts and designed a pilot, for venue and F&B stakeholders.",
+      headline: "Pricing and menus for AT&T Stadium & the Dallas Cowboys.",
+      summary: "Modeled fan-friendly pricing, benchmarked 10+ NFL venues, recommended two new concepts and designed a pilot. The tools are designed to scale across Legends' 400+ venues.",
       metrics: [
         { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing" },
         { value: "1,400+", label: "SKUs modeled from historical elasticity" },
@@ -105,7 +105,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     siteLabel: "clinicalhours.org",
     card: {
       headline: "Volunteer software for free clinics.",
-      summary: "I owned partnerships, pricing, and go-to-market. 1,000+ students signed up, and our partner clinic moved its whole volunteer program onto it.",
+      summary: "I ran partnerships, pricing and growth. 1,000+ students signed up, and our partner clinic moved its whole volunteer program onto it.",
       metrics: [
         { value: "+325%", label: "volunteer applications at our partner clinic" },
         { value: "Top 10%", label: "of Y Combinator applicants" },

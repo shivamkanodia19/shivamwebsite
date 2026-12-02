@@ -52,7 +52,7 @@ export function MaticPage() {
               An AI inbox for physicians. Rules keep risky items out of the drafts.
             </>
           }
-          lede="Physicians spend a lot of their day on refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts that work for them. Rules decide what's safe to draft, and a physician approves every message."
+          lede="Physicians lose hours to refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts that work for them. Rules decide what's safe to draft, and a physician approves every message."
           receipts={maticReceipts}
           owned={{ items: maticOwned }}
           actions={
@@ -95,7 +95,7 @@ export function MaticPage() {
           <div className="chapter-prose">
             <p>
               Each refill or lab note is small. Together they eat hours. I came
-              in focused on speed and cost, but physicians wanted to trust it
+              in focused on speed and reliability, but physicians wanted to trust it
               first.
             </p>
             <p>
@@ -126,7 +126,7 @@ export function MaticPage() {
         <details className="mc-map">
           <summary>
             <span className="mc-map-title">See the full system map</span>
-            <span className="mc-map-note">gate, retrieval, review, exactly-once write-back</span>
+            <span className="mc-map-note">gate, retrieval, review, write-back</span>
             <span className="mc-map-icon" aria-hidden="true" />
           </summary>
           <Board>

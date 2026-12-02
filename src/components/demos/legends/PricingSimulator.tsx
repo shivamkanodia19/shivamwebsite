@@ -112,53 +112,55 @@ export function PricingSimulator() {
           })}
         </ul>
 
-        <div className="lgd-price-detail">
-          <p className="kicker kicker-on-dark">Selected · elasticity {item.elasticity.toFixed(1)}</p>
-          <h4 className="lgd-price-title">{item.name}</h4>
-          <Slider
-            label="New price"
-            min={roundQuarter(item.p0 * 0.5)}
-            max={item.p0}
-            step={0.25}
-            value={p1}
-            onChange={(value) => setPrices((prev) => ({ ...prev, [item.id]: value }))}
-            format={(value) => `${money(value)} (${value < item.p0 ? "-" : ""}${Math.round((1 - value / item.p0) * 100)}%)`}
-          />
-          <DemoReadouts
-            items={[
-              { label: `Lift needed (${mode})`, value: r.changed ? pct(r.need) : "0%" },
-              { label: "Predicted lift", value: pct(r.predicted), tone: r.advance ? "up" : "default" },
-              { label: "Revenue / game", value: signedMoney(r.dRevenue), tone: r.dRevenue >= 0 ? "up" : "down" },
-              { label: "Margin / game", value: signedMoney(r.dMargin), tone: r.dMargin >= 0 ? "up" : "down" },
-            ]}
-            verdict={verdict}
-          />
-        </div>
-      </div>
-
-      <div className="lgd-pilot demo-panel">
-        <div className="lgd-pilot-head">
-          <p className="kicker kicker-on-dark">Pilot design · illustrative</p>
-          <p className="lgd-pilot-items" aria-live="polite">
-            {advanced.length ? `Testing: ${advanced.map((row) => row.item.name).join(", ")}` : "No item clears the bar yet, so there is nothing to pilot."}
-          </p>
-        </div>
-        <div className="lgd-stands" aria-label="Three treatment stands at the new prices, three matched control stands at today's prices">
-          <div>
-            <span className="lgd-stand-label">Treatment</span>
-            <span className="lgd-stand-row">
-              {["T1", "T2", "T3"].map((s) => (
-                <span key={s} className={`lgd-stand is-test ${advanced.length ? "" : "is-off"}`}>{s}</span>
-              ))}
-            </span>
+        <div className="lgd-price-side">
+          <div className="lgd-price-detail">
+            <p className="kicker kicker-on-dark">Selected · elasticity {item.elasticity.toFixed(1)}</p>
+            <h4 className="lgd-price-title">{item.name}</h4>
+            <Slider
+              label="New price"
+              min={roundQuarter(item.p0 * 0.5)}
+              max={item.p0}
+              step={0.25}
+              value={p1}
+              onChange={(value) => setPrices((prev) => ({ ...prev, [item.id]: value }))}
+              format={(value) => `${money(value)} (${value < item.p0 ? "-" : ""}${Math.round((1 - value / item.p0) * 100)}%)`}
+            />
+            <DemoReadouts
+              items={[
+                { label: `Lift needed (${mode})`, value: r.changed ? pct(r.need) : "0%" },
+                { label: "Predicted lift", value: pct(r.predicted), tone: r.advance ? "up" : "default" },
+                { label: "Revenue / game", value: signedMoney(r.dRevenue), tone: r.dRevenue >= 0 ? "up" : "down" },
+                { label: "Margin / game", value: signedMoney(r.dMargin), tone: r.dMargin >= 0 ? "up" : "down" },
+              ]}
+              verdict={verdict}
+            />
           </div>
-          <div>
-            <span className="lgd-stand-label">Matched control</span>
-            <span className="lgd-stand-row">
-              {["C1", "C2", "C3"].map((s) => (
-                <span key={s} className="lgd-stand">{s}</span>
-              ))}
-            </span>
+
+          <div className="lgd-pilot demo-panel">
+            <div className="lgd-pilot-head">
+              <p className="kicker kicker-on-dark">Pilot design · illustrative</p>
+              <p className="lgd-pilot-items" aria-live="polite">
+                {advanced.length ? `Testing: ${advanced.map((row) => row.item.name).join(", ")}` : "No item clears the bar yet, so there is nothing to pilot."}
+              </p>
+            </div>
+            <div className="lgd-stands" aria-label="Three treatment stands at the new prices, three matched control stands at today's prices">
+              <div>
+                <span className="lgd-stand-label">Treatment</span>
+                <span className="lgd-stand-row">
+                  {["T1", "T2", "T3"].map((s) => (
+                    <span key={s} className={`lgd-stand is-test ${advanced.length ? "" : "is-off"}`}>{s}</span>
+                  ))}
+                </span>
+              </div>
+              <div>
+                <span className="lgd-stand-label">Matched control</span>
+                <span className="lgd-stand-row">
+                  {["C1", "C2", "C3"].map((s) => (
+                    <span key={s} className="lgd-stand">{s}</span>
+                  ))}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

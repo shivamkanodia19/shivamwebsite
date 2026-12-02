@@ -45,6 +45,8 @@
 .zp-math-notes li, .zp-look li { font-size: 15px; line-height: 1.5; padding-left: 18px; position: relative; }
 .zp-math-notes li::before, .zp-look li::before { background: var(--accent-hot); border-radius: 2px; content: ""; height: 7px; left: 0; position: absolute; top: .6em; width: 7px; }
 .zp-math-notes li { color: var(--muted); }
+/* Side by side, the shorter tile spreads its three checks over the shared height. */
+@media (min-width: 1101px) { .zp-look ul { flex: 1 1 auto; justify-content: space-around; } }
 
 .zp-closing { display: grid; gap: 20px; margin-top: var(--s-8); }
 

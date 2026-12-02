@@ -18,7 +18,7 @@ export const maticReceipts = [
 
 export const maticOwned = [
   "Led the build of PulseMatic, from physician discovery to integration into Provider AI",
-  "Put deterministic safety rules in front of the model, so risky items never get a draft",
+  "Put plain rule checks in front of the model, so risky items never get a draft",
   "Sent only the relevant chart sections instead of the full chart",
 ];
 
@@ -32,7 +32,7 @@ export const maticChapters = [
 export const maticFlow: SystemMapConfig = {
   title: "PulseMatic pipeline: one sweep through the inbox",
   desc:
-    "A scheduled sweep pulls lab results and refill requests from the EHR inbox. A deterministic safety gate runs first; if a rule fires, the item goes to a clinician with no draft. Otherwise only the relevant chart sections are retrieved, an LLM on Vertex AI drafts a reply that cites its sources, the draft is staged, and a physician approves it before an exactly-once write-back.",
+    "A scheduled sweep pulls lab results and refill requests from the EHR inbox. A rules-only safety gate runs first; if a rule fires, the item goes to a clinician with no draft. Otherwise only the relevant chart sections are retrieved, an LLM on Vertex AI drafts a reply that cites its sources, the draft is staged, and a physician approves it before it is written back once and read back to confirm.",
   columns: ["INTAKE", "GATE", "CONTEXT", "DRAFT", "REVIEW", "WRITE-BACK"],
   colWidth: 196,
   rowHeight: 100,
@@ -47,7 +47,7 @@ export const maticFlow: SystemMapConfig = {
     { id: "draft", label: "Draft reply", sub: "LLM on Vertex AI · cites sources", col: 3, row: 1, variant: "accent" },
     { id: "staged", label: "Staged for review", sub: "Firestore · nothing sent yet", col: 4, row: 1 },
     { id: "console", label: "Physician console", sub: "approve · edit · flag", col: 4, row: 2, variant: "ok" },
-    { id: "write", label: "Exactly-once write-back", sub: "claim · write · read back · sync", col: 5, row: 2, variant: "accent" },
+    { id: "write", label: "Write once", sub: "write · read back to confirm", col: 5, row: 2, variant: "accent" },
     { id: "pai", label: "Provider AI", sub: "Matic's flagship product", col: 5, row: 1, variant: "muted" },
   ],
   edges: [
@@ -123,12 +123,12 @@ export const maticDecisions: DecisionRow[] = [
 ];
 
 export const shippingStops = [
-  { label: "Physician discovery" },
-  { label: "User stories + acceptance criteria" },
-  { label: "Agile sprints" },
-  { label: "CI/CD on Cloud Run" },
-  { label: "Sprint-review demos" },
-  { label: "Integrated into Provider AI" },
+  { label: "Discovery" },
+  { label: "User stories" },
+  { label: "Sprints" },
+  { label: "CI/CD" },
+  { label: "Demos" },
+  { label: "In Provider AI" },
   { label: "Physician testing", status: "IN PHYSICIAN TESTING" },
 ];
 

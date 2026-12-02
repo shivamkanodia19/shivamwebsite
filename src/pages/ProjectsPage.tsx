@@ -10,7 +10,7 @@ export function ProjectsPage() {
       <header className="projects-hero">
         <p className="kicker">Projects</p>
         <h1>Builds and competitions.</h1>
-        <p>Stuff I&apos;ve built on my own time, plus hackathon and competition entries. Where something is live, I linked it.</p>
+        <p>Things I&apos;ve built on my own time, plus hackathon and competition entries. Where something is live, I linked it.</p>
       </header>
       <section id="builds" className="case-block" aria-labelledby="builds-title">
         <div className="case-block-head">

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import "./legendsDemos.css";
 
 /** Corrected stages from verify-accuracy item 4. No counts except the final 2. */
@@ -17,7 +18,7 @@ export function ConceptFunnel() {
         const last = i === stages.length - 1;
         return (
           <div key={stage.label} className="lgd-funnel-row">
-            <span className={`lgd-funnel-bar ${last ? "is-last" : ""}`} style={{ width: `${100 - i * 17}%` }}>
+            <span className={`lgd-funnel-bar ${last ? "is-last" : ""}`} style={{ "--w": `${100 - i * 17}%` } as CSSProperties}>
               <span className="lgd-funnel-label">{stage.label}</span>
             </span>
             <span className="lgd-funnel-note">{stage.note}</span>

@@ -11,7 +11,7 @@ export function Hero() {
           <div {...tileProps({ span: { lg: 7, md: 6 }, className: "hero-main hero-main-zip" })}>
             <HeroGrid />
             <p className="kicker hero-kicker">
-              Texas A&amp;M · Industrial &amp; Systems Engineering · Engineering Honors · Integrated M.S. Finance (in progress)
+              Texas A&amp;M · Industrial &amp; Systems Engineering · Integrated M.S. Finance
             </p>
             <div className="hero-copy">
               <h1 id="hero-title" className="hero-title">Shivam Kanodia</h1>
@@ -19,7 +19,7 @@ export function Hero() {
                 Incoming @ <span className="hero-zip"><img src="/brand/zipline-logo.png" alt="" aria-hidden="true" />Zipline</span>
               </p>
               <p className="hero-intro">
-                Commercial Strategy &amp; Operations, Spring 2027. Previously Matic and Legends Global. Co-founder of ClinicalHours.
+                Commercial Strategy &amp; Operations, Spring 2027. I led the build of PulseMatic at Matic and pricing work for AT&amp;T Stadium at Legends Global. I co-founded ClinicalHours.
               </p>
               <div className="hero-actions">
                 <TrackedLink href="#work" className="button hero-btn-primary" tracking={{ eventName: "element_clicked", properties: { element_id: "hero-work", label: "Explore work", section_id: "hero", destination_type: "project" } }}>
@@ -39,7 +39,7 @@ export function Hero() {
             <img src="/headshot.jpg" alt="Shivam Kanodia" className="hero-portrait" />
             <span className="hero-pill">
               <i aria-hidden="true" />
-              Texas A&amp;M · Class of 2029
+              Class of 2029 · Engineering Honors
             </span>
           </aside>
 

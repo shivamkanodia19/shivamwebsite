@@ -47,7 +47,8 @@ function matchPreset(inputs: Inputs) {
 export function LeverDemo() {
   const [inputs, setInputs] = useState<Inputs>(defaultInputs);
   const [moved, setMoved] = useState<LeverKey | null>(null);
-  const [pilotOn, setPilotOn] = useState(false);
+  // The pilot card starts filled so the panel never opens on an empty slot; it redraws as levers move.
+  const [pilotOn, setPilotOn] = useState(true);
 
   const out = useMemo(() => evaluate(inputs), [inputs]);
   const sens = useMemo(() => tornado(inputs), [inputs]);
@@ -63,7 +64,7 @@ export function LeverDemo() {
   const reset = () => {
     setInputs(defaultInputs);
     setMoved(null);
-    setPilotOn(false);
+    setPilotOn(true);
   };
 
   const verdict = supplyBinds
@@ -87,9 +88,9 @@ export function LeverDemo() {
       span={12}
       kicker="LIVE DEMO · 01 · MOVE A LEVER"
       title="Move a lever. See what it actually changes."
-      description="Six made-up inputs, same tree as Fig. 01."
+      description="Six illustrative inputs, same tree as Fig. 01."
       onReset={reset}
-      caption="Made-up numbers. Nothing here is about Zipline's business."
+      caption="Illustrative numbers. Nothing here is Zipline data."
       className="zl-demo"
     >
       <div className="zl-presets">
@@ -149,7 +150,7 @@ export function LeverDemo() {
             </div>
           </div>
           <p className="zl-live-note">
-            Demand also reacts to price: a made-up elasticity of {ELASTICITY.toFixed(1)} from ${REF_PRICE} an order
+            Demand also reacts to price: an illustrative elasticity of {ELASTICITY.toFixed(1)} from ${REF_PRICE} an order
             {inputs.revenue !== REF_PRICE ? `, so demand is at ${Math.round(out.priceFactor * 100)}% of the $${REF_PRICE} level.` : "."}
           </p>
         </div>

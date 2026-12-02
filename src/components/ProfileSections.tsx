@@ -32,7 +32,7 @@ const issueRows: IssueRow[] = [
   { n: "01", projectId: "matic", to: "/work/matic", company: "Matic", role: "Software Engineering Intern", line: "Drafts only pull the chart sections a request needs. A physician approves every reply.", status: "In physician testing", tone: "matic" },
   { n: "02", projectId: "legends", to: "/work/legends", company: "Legends Global", role: "Business Insights Intern", line: "AT&T Stadium & the Dallas Cowboys. Which prices can drop while revenue still grows? I modeled it and designed a test.", status: "Projected", tone: "legends" },
   { n: "03", projectId: "clinicalhours", to: "/work/clinicalhours", company: "ClinicalHours", role: "Co-founder", line: "We built for the clinic coordinator, not the student.", status: "MVP deployed", tone: "clinical" },
-  { n: "04", projectId: "zipline", to: "/work/zipline", company: "Zipline", role: "Commercial Strategy & Operations", line: "Starting this spring. How I'd think about growing a delivery business.", status: "Incoming", tone: "zipline" },
+  { n: "04", projectId: "zipline", to: "/work/zipline", company: "Zipline", role: "Commercial Strategy & Operations", line: "Starting spring 2027. How I'd think about growing a delivery business.", status: "Incoming", tone: "zipline" },
 ];
 
 const toneTint: Record<string, string> = {
@@ -127,8 +127,8 @@ const coverStories: CoverStory[] = [
     accent: "matic",
     projectId: "matic",
     to: "/work/matic",
-    kicker: "The cover story · Matic × PulseMatic",
-    title: "An AI inbox physicians can actually trust.",
+    kicker: "Matic × PulseMatic",
+    title: "An AI inbox physicians can trust.",
     body: "Physicians lose hours to refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts the safe ones and sends the rest straight to a physician.",
     flow: {
       label: "How a PulseMatic reply flows: EHR inbox with refills and labs, then a rules-only safety gate, then retrieval of only the relevant chart sections, then an LLM draft, then a physician who approves every reply.",
@@ -143,7 +143,7 @@ const coverStories: CoverStory[] = [
     receipts: [
       { value: "~90 min", label: "a day it's built to give back to each physician", status: "Projected" },
       { value: "90%", label: "of drafts approved on the first pass", status: "In physician testing" },
-      { value: "50 to 100", label: "refill, lab and chart tasks a day", status: "In physician testing" },
+      { value: "50 to 100", label: "refill, lab and chart tasks a day it's built to handle", status: "In physician testing" },
     ],
     questions: [
       { q: "What's safe to draft?", a: "Rules run before any model. Critical labs, ER red flags and controlled substances go straight to a physician, no draft." },
@@ -156,7 +156,7 @@ const coverStories: CoverStory[] = [
     accent: "legends",
     projectId: "legends",
     to: "/work/legends",
-    kicker: "The cover story · Legends Global × AT&T Stadium",
+    kicker: "Legends Global × AT&T Stadium",
     title: "Three questions at AT&T Stadium.",
     body: "I spent the summer on food and beverage for AT&T Stadium & the Dallas Cowboys. Each project started with a question and ended with a recommendation.",
     flow: {
@@ -184,9 +184,9 @@ const coverStories: CoverStory[] = [
     accent: "clinical",
     projectId: "clinicalhours",
     to: "/work/clinicalhours",
-    kicker: "The cover story · ClinicalHours",
+    kicker: "ClinicalHours",
     title: "Students weren't the bottleneck. Clinics were.",
-    body: "We started as an hour tracker for pre-health students. Free clinics were the ones drowning in volunteer paperwork, so we rebuilt it for the coordinator and deployed it at a clinic.",
+    body: "We started as a way for pre-health students to find and track clinical volunteering. Free clinics were the ones drowning in volunteer paperwork, so we rebuilt it for the coordinator and deployed it at a clinic.",
     flow: {
       label: "How the volunteer desk flows: students apply with no account needed, the clinic reviews the full applicant history, then onboarding by position, then scheduling with hours tracked.",
       nodes: [
@@ -204,7 +204,7 @@ const coverStories: CoverStory[] = [
     questions: [
       { q: "Who actually has the problem?", a: "Big hospitals already run volunteer software. Free clinics ran on email and spreadsheets, so we went to them." },
       { q: "What should it cost?", a: "I set $750 to $1,250 per clinic per year, based on discovery calls with clinic admins." },
-      { q: "Where do users come from?", a: "SQL on signups and referrals pointed us to pre-health orgs and peer referrals: 300 users in 2 weeks, after 400 in the first 2.5 months." },
+      { q: "Where do users come from?", a: "SQL on signups and referrals pointed us to pre-health orgs and peer referrals. Growth picked up within two weeks of that shift." },
     ],
   },
 ];
@@ -222,7 +222,7 @@ function CoverBand({ story }: { story: CoverStory }) {
           <h2 id={titleId} className="cover-band-title">{story.title}</h2>
           <p className="cover-band-body">{story.body}</p>
           <AnimatedBeam className="cover-band-flow" nodes={story.flow.nodes} ariaLabel={story.flow.label} color={beamColor[story.accent]} />
-          <dl className="cover-band-receipts" aria-label="Status of the work">
+          {story.receipts.length ? <dl className="cover-band-receipts" aria-label="Status of the work">
             {story.receipts.map((r) => (
               <div key={r.label}>
                 <dt>{r.value}</dt>
@@ -230,7 +230,7 @@ function CoverBand({ story }: { story: CoverStory }) {
                 <dd><StatusStamp status={r.status} variant="dark" /></dd>
               </div>
             ))}
-          </dl>
+          </dl> : null}
           <CaseLink to={story.to} projectId={story.projectId} className="button button-light cover-band-cta">
             Read the full story <span aria-hidden="true">→</span>
           </CaseLink>
@@ -345,7 +345,7 @@ function BeyondInternships() {
       <div className="site-container">
         <div className="sec-head">
           <h2 id="selected-title">Beyond the internships.</h2>
-          <p>Investing, a hackathon win, research I presented, and the stuff I build on my own time.</p>
+          <p>Investing, a hackathon win, research I presented, and things I build on my own time.</p>
         </div>
         <div className="board">
           <AvfTile />
@@ -412,7 +412,7 @@ function Recognition() {
           <div {...tileProps({ span: { lg: 6, md: 6 }, className: "award award-yc" })}>
             <div className="yc-head">
               <img src="/brand/yc-logo.svg" alt="Y Combinator" className="yc-logo" width={64} height={64} />
-              <p className="kicker">ClinicalHours · Y Combinator</p>
+              <p className="kicker">ClinicalHours · Y Combinator application</p>
             </div>
             <p className="award-big yc-big">
               <b>Top 10%</b>
@@ -509,7 +509,7 @@ export function ProfileSections() {
           <IssueToc />
           <div className="sec-head xp-head">
             <h2 id="work-title">Where I've done the work.</h2>
-            <p>Two internships and a startup this year. Zipline next spring.</p>
+            <p>Two internships and a startup this year. Zipline in spring 2027.</p>
           </div>
           <ExperienceBlock />
         </div>

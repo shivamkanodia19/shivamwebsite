@@ -63,3 +63,11 @@
 @media (max-width: 720px) {
   .chx-site { min-height: 44px; }
 }
+
+/* Chapter 01: the product shot gets the wide column and the prose starts at its top edge.
+   The shot is cropped to the map, since the feature cards under it are unreadable at this size. */
+.chx-split:has(> .chx-shot:first-child) { align-items: start; }
+@media (min-width: 1000px) {
+  .chx-split:has(> .chx-shot:first-child) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+.chx-shot .chx-browser img { aspect-ratio: 1800 / 900; object-fit: cover; object-position: 50% 0; }

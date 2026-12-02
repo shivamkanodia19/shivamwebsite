@@ -19,7 +19,7 @@ export const chReceipts: Receipt[] = [
 export const chOwned = [
   "Clinic partnerships, from discovery calls to our first deployment",
   "Pricing, set from what clinic admins told us",
-  "Go-to-market, including the SQL work that refocused our growth",
+  "Growth, including the SQL work that refocused our marketing",
   "The roadmap, rebuilt around how clinics run their volunteers",
 ];
 
@@ -39,7 +39,7 @@ export type PivotInsight = { quote: string; source: string };
 export const pivotStations: PivotStation[] = [
   { step: "Start", title: "Marketplace for students", sub: "find, apply, track" },
   { step: "Pivot 1", title: "Free clinics, not hospitals", sub: "a new customer for the same tool" },
-  { step: "Pivot 2", title: "Workforce ops for clinics", sub: "recruit · screen · onboard · schedule · track hours" },
+  { step: "Pivot 2", title: "Volunteer management for clinics", sub: "recruit · screen · onboard · schedule · track hours" },
 ];
 
 export const pivotInsights: PivotInsight[] = [
@@ -74,8 +74,8 @@ export const chRecognition = [
   { title: "Good Bull Pitch", detail: "3rd place" },
   { title: "Texas A&M Ideas Challenge", detail: "Finalist" },
   { title: "Meloy Bullet Pitch", detail: "3rd place" },
-  { title: "Meloy Accelerator", detail: "Joined, with a grant" },
-  { title: "Y Combinator", detail: "Top 10% of applicants" },
+  { title: "Meloy Accelerator", detail: "Joined · grant" },
+  { title: "Y Combinator application", detail: "Top 10% of applicants" },
 ];
 
 /* ---------- 05: calls ---------- */

@@ -22,6 +22,8 @@
 .lgd-bar-fill { background: var(--accent-hot); border-radius: 4px; display: block; height: 100%; opacity: .75; transition: width var(--dur) var(--ease-out); }
 .lgd-bar-fill.is-go { background: var(--ok-on-night); opacity: 1; }
 .lgd-bar-tick { background: var(--on-night); border-radius: 1px; height: 16px; position: absolute; top: -4px; transform: translateX(-1px); transition: left var(--dur) var(--ease-out); width: 3px; }
+.lgd-price-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.lgd-price-side .lgd-price-detail { flex: 1 1 auto; }
 .lgd-price-detail { background: var(--night-2); border-radius: var(--r-panel); display: flex; flex-direction: column; gap: 12px; padding: 18px; }
 .lgd-price-detail .readout { background: var(--night); }
 .lgd-price-title { color: var(--on-night); font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -.012em; margin: -4px 0 0; }
@@ -40,7 +42,9 @@
 }
 
 /* ---------- Menu-board builder ---------- */
-.lgd-mb { display: grid; gap: 24px; grid-template-areas: "controls stage" "strats strats"; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); }
+/* Stage on top at full width; controls and strategy toggles share the row below so neither column trails into empty space. */
+.lgd-mb { align-items: start; display: grid; gap: 24px 32px; grid-template-areas: "stage stage" "controls strats"; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); }
+@media (min-width: 1101px) { .lgd-mb-strats .lgd-strats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lgd-mb-controls { grid-area: controls; }
 .lgd-mb-stage { grid-area: stage; }
 .lgd-mb-strats { grid-area: strats; }
@@ -71,7 +75,7 @@
 .lgd-strip { display: inline-flex; gap: 3px; }
 .lgd-strip i { background: #2A2D35; border-radius: 2px; display: block; height: 12px; width: 14px; }
 .lgd-strip i.is-on { background: var(--accent-hot); }
-.lgd-screens { align-items: start; display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lgd-screens { align-items: stretch; display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lgd-screen { background: #08090B; border: 6px solid #24272E; border-radius: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 300px; min-width: 0; padding: 10px; }
 .lgd-screen-label { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; margin: 0; text-transform: uppercase; }
 .lgd-screen-empty { color: var(--on-night-2); font-size: 13px; margin: 0; }
@@ -127,7 +131,14 @@
 /* ---------- Concept funnel ---------- */
 .lgd-funnel { display: flex; flex-direction: column; gap: 8px; }
 .lgd-funnel-row { display: flex; flex-direction: column; gap: 3px; }
-.lgd-funnel-bar { background: var(--canvas-2); border-left: 4px solid var(--series-units); border-radius: 6px; display: block; max-width: 100%; min-width: min(220px, 100%); padding: 9px 12px; white-space: nowrap; }
+.lgd-funnel-bar { background: var(--canvas-2); border-left: 4px solid var(--series-units); border-radius: 6px; display: block; max-width: 100%; min-width: min(220px, 100%); padding: 9px 12px; white-space: nowrap; width: var(--w, 100%); }
 .lgd-funnel-bar.is-last { background: var(--accent-hot); border-left-color: var(--legends); }
 .lgd-funnel-label { font-size: 14px; font-weight: 600; }
 .lgd-funnel-note { color: var(--muted); font-family: var(--font-mono); font-size: 12px; padding-left: 4px; }
+/* Wide: note sits beside its bar so the funnel stays short on a full-width row. */
+@media (min-width: 721px) {
+  .lgd-funnel { gap: 10px; }
+  .lgd-funnel-row { align-items: center; flex-direction: row; gap: 16px; }
+  .lgd-funnel-bar { flex: none; width: calc(var(--w, 100%) * .68); }
+  .lgd-funnel-note { font-size: 13px; min-width: 0; padding-left: 0; }
+}

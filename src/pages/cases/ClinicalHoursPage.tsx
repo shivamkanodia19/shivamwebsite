@@ -193,7 +193,7 @@ export function ClinicalHoursPage() {
       </Chapter>
 
       {/* 05 */}
-      <Chapter id="calls" number="05" className="chx-chapter" title="The calls, and what they cost." visual={<DecisionTable rows={chDecisions} />} />
+      <Chapter id="calls" number="05" className="chx-chapter" title="The calls I made, and what they cost." visual={<DecisionTable rows={chDecisions} />} />
 
       <div className="chx-closing">
         <NotClaiming items={chNotClaiming} />

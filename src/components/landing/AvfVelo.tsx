@@ -133,9 +133,9 @@ export function VeloTile() {
   return (
     <div {...tileProps({ span: { lg: 5, md: 6 }, tone: "dark", className: "velo-tile" })}>
       <p className="kicker kicker-on-dark">Velo · Aggies Invent · Sep 2026</p>
-      <h3 className="beyond-title beyond-title-sm">An AI compliance tool for a Department of Energy site.</h3>
+      <h3 className="beyond-title beyond-title-sm">An AI compliance tool, built for a Pantex challenge.</h3>
       <p className="velo-copy">
-        Built over a weekend for Pantex. When a federal order changes, Velo finds which internal policies it touches, ranks them, and drafts
+        Built over a weekend for the Pantex challenge at Aggies Invent. When a federal order changes, Velo finds which internal policies it touches, ranks them, and drafts
         the edit with the source cited, so a reviewer starts from a marked-up draft instead of a blank page.
       </p>
       <AnimatedBeam

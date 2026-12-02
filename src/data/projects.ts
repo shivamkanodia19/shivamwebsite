@@ -17,7 +17,7 @@ export const builds: Build[] = [
     kicker: "Autonomous trading",
     title: "A trader where the risk engine has the last word.",
     line: "A separate build from Temper: a stock and options trader. AI agents suggest trades. Fixed rules decide which ones go through.",
-    receipts: ["Every order passes a deterministic risk check", "No live order without manual confirmation"],
+    receipts: ["Every order passes a fixed risk check", "No live order without manual confirmation"],
     chips: ["Stocks + options", "Risk-gated", "Rules over the model"],
     diagram: true,
   },
@@ -105,7 +105,7 @@ export const competitionProjects: CompetitionProject[] = [
     name: "Study Buddy",
     type: "AI study tools",
     description: "Personalized AI study tools.",
-    proof: "Built and presented at Google Labs Make-A-Thon",
+    proof: "Presented at Google Labs Make-A-Thon",
   },
   {
     id: "blackjack-simulator",

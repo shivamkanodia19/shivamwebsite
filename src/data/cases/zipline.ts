@@ -137,7 +137,7 @@ export const ziplineDecisions: DecisionRow[] = [
 export const ziplineNotClaiming = [
   "I haven't started at Zipline yet. Nothing here describes Zipline's data, plans or my work there.",
   "The KPI tree is my own framework.",
-  "Every number in the demo is made up.",
+  "Demo numbers are illustrative, not Zipline data.",
 ];
 
-export const ziplineStack = ["Databricks SQL", "Python", "Price elasticity", "Experiment design", "SARIMA forecasting", "KPI trees"];
+export const ziplineStack = ["Pricing analysis", "Experiment design", "KPI trees", "SQL", "Python"];

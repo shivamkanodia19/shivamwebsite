@@ -83,4 +83,4 @@ export const legendsNotClaiming = [
   "No real prices, elasticities, stand sales or venue results here. Every demo uses synthetic data.",
 ];
 
-export const legendsStack = ["Databricks SQL", "Price elasticity", "Sales heatmaps", "Experiment design", "AI agents", "LLMs", "PowerPoint"];
+export const legendsStack = ["Databricks SQL", "Price elasticity", "Sales heatmaps", "Experiment design", "AI agents", "LLMs"];

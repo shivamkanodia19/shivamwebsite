@@ -260,6 +260,7 @@ button { color: inherit; }
 .footer-privacy { font-size: 12px; line-height: 1.5; margin: 14px auto 0; }
 @media (max-width: 720px) {
   .footer-grid { align-items: flex-start; flex-direction: column; }
+  .footer-links a { align-items: center; display: inline-flex; min-height: 44px; min-width: 44px; }
   .footer-meta { flex-direction: column; gap: 6px; }
 }
 

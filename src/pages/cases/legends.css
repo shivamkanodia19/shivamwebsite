@@ -8,6 +8,14 @@
 .lg-rec-title { font-family: var(--font-display); font-size: clamp(22px, 2vw, 26px); font-weight: 700; letter-spacing: 0; line-height: 1.22; margin: 0; max-width: 22ch; }
 .lg-rec-note { color: var(--muted); font-size: 16px; line-height: 1.55; margin: 0; max-width: 40ch; }
 .lg-rec .stamp { align-self: flex-start; }
+/* Full-width band on wide screens: title left, note and stamp right. */
+@media (min-width: 900px) {
+  .lg-rec { align-items: start; display: grid; gap: 12px 48px; grid-template-areas: "kicker kicker" "title note" "title stamp"; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lg-rec > .kicker { grid-area: kicker; }
+  .lg-rec-title { grid-area: title; }
+  .lg-rec-note { grid-area: note; }
+  .lg-rec .stamp { grid-area: stamp; justify-self: start; }
+}
 
 /* Trade-offs: the table spans the full row on desktop. */
 .lg-tradeoffs { padding-top: var(--s-8); }

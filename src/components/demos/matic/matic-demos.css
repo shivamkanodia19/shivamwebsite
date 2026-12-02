@@ -175,3 +175,8 @@
 @media (max-width: 520px) {
   .mx-pipe { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
 }
+
+/* Phone width: queue rows wrap instead of truncating, so every item stays readable. */
+@media (max-width: 560px) {
+  .mx-row-kind, .mx-row-title { overflow: visible; text-overflow: clip; white-space: normal; }
+}

@@ -410,7 +410,7 @@
 .yc-head { align-items: center; display: flex; gap: 14px; }
 .yc-logo { border-radius: 10px; flex: none; height: 56px; width: 56px; }
 .yc-big { display: flex; flex-direction: column; gap: 6px; margin: 0; }
-.yc-big b { color: #FF6600; font-size: clamp(56px, 6vw, 88px); line-height: .95; }
+.yc-big b { color: var(--ink); font-size: clamp(56px, 6vw, 88px); line-height: .95; }
 .yc-big span { font-size: 19px; font-weight: 600; }
 
 /* ---------- Aggie Venture Fund tile ---------- */
@@ -474,3 +474,35 @@
   .avf-funnel { grid-template-columns: 1fr; }
   .velo-bottom { grid-template-columns: minmax(0, 1fr) 120px; }
 }
+
+/* Cover bands run dark, light, dark: Legends sits on warm paper with ink type, its question card stays navy. */
+.cover-band.cover-band-legends { background: #F3EEE0; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); color: var(--ink); }
+.cover-band-legends .cover-field { display: none; }
+.cover-band-legends .kicker-hot { color: var(--gold-text); }
+.cover-band-legends .cover-band-body, .cover-band-legends .cover-band-receipts dd { color: var(--muted); }
+.cover-band-legends .cover-band-receipts { border-top-color: var(--line-2); }
+.cover-band-legends .stamp-dark { color: var(--gold-text); }
+.cover-band-legends .beam-dark { --beam-line: var(--line-2); --beam-node-bg: var(--tile); --beam-node-line: var(--line-2); --beam-label: var(--ink); --beam-sub: var(--muted); }
+.cover-band-legends .beam-node.is-reached { border-color: var(--gold-text); }
+.cover-band-legends .button-light { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+.cover-band-legends :focus-visible { outline-color: var(--legends); }
+.cover-band-legends .cover-band-questions { background: var(--legends); border-color: transparent; color: var(--on-night); }
+.cover-band-legends .cover-band-questions :focus-visible { outline-color: var(--gold); }
+.cover-band-legends .beam { --beam-color: var(--gold-text) !important; } /* the inline beam colour is gold; darken it on paper */
+
+/* Contact at phone width: the email address stays on one line. */
+@media (max-width: 480px) {
+  .contact-tile { padding: 24px 18px; }
+  .contact-links a { padding: 12px 14px; }
+  .contact-links a > span:first-child { font-size: 15px; overflow-wrap: normal; white-space: nowrap; }
+}
+
+/* Startup names in the AVF grid are buttons: give them a 44px hit area on touch screens. */
+@media (max-width: 720px) {
+  .avf-name { align-items: center; min-height: 44px; }
+}
+
+/* Legends mini chart: the plot stops 22px short of the bottom so the axis labels sit under it, not on the curve. */
+.viz-legends svg { bottom: auto; height: calc(100% - 22px); }
+.viz-legends .viz-peak { top: calc((100% - 22px) * .2667); }
+.viz-legends .viz-axis { bottom: 4px; }

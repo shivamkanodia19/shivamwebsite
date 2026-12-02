@@ -39,7 +39,7 @@
 .project-description { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 10px 0 0; }
 .project-owned { border-top: 1px solid var(--line); font-size: 13px; line-height: 1.55; margin: 16px 0 0; padding-top: 12px; }
 /* outcome line: pinned to the card bottom with a fixed two-line box, so every outcome starts on one shared line per row */
-.project-card > strong { color: var(--ink); display: block; font-size: 13px; line-height: 1.4; margin-top: auto; min-height: calc(2 * 1.4em + 14px); padding-top: 14px; }
+.project-card > strong { color: var(--ink); display: block; text-wrap: balance; font-size: 13px; line-height: 1.4; margin-top: auto; min-height: calc(2 * 1.4em + 14px); padding-top: 14px; }
 @media (max-width: 1100px) { .featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
   .featured-projects, .tools-strip { grid-template-columns: minmax(0, 1fr); }
@@ -49,4 +49,16 @@
   .build-receipts li, .project-owned, .project-card > strong, .tool p { font-size: 14px; }
   .build-link, .tool-link { align-items: center; display: inline-flex; min-height: 44px; }
   .build-link { margin-top: 4px; }
+}
+
+/* Fill the last row of the competition grid so no dead cell is left at the right. */
+.featured-projects > .project-card:last-child:nth-child(4n + 3) { grid-column: span 2; }
+.featured-projects > .project-card:last-child:nth-child(4n + 2) { grid-column: span 3; }
+@media (max-width: 1100px) {
+  .featured-projects > .project-card:last-child:nth-child(4n + 2),
+  .featured-projects > .project-card:last-child:nth-child(4n + 3) { grid-column: auto; }
+  .featured-projects > .project-card:last-child:nth-child(odd) { grid-column: span 2; }
+}
+@media (max-width: 720px) {
+  .featured-projects > .project-card:last-child:nth-child(odd) { grid-column: auto; }
 }

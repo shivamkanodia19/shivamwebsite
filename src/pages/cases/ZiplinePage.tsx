@@ -38,7 +38,7 @@ export function ZiplinePage() {
           logo={{ src: study.logo, alt: "Zipline logo", square: true }}
           meta={ziplineMeta}
           thesis="Next: commercial operations for drone delivery in Austin."
-          lede={<>{ziplineCompanyLine} I join its Commercial Operations team in Austin this spring. I haven't started yet, so this page is how I'd think about the job.</>}
+          lede={<>{ziplineCompanyLine} I join its Commercial Operations team in Austin in spring 2027. I haven't started yet, so this page is how I'd think about the job.</>}
           stamp="Starts Spring 2027"
           actions={
             <TrackedLink
@@ -67,21 +67,21 @@ export function ZiplinePage() {
         />
       </div>
 
-      <TryFirst lead="Same driver tree, made-up numbers. Move one lever and watch where it lands.">
+      <TryFirst lead="Same driver tree, illustrative numbers. Move one lever and watch where it lands.">
         <Board>
             <LeverDemo />
-            <Tile span={{ lg: 7, md: 6 }} tone="white" className="zp-math">
+            <Tile span={{ lg: 8, md: 6 }} tone="white" className="zp-math">
               <p className="kicker kicker-accent">The model, in one line</p>
               <p className="zp-formula">
                 <span>profit</span> = min(<span>demand</span>, <span>supply</span>) × (<span>revenue</span> - <span>variable cost</span>) - <span>fixed costs</span>
               </p>
               <ul className="zp-math-notes">
-                <li>Demand = customers × orders per customer, adjusted for price with a made-up elasticity of {ELASTICITY.toFixed(1)} from ${REF_PRICE} an order.</li>
-                <li>Supply = merchants × {ORDERS_PER_MERCHANT} orders a month each. The cap is made up.</li>
+                <li>Demand = customers × orders per customer, adjusted for price with an illustrative elasticity of {ELASTICITY.toFixed(1)} from ${REF_PRICE} an order.</li>
+                <li>Supply = merchants × {ORDERS_PER_MERCHANT} orders a month each. The cap is illustrative.</li>
                 <li>Simple on purpose. A real model adds zones, time of day and site capacity.</li>
               </ul>
             </Tile>
-            <Tile span={{ lg: 5, md: 6 }} tone="paper" className="zp-look">
+            <Tile span={{ lg: 4, md: 6 }} tone="paper" className="zp-look">
               <p className="kicker kicker-accent">What to look for</p>
               <ul>
                 <li><strong>Demand-limited:</strong> merchants show "no effect".</li>
@@ -103,10 +103,10 @@ export function ZiplinePage() {
 
       <div className="zp-closing">
         <NotClaiming items={ziplineNotClaiming} />
-        <StackLine label="What I'm bringing" items={ziplineStack} />
+        <StackLine label="Skills I'd bring" items={ziplineStack} />
       </div>
 
-      <NextCase projectId="matic" to="/work/matic" name="Matic" line="An AI inbox for physicians. Rules keep risky items out of the drafts." />
+      <NextCase projectId="matic" to="/work/matic" name="Matic" line="An AI inbox that drafts replies. A physician approves each one." />
     </CaseLayout>
   );
 }

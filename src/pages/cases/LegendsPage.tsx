@@ -33,7 +33,7 @@ export function LegendsPage() {
         logo={{ src: study.logo, alt: "Legends Global logo", invert: true }}
         meta={[study.role, "Hospitality & Merchandise", study.company, study.when, study.place]}
         thesis="AT&T Stadium & the Dallas Cowboys."
-        lede="I spent the summer on food and beverage at AT&T Stadium, home of the Dallas Cowboys. What should we sell, what should we charge, and how should we show it? Two of the answers became tools other venues could use."
+        lede="I spent the summer on food and beverage at AT&T Stadium, home of the Dallas Cowboys. What should we sell, what should we charge, and how should we show it? Two of the answers were designed to scale across Legends' venues."
         receipts={[
           { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing", status: "PROJECTED" },
           { value: "1,400+", label: "SKUs modeled from historical price elasticity", status: "MODELED" },
@@ -63,7 +63,7 @@ export function LegendsPage() {
         <Chapter
           id="brief"
           number="01"
-          title="Three questions, one set of sales data"
+          title="Three questions, one set of sales data."
         >
           <p>AT&T Stadium is one of the biggest venues Legends runs. I took on three questions there: what to sell, what to charge, and how to show it.</p>
           <p>Each got the same treatment: question, method, recommendation. Underneath all three sat one reconciled sales dataset.</p>
@@ -77,7 +77,7 @@ export function LegendsPage() {
           visual={
             <Board>
               <Figure
-                span={{ lg: 7, md: 6 }}
+                span={12}
                 number="01"
                 label="CONCEPT FUNNEL"
                 title="Lots of candidates, two picks."
@@ -86,7 +86,7 @@ export function LegendsPage() {
               >
                 <ConceptFunnel />
               </Figure>
-              <Tile span={{ lg: 5, md: 6 }} tone="tint" className="lg-rec">
+              <Tile span={12} tone="tint" className="lg-rec">
                 <Kicker tone="accent">Recommendation</Kicker>
                 <p className="lg-rec-title">Two rice-bowl concepts for a concert menu launch.</p>
                 <p className="lg-rec-note">Built mostly from ingredients the stadium already stocks. I flagged the few that needed sourcing.</p>
@@ -96,7 +96,7 @@ export function LegendsPage() {
           }
         >
           <p>
-            I audited the stadium's menu, benchmarked a peer NFL stadium and nearby DFW restaurants, and layered on DFW fan demographics. Then I checked
+            I audited the stadium's menu, benchmarked 10+ NFL venues and nearby DFW restaurants, and layered on DFW fan demographics. Then I checked
             ingredients against what the stadium already stocks.
           </p>
         </Chapter>
@@ -150,15 +150,15 @@ export function LegendsPage() {
         <Chapter
           id="foundation"
           number="05"
-          title="None of this works if the numbers don't add up"
+          title="None of this works if the numbers don't add up."
           visual={
             <Board>
               <ReconcileDemo />
             </Board>
           }
         >
-          <p>I reconciled 50,000+ transactions in Databricks SQL so revenue, units, transactions and AOV matched across both sales tables.</p>
-          <p>The same tables fed the pricing model and the POS-based stadium metrics I validated for FIFA match analysis.</p>
+          <p>I reconciled 50,000+ transactions in Databricks SQL so revenue, units, transactions and average order value matched across both sales tables.</p>
+          <p>The same tables fed the pricing model and the point-of-sale (POS) stadium metrics I validated for FIFA match analysis.</p>
         </Chapter>
       </div>
 
