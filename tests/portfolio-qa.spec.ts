@@ -72,7 +72,7 @@ test("mobile menu closes on Escape and returns focus", async ({ page }) => {
 
 test("poster is contained and directly accessible", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/#selected");
+  await page.goto("/projects#beyond");
   const poster = page.getByAltText("Cattle futures forecasting research poster");
   await poster.scrollIntoViewIfNeeded();
   await expect(poster).toBeVisible();
@@ -110,7 +110,7 @@ test("15-second recruiter scan identifies the complete range", async ({ page }) 
 test("30-second evidence scan exposes proof and contact paths", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  for (const proof of ["~90 min", "$3.6M", "+325%", "Top 10%", "students signed up", "65 inputs", "Aggie Venture Fund"]) {
+  for (const proof of ["~90 min", "$3.6M", "+325%", "Top 10%", "volunteer applications", "65 inputs", "Aggie Venture Fund"]) {
     await expect(page.getByText(proof, { exact: false }).first()).toBeAttached();
   }
   await expect(page.getByRole("link", { name: /Resume/ }).first()).toHaveAttribute("href", "/resume.pdf");
@@ -155,8 +155,8 @@ test("hero profile card is a primary visual element", async ({ page }) => {
 
 test("landing page stays short", async ({ page }) => {
   for (const viewport of [
-    { width: 1440, height: 900, maxPageHeight: 8200 },
-    { width: 390, height: 844, maxPageHeight: 17000 },
+    { width: 1440, height: 900, maxPageHeight: 2600 },
+    { width: 390, height: 844, maxPageHeight: 5200 },
   ]) {
     await page.setViewportSize(viewport);
     await page.goto("/");
@@ -167,13 +167,15 @@ test("landing page stays short", async ({ page }) => {
 
 test("Temper has no page of its own and links to the live dashboard", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  const tile = page.locator("a.temper-tile");
-  await expect(tile).toHaveAttribute("href", "https://alphaforge-rho.vercel.app");
-  await expect(tile).toHaveAttribute("target", "_blank");
-  await expect(page.locator('a[href="/work/temper"]')).toHaveCount(0);
-  const text = await page.locator("body").innerText();
-  expect(text).not.toMatch(/conflicts: 0|4,031|\b\d+ (tests|commits)\b/i);
+  for (const path of ["/", "/projects"]) {
+    await page.goto(path);
+    const link = path === "/" ? page.getByRole("link", { name: /Temper/ }).first() : page.locator("a.temper-tile");
+    await expect(link).toHaveAttribute("href", "https://alphaforge-rho.vercel.app");
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(page.locator('a[href="/work/temper"]')).toHaveCount(0);
+    const text = await page.locator("body").innerText();
+    expect(text).not.toMatch(/conflicts: 0|4,031|\b\d+ (tests|commits)\b/i);
+  }
 });
 
 for (const viewport of [
@@ -292,6 +294,8 @@ test("mobile menu works on case pages", async ({ page }) => {
 test("command menu opens with Control+K and navigates to Legends", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
+  // The shortcut listener attaches when the app mounts, so wait for the nav first.
+  await expect(page.locator(".nav-jump")).toBeVisible();
   await page.keyboard.press("Control+K");
   const dialog = page.getByRole("dialog", { name: "Jump to a page" });
   await expect(dialog).toBeVisible();

@@ -2,16 +2,24 @@ import { TrackedLink } from "@/analytics/TrackedLink";
 import { CaseLayout } from "@/components/board";
 import "./projects.css";
 import { TradingDiagram } from "@/components/TradingDiagram";
+import { BeyondBoard } from "@/components/landing/BeyondTiles";
 import { builds, competitionProjects, tools } from "@/data/projects";
 
 export function ProjectsPage() {
   return (
-    <CaseLayout accent="neutral" title="Projects | Shivam Kanodia" hideSwitcher backTo="/#selected" backLabel="All work">
+    <CaseLayout accent="neutral" title="Projects | Shivam Kanodia" hideSwitcher backTo="/#selected" backLabel="Home">
       <header className="projects-hero">
         <p className="kicker">Projects</p>
-        <h1>Builds and competitions.</h1>
-        <p>Things I&apos;ve built on my own time, plus hackathon and competition entries. Where something is live, I linked it.</p>
+        <h1>Beyond the internships.</h1>
+        <p>Investing, a hackathon win, research I presented, and things I&apos;ve built on my own time. Where something is live, I linked it.</p>
       </header>
+      <section id="beyond" className="case-block" aria-labelledby="beyond-title">
+        <div className="case-block-head">
+          <p className="eyebrow">Investing, a hackathon and research</p>
+          <h2 id="beyond-title">Outside the day job</h2>
+        </div>
+        <BeyondBoard />
+      </section>
       <section id="builds" className="case-block" aria-labelledby="builds-title">
         <div className="case-block-head">
           <p className="eyebrow">Personal builds</p>

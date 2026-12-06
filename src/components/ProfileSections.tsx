@@ -1,28 +1,20 @@
-import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { contactLinks } from "@/data/contact";
 import { TrackedLink } from "@/analytics/TrackedLink";
-import { CaseLink, type CaseProjectId } from "@/components/CaseLink";
+import { CaseLink } from "@/components/CaseLink";
 import { useSectionTracking } from "@/analytics/useSectionTracking";
-import { tileProps } from "@/components/board/tileProps";
-import { StatusStamp } from "@/components/board/StatusStamp";
-import { accentStyle } from "@/components/board/accents";
-import { useInViewLoop, useLoopTimer } from "@/components/board/useInViewLoop";
 import { caseStudies, experienceOrder } from "@/data/caseStudies";
-import { AnimatedBeam, type BeamNode } from "@/components/board/AnimatedBeam";
-import { UserGrowth } from "@/components/demos/clinicalhours/UserGrowth";
-import { AvfTile, VeloTile } from "@/components/landing/AvfVelo";
 import "@/components/landing/landing.css";
 
 const trackedSections = [
   { id: "work", label: "Experience" },
-  { id: "cases", label: "Case studies" },
   { id: "selected", label: "Selected work" },
   { id: "recognition", label: "Recognition" },
   { id: "resume", label: "Resume" },
 ] as const;
 
 /* ---------------------------------------------------------------- */
-/* Experience: one row per role                                      */
+/* Experience: one row per role, each opens its case study           */
 /* ---------------------------------------------------------------- */
 
 function ExperienceRows() {
@@ -31,6 +23,7 @@ function ExperienceRows() {
       {experienceOrder.map((slug) => {
         const study = caseStudies[slug];
         const incoming = slug === "zipline";
+        const metric = study.card.metrics[0];
         return (
           <li key={slug}>
             <CaseLink
@@ -44,11 +37,14 @@ function ExperienceRows() {
                 <strong><i className="xp-dot" aria-hidden="true" />{study.company}</strong>
                 <span className="xp-role">
                   <span>{study.role}</span>
-                  <span className="xp-place"> · {study.place}</span>
+                  <span className="xp-place"> · {incoming ? `Incoming, ${study.when}` : study.when}</span>
                 </span>
               </span>
               <span className="xp-line">{study.card.headline}</span>
-              <span className="xp-when">{incoming ? `Incoming · ${study.when}` : study.when}</span>
+              <span className="xp-metric">
+                <b>{metric.value}</b>
+                <small>{metric.label}</small>
+              </span>
               <span className="xp-arrow" aria-hidden="true">→</span>
             </CaseLink>
           </li>
@@ -59,263 +55,40 @@ function ExperienceRows() {
 }
 
 /* ---------------------------------------------------------------- */
-/* Case studies: one panel per company                               */
+/* Beyond the internships: short rows, the detail lives on /projects */
 /* ---------------------------------------------------------------- */
 
-type CaseStory = {
-  id: string;
-  accent: "matic" | "legends" | "clinical";
-  projectId: CaseProjectId;
-  to: string;
-  kicker: string;
-  title: string;
-  body: string;
-  flow: { label: string; nodes: BeamNode[] };
-  receipts: { value: string; label: string; status?: string }[];
-  questions: { q: string; a: string }[];
-};
+type MoreItem = { title: string; meta: string; line: string; to?: string; href?: string; elementId: string };
 
-const caseStories: CaseStory[] = [
-  {
-    id: "matic",
-    accent: "matic",
-    projectId: "matic",
-    to: "/work/matic",
-    kicker: "Matic · PulseMatic",
-    title: "An AI inbox physicians can trust.",
-    body: "Physicians lose hours to refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts the safe ones and sends the rest straight to a physician.",
-    flow: {
-      label: "How a PulseMatic reply flows: EHR inbox with refills and labs, then a rules-only safety gate, then retrieval of only the relevant chart sections, then an LLM draft, then a physician who approves every reply.",
-      nodes: [
-        { label: "EHR inbox", sub: "refills, labs" },
-        { label: "Safety gate", sub: "rules, no model" },
-        { label: "Retrieve", sub: "relevant sections" },
-        { label: "Draft", sub: "LLM" },
-        { label: "Physician", sub: "approves every reply" },
-      ],
-    },
-    receipts: [
-      { value: "~90 min", label: "a day it's built to give back to each physician", status: "Projected" },
-      { value: "90%", label: "of drafts approved on the first pass in physician testing" },
-      { value: "50 to 100", label: "refill, lab and chart tasks a day it's built to handle" },
-    ],
-    questions: [
-      { q: "What's safe to draft?", a: "Rules run before any model. Critical labs, ER red flags and controlled substances go straight to a physician, no draft." },
-      { q: "What does the model need to see?", a: "Only the chart sections a request touches. Retrieval instead of the full chart cut latency 64% and token cost 82%." },
-      { q: "How does a reply reach the patient?", a: "A physician approves every draft. Write-back happens once, then gets read back to confirm it landed." },
-    ],
-  },
-  {
-    id: "legends",
-    accent: "legends",
-    projectId: "legends",
-    to: "/work/legends",
-    kicker: "Legends Global · AT&T Stadium",
-    title: "Three questions at AT&T Stadium.",
-    body: "I spent the summer on food and beverage for AT&T Stadium & the Dallas Cowboys. Each project started with a question and ended with a recommendation.",
-    flow: {
-      label: "How the pricing work flows: 50,000+ POS transactions, then historical elasticity per SKU, then a break-even test for the lift needed, then an A/B pilot, designed.",
-      nodes: [
-        { label: "POS data", sub: "50,000+ transactions" },
-        { label: "Elasticity", sub: "per SKU" },
-        { label: "Break-even test", sub: "lift needed" },
-        { label: "A/B pilot", sub: "designed" },
-      ],
-    },
-    receipts: [
-      { value: "$3.6M", label: "annual uplift from fan-friendly pricing", status: "Projected" },
-      { value: "1,400+", label: "SKUs in the pricing model", status: "Modeled" },
-      { value: "A/B pilot", label: "for targeted stands", status: "Designed" },
-    ],
-    questions: [
-      { q: "Are we missing high-potential products?", a: "I benchmarked peer NFL venues and DFW fans, then recommended new concepts." },
-      { q: "Which items can we price down and still grow revenue?", a: "I used historical price elasticity to find them, then designed a pilot to test it." },
-      { q: "Can menu boards help fans decide faster and buy more?", a: "I built a working prototype that drafts a board from a stand's SKUs." },
-    ],
-  },
-  {
-    id: "clinicalhours",
-    accent: "clinical",
-    projectId: "clinicalhours",
-    to: "/work/clinicalhours",
-    kicker: "ClinicalHours",
-    title: "Students weren't the bottleneck. Clinics were.",
-    body: "We started as a way for pre-health students to find and track clinical volunteering. Free clinics were the ones drowning in volunteer paperwork, so we rebuilt it for the coordinator and deployed it at a clinic.",
-    flow: {
-      label: "How the volunteer desk flows: students apply with no account needed, the clinic reviews the full applicant history, then onboarding by position, then scheduling with hours tracked.",
-      nodes: [
-        { label: "Apply", sub: "no account needed" },
-        { label: "Review", sub: "full applicant history" },
-        { label: "Onboard", sub: "by position" },
-        { label: "Schedule", sub: "hours tracked" },
-      ],
-    },
-    receipts: [
-      { value: "1,000+", label: "students signed up" },
-      { value: "+325%", label: "volunteer applications at our partner clinic" },
-      { value: "-50%", label: "recruiting time vs. the clinic's manual process" },
-    ],
-    questions: [
-      { q: "Who actually has the problem?", a: "Big hospitals already run volunteer software. Free clinics ran on email and spreadsheets, so we went to them." },
-      { q: "What should it cost?", a: "I set $750 to $1,250 per clinic per year, based on discovery calls with clinic admins." },
-      { q: "Where do users come from?", a: "SQL on signups and referrals pointed us to pre-health orgs and peer referrals. Growth picked up within two weeks of that shift." },
-    ],
-  },
+const more: MoreItem[] = [
+  { title: "Aggie Venture Fund", meta: "Venture Associate", line: "Scored 9 startups, co-wrote memos for the 4 that pitched, and defended a $10K grant recommendation.", to: "/projects#beyond", elementId: "more-avf" },
+  { title: "Velo", meta: "Aggies Invent", line: "An AI compliance tool built for a Pantex challenge. 3rd overall, plus Most Feasible.", to: "/projects#beyond", elementId: "more-velo" },
+  { title: "Temper", meta: "Live, paper trading only", line: "My options strategy lab. It shows every trade, plus why a signal didn't become an order.", href: "https://alphaforge-rho.vercel.app", elementId: "temper-bots" },
+  { title: "Cattle futures forecasting", meta: "Research", line: "A cattle-economics tool with 65 inputs, plus forecasts for CME cattle futures. Presented at Student Research Week.", to: "/projects#beyond", elementId: "more-research" },
+  { title: "Side projects", meta: "Builds + competitions", line: "A two-player football game, poker and blackjack tables, and hackathon builds.", to: "/projects#builds", elementId: "more-projects" },
 ];
 
-function CasePanel({ story }: { story: CaseStory }) {
-  const titleId = `case-${story.id}-title`;
-  return (
-    <article className={`case-panel case-panel-${story.accent}`} aria-labelledby={titleId} style={accentStyle(story.accent)}>
-      <div className="case-main-col">
-        <p className="case-kicker"><i className="kicker-dot" aria-hidden="true" />{story.kicker}</p>
-        <h3 id={titleId} className="case-title">{story.title}</h3>
-        <p className="case-body">{story.body}</p>
-        <AnimatedBeam className="case-flow" tone="light" nodes={story.flow.nodes} ariaLabel={story.flow.label} color="var(--accent)" />
-        <dl className="case-receipts" aria-label="Status of the work">
-          {story.receipts.map((r) => (
-            <div key={r.label}>
-              <dt>{r.value}</dt>
-              <dd>{r.label}</dd>
-              {r.status ? <dd><StatusStamp status={r.status} /></dd> : null}
-            </div>
-          ))}
-        </dl>
-        <CaseLink to={story.to} projectId={story.projectId} className="button button-secondary case-cta">
-          Read the full story <span aria-hidden="true">→</span>
-        </CaseLink>
-      </div>
-      <div className="case-side-col">
-        {story.id === "clinicalhours" ? (
-          <div className="case-growth">
-            <UserGrowth />
-          </div>
-        ) : null}
-        <ol className="case-questions">
-          {story.questions.map((item) => (
-            <li key={item.q}>
-              <p className="case-q">{item.q}</p>
-              <p className="case-a">{item.a}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </article>
+function MoreRow({ item }: { item: MoreItem }) {
+  const body = (
+    <>
+      <span className="more-text">
+        <span className="more-head"><strong>{item.title}</strong><small>{item.meta}</small></span>
+        <span className="more-line">{item.line}</span>
+      </span>
+      <i aria-hidden="true">{item.href ? "↗" : "→"}</i>
+    </>
   );
-}
-
-/* ---------------------------------------------------------------- */
-/* Beyond the internships                                            */
-/* ---------------------------------------------------------------- */
-
-const engineLog = [
-  ["orders", "fill synced"],
-  ["entries", "signal skipped, reason logged"],
-  ["exits", "trailing stop checked"],
-  ["orders", "reprice step 1 of 6"],
-  ["ledger", "positions reconciled"],
-  ["entries", "contract selected"],
-  ["exits", "max-hold exit planned"],
-  ["ledger", "snapshot written"],
-] as const;
-
-const lanes = [
-  { role: "orders", cadence: "30s", period: 2.2 },
-  { role: "exits", cadence: "60s", period: 4.4 },
-  { role: "entries", cadence: "60s", period: 4.4 },
-  { role: "ledger", cadence: "60s", period: 4.4 },
-] as const;
-
-function TemperTile() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { active, reduced } = useInViewLoop(ref);
-  const [head, setHead] = useState(0);
-  useLoopTimer(active, 1400, () => setHead((value) => (value + 1) % engineLog.length));
-  const rows = Array.from({ length: 4 }, (_, i) => engineLog[(head + engineLog.length - i) % engineLog.length]);
+  if (item.href) {
+    return (
+      <TrackedLink href={item.href} target="_blank" rel="noopener noreferrer" className="more-row" tracking={{ eventName: "element_clicked", properties: { element_id: item.elementId, label: item.title, section_id: "selected", destination_type: "external" } }}>
+        {body}
+      </TrackedLink>
+    );
+  }
   return (
-    <TrackedLink href="https://alphaforge-rho.vercel.app" target="_blank" rel="noopener noreferrer" tracking={{ eventName: "element_clicked", properties: { element_id: "temper-bots", label: "Temper", section_id: "selected", destination_type: "external" } }} {...tileProps({ span: { lg: 7, md: 6 }, rows: 2, lift: true, className: `temper-tile ${active ? "is-active" : ""}` })}>
-      <p className="kicker temper-kicker"><i className="kicker-dot" aria-hidden="true" />Live · paper trading only</p>
-      <h3 className="beyond-title">Temper</h3>
-      <p className="temper-copy">
-        My options strategy lab. It runs live on an Alpaca paper account and shows every trade, plus why a signal didn't become an order.
-      </p>
-      <div ref={ref} className="temper-log" aria-hidden="true">
-        <p className="kicker">Engine log · illustrative, event types only</p>
-        <ul>
-          {(reduced ? engineLog.slice(0, 4) : rows).map(([role, event], i) => (
-            <li key={`${head}-${i}`}>
-              <b>{role}</b>
-              <span>{event}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="temper-lanes" aria-hidden="true">
-        {lanes.map((lane, index) => (
-          <div key={lane.role} className="temper-lane">
-            <span>{lane.role}</span>
-            <div className="temper-track">
-              <i style={{ animationDuration: `${lane.period}s`, animationDelay: `${-index * 0.9}s` }} />
-              {lane.role === "orders" ? <i style={{ animationDuration: `${lane.period}s`, animationDelay: `${-lane.period / 2}s` }} /> : null}
-            </div>
-            <b>{lane.cadence}</b>
-          </div>
-        ))}
-      </div>
-      <p className="temper-foot">
-        <span>Four jobs on their own timers. Each piece of data has one owner.</span>
-        <span className="beyond-open">See it live <span aria-hidden="true">↗</span></span>
-      </p>
-    </TrackedLink>
-  );
-}
-
-function BeyondInternships() {
-  return (
-    <section id="selected" className="sec" aria-labelledby="selected-title">
-      <div className="site-container">
-        <div className="sec-head">
-          <h2 id="selected-title">Beyond the internships</h2>
-          <p>Investing, a hackathon win, research I presented, and things I build on my own time.</p>
-        </div>
-        <div className="board">
-          <AvfTile />
-          <VeloTile />
-          <TemperTile />
-
-          <TrackedLink
-            href="/img/research-poster.jpg"
-            target="_blank"
-            rel="noopener noreferrer"
-            {...tileProps({ span: { lg: 5, md: 3 }, lift: true, className: "research-tile" })}
-            tracking={{ eventName: "element_clicked", properties: { element_id: "research-poster", label: "Research poster", section_id: "selected", destination_type: "project" } }}
-          >
-            <div className="research-copy">
-              <p className="kicker">Research · Texas A&amp;M</p>
-              <h3 className="beyond-title beyond-title-sm">Cattle futures forecasting</h3>
-              <p>
-                A cattle-economics tool with 65 inputs, plus forecasts for CME cattle futures. SARIMA is a model that learns seasonal price patterns. An ensemble blends it with other models. I presented it at Student Research Week.
-              </p>
-              <span className="beyond-open">View the poster <span aria-hidden="true">↗</span></span>
-            </div>
-            <div className="research-poster">
-              <img src="/img/research-poster.jpg" alt="Cattle futures forecasting research poster" width="483" height="378" loading="lazy" />
-            </div>
-          </TrackedLink>
-
-          <CaseLink to="/projects" projectId="projects" {...tileProps({ span: { lg: 5, md: 3 }, lift: true, className: "projects-tile" })}>
-            <p className="kicker">Builds + competitions</p>
-            <h3 className="beyond-title beyond-title-sm">Side projects and hackathon builds.</h3>
-            <div className="projects-stack" aria-hidden="true">
-              <img src="/img/sideline-saturday-catch.png" alt="" loading="lazy" />
-              <img src="/img/felt-blackjack.png" alt="" loading="lazy" />
-              <img src="/img/alphaforge-leaderboard.png" alt="" loading="lazy" />
-            </div>
-            <span className="projects-btn">All projects <span aria-hidden="true">→</span></span>
-          </CaseLink>
-        </div>
-      </div>
-    </section>
+    <CaseLink to={item.to!} projectId="projects" className="more-row">
+      {body}
+    </CaseLink>
   );
 }
 
@@ -323,70 +96,45 @@ function BeyondInternships() {
 /* Recognition                                                       */
 /* ---------------------------------------------------------------- */
 
-type Honor = { title: string; detail: string; href?: string; external?: boolean };
-
-const honors: Honor[] = [
-  { title: "Aggies Invent", detail: "3rd overall, plus Most Feasible, with Velo", href: "#selected" },
-  { title: "EH EDGE", detail: "1 of 35 selected for the 2026 cohort" },
+const honors: { title: string; detail: string }[] = [
+  { title: "Aggies Invent", detail: "3rd overall, plus Most Feasible" },
+  { title: "EH EDGE", detail: "1 of 35 selected, 2026 cohort" },
   { title: "Meloy Bullet Pitch", detail: "3rd of 60" },
   { title: "Good Bull Pitch", detail: "3rd place" },
   { title: "Aggie Venture Fund", detail: "Cohort 6" },
   { title: "Student Research Week", detail: "Presented, Texas A&M" },
 ];
 
-function Recognition() {
+function RecognitionList() {
   return (
-    <section id="recognition" className="sec" aria-labelledby="recognition-title">
-      <div className="site-container">
-        <div className="sec-head">
-          <h2 id="recognition-title">Recognition</h2>
-          <p>Pitch competitions and cohorts. Also powerlifting.</p>
+    <ul className="recog-list">
+      <li>
+        <div className="recog-row recog-row-lead">
+          <strong><img src="/brand/yc-logo.svg" alt="Y Combinator" className="yc-logo" width={20} height={20} />Y Combinator</strong>
+          <span>Top 10% of Y Combinator applicants, with ClinicalHours</span>
         </div>
-        <div className="recog-grid">
-          <div className="recog-yc">
-            <div className="yc-head">
-              <img src="/brand/yc-logo.svg" alt="Y Combinator" className="yc-logo" width={40} height={40} />
-              <p className="kicker">ClinicalHours · Y Combinator application</p>
-            </div>
-            <p className="yc-big">
-              <b>Top 10%</b>
-              <span>of Y Combinator applicants</span>
-            </p>
+      </li>
+      {honors.map((honor) => (
+        <li key={honor.title}>
+          <div className="recog-row">
+            <strong>{honor.title}</strong>
+            <span>{honor.detail}</span>
           </div>
-          <ul className="recog-list">
-            {honors.map((honor) => (
-              <li key={honor.title}>
-                {honor.href ? (
-                  <a href={honor.href} className="recog-row">
-                    <strong>{honor.title}</strong>
-                    <span>{honor.detail}</span>
-                    <i aria-hidden="true">↑</i>
-                  </a>
-                ) : (
-                  <div className="recog-row">
-                    <strong>{honor.title}</strong>
-                    <span>{honor.detail}</span>
-                  </div>
-                )}
-              </li>
-            ))}
-            <li>
-              <TrackedLink
-                href="https://www.openpowerlifting.org/u/shivamkanodia"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="recog-row"
-                tracking={{ eventName: "element_clicked", properties: { element_id: "powerlifting", label: "Powerlifting", section_id: "recognition", destination_type: "external" } }}
-              >
-                <strong>Three first-place USAPL meets</strong>
-                <span>152.5 kg competition bench</span>
-                <i aria-hidden="true">↗</i>
-              </TrackedLink>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
+        </li>
+      ))}
+      <li>
+        <TrackedLink
+          href="https://www.openpowerlifting.org/u/shivamkanodia"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="recog-row"
+          tracking={{ eventName: "element_clicked", properties: { element_id: "powerlifting", label: "Powerlifting", section_id: "recognition", destination_type: "external" } }}
+        >
+          <strong>Three first-place USAPL meets <i aria-hidden="true">↗</i></strong>
+          <span>152.5 kg competition bench</span>
+        </TrackedLink>
+      </li>
+    </ul>
   );
 }
 
@@ -400,24 +148,18 @@ function Contact() {
       <div className="site-container">
         <div className="contact-tile">
           <div>
-            <p className="kicker kicker-on-dark">Contact</p>
-            <h2 id="contact-title" className="contact-title">
-              Let's talk.
-            </h2>
+            <h2 id="contact-title" className="contact-title">Let's talk.</h2>
             <p className="contact-line">Want to talk about any of this, or something you're building? Email me.</p>
           </div>
           <div className="contact-links">
-            <TrackedLink href={`mailto:${contactLinks.email}`} tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>
-              <span><small>Email</small>{contactLinks.email}</span>
-              <span aria-hidden="true">→</span>
+            <TrackedLink href={`mailto:${contactLinks.email}`} className="button button-light" tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>
+              {contactLinks.email}
             </TrackedLink>
-            <TrackedLink href={contactLinks.linkedin} target="_blank" rel="noopener noreferrer" tracking={{ eventName: "contact_clicked", properties: { channel: "linkedin" } }}>
-              <span><small>LinkedIn</small>in/shivamkanodia19</span>
-              <span aria-hidden="true">↗</span>
+            <TrackedLink href={contactLinks.linkedin} target="_blank" rel="noopener noreferrer" className="button button-ghost-dark" tracking={{ eventName: "contact_clicked", properties: { channel: "linkedin" } }}>
+              LinkedIn <span aria-hidden="true">↗</span>
             </TrackedLink>
-            <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" tracking={{ eventName: "resume_viewed", properties: { placement: "resume-section" } }}>
-              <span><small>Resume</small>One page, PDF</span>
-              <span aria-hidden="true">↗</span>
+            <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="button button-ghost-dark" tracking={{ eventName: "resume_viewed", properties: { placement: "resume-section" } }}>
+              Resume <span aria-hidden="true">↗</span>
             </TrackedLink>
           </div>
         </div>
@@ -435,28 +177,28 @@ export function ProfileSections() {
     <div className="page-sections">
       <section id="work" className="sec sec-work" aria-labelledby="work-title">
         <div className="site-container">
-          <div className="sec-head">
-            <h2 id="work-title">Experience</h2>
-            <p>Two internships and a startup this year. Zipline in spring 2027.</p>
-          </div>
+          <h2 id="work-title" className="sec-label">Experience</h2>
           <ExperienceRows />
         </div>
       </section>
 
-      <section id="cases" className="sec" aria-labelledby="cases-title">
-        <div className="site-container">
-          <div className="sec-head">
-            <h2 id="cases-title">Case studies</h2>
-            <p>The problem, what I built, and where it stands.</p>
+      <div className="site-container index-grid">
+        <section id="selected" className="sec" aria-labelledby="selected-title">
+          <div className="sec-label-row">
+            <h2 id="selected-title" className="sec-label">Beyond the internships</h2>
+            <Link to="/projects" className="sec-label-link">All projects <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="case-panels">
-            {caseStories.map((story) => <CasePanel key={story.id} story={story} />)}
-          </div>
-        </div>
-      </section>
+          <ul className="more-list">
+            {more.map((item) => <li key={item.title}><MoreRow item={item} /></li>)}
+          </ul>
+        </section>
 
-      <BeyondInternships />
-      <Recognition />
+        <section id="recognition" className="sec" aria-labelledby="recognition-title">
+          <h2 id="recognition-title" className="sec-label">Recognition</h2>
+          <RecognitionList />
+        </section>
+      </div>
+
       <Contact />
     </div>
   );
