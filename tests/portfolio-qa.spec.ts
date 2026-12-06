@@ -19,7 +19,7 @@ for (const viewport of homeViewports) {
     await page.setViewportSize(viewport);
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Shivam Kanodia" })).toBeVisible();
-    await expect(page.locator(".xp-card")).toHaveCount(4);
+    await expect(page.locator(".xp-row")).toHaveCount(4);
     await expect(page.locator("img")).not.toHaveCount(0);
 
     for (const image of await page.locator("img").all()) {
@@ -47,10 +47,10 @@ for (const viewport of homeViewports) {
   });
 }
 
-test("mobile experience cards keep role text readable", async ({ page }) => {
+test("mobile experience rows keep role text readable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const lastCard = page.locator(".xp-card").last();
+  const lastCard = page.locator(".xp-row").last();
   await lastCard.scrollIntoViewIfNeeded();
   await expect(lastCard).toBeVisible();
   const roleSize = await page.locator(".xp-role").last().evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
@@ -110,7 +110,7 @@ test("15-second recruiter scan identifies the complete range", async ({ page }) 
 test("30-second evidence scan exposes proof and contact paths", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  for (const proof of ["~90 min", "$3.6M", "+325%", "Top 10%", "1,000+ students", "65 inputs", "Aggie Venture Fund"]) {
+  for (const proof of ["~90 min", "$3.6M", "+325%", "Top 10%", "students signed up", "65 inputs", "Aggie Venture Fund"]) {
     await expect(page.getByText(proof, { exact: false }).first()).toBeAttached();
   }
   await expect(page.getByRole("link", { name: /Resume/ }).first()).toHaveAttribute("href", "/resume.pdf");
@@ -138,7 +138,7 @@ test("projects page shows builds with verifiable receipts", async ({ page }) => 
 test("recognition lists selectivity and the strength record", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#recognition");
-  await expect(page.getByRole("heading", { name: "Recognition." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Recognition" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Three first-place USAPL meets/ })).toHaveAttribute("href", /openpowerlifting\.org/);
   await expect(page.getByText("152.5 kg competition bench")).toBeVisible();
   await expect(page.getByText("of Y Combinator applicants").first()).toBeVisible();

@@ -4,13 +4,13 @@
    ===================================================================== */
 
 .cmdk-root { inset: 0; position: fixed; z-index: 120; }
-.cmdk-backdrop { background: rgba(20, 19, 15, .32); inset: 0; position: absolute; }
+.cmdk-backdrop { background: rgba(17, 17, 19, .32); inset: 0; position: absolute; }
 
 .cmdk-panel {
   background: var(--canvas);
   border: 1px solid var(--line-2);
   border-radius: 16px;
-  box-shadow: 0 24px 60px -24px rgba(20, 19, 15, .35), 0 2px 0 rgba(20, 19, 15, .04);
+  box-shadow: 0 24px 60px -24px rgba(17, 17, 19, .35), 0 2px 0 rgba(17, 17, 19, .04);
   display: flex;
   flex-direction: column;
   left: 50%;
@@ -74,7 +74,7 @@
 .cmdk-foot span { align-items: center; display: inline-flex; gap: 4px; }
 .cmdk-foot-shortcut { margin-left: auto; }
 .cmdk-foot kbd, .nav-jump kbd {
-  background: var(--tile); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; color: var(--ink);
+  background: var(--tile); border: 1px solid var(--line); border-radius: 5px; color: var(--muted);
   font-family: var(--font-code); font-size: 12px; line-height: 1; min-width: 20px; padding: 3px 5px; text-align: center;
 }
 
@@ -83,11 +83,11 @@
 
 /* ---------- navbar trigger ---------- */
 .nav-jump {
-  align-items: center; background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-pill); color: var(--muted);
-  cursor: pointer; display: inline-flex; font-size: 14px; font-weight: 500; gap: 8px; min-height: 38px; padding: 0 6px 0 14px;
+  align-items: center; background: transparent; border: 1px solid var(--line); border-radius: 8px; color: var(--muted);
+  cursor: pointer; display: inline-flex; font-size: 14px; font-weight: 500; gap: 8px; min-height: 34px; padding: 0 6px 0 12px;
   transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
-.nav-jump:hover, .nav-jump:focus-visible { border-color: var(--ink); color: var(--ink); }
+.nav-jump:hover, .nav-jump:focus-visible { border-color: var(--line-2); color: var(--ink); }
 .nav-jump-keys { display: inline-flex; gap: 3px; }
 @media (max-width: 900px) { .nav-jump { display: none; } }
 

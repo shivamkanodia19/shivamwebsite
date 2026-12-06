@@ -52,7 +52,7 @@ export function AvfTile() {
     <div {...tileProps({ span: { lg: 7, md: 6 }, className: "avf-tile" })}>
       <div className="avf-head">
         <div>
-          <p className="kicker kicker-accent">Aggie Venture Fund · Venture Associate · Aug 2026 to now</p>
+          <p className="kicker">Aggie Venture Fund · Venture Associate · Aug 2026 to now</p>
           <h3 className="beyond-title beyond-title-sm">Nine startups. One grant recommendation.</h3>
         </div>
       </div>
@@ -144,8 +144,8 @@ export function AvfTile() {
 
 export function VeloTile() {
   return (
-    <div {...tileProps({ span: { lg: 5, md: 6 }, tone: "dark", className: "velo-tile" })}>
-      <p className="kicker kicker-on-dark">Velo · Aggies Invent · Sep 2026</p>
+    <div {...tileProps({ span: { lg: 5, md: 6 }, className: "velo-tile" })}>
+      <p className="kicker">Velo · Aggies Invent · Sep 2026</p>
       <h3 className="beyond-title beyond-title-sm">An AI compliance tool, built for a Pantex challenge.</h3>
       <p className="velo-copy">
         Built over a weekend for the Pantex challenge at Aggies Invent. When a federal order changes, Velo finds which internal policies it touches, ranks them, and drafts
@@ -153,8 +153,8 @@ export function VeloTile() {
       </p>
       <AnimatedBeam
         className="velo-flow"
-        tone="dark"
-        color="#C9B8F2"
+        tone="light"
+        color="var(--ink)"
         stackBelow={520}
         ariaLabel="Velo pipeline: a federal order changes, Velo searches 495 policy documents, ranks the affected sections, drafts source-cited edits, and a reviewer approves them."
         nodes={[

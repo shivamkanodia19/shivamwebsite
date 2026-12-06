@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { contactLinks } from "@/data/contact";
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { CaseLink, type CaseProjectId } from "@/components/CaseLink";
@@ -8,94 +7,62 @@ import { tileProps } from "@/components/board/tileProps";
 import { StatusStamp } from "@/components/board/StatusStamp";
 import { accentStyle } from "@/components/board/accents";
 import { useInViewLoop, useLoopTimer } from "@/components/board/useInViewLoop";
+import { caseStudies, experienceOrder } from "@/data/caseStudies";
 import { AnimatedBeam, type BeamNode } from "@/components/board/AnimatedBeam";
 import { UserGrowth } from "@/components/demos/clinicalhours/UserGrowth";
 import { AvfTile, VeloTile } from "@/components/landing/AvfVelo";
-import { ExperienceBlock } from "@/components/landing/ExperienceBlock";
-import { useSectionTint } from "@/components/landing/useSectionTint";
 import "@/components/landing/landing.css";
 
 const trackedSections = [
   { id: "work", label: "Experience" },
+  { id: "cases", label: "Case studies" },
   { id: "selected", label: "Selected work" },
   { id: "recognition", label: "Recognition" },
   { id: "resume", label: "Resume" },
 ] as const;
 
 /* ---------------------------------------------------------------- */
-/* In this issue                                                     */
+/* Experience: one row per role                                      */
 /* ---------------------------------------------------------------- */
 
-type IssueRow = { projectId: CaseProjectId; to: string; company: string; role: string; line: string; status: string; tone: string };
-
-const issueRows: IssueRow[] = [
-  { projectId: "matic", to: "/work/matic", company: "Matic", role: "Software Engineering Intern", line: "Drafts only pull the chart sections a request needs. A physician approves every reply.", status: "In physician testing", tone: "matic" },
-  { projectId: "legends", to: "/work/legends", company: "Legends Global", role: "Business Insights Intern", line: "AT&T Stadium & the Dallas Cowboys. Which prices can drop while revenue still grows? I modeled it and designed a test.", status: "Projected", tone: "legends" },
-  { projectId: "clinicalhours", to: "/work/clinicalhours", company: "ClinicalHours", role: "Co-founder", line: "We built for the clinic coordinator, not the student.", status: "MVP deployed", tone: "clinical" },
-  { projectId: "zipline", to: "/work/zipline", company: "Zipline", role: "Commercial Strategy & Operations", line: "Starting spring 2027. How I'd think about growing a delivery business.", status: "Incoming", tone: "zipline" },
-];
-
-const toneTint: Record<string, string> = {
-  matic: "var(--matic-tint)",
-  legends: "var(--gold-tint)",
-  clinical: "var(--clinical-tint)",
-  zipline: "var(--zipline-tint)",
-};
-
-function IssueToc() {
-  const [hot, setHot] = useState<number | null>(null);
-  const reduced = useReducedMotion();
+function ExperienceRows() {
   return (
-    <nav className="issue" aria-label="Experience at a glance">
-      <ol
-        onMouseLeave={() => setHot(null)}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHot(null);
-        }}
-      >
-        {issueRows.map((row, index) => (
-          <li key={row.n}>
+    <ol className="xp-list">
+      {experienceOrder.map((slug) => {
+        const study = caseStudies[slug];
+        const incoming = slug === "zipline";
+        return (
+          <li key={slug}>
             <CaseLink
-              to={row.to}
-              projectId={row.projectId}
-              className={`issue-row issue-${row.tone} ${hot === index ? "is-hot" : ""}`}
-              onMouseEnter={() => setHot(index)}
-              onFocus={() => setHot(index)}
+              id={slug}
+              to={`/work/${slug}`}
+              projectId={slug}
+              className={`xp-row xp-${slug}`}
+              aria-label={incoming ? `${study.company}, incoming ${study.role}, ${study.when}. ${study.card.cta}.` : `${study.company}, ${study.role}. Read the case study.`}
             >
-              <AnimatePresence>
-                {hot === index ? (
-                  <motion.span
-                    key="hl"
-                    layoutId="issue-highlight"
-                    className="issue-hl"
-                    aria-hidden="true"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1, backgroundColor: toneTint[row.tone] }}
-                    exit={{ opacity: 0 }}
-                    transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 40, mass: 0.9, opacity: { duration: 0.18 } }}
-                  />
-                ) : null}
-              </AnimatePresence>
-              <span className="issue-company">
-                <strong>{row.company}</strong>
-                <small>{row.role}</small>
+              <span className="xp-who">
+                <strong><i className="xp-dot" aria-hidden="true" />{study.company}</strong>
+                <span className="xp-role">
+                  <span>{study.role}</span>
+                  <span className="xp-place"> · {study.place}</span>
+                </span>
               </span>
-              <span className="issue-status"><StatusStamp status={row.status} /></span>
-              <span className="issue-line">{row.line}</span>
-              <span className="issue-arrow" aria-hidden="true">→</span>
+              <span className="xp-line">{study.card.headline}</span>
+              <span className="xp-when">{incoming ? `Incoming · ${study.when}` : study.when}</span>
+              <span className="xp-arrow" aria-hidden="true">→</span>
             </CaseLink>
           </li>
-        ))}
-      </ol>
-    </nav>
+        );
+      })}
+    </ol>
   );
 }
 
 /* ---------------------------------------------------------------- */
-/* Legends cover story band                                          */
+/* Case studies: one panel per company                               */
 /* ---------------------------------------------------------------- */
 
-type CoverStory = {
+type CaseStory = {
   id: string;
   accent: "matic" | "legends" | "clinical";
   projectId: CaseProjectId;
@@ -108,13 +75,13 @@ type CoverStory = {
   questions: { q: string; a: string }[];
 };
 
-const coverStories: CoverStory[] = [
+const caseStories: CaseStory[] = [
   {
     id: "matic",
     accent: "matic",
     projectId: "matic",
     to: "/work/matic",
-    kicker: "Matic × PulseMatic",
+    kicker: "Matic · PulseMatic",
     title: "An AI inbox physicians can trust.",
     body: "Physicians lose hours to refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts the safe ones and sends the rest straight to a physician.",
     flow: {
@@ -143,7 +110,7 @@ const coverStories: CoverStory[] = [
     accent: "legends",
     projectId: "legends",
     to: "/work/legends",
-    kicker: "Legends Global × AT&T Stadium",
+    kicker: "Legends Global · AT&T Stadium",
     title: "Three questions at AT&T Stadium.",
     body: "I spent the summer on food and beverage for AT&T Stadium & the Dallas Cowboys. Each project started with a question and ended with a recommendation.",
     flow: {
@@ -196,69 +163,44 @@ const coverStories: CoverStory[] = [
   },
 ];
 
-/** The three questions; one is lit at a time and the light steps down the list on a loop. */
-function CoverQuestions({ questions }: { questions: CoverStory["questions"] }) {
-  const ref = useRef<HTMLOListElement>(null);
-  const { active } = useInViewLoop(ref, { amount: 0.4 });
-  const [on, setOn] = useState(0);
-  useLoopTimer(active, 3600, () => setOn((i) => (i + 1) % questions.length));
+function CasePanel({ story }: { story: CaseStory }) {
+  const titleId = `case-${story.id}-title`;
   return (
-    <ol ref={ref} className={`cover-band-questions ${active ? "is-playing" : ""}`}>
-      {questions.map((item, i) => (
-        <li key={item.q} className={i === on ? "is-on" : ""} onPointerEnter={() => setOn(i)}>
-          <div>
-            <p className="cover-q">{item.q}</p>
-            <p className="cover-a">{item.a}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-const beamColor: Record<CoverStory["accent"], string> = { matic: "#A9ABFF", legends: "var(--gold)", clinical: "#6FE0B8" };
-
-function CoverBand({ story }: { story: CoverStory }) {
-  const titleId = `cover-${story.id}-title`;
-  return (
-    <section className={`cover-band cover-band-${story.accent}`} data-tint={story.accent} aria-labelledby={titleId} style={accentStyle(story.accent)}>
-      <div className="site-container cover-band-grid">
-        <div className="cover-band-main">
-          <p className="kicker kicker-hot">{story.kicker}</p>
-          <h2 id={titleId} className="cover-band-title">{story.title}</h2>
-          <p className="cover-band-body">{story.body}</p>
-          <AnimatedBeam className="cover-band-flow" nodes={story.flow.nodes} ariaLabel={story.flow.label} color={beamColor[story.accent]} />
-          {story.receipts.length ? <dl className="cover-band-receipts" aria-label="Status of the work">
-            {story.receipts.map((r) => (
-              <div key={r.label}>
-                <dt>{r.value}</dt>
-                <dd>{r.label}</dd>
-                {r.status ? <dd><StatusStamp status={r.status} variant="dark" /></dd> : null}
-              </div>
-            ))}
-          </dl> : null}
-          <CaseLink to={story.to} projectId={story.projectId} className="button button-light cover-band-cta">
-            Read the full story <span aria-hidden="true">→</span>
-          </CaseLink>
-        </div>
-        <div className="cover-band-side">
-          {story.id === "clinicalhours" ? (
-            <div className="cover-growth">
-              <UserGrowth tone="dark" />
+    <article className={`case-panel case-panel-${story.accent}`} aria-labelledby={titleId} style={accentStyle(story.accent)}>
+      <div className="case-main-col">
+        <p className="case-kicker"><i className="kicker-dot" aria-hidden="true" />{story.kicker}</p>
+        <h3 id={titleId} className="case-title">{story.title}</h3>
+        <p className="case-body">{story.body}</p>
+        <AnimatedBeam className="case-flow" tone="light" nodes={story.flow.nodes} ariaLabel={story.flow.label} color="var(--accent)" />
+        <dl className="case-receipts" aria-label="Status of the work">
+          {story.receipts.map((r) => (
+            <div key={r.label}>
+              <dt>{r.value}</dt>
+              <dd>{r.label}</dd>
+              {r.status ? <dd><StatusStamp status={r.status} /></dd> : null}
             </div>
-          ) : null}
-          <CoverQuestions questions={story.questions} />
-        </div>
+          ))}
+        </dl>
+        <CaseLink to={story.to} projectId={story.projectId} className="button button-secondary case-cta">
+          Read the full story <span aria-hidden="true">→</span>
+        </CaseLink>
       </div>
-    </section>
-  );
-}
-
-function CoverStories() {
-  return (
-    <>
-      {coverStories.map((story) => <CoverBand key={story.id} story={story} />)}
-    </>
+      <div className="case-side-col">
+        {story.id === "clinicalhours" ? (
+          <div className="case-growth">
+            <UserGrowth />
+          </div>
+        ) : null}
+        <ol className="case-questions">
+          {story.questions.map((item) => (
+            <li key={item.q}>
+              <p className="case-q">{item.q}</p>
+              <p className="case-a">{item.a}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </article>
   );
 }
 
@@ -330,10 +272,10 @@ function TemperTile() {
 
 function BeyondInternships() {
   return (
-    <section id="selected" className="sec" data-tint="paper" aria-labelledby="selected-title">
+    <section id="selected" className="sec" aria-labelledby="selected-title">
       <div className="site-container">
         <div className="sec-head">
-          <h2 id="selected-title">Beyond the internships.</h2>
+          <h2 id="selected-title">Beyond the internships</h2>
           <p>Investing, a hackathon win, research I presented, and things I build on my own time.</p>
         </div>
         <div className="board">
@@ -361,8 +303,8 @@ function BeyondInternships() {
             </div>
           </TrackedLink>
 
-          <CaseLink to="/projects" projectId="projects" {...tileProps({ span: { lg: 5, md: 3 }, tone: "dark", lift: true, className: "projects-tile" })}>
-            <p className="kicker kicker-on-dark">Builds + competitions</p>
+          <CaseLink to="/projects" projectId="projects" {...tileProps({ span: { lg: 5, md: 3 }, lift: true, className: "projects-tile" })}>
+            <p className="kicker">Builds + competitions</p>
             <h3 className="beyond-title beyond-title-sm">Side projects and hackathon builds.</h3>
             <div className="projects-stack" aria-hidden="true">
               <img src="/img/sideline-saturday-catch.png" alt="" loading="lazy" />
@@ -381,68 +323,67 @@ function BeyondInternships() {
 /* Recognition                                                       */
 /* ---------------------------------------------------------------- */
 
-const medals: { mark: string; title: string; detail: string }[] = [
-  { mark: "3rd", title: "Meloy Bullet Pitch", detail: "3rd of 60" },
-  { mark: "3rd", title: "Good Bull Pitch", detail: "3rd place" },
-  { mark: "3rd", title: "Aggies Invent", detail: "3rd Overall and Most Feasible" },
-  { mark: "C6", title: "Aggie Venture Fund", detail: "Cohort 6" },
-  { mark: "SRW", title: "Student Research Week", detail: "Presented, Texas A&M" },
+type Honor = { title: string; detail: string; href?: string; external?: boolean };
+
+const honors: Honor[] = [
+  { title: "Aggies Invent", detail: "3rd overall, plus Most Feasible, with Velo", href: "#selected" },
+  { title: "EH EDGE", detail: "1 of 35 selected for the 2026 cohort" },
+  { title: "Meloy Bullet Pitch", detail: "3rd of 60" },
+  { title: "Good Bull Pitch", detail: "3rd place" },
+  { title: "Aggie Venture Fund", detail: "Cohort 6" },
+  { title: "Student Research Week", detail: "Presented, Texas A&M" },
 ];
 
 function Recognition() {
   return (
-    <section id="recognition" className="sec" data-tint="paper" aria-labelledby="recognition-title">
+    <section id="recognition" className="sec" aria-labelledby="recognition-title">
       <div className="site-container">
         <div className="sec-head">
-          <h2 id="recognition-title">Recognition.</h2>
+          <h2 id="recognition-title">Recognition</h2>
           <p>Pitch competitions and cohorts. Also powerlifting.</p>
         </div>
-        <div className="board recog-board">
-          <div {...tileProps({ span: { lg: 6, md: 6 }, className: "award award-yc" })}>
+        <div className="recog-grid">
+          <div className="recog-yc">
             <div className="yc-head">
-              <img src="/brand/yc-logo.svg" alt="Y Combinator" className="yc-logo" width={64} height={64} />
+              <img src="/brand/yc-logo.svg" alt="Y Combinator" className="yc-logo" width={40} height={40} />
               <p className="kicker">ClinicalHours · Y Combinator application</p>
             </div>
-            <p className="award-big yc-big">
+            <p className="yc-big">
               <b>Top 10%</b>
               <span>of Y Combinator applicants</span>
             </p>
           </div>
-          <a href="#selected" {...tileProps({ span: { lg: 3, md: 3 }, lift: true, className: "award award-invent" })}>
-            <p className="kicker">Aggies Invent · Velo</p>
-            <p className="award-big">
-              <b>3rd</b> overall, plus Most Feasible
-            </p>
-            <span className="award-link">See Velo <span aria-hidden="true">↑</span></span>
-          </a>
-          <div {...tileProps({ span: { lg: 3, md: 3 }, className: "award award-eh" })}>
-            <p className="kicker">EH EDGE · 2026 cohort</p>
-            <p className="award-big">
-              <b>1 of 35</b> selected for the cohort
-            </p>
-          </div>
-          {medals.map((medal) => (
-            <div key={medal.title} {...tileProps({ span: { lg: 2, md: 2 }, className: "award award-medal" })}>
-              <span className="medal">{medal.mark}</span>
-              <div>
-                <strong>{medal.title}</strong>
-                <span>{medal.detail}</span>
-              </div>
-            </div>
-          ))}
-          <TrackedLink
-            href="https://www.openpowerlifting.org/u/shivamkanodia"
-            target="_blank"
-            rel="noopener noreferrer"
-            {...tileProps({ span: { lg: 2, md: 2 }, lift: true, className: "award award-medal" })}
-            tracking={{ eventName: "element_clicked", properties: { element_id: "powerlifting", label: "Powerlifting", section_id: "recognition", destination_type: "external" } }}
-          >
-            <span className="medal">1st</span>
-            <div>
-              <strong>Three first-place USAPL meets <span aria-hidden="true">↗</span></strong>
-              <span>152.5 kg competition bench</span>
-            </div>
-          </TrackedLink>
+          <ul className="recog-list">
+            {honors.map((honor) => (
+              <li key={honor.title}>
+                {honor.href ? (
+                  <a href={honor.href} className="recog-row">
+                    <strong>{honor.title}</strong>
+                    <span>{honor.detail}</span>
+                    <i aria-hidden="true">↑</i>
+                  </a>
+                ) : (
+                  <div className="recog-row">
+                    <strong>{honor.title}</strong>
+                    <span>{honor.detail}</span>
+                  </div>
+                )}
+              </li>
+            ))}
+            <li>
+              <TrackedLink
+                href="https://www.openpowerlifting.org/u/shivamkanodia"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="recog-row"
+                tracking={{ eventName: "element_clicked", properties: { element_id: "powerlifting", label: "Powerlifting", section_id: "recognition", destination_type: "external" } }}
+              >
+                <strong>Three first-place USAPL meets</strong>
+                <span>152.5 kg competition bench</span>
+                <i aria-hidden="true">↗</i>
+              </TrackedLink>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -455,7 +396,7 @@ function Recognition() {
 
 function Contact() {
   return (
-    <section id="resume" className="sec" data-tint="paper" aria-labelledby="contact-title">
+    <section id="resume" className="sec" aria-labelledby="contact-title">
       <div className="site-container">
         <div className="contact-tile">
           <div>
@@ -489,22 +430,30 @@ function Contact() {
 
 export function ProfileSections() {
   useSectionTracking(trackedSections);
-  useSectionTint();
 
   return (
     <div className="page-sections">
-      <section id="work" className="sec sec-work" data-tint="paper" aria-labelledby="work-title">
+      <section id="work" className="sec sec-work" aria-labelledby="work-title">
         <div className="site-container">
-          <IssueToc />
-          <div className="sec-head xp-head">
-            <h2 id="work-title">Where I've done the work.</h2>
+          <div className="sec-head">
+            <h2 id="work-title">Experience</h2>
             <p>Two internships and a startup this year. Zipline in spring 2027.</p>
           </div>
-          <ExperienceBlock />
+          <ExperienceRows />
         </div>
       </section>
 
-      <CoverStories />
+      <section id="cases" className="sec" aria-labelledby="cases-title">
+        <div className="site-container">
+          <div className="sec-head">
+            <h2 id="cases-title">Case studies</h2>
+            <p>The problem, what I built, and where it stands.</p>
+          </div>
+          <div className="case-panels">
+            {caseStories.map((story) => <CasePanel key={story.id} story={story} />)}
+          </div>
+        </div>
+      </section>
 
       <BeyondInternships />
       <Recognition />
