@@ -295,3 +295,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 }
 @media print { body { background: #FFFFFF; } }
 .route-fallback { min-height: 100vh; }
+
+/* Company logo tile. Matic and Legends ship wordmarks, so crop each to its mark and all tiles match. */
+.logo-tile { background: var(--tile); border: 1px solid var(--line); border-radius: 9px; display: grid; flex: none; height: 36px; overflow: hidden; place-items: center; width: 36px; }
+.logo-tile img { display: block; height: 100%; object-fit: cover; width: 100%; }
+.logo-tile[data-logo="legends"] img { height: 24px; object-position: left center; width: 24px; }
+.logo-tile[data-logo="matic"] img { height: 28px; object-position: left center; width: 28px; }

@@ -6,6 +6,7 @@ import { CaseLink } from "@/components/CaseLink";
 const pitchRoles = [
   {
     logo: "/brand/zipline-logo.png",
+    slug: "zipline",
     company: "Zipline",
     role: "Commercial Strategy & Operations Intern",
     date: "Incoming / Spring 2027",
@@ -14,6 +15,7 @@ const pitchRoles = [
   },
   {
     logo: "/brand/matic-logo-dark.svg",
+    slug: "matic",
     company: "Matic",
     role: "Software Engineering Intern",
     date: "Summer 2026",
@@ -22,6 +24,7 @@ const pitchRoles = [
   },
   {
     logo: "/brand/legends-global-logo-dark.svg",
+    slug: "legends",
     company: "Legends Global",
     role: "Business Insights Intern",
     date: "Summer 2026",
@@ -30,6 +33,7 @@ const pitchRoles = [
   },
   {
     logo: "/brand/clinicalhours-logo.png",
+    slug: "clinicalhours",
     company: "ClinicalHours",
     role: "Co-founder",
     date: "2025 to 2026",
@@ -71,13 +75,9 @@ export function PitchPage() {
             {pitchRoles.map((item) => {
               const body = (
                 <>
-                  <div className="flex h-12 w-16 items-center justify-center overflow-hidden rounded-[10px] border border-[var(--line)] bg-[var(--surface)] p-1.5">
-                    <img
-                      src={item.logo}
-                      alt={`${item.company} logo`}
-                      className="max-h-8 w-full object-contain"
-                    />
-                  </div>
+                  <span className="logo-tile" data-logo={item.slug}>
+                    <img src={item.logo} alt={`${item.company} logo`} />
+                  </span>
                   <div>
                     <h2 className="text-base font-semibold tracking-[-0.02em]">{item.company}</h2>
                     <p className="mt-1 text-sm text-[var(--muted)]">{item.role}</p>
@@ -85,7 +85,7 @@ export function PitchPage() {
                   <span className="text-[13px] text-[var(--muted)]">{item.date}</span>
                 </>
               );
-              const className = "grid grid-cols-[64px_1fr_auto] items-center gap-4 border-b border-[var(--line)] py-3 first:border-t";
+              const className = "grid grid-cols-[36px_1fr_auto] items-center gap-4 border-b border-[var(--line)] py-3 first:border-t";
               if ("external" in item && item.external) {
                 return (
                   <TrackedLink

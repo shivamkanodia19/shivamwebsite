@@ -34,10 +34,13 @@ function ExperienceRows() {
               aria-label={incoming ? `${study.company}, incoming ${study.role}, ${study.when}. ${study.card.cta}.` : `${study.company}, ${study.role}. Read the case study.`}
             >
               <span className="xp-who">
-                <strong><i className="xp-dot" aria-hidden="true" />{study.company}</strong>
-                <span className="xp-role">
-                  <span>{study.role}</span>
-                  <span className="xp-place"> · {incoming ? `Incoming, ${study.when}` : study.when}</span>
+                <span className="logo-tile" data-logo={slug} aria-hidden="true"><img src={study.logo} alt="" loading="lazy" /></span>
+                <span className="xp-id">
+                  <strong>{study.company}</strong>
+                  <span className="xp-role">
+                    <span>{study.role}</span>
+                    <span className="xp-place"> · {incoming ? `Incoming, ${study.when}` : study.when}</span>
+                  </span>
                 </span>
               </span>
               <span className="xp-line">{study.card.headline}</span>
