@@ -8,7 +8,7 @@ type NavItem = { label: string; to: string; tracking: { element_id: string; labe
 
 const links: NavItem[] = [
   { label: "Experience", to: "/#work", tracking: { element_id: "nav-work", label: "Work", section_id: "work" } },
-  { label: "Work", to: "/#selected", tracking: { element_id: "nav-selected", label: "Selected work", section_id: "selected" } },
+  { label: "Projects", to: "/#selected", tracking: { element_id: "nav-selected", label: "Selected work", section_id: "selected" } },
   { label: "Recognition", to: "/#recognition", tracking: { element_id: "nav-recognition", label: "Recognition", section_id: "recognition" } },
   { label: "Contact", to: "/#resume", tracking: { element_id: "nav-contact", label: "Contact", section_id: "resume" } },
 ];

@@ -1,10 +1,10 @@
 /* /projects: light restyle onto the Proof Board tokens. */
 .projects-hero { padding: 24px 0 8px; }
-.projects-hero h1 { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 800; letter-spacing: -.012em; line-height: 1.02; margin: 12px 0 0; }
+.projects-hero h1 { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 650; letter-spacing: -.02em; line-height: 1.02; margin: 12px 0 0; }
 .projects-hero > p:last-child { color: var(--muted); font-size: var(--t-body-l); line-height: 1.55; margin: 14px 0 0; max-width: 60ch; }
 .case-block { padding-top: var(--s-8); scroll-margin-top: 80px; }
 .case-block-head { margin-bottom: 20px; }
-.case-block-head h2 { font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: -.012em; line-height: 1.05; margin: 8px 0 0; }
+.case-block-head h2 { font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); font-weight: 650; letter-spacing: -.02em; line-height: 1.05; margin: 8px 0 0; }
 
 .builds-grid { display: grid; gap: var(--board-gap); grid-template-columns: repeat(auto-fit, minmax(268px, 1fr)); }
 .build { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 18px; transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
@@ -12,7 +12,7 @@
 .build-visual { aspect-ratio: 16 / 10; background: var(--canvas); border-radius: var(--r-panel); margin-bottom: 16px; overflow: hidden; padding: 8px; }
 .build-visual img { border-radius: 8px; display: block; height: 100%; object-fit: cover; object-position: 50% 26%; width: 100%; }
 .build .card-kicker { margin: 0 0 6px; }
-.build h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.008em; line-height: 1.12; margin: 0; }
+.build h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.008em; line-height: 1.12; margin: 0; }
 .build-line { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 8px 0 14px; }
 .build-receipts { display: grid; gap: 4px; list-style: none; margin: 0 0 14px; padding: 0; }
 .build-receipts li { font-size: 13px; line-height: 1.4; padding-left: 14px; position: relative; }
@@ -35,7 +35,7 @@
 .project-card { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 22px; transition: border-color var(--dur-fast) ease; }
 .project-card:hover { border-color: var(--ink); }
 .project-meta { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; margin: 0; }
-.project-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -.012em; line-height: 1.12; margin: 10px 0 0; }
+.project-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin: 10px 0 0; }
 .project-description { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 10px 0 0; }
 .project-owned { border-top: 1px solid var(--line); font-size: 13px; line-height: 1.55; margin: 16px 0 0; padding-top: 12px; }
 /* outcome line: pinned to the card bottom with a fixed two-line box, so every outcome starts on one shared line per row */

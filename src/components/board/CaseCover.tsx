@@ -30,13 +30,14 @@ type CaseCoverProps = {
   stamp?: string;
   /** links row (site link etc.) */
   actions?: ReactNode;
-  /** "dark" = --accent-deep band (default), "tint" = --accent-tint band */
+  /** No longer changes the look: every cover is light. */
   tone?: "dark" | "tint";
 };
 
 /** Cover band at the top of each case page. */
-export function CaseCover({ logo, meta, thesis, lede, receipts, note, owned, aside, stamp, actions, tone = "dark" }: CaseCoverProps) {
-  const dark = tone === "dark";
+export function CaseCover({ logo, meta, thesis, lede, receipts, note, owned, aside, stamp, actions }: CaseCoverProps) {
+  /* Covers sit on the page canvas now; the tone prop is kept so pages do not need to change. */
+  const dark = false;
   const right = aside ?? (owned ? (
     <div className="cover-owned">
       <p className={`kicker ${dark ? "kicker-on-dark" : ""}`}>{owned.title ?? "What I owned"}</p>
@@ -47,7 +48,7 @@ export function CaseCover({ logo, meta, thesis, lede, receipts, note, owned, asi
   ) : null);
 
   return (
-    <header className={`cover cover-${tone}`}>
+    <header className="cover">
       <div className={`cover-grid ${right ? "" : "cover-grid-single"}`}>
         <div className="cover-main">
           {logo ? <img className={["cover-logo", logo.invert ? "cover-logo-invert" : "", logo.square ? "cover-logo-square" : ""].filter(Boolean).join(" ")} src={logo.src} alt={logo.alt} /> : null}

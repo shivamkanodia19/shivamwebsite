@@ -1,11 +1,5 @@
 /* Zipline (incoming) page. Prefix: zp- */
 
-.zp-site {
-  align-items: center; background: var(--tile); border: 1px solid var(--line-2); border-radius: var(--r-pill); color: var(--ink); display: inline-flex;
-  font-family: var(--font-mono); font-size: 12px; gap: 8px; letter-spacing: 0; min-height: 40px; padding: 0 16px;
-  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
-}
-.zp-site:hover, .zp-site:focus-visible { border-color: var(--accent); color: var(--accent); }
 
 /* Cover aside: the role card */
 .zp-role { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-panel); display: flex; flex-direction: column; gap: 14px; padding: 14px; }
@@ -19,7 +13,7 @@
 .zp-quote { align-items: center; display: flex; padding-block: 32px; }
 .zp-move { color: var(--ink); display: flex; flex-direction: column; gap: 10px; text-decoration: none; }
 .zp-move .kicker { margin: 0; }
-.zp-move-q { font-family: var(--font-display); font-size: var(--t-h2); font-weight: 700; letter-spacing: -.012em; line-height: 1.15; margin: 0; }
+.zp-move-q { font-family: var(--font-display); font-size: var(--t-h2); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; margin: 0; }
 .zp-move-line { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0; }
 .zp-move-cta { color: var(--accent); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; margin-top: auto; padding-top: 8px; }
 .zp-move-cta span { display: inline-block; transition: transform var(--dur-fast) ease; }
@@ -32,7 +26,7 @@
 .zp-steps li:first-child { border-left: 0; padding-left: 0; }
 .zp-step-n { color: var(--faint); display: block; font-family: var(--font-display); font-size: 40px; font-weight: 300; line-height: 1; transition: color var(--dur-fast) ease; }
 .zp-steps li:hover .zp-step-n { color: var(--accent); }
-.zp-steps h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.008em; margin: 10px 0 6px; }
+.zp-steps h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -.008em; margin: 10px 0 6px; }
 .zp-steps p { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0; }
 .zp-steps li:last-child h3 { border-left: 3px solid var(--accent-hot); padding-left: 10px; }
 
@@ -63,5 +57,4 @@
 }
 
 @media (max-width: 720px) {
-  .zp-site { min-height: 44px; }
 }

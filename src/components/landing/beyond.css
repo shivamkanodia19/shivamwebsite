@@ -1,0 +1,94 @@
+/* The larger "beyond the internships" tiles, shown on /projects. */
+
+.beyond-title { font-size: 24px; letter-spacing: -.025em; line-height: 1.15; margin: 10px 0 8px; text-wrap: balance; }
+.beyond-title-sm { font-size: 22px; }
+.beyond-open { font-size: 14px; font-weight: 500; white-space: nowrap; }
+
+/* Aggie Venture Fund tile */
+.avf-tile { display: flex; flex-direction: column; gap: 16px; }
+.avf-copy { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0; max-width: 64ch; }
+.avf-board { background: var(--canvas); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 14px; }
+.avf-controls { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; margin-bottom: 10px; }
+.avf-synth { color: var(--muted); font-size: 12px; }
+.avf-grid { border-collapse: separate; border-spacing: 0 4px; width: 100%; }
+.avf-grid thead th { color: var(--muted); font-size: 12px; font-weight: 500; padding: 0 4px 4px; text-align: center; }
+.avf-grid thead th:first-child { text-align: left; }
+.avf-grid td, .avf-grid tbody th { padding: 0 3px; transition: opacity .2s ease; }
+.avf-grid tbody tr:not(.is-pitched) { opacity: .6; }
+.avf-grid tbody tr.is-focus { opacity: 1; }
+.avf-name { align-items: baseline; background: none; border: 0; cursor: pointer; display: flex; gap: 8px; padding: 6px 4px; text-align: left; white-space: nowrap; }
+.avf-name b { font-size: 14px; font-weight: 600; }
+.avf-name small { color: var(--muted); font-size: 12px; }
+/* One-hue heat scale: ink at rising strength. */
+.avf-cell { align-items: center; border-radius: 6px; display: flex; font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 600; height: 30px; justify-content: center; transition: background-color .3s ease, color .3s ease; }
+.avf-cell[data-v="1"] { background: #EFEFEC; color: #6B6B73; }
+.avf-cell[data-v="2"] { background: #E0E0DC; color: #4A4A52; }
+.avf-cell[data-v="3"] { background: #BDBDB9; color: #1F1F23; }
+.avf-cell[data-v="4"] { background: #55555C; color: #FFFFFF; }
+.avf-cell[data-v="5"] { background: var(--ink); color: #FFFFFF; }
+.avf-total { font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; }
+.avf-tag { background: var(--ink); border-radius: 6px; color: #FFFFFF; font-size: 12px; font-weight: 500; margin-left: 8px; padding: 3px 7px; }
+.avf-tag-soft { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--muted); }
+.avf-note { border-top: 1px solid var(--line); font-size: 14px; margin: 10px 0 0; min-height: 2.6em; padding-top: 10px; }
+.avf-funnel { display: grid; gap: 8px; grid-template-columns: 1fr .7fr .4fr; list-style: none; margin: 0; padding: 0; }
+.avf-funnel li { background: var(--canvas-2); border-radius: var(--r-chart); display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; }
+.avf-funnel li:last-child { background: var(--ink); color: #FFFFFF; }
+.avf-funnel b { font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+.avf-funnel span { font-size: 13px; line-height: 1.3; }
+.avf-funnel li:last-child span { color: var(--on-night-2); }
+
+/* Velo tile */
+.velo-tile { display: flex; flex-direction: column; gap: 16px; }
+.velo-copy { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0; }
+.velo-flow { margin: 4px 0; }
+.velo-bottom { align-items: stretch; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) 150px; margin-top: auto; }
+.velo-stats { display: grid; gap: 10px; margin: 0; }
+.velo-stats div { border-top: 1px solid var(--line); padding-top: 10px; }
+.velo-stats dt { font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.velo-stats dd { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+.velo-photo { border-radius: var(--r-chart); margin: 0; overflow: hidden; }
+.velo-photo img { height: 100%; object-fit: cover; object-position: 50% 45%; width: 100%; }
+
+/* Temper tile: the one dark tile, because it is live */
+.temper-tile { background: var(--night); border-color: transparent; color: var(--on-night); display: flex; flex-direction: column; gap: 4px; }
+.kicker.temper-kicker { color: var(--sage-on-night); }
+.temper-copy { color: var(--on-night-2); font-size: 15px; line-height: 1.6; margin: 0; max-width: 58ch; }
+.temper-log { background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); border-radius: var(--r-panel); margin-top: 20px; padding: 14px 16px; }
+.temper-log .kicker { color: var(--on-night-2); margin-bottom: 8px; }
+.temper-log ul { display: flex; flex-direction: column; gap: 2px; list-style: none; margin: 0; min-height: 104px; padding: 0; }
+.temper-log li { animation: log-in .4s ease; color: var(--on-night); display: flex; font-size: 13px; gap: 12px; line-height: 1.9; }
+.temper-log li:not(:first-child) { opacity: .6; }
+.temper-log li b { color: var(--sage-on-night); flex: none; font-weight: 600; width: 64px; }
+@keyframes log-in { from { opacity: 0; transform: translateY(-6px); } }
+.temper-lanes { display: grid; gap: 8px; margin-top: auto; padding-top: 22px; }
+.temper-lane { align-items: center; color: var(--on-night-2); display: grid; font-size: 12px; gap: 12px; grid-template-columns: 64px minmax(0, 1fr) 36px; }
+.temper-track { background: rgba(255, 255, 255, .05); border-radius: 6px; height: 22px; overflow: hidden; position: relative; }
+.temper-track i { animation: lane-tick linear infinite; animation-play-state: paused; background: var(--sage-on-night); border-radius: 2px; bottom: 5px; left: -4%; opacity: .9; position: absolute; top: 5px; width: 3px; }
+.temper-tile.is-active .temper-track i { animation-play-state: running; }
+@keyframes lane-tick { from { left: -4%; } to { left: 102%; } }
+.temper-lane b { color: var(--sage-on-night); font-weight: 500; text-align: right; }
+.temper-foot { align-items: center; border-top: 1px solid rgba(255, 255, 255, .08); color: var(--on-night-2); display: flex; flex-wrap: wrap; font-size: 14px; gap: 10px; justify-content: space-between; margin: 18px 0 0; padding-top: 14px; }
+.temper-foot .beyond-open { color: var(--sage-on-night); }
+.temper-tile:focus-visible { outline-color: var(--sage-on-night); }
+
+/* Research tile */
+.research-tile { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) 150px; }
+.research-copy { display: flex; flex-direction: column; }
+.research-copy p:not(.kicker) { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0 0 14px; }
+.research-copy .beyond-open { margin-top: auto; }
+.research-poster { align-self: center; background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-chart); overflow: hidden; padding: 6px; }
+.research-poster img { height: auto; object-fit: contain; width: 100%; }
+@media (max-width: 1100px) { .research-tile { grid-template-columns: minmax(0, 1fr); } .research-poster { max-width: 260px; } }
+@media (max-width: 720px) {
+  .avf-grid thead th:not(:first-child):not(:last-child) { font-size: 0; }
+  .avf-grid thead th:not(:first-child):not(:last-child)::after { content: attr(data-short); font-size: 12px; }
+  .avf-name { align-items: center; min-height: 44px; }
+  .avf-name small { display: none; }
+  .avf-cell { height: 28px; }
+  .avf-funnel { grid-template-columns: 1fr; }
+  .velo-bottom { grid-template-columns: minmax(0, 1fr) 120px; }
+  .temper-lane { grid-template-columns: 56px minmax(0, 1fr) 32px; }
+  .research-poster { max-width: 200px; }
+  .beyond-open { align-items: center; display: inline-flex; min-height: 44px; }
+}
+

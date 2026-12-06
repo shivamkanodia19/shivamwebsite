@@ -4,7 +4,7 @@
 .case-switcher-glide a:hover,
 .case-switcher-glide a:focus-visible,
 .case-switcher-glide a[aria-current="page"] { background: transparent; border-color: transparent; color: var(--muted); }
-.case-switcher-glide a[data-lit] { color: var(--on-accent); }
+.case-switcher-glide a[data-lit] { color: var(--ink); }
 .case-switcher-glide a[aria-current="page"]:not([data-lit]) { color: var(--ink); }
-.case-switcher-pill { background: var(--accent); border-radius: var(--r-pill); inset: 0; position: absolute; z-index: -1; }
+.case-switcher-pill { background: var(--canvas-2); border-radius: 8px; inset: 0; position: absolute; z-index: -1; }
 .case-switcher-label { position: relative; }

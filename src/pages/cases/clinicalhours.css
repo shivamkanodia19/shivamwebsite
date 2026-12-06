@@ -1,10 +1,5 @@
 /* ClinicalHours case page. Prefix: chx- (figures and demos use ch*- in src/components/demos/clinicalhours/). */
 
-.chx-site {
-  align-items: center; border: 1px solid rgba(255, 255, 255, .28); border-radius: var(--r-pill); color: var(--on-night);
-  display: inline-flex; font-family: var(--font-mono); font-size: 12px; gap: 8px; letter-spacing: 0; min-height: 36px; padding: 0 14px; transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
-}
-.chx-site:hover, .chx-site:focus-visible { background: rgba(255, 255, 255, .08); border-color: var(--on-night); }
 
 /* the square logo reads better on a white chip on the deep green band */
 .chx-cover .cover-logo-square { background: #fff; padding: 6px; }
@@ -39,7 +34,7 @@
 .chx-recog ul { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
 .chx-recog li { align-items: baseline; border-top: 1px solid var(--line-2); display: flex; gap: 16px; justify-content: space-between; padding: 12px 0; }
 .chx-recog li:last-child { padding-bottom: 0; }
-.chx-recog li strong { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.chx-recog li strong { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
 .chx-recog li span { color: var(--accent); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; text-align: right; }
 .chx-photo { display: flex; flex-direction: column; margin: 0; }
 .chx-photo img { display: block; flex: 1 1 auto; height: 0; min-height: 240px; object-fit: cover; object-position: 50% 12%; width: 100%; }
@@ -60,7 +55,6 @@
 }
 
 @media (max-width: 720px) {
-  .chx-site { min-height: 44px; }
 }
 
 /* Chapter 01: the product shot gets the wide column and the prose starts at its top edge.
