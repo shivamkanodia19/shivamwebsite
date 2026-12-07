@@ -10,7 +10,7 @@
 .build { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 18px; transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
 .build:hover { box-shadow: var(--lift-shadow); transform: translateY(-4px); }
 .build-visual { aspect-ratio: 16 / 10; background: var(--canvas); border-radius: var(--r-panel); margin-bottom: 16px; overflow: hidden; padding: 8px; }
-.build-visual img { border-radius: 8px; display: block; height: 100%; object-fit: cover; object-position: 50% 26%; width: 100%; }
+.build-visual img { border-radius: 2px; display: block; height: 100%; object-fit: cover; object-position: 50% 26%; width: 100%; }
 .build .card-kicker { margin: 0 0 6px; }
 .build h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.008em; line-height: 1.12; margin: 0; }
 .build-line { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 8px 0 14px; }
@@ -25,7 +25,7 @@
 .tools-strip { display: grid; gap: var(--board-gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tool { align-items: center; background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-panel); display: flex; gap: 14px; padding: 16px 18px; transition: border-color var(--dur-fast) ease; }
 .tool:hover, .tool:focus-visible { border-color: var(--ink); }
-.tool-mark { align-items: center; background: var(--canvas); border-radius: 10px; display: flex; flex-shrink: 0; font-size: 18px; height: 42px; justify-content: center; width: 42px; }
+.tool-mark { align-items: center; background: var(--canvas); border-radius: 2px; display: flex; flex-shrink: 0; font-size: 18px; height: 42px; justify-content: center; width: 42px; }
 .tool-body { flex: 1; min-width: 0; }
 .tool h4 { font-size: 15px; font-weight: 600; margin: 0; }
 .tool p { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 3px 0 0; }

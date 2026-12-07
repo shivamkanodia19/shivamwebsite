@@ -3,31 +3,24 @@ import { useLocation } from "react-router-dom";
 import "./fx.css";
 
 /* Surfaces that light up under the pointer. Each gets --mx / --my in its own box. */
-const SPOT = ".tile, .xp-row, .more-row, .recog-list, .contact-tile, .project-card, .build, .cover-owned, .next-case, .tool-row, .hero-proof, .loop-stage, .flowline";
 const HOT = "a, button, summary, label, input, select, [role='slider'], [role='option'], [tabindex='0']";
 const REVEAL = ".sec, .chapter, .try-first, .cover-receipts, .board > .tile, .xp-list > li, .projects-section, .next-case, .flowline";
-const DOT = 28;
 
 /**
  * Pointer effects for the whole site, mounted once:
- * a glow and a brighter patch of the dot grid that follow the pointer, a trailing ring that
- * grows over anything clickable, per-surface spotlights, a tilt on [data-tilt], and
- * scroll reveals. Mouse-only extras: nothing here carries meaning, and touch and
+ * a trailing ring that grows over anything clickable, a tilt on [data-tilt], and
+ * scroll reveals. No glows. Mouse-only extras: nothing here carries meaning, and touch and
  * reduced-motion visitors get the static page.
  */
 export function SiteFx() {
   const ring = useRef<HTMLDivElement>(null);
-  const glow = useRef<HTMLDivElement>(null);
-  const grid = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ringEl = ring.current;
-    const glowEl = glow.current;
-    const gridEl = grid.current;
-    if (!ringEl || !glowEl || !gridEl) return;
+    if (!ringEl) return;
 
     let x = -400, y = -400, rx = -400, ry = -400, frame = 0, tilted: HTMLElement | null = null;
 
@@ -43,18 +36,7 @@ export function SiteFx() {
       x = event.clientX;
       y = event.clientY;
       document.documentElement.classList.add("fx-on");
-      glowEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      /* the bright patch moves with the pointer while its dots stay locked to the page grid */
-      gridEl.style.transform = `translate3d(${x - 180}px, ${y - 180}px, 0)`;
-      gridEl.style.backgroundPosition = `${-((x - 180) % DOT)}px ${-((y - 180) % DOT)}px`;
-
       const target = event.target instanceof Element ? event.target : null;
-      const spot = target?.closest<HTMLElement>(SPOT);
-      if (spot) {
-        const box = spot.getBoundingClientRect();
-        spot.style.setProperty("--mx", `${x - box.left}px`);
-        spot.style.setProperty("--my", `${y - box.top}px`);
-      }
       ringEl.toggleAttribute("data-hot", Boolean(target?.closest(HOT)));
 
       if (!reduced) {
@@ -131,9 +113,6 @@ export function SiteFx() {
 
   return (
     <div className="fx" aria-hidden="true">
-      <div className="fx-grid" />
-      <div ref={grid} className="fx-grid-lit" />
-      <div ref={glow} className="fx-glow" />
       <div ref={ring} className="fx-ring" />
     </div>
   );

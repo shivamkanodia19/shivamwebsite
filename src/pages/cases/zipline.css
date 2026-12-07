@@ -33,7 +33,7 @@
 /* 03 */
 .zp-math, .zp-look { display: flex; flex-direction: column; gap: 14px; }
 .zp-math .kicker, .zp-look .kicker { margin: 0; }
-.zp-formula { background: var(--canvas); border-radius: 10px; font-family: var(--font-mono); font-size: 15px; line-height: 1.7; margin: 0; padding: 14px 16px; }
+.zp-formula { background: var(--canvas); border-radius: 2px; font-family: var(--font-mono); font-size: 15px; line-height: 1.7; margin: 0; padding: 14px 16px; }
 .zp-formula span { color: var(--accent); font-weight: 600; }
 .zp-math-notes, .zp-look ul { display: flex; flex-direction: column; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .zp-math-notes li, .zp-look li { font-size: 15px; line-height: 1.5; padding-left: 18px; position: relative; }

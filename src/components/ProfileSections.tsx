@@ -1,11 +1,9 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { contactLinks } from "@/data/contact";
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { CaseLink } from "@/components/CaseLink";
 import { useSectionTracking } from "@/analytics/useSectionTracking";
 import { caseStudies, experienceOrder } from "@/data/caseStudies";
-import { loopRows, loopStages, type LoopStageId } from "@/data/loop";
 import "@/components/landing/landing.css";
 
 const trackedSections = [
@@ -19,63 +17,43 @@ const trackedSections = [
 /* Experience: one row per role, each opens its case study           */
 /* ---------------------------------------------------------------- */
 
-function ExperienceLoop() {
-  const [stage, setStage] = useState<LoopStageId | null>(null);
+function ExperienceRows() {
   return (
-    <div className="loop" data-stage={stage ?? undefined} onMouseLeave={() => setStage(null)}>
-      <div className="loop-head" aria-hidden="true">
-        <span className="loop-head-who">Same four moves, every role</span>
-        <ol className="loop-stages">
-          {loopStages.map((item) => (
-            <li key={item.id} className="loop-stage" data-id={item.id} onMouseEnter={() => setStage(item.id)}>
-              <i />
-              {item.label}
-            </li>
-          ))}
-        </ol>
-      </div>
-      <ol className="xp-list">
-        {experienceOrder.map((slug) => {
-          const study = caseStudies[slug];
-          const incoming = slug === "zipline";
-          const row = loopRows[slug];
-          return (
-            <li key={slug}>
-              <CaseLink
-                id={slug}
-                to={`/work/${slug}`}
-                projectId={slug}
-                className={`xp-row xp-${slug}${incoming ? " xp-incoming" : ""}`}
-                aria-label={incoming ? `${study.company}, incoming ${study.role}, ${study.when}. ${study.card.cta}.` : `${study.company}, ${study.role}. Read the case study.`}
-              >
-                <span className="xp-who">
-                  <span className="logo-tile" data-logo={slug} aria-hidden="true"><img src={study.logo} alt="" loading="lazy" /></span>
-                  <span className="xp-id">
-                    <strong>{study.company}</strong>
-                    <span className="xp-role">
-                      <span>{study.role}</span>
-                      <span className="xp-place">{incoming ? `Incoming, ${study.when}` : study.when}</span>
-                    </span>
-                  </span>
+    <ol className="xp-list">
+      {experienceOrder.map((slug) => {
+        const study = caseStudies[slug];
+        const incoming = slug === "zipline";
+        return (
+          <li key={slug}>
+            <CaseLink
+              id={slug}
+              to={`/work/${slug}`}
+              projectId={slug}
+              className={`xp-row xp-${slug}`}
+              aria-label={incoming ? `${study.company}, incoming ${study.role}, ${study.when}. ${study.card.cta}.` : `${study.company}, ${study.role}. Read the case study.`}
+            >
+              <span className="xp-who">
+                <span className="logo-tile" data-logo={slug} aria-hidden="true"><img src={study.logo} alt="" loading="lazy" /></span>
+                <strong>{study.company}</strong>
+              </span>
+              <span className="xp-what">
+                <span className="xp-line">{study.card.headline}</span>
+                <span className="xp-role">
+                  <span>{study.role}</span>
+                  <span className="xp-place"> · {incoming ? `Incoming, ${study.when}` : study.when}</span>
                 </span>
-                <span className="xp-flow">
-                  <span className="xp-wire" aria-hidden="true"><i /></span>
-                  <span className="xp-cell" data-id="find"><small>{incoming ? "The question" : "Bottleneck"}</small>{row.find}</span>
-                  <span className="xp-cell" data-id="call"><small>The call</small>{row.call}</span>
-                  <span className="xp-cell" data-id="build"><small>{incoming ? "The test" : "The build"}</small>{row.build}</span>
-                  <span className="xp-cell xp-result" data-id="run">
-                    <small>{incoming ? "Starts" : "Result"}</small>
-                    <b>{row.run.value}</b>
-                    <em>{row.run.label}</em>
-                  </span>
+              </span>
+              {study.card.metrics.map((metric) => (
+                <span key={metric.label} className="xp-metric">
+                  <b>{metric.value}</b>
+                  <small>{metric.label}</small>
                 </span>
-                <span className="xp-arrow" aria-hidden="true">→</span>
-              </CaseLink>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
+              ))}
+            </CaseLink>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -181,10 +159,10 @@ function Contact() {
               {contactLinks.email}
             </TrackedLink>
             <TrackedLink href={contactLinks.linkedin} target="_blank" rel="noopener noreferrer" className="button button-ghost-dark" tracking={{ eventName: "contact_clicked", properties: { channel: "linkedin" } }}>
-              LinkedIn <span aria-hidden="true">↗</span>
+              LinkedIn
             </TrackedLink>
             <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="button button-ghost-dark" tracking={{ eventName: "resume_viewed", properties: { placement: "resume-section" } }}>
-              Resume <span aria-hidden="true">↗</span>
+              Resume
             </TrackedLink>
           </div>
         </div>
@@ -202,11 +180,8 @@ export function ProfileSections() {
     <div className="page-sections">
       <section id="work" className="sec sec-work" aria-labelledby="work-title">
         <div className="site-container">
-          <div className="loop-title">
-            <h2 id="work-title">Experience, as it actually ran.</h2>
-            <p>Read each role left to right: what was stuck, the call I made, what I built, and what happened. Each one opens the full case.</p>
-          </div>
-          <ExperienceLoop />
+          <h2 id="work-title" className="sec-label">Experience</h2>
+          <ExperienceRows />
         </div>
       </section>
 
