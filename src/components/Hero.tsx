@@ -11,7 +11,7 @@ export function Hero() {
         </aside>
         <div className="hero-copy">
           <p className="hero-intro">
-            Engineer and operator. I led the build of an AI inbox for physicians at Matic, modeled pricing on 1,400+ menu items for AT&amp;T Stadium, and co-founded ClinicalHours. Joining Zipline in Austin, Spring 2027.
+            I led the build of PulseMatic at Matic and pricing work for AT&amp;T Stadium at Legends Global. I co-founded ClinicalHours. Next: Commercial Strategy &amp; Operations at Zipline.
           </p>
           <div className="hero-actions">
             <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="text-link" tracking={{ eventName: "resume_viewed", properties: { placement: "hero" } }}>

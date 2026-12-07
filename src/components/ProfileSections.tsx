@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { contactLinks } from "@/data/contact";
 import { TrackedLink } from "@/analytics/TrackedLink";
@@ -17,20 +18,12 @@ const trackedSections = [
 /* Experience: one row per role, each opens its case study           */
 /* ---------------------------------------------------------------- */
 
-const lines: Record<string, string> = {
-  zipline: "Joining the Commercial Operations team in Austin. Until then, here is how I think about growing drone delivery.",
-  matic: "I led the build of PulseMatic, an inbox that drafts replies to refills, labs and chart tasks so a physician only has to approve them.",
-  legends: "Modeled pricing for AT&T Stadium and the Dallas Cowboys, benchmarked 10+ NFL venues, and designed the pilot to test it.",
-  clinicalhours: "Volunteer software for free clinics. I ran partnerships, pricing and growth, and our partner clinic moved its whole volunteer program onto it.",
-};
-
 function ExperienceRows() {
   return (
     <ol className="xp-list">
       {experienceOrder.map((slug) => {
         const study = caseStudies[slug];
         const incoming = slug === "zipline";
-        const [lead, second] = study.card.metrics;
         return (
           <li key={slug}>
             <CaseLink
@@ -40,20 +33,18 @@ function ExperienceRows() {
               className={`xp-row xp-${slug}`}
               aria-label={incoming ? `${study.company}, incoming ${study.role}, ${study.when}. ${study.card.cta}.` : `${study.company}, ${study.role}. Read the case study.`}
             >
-              <span className="xp-who">
-                <strong>{study.company}</strong>
+              <strong className="xp-who">{study.company}</strong>
+              <span className="xp-what">
+                <span className="xp-line">{study.card.headline}</span>
                 <span className="xp-role">
                   <span>{study.role}</span>
-                  <span className="xp-place">{incoming ? `Incoming, ${study.when}` : study.when}</span>
+                  <span className="xp-place">, {incoming ? `incoming ${study.when}` : study.when}</span>
                 </span>
               </span>
-              <span className="xp-figure">
-                <b>{lead.value}</b>
-                <small>{lead.label}</small>
-              </span>
-              <span className="xp-what">
-                <span className="xp-line">{lines[slug]}</span>
-                <span className="xp-second"><b>{second.value}</b> {second.label}</span>
+              <span className="xp-proof">
+                {study.card.metrics.map((metric) => (
+                  <span key={metric.label} className="xp-metric">{metric.value} {metric.label}</span>
+                ))}
               </span>
             </CaseLink>
           </li>
@@ -147,26 +138,73 @@ function RecognitionList() {
 }
 
 /* ---------------------------------------------------------------- */
-/* Photos: a stepped row, hard edges, plain captions                 */
+/* Photos: a carousel you can drag, scroll or step through           */
 /* ---------------------------------------------------------------- */
 
 const photos = [
-  { src: "/img/aggies-invent-3rd.jpg", alt: "Shivam holding the Aggies Invent 3rd place check", caption: "Aggies Invent, 3rd overall.", w: 499, h: 890, cls: "ph-check" },
-  { src: "/img/clinicalhours-finalist-pitch.jpg", alt: "Shivam and his co-founder pitching ClinicalHours as finalists", caption: "Pitching ClinicalHours as finalists.", w: 750, h: 750, cls: "ph-pitch" },
-  { src: "/img/clinicalhours-win.jpg", alt: "Shivam and his co-founder holding the Good Bull Pitch check", caption: "Good Bull Pitch, 3rd place.", w: 480, h: 324, cls: "ph-win" },
-  { src: "/img/research-poster.jpg", alt: "Cattle futures forecasting research poster", caption: "Cattle futures forecasting, Student Research Week.", w: 483, h: 378, cls: "ph-poster" },
+  { src: "/img/aggies-invent-3rd.jpg", alt: "Shivam holding the Aggies Invent 3rd place check", caption: "Aggies Invent, 3rd overall", w: 499, h: 890 },
+  { src: "/img/clinicalhours-finalist-pitch.jpg", alt: "Shivam and his co-founder pitching ClinicalHours as finalists", caption: "Pitching ClinicalHours as finalists", w: 750, h: 750 },
+  { src: "/img/clinicalhours-win.jpg", alt: "Shivam and his co-founder holding the Good Bull Pitch check", caption: "Good Bull Pitch, 3rd place", w: 480, h: 324 },
+  { src: "/img/persona-win.jpg", alt: "The Persona team holding certificates at the Product@TAMU Ideathon", caption: "Persona, 2nd place at the Product@TAMU Ideathon", w: 480, h: 320 },
+  { src: "/img/clinicalhours-pitch.jpg", alt: "Shivam and his co-founder presenting ClinicalHours to judges", caption: "ClinicalHours, in front of judges", w: 480, h: 320 },
+  { src: "/img/clinicalhours-product.png", alt: "The ClinicalHours product", caption: "ClinicalHours, the product", w: 1800, h: 1039 },
+  { src: "/img/sideline-saturday-catch.png", alt: "Sideline Saturday gameplay", caption: "Sideline Saturday, a two-player football game", w: 1440, h: 900 },
+  { src: "/img/felt-blackjack.png", alt: "Felt blackjack table", caption: "Felt, poker and blackjack with a coach", w: 1280, h: 800 },
+  { src: "/img/research-poster.jpg", alt: "Cattle futures forecasting research poster", caption: "Cattle futures forecasting, Student Research Week", w: 483, h: 378 },
 ];
 
 function Photos() {
+  const track = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const [edge, setEdge] = useState<"start" | "middle" | "end">("start");
+
+  const sync = () => {
+    const el = track.current;
+    if (!el) return;
+    setEdge(el.scrollLeft < 8 ? "start" : el.scrollLeft > el.scrollWidth - el.clientWidth - 8 ? "end" : "middle");
+  };
+  const step = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    const reduce = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: dir * Math.max(320, el.clientWidth * 0.6), behavior: reduce ? "auto" : "smooth" });
+  };
+
   return (
-    <div className="site-container ph-row" aria-label="Photos">
-      {photos.map((photo) => (
-        <figure key={photo.src} className={`ph ${photo.cls}`}>
-          <div className="ph-frame"><img src={photo.src} alt={photo.alt} loading="lazy" width={photo.w} height={photo.h} /></div>
-          <figcaption>{photo.caption}</figcaption>
-        </figure>
-      ))}
-    </div>
+    <section className="ph-sec" aria-labelledby="photos-title">
+      <div className="site-container ph-head">
+        <h2 id="photos-title" className="sec-label">Photos</h2>
+        <div className="ph-nav">
+          <button type="button" onClick={() => step(-1)} disabled={edge === "start"}>Previous</button>
+          <button type="button" onClick={() => step(1)} disabled={edge === "end"}>Next</button>
+        </div>
+      </div>
+      <div
+        ref={track}
+        className="ph-track"
+        tabIndex={0}
+        role="group"
+        aria-label="Photos, scroll sideways"
+        onScroll={sync}
+        onPointerDown={(event) => { if (event.pointerType === "mouse") drag.current = { x: event.clientX, left: event.currentTarget.scrollLeft, moved: false }; }}
+        onPointerMove={(event) => {
+          const d = drag.current;
+          if (!d) return;
+          const dx = event.clientX - d.x;
+          if (Math.abs(dx) > 4) { d.moved = true; event.currentTarget.dataset.dragging = ""; }
+          if (d.moved) event.currentTarget.scrollLeft = d.left - dx;
+        }}
+        onPointerUp={(event) => { drag.current = null; delete event.currentTarget.dataset.dragging; }}
+        onPointerLeave={(event) => { drag.current = null; delete event.currentTarget.dataset.dragging; }}
+      >
+        {photos.map((photo) => (
+          <figure key={photo.src} className="ph" style={{ aspectRatio: `${photo.w} / ${photo.h}` }}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" width={photo.w} height={photo.h} draggable={false} />
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -209,6 +247,8 @@ export function ProfileSections() {
         </div>
       </section>
 
+      <Photos />
+
       <div className="site-container index-grid">
         <section id="selected" className="sec" aria-labelledby="selected-title">
           <div className="sec-label-row">
@@ -225,8 +265,6 @@ export function ProfileSections() {
           <RecognitionList />
         </section>
       </div>
-
-      <Photos />
 
       <Contact />
     </div>
