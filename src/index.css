@@ -1,49 +1,44 @@
-@import "@fontsource-variable/archivo/wdth.css";
-@import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/500.css";
-@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
 /* =====================================================================
    Design tokens.
-   Archivo (wide, heavy) for display, IBM Plex Sans for reading.
-   Stone page, ink text, one colour of its own: maroon. Square corners, hairline rules.
-   Company colors are small accents, never page backgrounds.
-   No glows, no gradients, no decorative grids.
-   Dark surfaces are reserved for things you can try, and for contact.
+   One family, Hanken Grotesk: light at display sizes, regular for reading.
+   White page, black ink, hairline rules, square corners. No accent colour:
+   photos and the company pages carry the colour. No glows, no gradients.
    ===================================================================== */
 
 @theme {
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Archivo Variable", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   /* Small labels are plain sans text, not mono. */
-  --font-mono: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 :root {
   /* base */
-  --canvas: #E8E4DC;
-  --canvas-2: #DCD7CD;
-  --tile: #F3F0EA;
-  --ink: #17110F;
-  --muted: #564F4A;
-  --faint: #978F86;      /* decoration only, never body text */
-  --line: #CCC6BA;
-  --line-2: #B4AD9F;
-  --signal: #5A0C16;      /* maroon: the site's one colour of its own */
-  --signal-hi: #7A1422;
-  --signal-ink: #F3EEE4;
-  --signal-tint: #E3D3CF;
+  --canvas: #FFFFFF;
+  --canvas-2: #F1F1EF;
+  --tile: #F7F7F5;
+  --ink: #0A0A0A;
+  --muted: #5C5C5C;
+  --faint: #9A9A9A;      /* decoration only, never body text */
+  --line: #E4E4E4;
+  --line-2: #C9C9C9;
+  --signal: #0A0A0A;
+  --signal-hi: #2B2B2B;
+  --signal-ink: #FFFFFF;
+  --signal-tint: #EDEDED;
 
   /* dark (demo tiles, contact) */
-  --night: #17110F;
-  --night-2: #241C19;
-  --on-night: #F3EEE4;
-  --on-night-2: #B3AAA0;
-  --night-line: #3B312C;
+  --night: #0A0A0A;
+  --night-2: #161616;
+  --on-night: #F5F5F3;
+  --on-night-2: #A6A6A2;
+  --night-line: #2C2C2C;
 
   /* company accents: main / tint / text-on-paper */
   --matic: #4F52E8; --matic-tint: #F0F0FE; --matic-text: #3B3ED0;
@@ -65,7 +60,7 @@
   --heat-0: #1A2B45; --heat-1: #2D4A73; --heat-2: #5B6F8F; --heat-3: #C9A24A; --heat-4: #E9A92E;
 
   /* badges and states */
-  --badge-synth-bg: #DCD7CD; --badge-synth-fg: #564F4A;
+  --badge-synth-bg: #EDEDEB; --badge-synth-fg: #5C5C5C;
   --ok: #2A7050;
   --ok-on-night: #5FD39A;
   --ok-tint: #E8F3ED;
@@ -105,10 +100,10 @@
   --gutter: 24px;
 
   /* radii */
-  --r-tile: 3px;
-  --r-panel: 3px;
-  --r-chart: 2px;
-  --r-control: 2px;
+  --r-tile: 0px;
+  --r-panel: 0px;
+  --r-chart: 0px;
+  --r-control: 0px;
   --r-pill: 999px;
 
   /* elevation + motion */
@@ -175,8 +170,8 @@ button { color: inherit; }
 .site-container { margin: 0 auto; width: min(calc(100% - 2 * var(--gutter)), var(--page-max)); }
 
 /* Type helpers */
-h1, h2, h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; letter-spacing: -.025em; }
-.display { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; letter-spacing: -.025em; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.03em; }
+.display { font-family: var(--font-display); font-weight: 300; letter-spacing: -.04em; }
 .tabular { font-variant-numeric: tabular-nums; }
 .eyebrow, .card-kicker, .kicker {
   color: var(--muted);
@@ -207,7 +202,7 @@ h1, h2, h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 
   border-radius: var(--r-control);
   display: inline-flex;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   justify-content: center;
   min-height: 44px;
   padding: 0 22px;
@@ -218,9 +213,9 @@ h1, h2, h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 
 .button-secondary, .button-ghost-dark { background: none; box-shadow: inset 0 -1px 0 currentColor; font-weight: 500; min-height: 32px; padding: 0 1px; }
 .button-secondary { color: var(--ink); }
 .button-secondary:hover, .button-secondary:focus-visible { box-shadow: inset 0 -2px 0 var(--signal); color: var(--signal); }
-.button-light { background: var(--signal-ink); color: var(--signal); }
+.button-light { background: var(--on-night); color: var(--night); }
 .button-light:hover, .button-light:focus-visible { background: #FFFFFF; }
-.button-ghost-dark { color: var(--signal-ink); }
+.button-ghost-dark { color: inherit; }
 .button-ghost-dark:hover, .button-ghost-dark:focus-visible { box-shadow: inset 0 -2px 0 currentColor; }
 
 /* ===== Navigation ===== */
@@ -238,13 +233,13 @@ h1, h2, h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 
 }
 .site-header-solid { border-bottom-color: var(--line); }
 .nav-inner { align-items: center; display: flex; gap: 16px; height: 60px; justify-content: space-between; margin: 0 auto; width: min(calc(100% - 2 * var(--gutter)), var(--page-max)); }
-.wordmark { background: none; border: 0; color: var(--ink); cursor: pointer; font-family: var(--font-display); font-size: 15px; font-stretch: 112%; font-weight: 700; letter-spacing: -.01em; padding: 4px 0; white-space: nowrap; }
+.wordmark { background: none; border: 0; color: var(--ink); cursor: pointer; font-family: var(--font-display); font-size: 15px; font-weight: 500; letter-spacing: -.01em; padding: 4px 0; white-space: nowrap; }
 .desktop-nav { display: flex; gap: 4px; }
 .desktop-nav button { background: none; border: 0; border-radius: 0; color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; padding: 6px 12px; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
 .desktop-nav button:hover, .desktop-nav button:focus-visible, .desktop-nav button[aria-current="page"] { background: none; box-shadow: inset 0 -2px 0 var(--signal); color: var(--ink); }
 .nav-actions { align-items: center; display: flex; gap: 8px; }
-.nav-resume { align-items: center; background: var(--signal); border: 0; border-radius: var(--r-control); color: var(--signal-ink); display: inline-flex; font-size: 14px; font-weight: 600; gap: 4px; min-height: 34px; padding: 0 12px; transition: background-color var(--dur-fast) ease; }
-.nav-resume:hover, .nav-resume:focus-visible { background: var(--signal-hi); }
+.nav-resume { align-items: center; box-shadow: inset 0 -1px 0 currentColor; color: var(--ink); display: inline-flex; font-size: 14px; font-weight: 500; min-height: 28px; padding: 0 1px; }
+.nav-resume:hover, .nav-resume:focus-visible { box-shadow: inset 0 -2px 0 currentColor; }
 .menu-toggle { background: none; border: 1px solid var(--line-2); border-radius: 2px; cursor: pointer; display: none; height: 44px; padding: 0; width: 44px; }
 .menu-toggle span { background: var(--ink); display: block; height: 1.5px; margin: 5px auto; transition: transform .2s ease; width: 18px; }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
@@ -263,14 +258,14 @@ h1, h2, h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 
 .scroll-progress { background: var(--signal); height: 2px; left: 0; position: fixed; right: 0; top: 0; transform-origin: 0 50%; z-index: 80; }
 
 /* ===== Footer ===== */
-.site-footer { color: var(--muted); padding: var(--s-8) 0 var(--s-6); }
-.footer-grid { align-items: end; border-top: 1px solid var(--line); display: flex; gap: 24px; justify-content: space-between; padding-top: var(--s-6); }
-.footer-name { color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -.01em; margin: 0; }
+.site-footer { color: var(--muted); padding: 0 0 var(--s-5); }
+.footer-grid { align-items: center; display: flex; gap: 24px; justify-content: space-between; padding-top: var(--s-5); }
+.footer-name { color: var(--ink); font-size: 15px; font-weight: 500; letter-spacing: -.01em; margin: 0; }
 .footer-position { font-size: 14px; line-height: 1.5; margin: 4px 0 0; max-width: 460px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .footer-links a { font-size: 14px; font-weight: 500; padding: 8px 0; transition: color var(--dur-fast) ease; }
 .footer-links a:hover, .footer-links a:focus-visible { color: var(--ink); }
-.footer-meta { display: flex; font-size: 13px; gap: 12px; justify-content: space-between; margin-top: 24px; }
+.footer-meta { display: flex; font-size: 13px; gap: 12px; justify-content: space-between; margin-top: 8px; }
 .footer-privacy { font-size: 13px; line-height: 1.5; margin: 8px 0 0; }
 @media (max-width: 720px) {
   .wordmark { align-items: center; display: inline-flex; min-height: 44px; }
