@@ -20,3 +20,4 @@ export { CaseLayout } from "./CaseLayout";
 export { accentStyle, accentVars, type AccentKey } from "./accents";
 export { useAutoplay, useInViewLoop, useLoopTimer } from "./useInViewLoop";
 export { TryFirst } from "./TryFirst";
+export { FlowLine, type FlowStep } from "./FlowLine";

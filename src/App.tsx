@@ -8,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 import { CommandMenu } from "@/components/CommandMenu";
 import { ScrollProgress } from "@/components/Motion";
+import { SiteFx } from "@/components/fx/SiteFx";
 import { ProfileSections } from "@/components/ProfileSections";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 
@@ -69,6 +70,7 @@ function App() {
         </Routes>
       </Suspense>
       <CommandMenu />
+      <SiteFx />
     </MotionConfig>
   );
 }

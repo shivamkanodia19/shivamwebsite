@@ -451,3 +451,28 @@ p.kicker, div.kicker { display: flex; }
 /* One chapter rhythm for every case page: 96px desktop (above), 72px tablet, 56px phone. */
 @media (max-width: 1023px) { .chapter { padding-top: var(--s-8); } }
 @media (max-width: 720px) { .chapter { padding-top: 56px; } .chapter-pills + .chapter, .chapter-pills + * > .chapter:first-child { padding-top: var(--s-7); } }
+
+/* ---------- Flow line: a light row of steps on a wire ---------- */
+.flowline { background-color: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); margin: 0; padding: 26px var(--tile-pad) 22px; transition: border-color var(--dur) ease; }
+.flowline:hover { border-color: color-mix(in srgb, var(--accent-hot) 38%, var(--line)); }
+.flowline ol { display: grid; gap: 14px; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; clip-path: inset(-10px -6px -400px -8px); list-style: none; margin: 0; padding: 0; position: relative; }
+.flowline ol::before { background: var(--line-2); content: ""; height: 1px; left: 5px; position: absolute; right: 0; top: 5px; }
+.flowline ol::after { animation: flow-run 3.6s linear infinite; background: linear-gradient(90deg, transparent, var(--accent-hot), transparent); content: ""; height: 1px; left: 0; position: absolute; top: 5px; width: 16%; }
+@keyframes flow-run { from { left: -16%; } to { left: 100%; } }
+.flow-step { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding-top: 24px; position: relative; }
+.flow-step i { background: var(--tile); border: 1.5px solid var(--faint); border-radius: 50%; height: 11px; left: 0; position: absolute; top: 0; transition: background-color var(--dur) ease, border-color var(--dur) ease, box-shadow var(--dur) ease; transition-delay: calc(var(--i) * 90ms); width: 11px; z-index: 1; }
+.flow-hot i { border-color: var(--accent-hot); }
+.flowline:hover .flow-step i { background: var(--accent-hot); border-color: var(--accent-hot); }
+.flowline:hover .flow-hot i { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-hot) 20%, transparent); }
+.flow-step strong { font-size: 15px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.flow-hot strong { color: var(--accent); }
+.flow-step span { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.flowline figcaption { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 20px; padding-top: 14px; }
+@media (max-width: 720px) {
+  .flowline ol { grid-auto-flow: row; gap: 0; }
+  .flowline ol::before { bottom: 12px; height: auto; right: auto; top: 6px; width: 1px; }
+  .flowline ol::after { display: none; }
+  .flow-step { padding: 0 0 14px 26px; }
+  .flow-step:last-child { padding-bottom: 0; }
+  .flow-step i { top: 4px; }
+}

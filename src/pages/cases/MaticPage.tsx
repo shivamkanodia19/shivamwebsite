@@ -7,24 +7,22 @@ import {
   ChapterNav,
   DecisionTable,
   Figure,
+  FlowLine,
   NextCase,
   NotClaiming,
   StackLine,
   StatusStamp,
-  SystemMap,
   Tile,
   TryFirst,
 } from "@/components/board";
 import { InboxSimulator } from "@/components/demos/matic/InboxSimulator";
 import { PanelsToPeople } from "@/components/demos/matic/PanelsToPeople";
-import { ProductTour } from "@/components/demos/matic/ProductTour";
 import { ShippingStrip } from "@/components/demos/matic/ShippingStrip";
 import { caseStudies } from "@/data/caseStudies";
 import {
   handoff,
   maticChapters,
   maticDecisions,
-  maticFlow,
   maticMeta,
   maticNotClaiming,
   maticOwned,
@@ -85,7 +83,7 @@ export function MaticPage() {
 
       <ChapterNav items={maticChapters} />
 
-      {/* 01: text beside the console tour; the full system map sits one click away. */}
+      {/* 01: text beside one light flow line. The demo above already shows the console. */}
       <section id="how" className="chapter mc-chapter mc-split" aria-labelledby="how-title">
         <div className="mc-split-text">
           <div className="chapter-head">
@@ -115,36 +113,18 @@ export function MaticPage() {
           </dl>
         </div>
         <div className="mc-split-visual">
-          <Board>
-            <Tile span={{ lg: 12, md: 6 }} className="mc-tour-tile">
-              <p className="kicker kicker-accent">The console, in one sweep</p>
-              <ProductTour />
-            </Tile>
-          </Board>
+          <FlowLine
+            label="One sweep through the inbox"
+            steps={[
+              { label: "Sweep", sub: "new labs and refills" },
+              { label: "Safety gate", sub: "rules only, no model", tone: "hot" },
+              { label: "Retrieve", sub: "only the chart sections it touches" },
+              { label: "Draft", sub: "cites its sources" },
+              { label: "Physician", sub: "approves every message", tone: "hot" },
+            ]}
+            caption="If a rule fires at the gate, nothing gets drafted. It goes straight to a clinician."
+          />
         </div>
-        <details className="mc-map">
-          <summary>
-            <span className="mc-map-title">See the full system map</span>
-            <span className="mc-map-note">gate, retrieval, review, write-back</span>
-            <span className="mc-map-icon" aria-hidden="true" />
-          </summary>
-          <Board>
-            <Figure
-              number="01"
-              label="SYSTEM MAP"
-              title="One sweep through the inbox."
-              badge="illustrative"
-              legend={[
-                { label: "automated", kind: "solid" },
-                { label: "retrieval path", kind: "solid", color: "var(--accent-hot)" },
-                { label: "human decision / before", kind: "dashed" },
-                { label: "escalation", kind: "escalate" },
-              ]}
-            >
-              <SystemMap config={maticFlow} stepper />
-            </Figure>
-          </Board>
-        </details>
       </section>
 
       {/* 02 */}

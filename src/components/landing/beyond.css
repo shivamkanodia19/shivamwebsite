@@ -21,21 +21,21 @@
 .avf-name small { color: var(--muted); font-size: 12px; }
 /* One-hue heat scale: ink at rising strength. */
 .avf-cell { align-items: center; border-radius: 6px; display: flex; font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 600; height: 30px; justify-content: center; transition: background-color .3s ease, color .3s ease; }
-.avf-cell[data-v="1"] { background: #EFEFEC; color: #6B6B73; }
-.avf-cell[data-v="2"] { background: #E0E0DC; color: #4A4A52; }
-.avf-cell[data-v="3"] { background: #BDBDB9; color: #1F1F23; }
-.avf-cell[data-v="4"] { background: #55555C; color: #FFFFFF; }
-.avf-cell[data-v="5"] { background: var(--ink); color: #FFFFFF; }
+.avf-cell[data-v="1"] { background: #171B24; color: #7E8698; }
+.avf-cell[data-v="2"] { background: #222835; color: #A9B0BF; }
+.avf-cell[data-v="3"] { background: #3A4356; color: #EEF0F5; }
+.avf-cell[data-v="4"] { background: #8A9A4A; color: #0B0E05; }
+.avf-cell[data-v="5"] { background: var(--signal); color: var(--signal-ink); }
 .avf-total { font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; }
-.avf-tag { background: var(--ink); border-radius: 6px; color: #FFFFFF; font-size: 12px; font-weight: 500; margin-left: 8px; padding: 3px 7px; }
+.avf-tag { background: var(--signal); border-radius: 6px; color: var(--signal-ink); font-size: 12px; font-weight: 500; margin-left: 8px; padding: 3px 7px; }
 .avf-tag-soft { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--muted); }
 .avf-note { border-top: 1px solid var(--line); font-size: 14px; margin: 10px 0 0; min-height: 2.6em; padding-top: 10px; }
 .avf-funnel { display: grid; gap: 8px; grid-template-columns: 1fr .7fr .4fr; list-style: none; margin: 0; padding: 0; }
 .avf-funnel li { background: var(--canvas-2); border-radius: var(--r-chart); display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; }
-.avf-funnel li:last-child { background: var(--ink); color: #FFFFFF; }
+.avf-funnel li:last-child { background: var(--signal); color: var(--signal-ink); }
 .avf-funnel b { font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
 .avf-funnel span { font-size: 13px; line-height: 1.3; }
-.avf-funnel li:last-child span { color: var(--on-night-2); }
+.avf-funnel li:last-child span { color: var(--signal-ink); }
 
 /* Velo tile */
 .velo-tile { display: flex; flex-direction: column; gap: 16px; }

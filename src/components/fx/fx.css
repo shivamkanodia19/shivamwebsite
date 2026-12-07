@@ -1,0 +1,50 @@
+/* Site-wide pointer and scroll effects (SiteFx.tsx). Decorative only. */
+
+.fx-grid, .fx-grid-lit, .fx-glow, .fx-ring { left: 0; pointer-events: none; position: fixed; top: 0; }
+
+/* A quiet dot grid behind everything, fading out down the page. */
+.fx-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .075) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+  height: 100vh; width: 100vw; z-index: -1;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, .35) 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, .35) 70%, transparent 100%);
+}
+/* The patch of grid under the pointer burns brighter. */
+.fx-grid-lit {
+  background-image: radial-gradient(circle at 1px 1px, var(--signal) 1.2px, transparent 1.8px);
+  background-size: 28px 28px;
+  height: 360px; opacity: 0; transition: opacity .4s ease; width: 360px; z-index: -1;
+  -webkit-mask-image: radial-gradient(circle, #000 0, transparent 68%);
+  mask-image: radial-gradient(circle, #000 0, transparent 68%);
+}
+.fx-glow {
+  background: radial-gradient(circle, color-mix(in srgb, var(--signal) 9%, transparent) 0, transparent 62%);
+  height: 760px; margin: -380px 0 0 -380px; opacity: 0; transition: opacity .4s ease; width: 760px; z-index: -1;
+}
+.fx-on .fx-grid-lit { opacity: .55; }
+.fx-on .fx-glow { opacity: 1; }
+
+/* Trailing ring: follows the pointer, grows over anything clickable. */
+.fx-ring { height: 0; opacity: 0; transition: opacity .3s ease; width: 0; z-index: 300; }
+.fx-ring::before {
+  border: 1.5px solid var(--signal); border-radius: 50%; content: ""; height: 30px; left: -15px; position: absolute; top: -15px;
+  transition: transform .25s var(--ease-out), background-color .2s ease, border-color .2s ease; width: 30px;
+}
+.fx-on .fx-ring { opacity: .9; }
+.fx-ring[data-hot]::before { background: color-mix(in srgb, var(--signal) 14%, transparent); transform: scale(1.7); }
+.fx-ring[data-down]::before { transform: scale(.7); }
+@media not all and (hover: hover) and (pointer: fine) { .fx-ring, .fx-glow, .fx-grid-lit { display: none; } }
+
+/* Spotlight: surfaces pick up a soft pool of their accent where the pointer is. */
+.tile:hover, .xp-row:hover, .more-row:hover, .recog-list:hover, .contact-tile:hover, .project-card:hover, .build:hover, .cover-owned:hover, .next-case:hover, .tool-row:hover, .flowline:hover {
+  background-image: radial-gradient(420px circle at var(--mx, -600px) var(--my, -600px), color-mix(in srgb, var(--accent-hot, var(--signal)) 11%, transparent), transparent 70%);
+  background-repeat: no-repeat;
+}
+.tile, .project-card, .build, .cover-owned, .tool-row { transition: border-color var(--dur) ease, transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
+.tile:hover, .project-card:hover, .build:hover, .cover-owned:hover, .tool-row:hover { border-color: color-mix(in srgb, var(--accent-hot, var(--signal)) 38%, var(--line)); }
+
+/* Scroll reveal */
+.rv { opacity: 0; transform: translateY(18px); }
+.rv.rv-in { opacity: 1; transform: none; transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+@media print { .fx { display: none; } .rv { opacity: 1; transform: none; } }

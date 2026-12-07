@@ -7,18 +7,17 @@ import {
   ChapterNav,
   DecisionTable,
   Figure,
+  FlowLine,
   NextCase,
   NotClaiming,
   StackLine,
   Tile,
   TryFirst,
 } from "@/components/board";
-import { DeskCompare } from "@/components/demos/clinicalhours/DeskCompare";
 import { GrowthDemo } from "@/components/demos/clinicalhours/GrowthDemo";
-import { UserGrowth } from "@/components/demos/clinicalhours/UserGrowth";
 import { PivotPath } from "@/components/demos/clinicalhours/PivotPath";
 import { caseStudies } from "@/data/caseStudies";
-import { chChapters, chDecisions, chMeta, chNotClaiming, chOwned, chReceipts, chRecognition, chStack } from "@/data/cases/clinicalhours";
+import { chChapters, chDecisions, chMeta, chNotClaiming, chOwned, chReceipts, chRecognition, chStack, pipeline } from "@/data/cases/clinicalhours";
 import "./clinicalhours.css";
 
 const study = caseStudies.clinicalhours;
@@ -117,30 +116,18 @@ export function ClinicalHoursPage() {
         className="chx-chapter"
         title="One clinic, its whole volunteer program."
         visual={
-          <Board>
-            <Figure
-              number="02"
-              label="THE VOLUNTEER DESK"
-              title="Spreadsheets in, one recruiting path out."
-              badge="illustrative"
-              legend={[
-                { label: "shipped workflow", kind: "solid", color: "var(--accent-hot)" },
-                { label: "student portal", kind: "dot", color: "var(--accent-hot)" },
-                { label: "admin portal", kind: "dot", color: "var(--ink)" },
-                { label: "proposed / in development", kind: "dashed", color: "var(--muted)" },
-              ]}
-              caption="Stage names are simplified. The before sources are illustrative of email-and-spreadsheet recruiting."
-            >
-              <DeskCompare />
-            </Figure>
-          </Board>
+          <FlowLine
+            label="One recruiting path at the clinic"
+            steps={pipeline.map((stage, index) => ({ label: stage.label, sub: stage.sub, tone: index === 0 || index === pipeline.length - 1 ? "hot" : "default" }))}
+            caption="Before: email threads, spreadsheets, PDF forms and text threads. After: one path from application to tracked hours."
+          />
         }
       >
         <p>
           We deployed the MVP at BCS Free Health Clinic, where recruiting ran on email threads and spreadsheets. We moved their whole volunteer
           program onto one workflow, and a CSV import brought in every existing volunteer.
         </p>
-        <p>Drag the handle to compare. The dashed items are what the clinic asked for next. We didn&apos;t build those while I was there.</p>
+        <p>What the clinic asked for next became our roadmap. We didn&apos;t build those while I was there.</p>
       </Chapter>
 
       {/* 03 */}
@@ -149,18 +136,10 @@ export function ClinicalHoursPage() {
         number="03"
         className="chx-chapter"
         title="Where the growth came from."
-        visual={
-          <div className="chx-split chx-split-chart">
-            <Tile className="chx-growth-tile">
-              <UserGrowth showDirectory={false} />
-            </Tile>
-            <div className="chx-aside">
-              <p>Signups were steady but slow. Instead of guessing, I ran SQL on our signup, referral and retention data.</p>
-              <p>It pointed at pre-health student orgs and peer referrals, so we put our marketing there. Growth picked up within two weeks.</p>
-            </div>
-          </div>
-        }
-      />
+      >
+        <p>Signups were steady but slow. Instead of guessing, I ran SQL on our signup, referral and retention data.</p>
+        <p>It pointed at pre-health student orgs and peer referrals, so we put our marketing there. Growth picked up within two weeks. The demo at the top of the page replays that call.</p>
+      </Chapter>
 
       {/* 04 */}
       <Chapter

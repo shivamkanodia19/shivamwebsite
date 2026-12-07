@@ -19,61 +19,65 @@
 }
 
 :root {
-  /* base */
-  --canvas: #FAFAF9;
-  --canvas-2: #F2F2F0;
-  --tile: #FFFFFF;
-  --ink: #111113;
-  --muted: #5D5D66;
-  --faint: #9B9BA3;      /* decoration only, never body text */
-  --line: #E8E8E5;
-  --line-2: #D5D5D1;
+  color-scheme: dark;
+  /* base: deep ink canvas, one signal color */
+  --canvas: #090B10;
+  --canvas-2: #141822;
+  --tile: #0F1219;
+  --ink: #EEF0F5;
+  --muted: #9BA3B4;
+  --faint: #5C6475;      /* decoration only, never body text */
+  --line: #1D222D;
+  --line-2: #2E3545;
+  --signal: #C6F25C;      /* the site's own accent: live, go, selected */
+  --signal-ink: #0B0E05;
+  --signal-tint: rgba(198, 242, 92, .1);
 
-  /* dark (demo tiles, contact) */
-  --night: #0F0F11;
-  --night-2: #1A1A1E;
-  --on-night: #EDEDEF;
-  --on-night-2: #A4A4AD;
-  --night-line: #2B2B31;
+  /* demo tiles and contact: darker wells cut into the canvas */
+  --night: #05060A;
+  --night-2: #10131B;
+  --on-night: #EEF0F5;
+  --on-night-2: #9BA3B4;
+  --night-line: #252B38;
 
-  /* company accents: main / tint / text-on-paper */
-  --matic: #4F52E8; --matic-tint: #F0F0FE; --matic-text: #3B3ED0;
+  /* company accents: main / tint / text-on-canvas */
+  --matic: #7B7EFF; --matic-tint: #16183A; --matic-text: #A9ABFF;
   --legends: #0B1B33; --legends-2: #14294D;
-  --gold: #E9A92E; --gold-tint: #FDF4DD; --gold-text: #86600F;
-  --clinical: #0E9B72; --clinical-tint: #E8F5F0; --clinical-text: #0A7A59;
-  --zipline: #6B4FA0; --zipline-tint: #F3EFFA; --zipline-text: #5A3E91;
-  --temper: #0F0F11;
-  --sage: #6F8F5E; --sage-on-night: #9DB88B; --sage-text: #44603A; --sage-tint: #EEF2EA; --sage-line: #C9D6BF;
+  --gold: #F0B33C; --gold-tint: #2A200C; --gold-text: #F2C569;
+  --clinical: #27C596; --clinical-tint: #0B2A21; --clinical-text: #55DDB2;
+  --zipline: #A58AEB; --zipline-tint: #1F1836; --zipline-text: #C2ABF5;
+  --temper: #05060A;
+  --sage: #8FAE7C; --sage-on-night: #9DB88B; --sage-text: #A9C498; --sage-tint: #171D13; --sage-line: #34402C;
   --lime: var(--sage-on-night);
   --yc: #FF6A00;
 
   /* data series (shared by every chart) */
-  --series-units: #3E5C76;        /* on dark use --series-units-dark */
+  --series-units: #8FB3D9;
   --series-units-dark: #8FB3D9;
-  --series-revenue: #E9A92E;
+  --series-revenue: #F0B33C;
   --series-control: #A4A4AD;
-  --series-test: #E9A92E;
+  --series-test: #F0B33C;
   --heat-0: #1A2B45; --heat-1: #2D4A73; --heat-2: #5B6F8F; --heat-3: #C9A24A; --heat-4: #E9A92E;
 
   /* badges and states */
-  --badge-synth-bg: #F2F2F0; --badge-synth-fg: #5D5D66;
-  --ok: #2A7050;
+  --badge-synth-bg: #1A1F2A; --badge-synth-fg: #9BA3B4;
+  --ok: #5FD39A;
   --ok-on-night: #5FD39A;
-  --ok-tint: #E8F3ED;
+  --ok-tint: #12301F;
   --ok-tint-night: #12301F;
-  --bad: #BF412C;
+  --bad: #FF8A73;
   --bad-on-night: #FF8A73;
-  --bad-tint: #FBECE8;
+  --bad-tint: #3A1A14;
   --bad-tint-night: #3A1A14;
   --warn: var(--bad);
   --warn-on-night: var(--bad-on-night);
 
   /* per-page accent (CaseLayout overrides these; components read only these) */
-  --accent: var(--ink);
-  --accent-hot: var(--ink);
-  --accent-tint: var(--canvas-2);
+  --accent: var(--signal);
+  --accent-hot: var(--signal);
+  --accent-tint: var(--signal-tint);
   --accent-deep: var(--night);
-  --on-accent: #FFFFFF;
+  --on-accent: var(--signal-ink);
 
   /* type scale */
   --t-hero: clamp(40px, 5.2vw, 68px);
@@ -103,7 +107,7 @@
   --r-pill: 999px;
 
   /* elevation + motion */
-  --lift-shadow: 0 1px 2px rgba(17, 17, 19, .04), 0 12px 32px -16px rgba(17, 17, 19, .18);
+  --lift-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 18px 40px -18px rgba(0, 0, 0, .8);
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --dur-fast: .15s;
   --dur: .3s;
@@ -156,7 +160,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 img { display: block; max-width: 100%; }
 button { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-::selection { background: rgba(17, 17, 19, .12); color: var(--ink); }
+::selection { background: var(--signal); color: var(--signal-ink); }
 
 .sr-only {
   border: 0; clip: rect(0 0 0 0); height: 1px; margin: -1px; overflow: hidden;
@@ -204,12 +208,12 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   padding: 0 18px;
   transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
-.button-primary { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
-.button-primary:hover, .button-primary:focus-visible { background: #2B2B30; border-color: #2B2B30; }
+.button-primary { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); font-weight: 600; }
+.button-primary:hover, .button-primary:focus-visible { background: #D6FB78; border-color: #D6FB78; }
 .button-secondary { background: var(--tile); color: var(--ink); }
 .button-secondary:hover, .button-secondary:focus-visible { border-color: var(--ink); }
 .button-light { background: var(--on-night); border-color: var(--on-night); color: var(--night); }
-.button-light:hover, .button-light:focus-visible { background: #FFFFFF; }
+.button-light:hover, .button-light:focus-visible { background: #FFFFFF; color: var(--night); }
 .button-ghost-dark { background: transparent; border-color: rgba(237, 237, 239, .28); color: var(--on-night); }
 .button-ghost-dark:hover, .button-ghost-dark:focus-visible { background: rgba(237, 237, 239, .08); border-color: var(--on-night); }
 
@@ -233,8 +237,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .desktop-nav button { background: none; border: 0; border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; padding: 6px 12px; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
 .desktop-nav button:hover, .desktop-nav button:focus-visible, .desktop-nav button[aria-current="page"] { background: var(--canvas-2); color: var(--ink); }
 .nav-actions { align-items: center; display: flex; gap: 8px; }
-.nav-resume { align-items: center; background: var(--ink); border: 1px solid var(--ink); border-radius: 8px; color: #FFFFFF; display: inline-flex; font-size: 14px; font-weight: 500; gap: 4px; min-height: 34px; padding: 0 12px; transition: background-color var(--dur-fast) ease; }
-.nav-resume:hover, .nav-resume:focus-visible { background: #2B2B30; }
+.nav-resume { align-items: center; background: var(--signal); border: 1px solid var(--signal); border-radius: 8px; color: var(--signal-ink); display: inline-flex; font-size: 14px; font-weight: 600; gap: 4px; min-height: 34px; padding: 0 12px; transition: background-color var(--dur-fast) ease; }
+.nav-resume:hover, .nav-resume:focus-visible { background: #D6FB78; }
 .menu-toggle { background: none; border: 1px solid var(--line-2); border-radius: 8px; cursor: pointer; display: none; height: 44px; padding: 0; width: 44px; }
 .menu-toggle span { background: var(--ink); display: block; height: 1.5px; margin: 5px auto; transition: transform .2s ease; width: 18px; }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
@@ -250,7 +254,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 @media (max-width: 420px) { .nav-resume { display: none; } }
 
 /* Reading progress bar */
-.scroll-progress { background: var(--ink); height: 2px; left: 0; position: fixed; right: 0; top: 0; transform-origin: 0 50%; z-index: 80; }
+.scroll-progress { background: var(--signal); height: 2px; left: 0; position: fixed; right: 0; top: 0; transform-origin: 0 50%; z-index: 80; }
 
 /* ===== Footer ===== */
 .site-footer { color: var(--muted); padding: var(--s-8) 0 var(--s-6); }
@@ -293,11 +297,25 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-@media print { body { background: #FFFFFF; } }
+
 .route-fallback { min-height: 100vh; }
 
 /* Company logo tile. Matic and Legends ship wordmarks, so crop each to its mark and all tiles match. */
-.logo-tile { background: var(--tile); border: 1px solid var(--line); border-radius: 9px; display: grid; flex: none; height: 36px; overflow: hidden; place-items: center; width: 36px; }
+.logo-tile { background: #FFFFFF; border: 1px solid var(--line); border-radius: 9px; display: grid; flex: none; height: 36px; overflow: hidden; place-items: center; width: 36px; }
 .logo-tile img { display: block; height: 100%; object-fit: cover; width: 100%; }
 .logo-tile[data-logo="legends"] img { height: 24px; object-position: left center; width: 24px; }
 .logo-tile[data-logo="matic"] img { height: 28px; object-position: left center; width: 28px; }
+
+/* ===== Dark theme fixes for shared pieces ===== */
+html { background: var(--canvas); }
+body { background: transparent; }
+.cover-logo-invert { filter: brightness(0) invert(1); }
+.site-header { background: var(--canvas); }
+.desktop-nav button:hover, .desktop-nav button:focus-visible { color: var(--signal); }
+/* Demo wells and dark bands need an edge now that the page itself is dark. */
+.tile-dark, .tile-deep, .next-case { border: 1px solid var(--line-2); }
+.next-case { background-color: var(--night); transition: border-color var(--dur) ease, transform var(--dur) var(--ease-out); }
+.next-case:hover, .next-case:focus-visible { border-color: var(--accent-hot); transform: translateY(-2px); }
+.next-case-arrow { transition: background-color var(--dur) ease, transform var(--dur) var(--ease-out); }
+.next-case:hover .next-case-arrow { background: var(--accent-hot); transform: translateX(6px); }
+.chapter-title { text-wrap: balance; }
