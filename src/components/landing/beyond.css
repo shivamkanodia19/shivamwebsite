@@ -20,14 +20,14 @@
 .avf-name b { font-size: 14px; font-weight: 600; }
 .avf-name small { color: var(--muted); font-size: 12px; }
 /* One-hue heat scale: ink at rising strength. */
-.avf-cell { align-items: center; border-radius: 6px; display: flex; font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 600; height: 30px; justify-content: center; transition: background-color .3s ease, color .3s ease; }
+.avf-cell { align-items: center; border-radius: 2px; display: flex; font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 600; height: 30px; justify-content: center; transition: background-color .3s ease, color .3s ease; }
 .avf-cell[data-v="1"] { background: #EFEFEC; color: #6B6B73; }
 .avf-cell[data-v="2"] { background: #E0E0DC; color: #4A4A52; }
 .avf-cell[data-v="3"] { background: #BDBDB9; color: #1F1F23; }
 .avf-cell[data-v="4"] { background: #55555C; color: #FFFFFF; }
 .avf-cell[data-v="5"] { background: var(--ink); color: #FFFFFF; }
 .avf-total { font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; }
-.avf-tag { background: var(--ink); border-radius: 6px; color: #FFFFFF; font-size: 12px; font-weight: 500; margin-left: 8px; padding: 3px 7px; }
+.avf-tag { background: var(--ink); border-radius: 2px; color: #FFFFFF; font-size: 12px; font-weight: 500; margin-left: 8px; padding: 3px 7px; }
 .avf-tag-soft { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--muted); }
 .avf-note { border-top: 1px solid var(--line); font-size: 14px; margin: 10px 0 0; min-height: 2.6em; padding-top: 10px; }
 .avf-funnel { display: grid; gap: 8px; grid-template-columns: 1fr .7fr .4fr; list-style: none; margin: 0; padding: 0; }
@@ -62,7 +62,7 @@
 @keyframes log-in { from { opacity: 0; transform: translateY(-6px); } }
 .temper-lanes { display: grid; gap: 8px; margin-top: auto; padding-top: 22px; }
 .temper-lane { align-items: center; color: var(--on-night-2); display: grid; font-size: 12px; gap: 12px; grid-template-columns: 64px minmax(0, 1fr) 36px; }
-.temper-track { background: rgba(255, 255, 255, .05); border-radius: 6px; height: 22px; overflow: hidden; position: relative; }
+.temper-track { background: rgba(255, 255, 255, .05); border-radius: 2px; height: 22px; overflow: hidden; position: relative; }
 .temper-track i { animation: lane-tick linear infinite; animation-play-state: paused; background: var(--sage-on-night); border-radius: 2px; bottom: 5px; left: -4%; opacity: .9; position: absolute; top: 5px; width: 3px; }
 .temper-tile.is-active .temper-track i { animation-play-state: running; }
 @keyframes lane-tick { from { left: -4%; } to { left: 102%; } }

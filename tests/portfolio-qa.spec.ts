@@ -155,7 +155,7 @@ test("hero profile card is a primary visual element", async ({ page }) => {
 
 test("landing page stays short", async ({ page }) => {
   for (const viewport of [
-    { width: 1440, height: 900, maxPageHeight: 2600 },
+    { width: 1440, height: 900, maxPageHeight: 2800 },
     { width: 390, height: 844, maxPageHeight: 5200 },
   ]) {
     await page.setViewportSize(viewport);

@@ -72,7 +72,7 @@ export function Navbar() {
             Jump to
             <span className="nav-jump-keys" aria-hidden="true">{apple ? <kbd>⌘K</kbd> : <><kbd>Ctrl</kbd><kbd>K</kbd></>}</span>
           </button>
-          <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span aria-hidden="true">↗</span></TrackedLink>
+          <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume</TrackedLink>
           <button
             ref={toggleRef}
             className="menu-toggle"
@@ -91,7 +91,7 @@ export function Navbar() {
             <button ref={index === 0 ? firstMobileLinkRef : undefined} key={item.to} onClick={() => navigate(item)}>{item.label}<span aria-hidden="true">→</span></button>
           ))}
           <button type="button" onClick={() => { setMenuOpen(false); captureAnalyticsEvent("element_clicked", { element_id: "nav-projects", label: "Projects", section_id: "projects", destination_type: "project" }); routerNavigate("/projects"); }}>Projects<span aria-hidden="true">→</span></button>
-          <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span aria-hidden="true">↗</span></TrackedLink>
+          <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume</TrackedLink>
           <button type="button" className="mobile-jump" onClick={() => { setMenuOpen(false); openCommandMenu(); }}>Jump to a page<span className="mobile-jump-hint" aria-hidden="true">Search</span></button>
         </nav>
       ) : null}

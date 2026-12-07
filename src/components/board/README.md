@@ -1,7 +1,9 @@
 # Proof Board components
 
 Shared building blocks for the case pages. Import everything from `@/components/board`.
-Visual system: warm paper page, white/paper tiles for things you look at, **dark tiles only for things you can try** (demos).
+Visual system: dark ink canvas with one signal color (`--signal`), raised tiles for things you look at, **near-black wells only for things you can try** (demos). Pointer effects (glow, trailing ring, tile spotlights, scroll reveals) live in `src/components/fx/SiteFx.tsx` and are decorative only.
+
+Keep case pages light: one or two things to try per page, and `FlowLine` (a row of steps on a wire) wherever a full diagram would only be showing order.
 
 Hard content rules (OVERRIDES / DECISIONS): every number from the fact base with its honest status; at most 4 numbers per detail page outside demos; no count-ups, carousels, gradient text, glow, emoji; never the en dash or em dash characters in visible text (write "to" or "-"); synthetic demo data always labeled.
 

@@ -5,26 +5,25 @@ import {
   Chapter,
   ChapterNav,
   DecisionTable,
-  Figure,
+  FlowLine,
   Kicker,
   NextCase,
   NotClaiming,
   StackLine,
   StatusStamp,
-  SystemMap,
   Tile,
   TryFirst,
 } from "@/components/board";
-import { ConceptFunnel, MenuBoardBuilder, PricingSimulator, ReconcileDemo } from "@/components/demos/legends";
+import { MenuBoardBuilder, PricingSimulator } from "@/components/demos/legends";
 import { caseStudies } from "@/data/caseStudies";
-import { legendsChapters, legendsDecisions, legendsNotClaiming, legendsStack, pricingFlow } from "@/data/cases/legends";
+import { legendsChapters, legendsDecisions, legendsNotClaiming, legendsStack } from "@/data/cases/legends";
 import "./legends.css";
 
 const study = caseStudies.legends;
 
 /*
- * Owner feedback 2026-12-02: "too much stuff, hard to read". One primary visual per chapter,
- * at most one small tile beside it, and two short paragraphs of prose.
+ * Owner feedback 2026-12-07: still crowded. Two things to try on the whole page (pricing, menu board).
+ * Every other chapter is short prose with at most one light flow line or tile.
  */
 export function LegendsPage() {
   return (
@@ -76,16 +75,6 @@ export function LegendsPage() {
           title="What's missing from the menu?"
           visual={
             <Board>
-              <Figure
-                span={12}
-                number="01"
-                label="CONCEPT FUNNEL"
-                title="Lots of candidates, two picks."
-                badge="illustrative"
-                caption="Stage widths are illustrative. Only the final count is real."
-              >
-                <ConceptFunnel />
-              </Figure>
               <Tile span={12} tone="tint" className="lg-rec">
                 <Kicker tone="accent">Recommendation</Kicker>
                 <p className="lg-rec-title">Two rice-bowl concepts for a concert menu launch.</p>
@@ -107,21 +96,17 @@ export function LegendsPage() {
           number="03"
           title="Which items can we price down and still grow revenue?"
           visual={
-            <Board>
-              <Figure
-                number="02"
-                label="DATA FLOW"
-                title="From receipts to a pilot."
-                badge="illustrative"
-                legend={[
-                  { label: "Data", kind: "solid" },
-                  { label: "Advance path", kind: "solid", color: "var(--gold)" },
-                  { label: "Held", kind: "solid", color: "var(--faint)" },
-                ]}
-              >
-                <SystemMap config={pricingFlow} stepper />
-              </Figure>
-            </Board>
+            <FlowLine
+              label="From receipts to a pilot"
+              steps={[
+                { label: "Reconcile", sub: "50,000+ transactions" },
+                { label: "Model", sub: "elasticity on 1,400+ SKUs" },
+                { label: "Break-even test", sub: "per item", tone: "hot" },
+                { label: "Advance or hold", sub: "only winners move on" },
+                { label: "A/B pilot design", sub: "targeted stands", tone: "hot" },
+              ]}
+              caption="Every item has to pass a test before I recommend it. The demo at the top of the page is that test."
+            />
           }
         >
           <p>Fans notice prices. So where does a lower price bring in enough extra sales to pay for itself?</p>
@@ -151,11 +136,6 @@ export function LegendsPage() {
           id="foundation"
           number="05"
           title="None of this works if the numbers don't add up."
-          visual={
-            <Board>
-              <ReconcileDemo />
-            </Board>
-          }
         >
           <p>I reconciled 50,000+ transactions in Databricks SQL so revenue, units, transactions and average order value matched across both sales tables.</p>
           <p>The same tables fed the pricing model and the point-of-sale (POS) stadium metrics I validated for FIFA match analysis.</p>

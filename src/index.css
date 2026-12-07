@@ -1,40 +1,44 @@
-@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
 /* =====================================================================
    Design tokens.
-   One typeface (Geist), one neutral palette, hairline borders.
-   Company colors are small accents, never page backgrounds.
-   Dark surfaces are reserved for things you can try, and for contact.
+   One family, Hanken Grotesk: light at display sizes, regular for reading.
+   Warm paper, navy ink, one colour of its own: ultramarine. Hairline rules,
+   square corners. No glows, no gradients.
    ===================================================================== */
 
 @theme {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   /* Small labels are plain sans text, not mono. */
-  --font-mono: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 :root {
   /* base */
-  --canvas: #FAFAF9;
-  --canvas-2: #F2F2F0;
-  --tile: #FFFFFF;
-  --ink: #111113;
-  --muted: #5D5D66;
-  --faint: #9B9BA3;      /* decoration only, never body text */
-  --line: #E8E8E5;
-  --line-2: #D5D5D1;
+  --canvas: #F4F1EA;
+  --canvas-2: #EAE6DC;
+  --tile: #FAF8F3;
+  --ink: #10192B;
+  --muted: #505868;
+  --faint: #9197A3;      /* decoration only, never body text */
+  --line: #D9D4C8;
+  --line-2: #BEB8AA;
+  --signal: #2238C4;
+  --signal-hi: #1A2CA0;
+  --signal-ink: #F7F4EC;
+  --signal-tint: #DDE1F7;
 
   /* dark (demo tiles, contact) */
-  --night: #0F0F11;
-  --night-2: #1A1A1E;
-  --on-night: #EDEDEF;
-  --on-night-2: #A4A4AD;
-  --night-line: #2B2B31;
+  --night: #10192B;
+  --night-2: #18233A;
+  --on-night: #F4F1EA;
+  --on-night-2: #A9B0C0;
+  --night-line: #2B3854;
 
   /* company accents: main / tint / text-on-paper */
   --matic: #4F52E8; --matic-tint: #F0F0FE; --matic-text: #3B3ED0;
@@ -56,7 +60,7 @@
   --heat-0: #1A2B45; --heat-1: #2D4A73; --heat-2: #5B6F8F; --heat-3: #C9A24A; --heat-4: #E9A92E;
 
   /* badges and states */
-  --badge-synth-bg: #F2F2F0; --badge-synth-fg: #5D5D66;
+  --badge-synth-bg: #EAE6DC; --badge-synth-fg: #505868;
   --ok: #2A7050;
   --ok-on-night: #5FD39A;
   --ok-tint: #E8F3ED;
@@ -96,10 +100,10 @@
   --gutter: 24px;
 
   /* radii */
-  --r-tile: 16px;
-  --r-panel: 12px;
-  --r-chart: 8px;
-  --r-control: 10px;
+  --r-tile: 0px;
+  --r-panel: 0px;
+  --r-chart: 0px;
+  --r-control: 0px;
   --r-pill: 999px;
 
   /* elevation + motion */
@@ -156,7 +160,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 img { display: block; max-width: 100%; }
 button { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-::selection { background: rgba(17, 17, 19, .12); color: var(--ink); }
+::selection { background: var(--signal); color: var(--signal-ink); }
 
 .sr-only {
   border: 0; clip: rect(0 0 0 0); height: 1px; margin: -1px; overflow: hidden;
@@ -166,8 +170,8 @@ button { color: inherit; }
 .site-container { margin: 0 auto; width: min(calc(100% - 2 * var(--gutter)), var(--page-max)); }
 
 /* Type helpers */
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; }
-.display { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.03em; }
+.display { font-family: var(--font-display); font-weight: 300; letter-spacing: -.04em; }
 .tabular { font-variant-numeric: tabular-nums; }
 .eyebrow, .card-kicker, .kicker {
   color: var(--muted);
@@ -191,31 +195,32 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 @media (max-width: 720px) { .sec-head { align-items: start; flex-direction: column; gap: 8px; margin-bottom: 20px; } }
 
 /* ===== Buttons ===== */
+/* One solid button per view. Every other action is an underlined text link. */
 .button, .pill-btn {
   align-items: center;
-  border: 1px solid var(--line-2);
+  border: 0;
   border-radius: var(--r-control);
   display: inline-flex;
   font-size: 15px;
   font-weight: 500;
-  gap: 8px;
   justify-content: center;
   min-height: 44px;
-  padding: 0 18px;
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  padding: 0 22px;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
-.button-primary { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
-.button-primary:hover, .button-primary:focus-visible { background: #2B2B30; border-color: #2B2B30; }
-.button-secondary { background: var(--tile); color: var(--ink); }
-.button-secondary:hover, .button-secondary:focus-visible { border-color: var(--ink); }
-.button-light { background: var(--on-night); border-color: var(--on-night); color: var(--night); }
+.button-primary { background: var(--signal); color: var(--signal-ink); }
+.button-primary:hover, .button-primary:focus-visible { background: var(--signal-hi); }
+.button-secondary, .button-ghost-dark { background: none; box-shadow: inset 0 -1px 0 currentColor; font-weight: 500; min-height: 32px; padding: 0 1px; }
+.button-secondary { color: var(--ink); }
+.button-secondary:hover, .button-secondary:focus-visible { box-shadow: inset 0 -2px 0 var(--signal); color: var(--signal); }
+.button-light { background: var(--on-night); color: var(--night); }
 .button-light:hover, .button-light:focus-visible { background: #FFFFFF; }
-.button-ghost-dark { background: transparent; border-color: rgba(237, 237, 239, .28); color: var(--on-night); }
-.button-ghost-dark:hover, .button-ghost-dark:focus-visible { background: rgba(237, 237, 239, .08); border-color: var(--on-night); }
+.button-ghost-dark { color: inherit; }
+.button-ghost-dark:hover, .button-ghost-dark:focus-visible { box-shadow: inset 0 -2px 0 currentColor; }
 
 /* ===== Navigation ===== */
 .skip-link {
-  background: var(--night); border-radius: 8px; color: var(--on-night); font-size: 13px;
+  background: var(--night); border-radius: 2px; color: var(--on-night); font-size: 13px;
   left: 16px; opacity: 0; padding: 8px 12px; pointer-events: none; position: fixed; top: 12px; transform: translateY(-64px);
   transition: transform var(--dur-fast) ease; z-index: 100;
 }
@@ -228,14 +233,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 }
 .site-header-solid { border-bottom-color: var(--line); }
 .nav-inner { align-items: center; display: flex; gap: 16px; height: 60px; justify-content: space-between; margin: 0 auto; width: min(calc(100% - 2 * var(--gutter)), var(--page-max)); }
-.wordmark { background: none; border: 0; color: var(--ink); cursor: pointer; font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: -.01em; padding: 4px 0; white-space: nowrap; }
+.wordmark { background: none; border: 0; color: var(--ink); cursor: pointer; font-family: var(--font-display); font-size: 15px; font-weight: 500; letter-spacing: -.01em; padding: 4px 0; white-space: nowrap; }
 .desktop-nav { display: flex; gap: 4px; }
-.desktop-nav button { background: none; border: 0; border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; padding: 6px 12px; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
-.desktop-nav button:hover, .desktop-nav button:focus-visible, .desktop-nav button[aria-current="page"] { background: var(--canvas-2); color: var(--ink); }
+.desktop-nav button { background: none; border: 0; border-radius: 0; color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; padding: 6px 12px; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+.desktop-nav button:hover, .desktop-nav button:focus-visible, .desktop-nav button[aria-current="page"] { background: none; box-shadow: inset 0 -2px 0 var(--signal); color: var(--ink); }
 .nav-actions { align-items: center; display: flex; gap: 8px; }
-.nav-resume { align-items: center; background: var(--ink); border: 1px solid var(--ink); border-radius: 8px; color: #FFFFFF; display: inline-flex; font-size: 14px; font-weight: 500; gap: 4px; min-height: 34px; padding: 0 12px; transition: background-color var(--dur-fast) ease; }
-.nav-resume:hover, .nav-resume:focus-visible { background: #2B2B30; }
-.menu-toggle { background: none; border: 1px solid var(--line-2); border-radius: 8px; cursor: pointer; display: none; height: 44px; padding: 0; width: 44px; }
+.nav-resume { align-items: center; box-shadow: inset 0 -1px 0 currentColor; color: var(--ink); display: inline-flex; font-size: 14px; font-weight: 500; min-height: 28px; padding: 0 1px; }
+.nav-resume:hover, .nav-resume:focus-visible { box-shadow: inset 0 -2px 0 currentColor; }
+.menu-toggle { background: none; border: 1px solid var(--line-2); border-radius: 2px; cursor: pointer; display: none; height: 44px; padding: 0; width: 44px; }
 .menu-toggle span { background: var(--ink); display: block; height: 1.5px; margin: 5px auto; transition: transform .2s ease; width: 18px; }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
@@ -250,17 +255,17 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 @media (max-width: 420px) { .nav-resume { display: none; } }
 
 /* Reading progress bar */
-.scroll-progress { background: var(--ink); height: 2px; left: 0; position: fixed; right: 0; top: 0; transform-origin: 0 50%; z-index: 80; }
+.scroll-progress { background: var(--signal); height: 2px; left: 0; position: fixed; right: 0; top: 0; transform-origin: 0 50%; z-index: 80; }
 
 /* ===== Footer ===== */
-.site-footer { color: var(--muted); padding: var(--s-8) 0 var(--s-6); }
-.footer-grid { align-items: end; border-top: 1px solid var(--line); display: flex; gap: 24px; justify-content: space-between; padding-top: var(--s-6); }
-.footer-name { color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -.01em; margin: 0; }
+.site-footer { color: var(--muted); padding: 0 0 var(--s-5); }
+.footer-grid { align-items: center; display: flex; gap: 24px; justify-content: space-between; padding-top: var(--s-5); }
+.footer-name { color: var(--ink); font-size: 15px; font-weight: 500; letter-spacing: -.01em; margin: 0; }
 .footer-position { font-size: 14px; line-height: 1.5; margin: 4px 0 0; max-width: 460px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .footer-links a { font-size: 14px; font-weight: 500; padding: 8px 0; transition: color var(--dur-fast) ease; }
 .footer-links a:hover, .footer-links a:focus-visible { color: var(--ink); }
-.footer-meta { display: flex; font-size: 13px; gap: 12px; justify-content: space-between; margin-top: 24px; }
+.footer-meta { display: flex; font-size: 13px; gap: 12px; justify-content: space-between; margin-top: 8px; }
 .footer-privacy { font-size: 13px; line-height: 1.5; margin: 8px 0 0; }
 @media (max-width: 720px) {
   .wordmark { align-items: center; display: inline-flex; min-height: 44px; }
@@ -276,12 +281,12 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 
 /* ===== Shared chips ===== */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips span { background: var(--canvas); border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 12px; padding: 3px 8px; white-space: nowrap; }
+.chips span { background: var(--canvas); border: 1px solid var(--line); border-radius: 2px; color: var(--muted); font-size: 12px; padding: 3px 8px; white-space: nowrap; }
 
 /* ===== Small trading diagram (Projects page) ===== */
 .build-diagram { align-items: center; display: flex; flex-direction: column; gap: 14px; height: 100%; justify-content: center; width: 100%; }
 .build-diagram .bd-row { align-items: center; display: flex; gap: 8px; }
-.build-diagram .bd-node { background: var(--tile); border: 1px solid var(--line-2); border-radius: 8px; color: var(--ink); font-size: 12px; padding: 6px 10px; white-space: nowrap; }
+.build-diagram .bd-node { background: var(--tile); border: 1px solid var(--line-2); border-radius: 2px; color: var(--ink); font-size: 12px; padding: 6px 10px; white-space: nowrap; }
 .build-diagram .bd-gate { border: 1.5px solid var(--ink); font-weight: 600; padding: 9px 12px; }
 .build-diagram .bd-arrow { color: var(--muted); font-size: 14px; }
 .build-diagram .bd-split { display: flex; gap: 14px; }
@@ -297,7 +302,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .route-fallback { min-height: 100vh; }
 
 /* Company logo tile. Matic and Legends ship wordmarks, so crop each to its mark and all tiles match. */
-.logo-tile { background: var(--tile); border: 1px solid var(--line); border-radius: 9px; display: grid; flex: none; height: 36px; overflow: hidden; place-items: center; width: 36px; }
+.logo-tile { background: var(--tile); border: 1px solid var(--line); border-radius: 2px; display: grid; flex: none; height: 36px; overflow: hidden; place-items: center; width: 36px; }
 .logo-tile img { display: block; height: 100%; object-fit: cover; width: 100%; }
 .logo-tile[data-logo="legends"] img { height: 24px; object-position: left center; width: 24px; }
 .logo-tile[data-logo="matic"] img { height: 28px; object-position: left center; width: 28px; }
+
+/* Demo wells sit on a light page again; the band that leads to the next case moves on hover. */
+.next-case { transition: background-color var(--dur) ease; }
+.next-case:hover, .next-case:focus-visible { background-color: var(--signal); }
+.next-case-arrow { transition: transform var(--dur) var(--ease-out); }
+.next-case:hover .next-case-arrow { transform: translateX(8px); }
+.chapter-title { text-wrap: balance; }

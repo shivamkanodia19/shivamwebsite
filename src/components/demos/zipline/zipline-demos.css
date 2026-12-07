@@ -32,9 +32,9 @@
 
 /* Sliders: 28px thumb, 10px track, 44px hit area */
 .zl-demo .slider input[type="range"] { height: 44px; }
-.zl-demo .slider input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--zl-p-strong) var(--pct), #3A3D46 var(--pct)); border-radius: 5px; height: 10px; }
-.zl-demo .slider input[type="range"]::-moz-range-track { background: #3A3D46; border-radius: 5px; height: 10px; }
-.zl-demo .slider input[type="range"]::-moz-range-progress { background: var(--zl-p-strong); border-radius: 5px; height: 10px; }
+.zl-demo .slider input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--zl-p-strong) var(--pct), #3A3D46 var(--pct)); border-radius: 2px; height: 10px; }
+.zl-demo .slider input[type="range"]::-moz-range-track { background: #3A3D46; border-radius: 2px; height: 10px; }
+.zl-demo .slider input[type="range"]::-moz-range-progress { background: var(--zl-p-strong); border-radius: 2px; height: 10px; }
 .zl-demo .slider input[type="range"]::-webkit-slider-thumb { background: var(--on-night); border: 4px solid var(--zl-p-strong); height: 28px; margin-top: -9px; width: 28px; }
 .zl-demo .slider input[type="range"]::-moz-range-thumb { background: var(--on-night); border: 4px solid var(--zl-p-strong); box-sizing: border-box; height: 28px; width: 28px; }
 
@@ -48,7 +48,7 @@
 .zl-tree { display: flex; flex-direction: column; gap: 6px; }
 .zl-branch { border-left: 1px dashed var(--night-line); display: flex; flex-direction: column; gap: 6px; margin-left: 4px; padding-left: 8px; }
 .zl-node {
-  align-items: baseline; background: rgba(255, 255, 255, .03); border: 1px solid var(--night-line); border-radius: 8px; display: flex; gap: 10px;
+  align-items: baseline; background: rgba(255, 255, 255, .03); border: 1px solid var(--night-line); border-radius: 2px; display: flex; gap: 10px;
   justify-content: space-between; padding: 7px 10px; position: relative; transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, opacity var(--dur-fast) ease;
 }
 .zl-branch > .zl-node::before { border-top: 1px dashed var(--night-line); content: ""; left: -9px; position: absolute; top: 50%; width: 8px; }
@@ -98,12 +98,12 @@
 .zl-pilot-empty { color: var(--on-night-2); font-size: 14px; line-height: 1.5; }
 /* Before the pilot runs, a dashed slot holds the space the plan will fill. */
 .zl-pilot-out { flex: 1 1 auto; }
-.zl-pilot-out .zl-pilot-empty { align-items: center; border: 1px dashed var(--night-line); border-radius: 10px; display: flex; flex: 1 1 auto; justify-content: center; min-height: 96px; padding: 14px 16px; text-align: center; }
+.zl-pilot-out .zl-pilot-empty { align-items: center; border: 1px dashed var(--night-line); border-radius: 2px; display: flex; flex: 1 1 auto; justify-content: center; min-height: 96px; padding: 14px 16px; text-align: center; }
 .zl-pilot-lever { color: var(--on-night-2); font-size: 14px; line-height: 1.5; }
 .zl-pilot-lever strong { color: var(--on-night); }
 .zl-pilot-note { border-left: 2px solid var(--warn-on-night); color: var(--on-night-2); font-size: 14px; line-height: 1.5; padding-left: 10px; }
 .zl-pilot-plan {
-  background: var(--zl-p-wash); border: 1px dashed var(--zl-p-strong); border-radius: 10px; color: var(--on-night); font-family: var(--font-mono);
+  background: var(--zl-p-wash); border: 1px dashed var(--zl-p-strong); border-radius: 2px; color: var(--on-night); font-family: var(--font-mono);
   font-size: 13px; line-height: 1.6; padding: 12px 14px;
 }
 

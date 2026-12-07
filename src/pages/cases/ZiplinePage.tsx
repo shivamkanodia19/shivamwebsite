@@ -70,25 +70,6 @@ export function ZiplinePage() {
       <TryFirst lead="Same driver tree, illustrative numbers. Move one lever and watch where it lands.">
         <Board>
             <LeverDemo />
-            <Tile span={{ lg: 8, md: 6 }} tone="white" className="zp-math">
-              <p className="kicker kicker-accent">The model, in one line</p>
-              <p className="zp-formula">
-                <span>profit</span> = min(<span>demand</span>, <span>supply</span>) × (<span>revenue</span> - <span>variable cost</span>) - <span>fixed costs</span>
-              </p>
-              <ul className="zp-math-notes">
-                <li>Demand = customers × orders per customer, adjusted for price with an illustrative elasticity of {ELASTICITY.toFixed(1)} from ${REF_PRICE} an order.</li>
-                <li>Supply = merchants × {ORDERS_PER_MERCHANT} orders a month each. The cap is illustrative.</li>
-                <li>Simple on purpose. A real model adds zones, time of day and site capacity.</li>
-              </ul>
-            </Tile>
-            <Tile span={{ lg: 4, md: 6 }} tone="paper" className="zp-look">
-              <p className="kicker kicker-accent">What to look for</p>
-              <ul>
-                <li><strong>Demand-limited:</strong> merchants show "no effect".</li>
-                <li><strong>Supply-limited:</strong> demand levers go flat and unfilled orders pile up.</li>
-                <li><strong>Price isn't free:</strong> charging more loses orders.</li>
-              </ul>
-            </Tile>
           </Board>
       </TryFirst>
 

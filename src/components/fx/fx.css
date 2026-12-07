@@ -1,0 +1,22 @@
+/* Site-wide pointer and scroll effects (SiteFx.tsx). Decorative only. No glows. */
+
+/* Trailing ring: follows the pointer, grows over anything clickable. */
+.fx-ring { height: 0; left: 0; opacity: 0; pointer-events: none; position: fixed; top: 0; transition: opacity .3s ease; width: 0; z-index: 300; }
+.fx-ring::before {
+  border: 1.5px solid #fff; border-radius: 50%; content: ""; height: 28px; left: -14px; mix-blend-mode: difference; position: absolute; top: -14px;
+  transition: transform .25s var(--ease-out), background-color .2s ease; width: 28px;
+}
+.fx-ring { mix-blend-mode: difference; }
+.fx-on .fx-ring { opacity: 1; }
+.fx-ring[data-hot]::before { background: #fff; transform: scale(1.9); }
+.fx-ring[data-down]::before { transform: scale(.7); }
+@media not all and (hover: hover) and (pointer: fine) { .fx-ring { display: none; } }
+
+/* Tiles answer the pointer with a darker rule, not a glow. */
+.tile, .project-card, .build, .cover-owned, .tool-row, .flowline { transition: border-color var(--dur) ease, transform var(--dur) var(--ease-out); }
+.tile:hover, .project-card:hover, .build:hover, .cover-owned:hover, .tool-row:hover, .flowline:hover { border-color: var(--ink); }
+
+/* Scroll reveal */
+.rv { opacity: 0; transform: translateY(18px); }
+.rv.rv-in { opacity: 1; transform: none; transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+@media print { .fx { display: none; } .rv { opacity: 1; transform: none; } }
