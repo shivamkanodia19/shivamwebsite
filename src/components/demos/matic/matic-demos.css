@@ -157,19 +157,7 @@
 }
 
 /* ================= Shipping strip ================= */
-.mt-strip { display: grid; gap: 0; grid-template-columns: repeat(7, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
-.mt-strip li { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-right: 10px; position: relative; }
-.mt-strip li::before { background: var(--line-2); content: ""; height: 2px; left: 0; position: absolute; right: 0; top: 7px; }
-.mt-strip li:last-child::before { right: auto; width: 16px; }
-.mt-strip-dot { background: var(--tile); border: 2px solid var(--ink); border-radius: 50%; height: 16px; position: relative; width: 16px; z-index: 1; }
-.mt-strip li.is-milestone .mt-strip-dot, .mt-strip li:nth-last-child(2) .mt-strip-dot { background: var(--accent-hot); border-color: var(--accent-hot); }
-.mt-strip-label { font-size: 14px; font-weight: 600; line-height: 1.35; }
 @media (max-width: 1100px) {
-  .mt-strip { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .mt-strip li { flex-direction: row; align-items: center; flex-wrap: wrap; padding: 0 0 18px; gap: 12px; }
-  .mt-strip li::before { bottom: 0; height: auto; left: 7px; right: auto; top: 0; width: 2px; }
-  .mt-strip li:first-child::before { top: 8px; }
-  .mt-strip li:last-child::before { bottom: auto; height: 8px; width: 2px; }
 }
 
 @media (max-width: 520px) {

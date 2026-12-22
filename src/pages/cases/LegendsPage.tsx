@@ -5,18 +5,14 @@ import {
   Chapter,
   ChapterNav,
   DecisionTable,
-  Figure,
-  Kicker,
   NextCase,
   StackLine,
-  StatusStamp,
-  SystemMap,
   Tile,
   TryFirst,
 } from "@/components/board";
-import { ConceptFunnel, MenuBoardBuilder, PricingSimulator, ReconcileDemo } from "@/components/demos/legends";
+import { MenuBoardBuilder, PricingSimulator } from "@/components/demos/legends";
 import { caseStudies } from "@/data/caseStudies";
-import { legendsChapters, legendsDecisions, legendsStack, pricingFlow } from "@/data/cases/legends";
+import { legendsChapters, legendsDecisions, legendsStack } from "@/data/cases/legends";
 import "./legends.css";
 
 const study = caseStudies.legends;
@@ -40,14 +36,6 @@ export function LegendsPage() {
           { value: "50,000+", label: "transactions reconciled in Databricks SQL" },
         ]}
         note="Presented to AT&T Stadium venue and F&B stakeholders"
-        owned={{
-          items: [
-            "New concepts: benchmarked peer NFL venues and DFW demographics, recommended two rice-bowl concepts",
-            "Fan-friendly pricing: modeled historical price elasticity and designed an A/B pilot for targeted stands",
-            "Menu boards: built a working prototype that drafts a board from a stand's SKUs",
-            "Data: reconciled the sales tables and validated stadium POS metrics",
-          ],
-        }}
       />
 
       <TryFirst lead="Pick an item and lower its price.">
@@ -59,14 +47,20 @@ export function LegendsPage() {
       <ChapterNav items={legendsChapters} />
 
       <div className="lg-chapters">
-        {/* 01 THE BRIEF */}
+        {/* 01 PRICING: the simulator above is its visual */}
         <Chapter
-          id="brief"
+          id="pricing"
           number="01"
-          title="Three questions, one set of sales data."
+          title="Which items can we price down and still grow revenue?"
         >
-          <p>AT&T Stadium is one of the biggest venues Legends runs. I took on three questions there: what to sell, what to charge, and how to show it.</p>
-          <p>Each got the same treatment: question, method, recommendation. Underneath all three sat one reconciled sales dataset.</p>
+          <p>
+            I started by reconciling 50,000+ transactions in Databricks SQL, so revenue matched across both sales tables. I also validated the stadium's
+            point-of-sale metrics for FIFA match analysis.
+          </p>
+          <p>
+            Then I modeled 1,400+ SKUs from historical price elasticity and sales heatmaps, and set a break-even bar for each item. Items that cleared it
+            went into an A/B pilot I designed for targeted stands.
+          </p>
         </Chapter>
 
         {/* 02 NEW CONCEPTS */}
@@ -76,21 +70,9 @@ export function LegendsPage() {
           title="What's missing from the menu?"
           visual={
             <Board>
-              <Figure
-                span={12}
-                number="01"
-                label="CONCEPT FUNNEL"
-                title="Lots of candidates, two picks."
-                badge="illustrative"
-                caption="Stage widths are illustrative. Only the final count is real."
-              >
-                <ConceptFunnel />
-              </Figure>
               <Tile span={12} tone="tint" className="lg-rec">
-                <Kicker tone="accent">Recommendation</Kicker>
-                <p className="lg-rec-title">Two rice-bowl concepts for a concert menu launch.</p>
+                <p className="lg-rec-title">I recommended two rice-bowl concepts for a concert menu launch.</p>
                 <p className="lg-rec-note">Built mostly from ingredients the stadium already stocks. I flagged the few that needed sourcing.</p>
-                <StatusStamp status="PRESENTED" />
               </Tile>
             </Board>
           }
@@ -101,40 +83,10 @@ export function LegendsPage() {
           </p>
         </Chapter>
 
-        {/* 03 PRICING */}
-        <Chapter
-          id="pricing"
-          number="03"
-          title="Which items can we price down and still grow revenue?"
-          visual={
-            <Board>
-              <Figure
-                number="02"
-                label="DATA FLOW"
-                title="From receipts to a pilot."
-                badge="illustrative"
-                legend={[
-                  { label: "Data", kind: "solid" },
-                  { label: "Advance path", kind: "solid", color: "var(--accent-hot)" },
-                  { label: "Held", kind: "solid", color: "var(--faint)" },
-                ]}
-              >
-                <SystemMap config={pricingFlow} stepper />
-              </Figure>
-            </Board>
-          }
-        >
-          <p>Fans notice prices. So where does a lower price bring in enough extra sales to pay for itself?</p>
-          <p>
-            I modeled 1,400+ SKUs from historical price elasticity and sales heatmaps, then set a break-even bar for each item. Items that cleared it went
-            into an A/B pilot I designed for targeted stands.
-          </p>
-        </Chapter>
-
-        {/* 04 MENU BOARDS */}
+        {/* 03 MENU BOARDS */}
         <Chapter
           id="menus"
-          number="04"
+          number="03"
           title="How can a menu board help fans decide faster?"
           visual={
             <Board>
@@ -144,21 +96,6 @@ export function LegendsPage() {
         >
           <p>A menu board is the last thing a fan reads before ordering. I gave each product a job, then built a working prototype that drafts a board from a stand's SKUs.</p>
           <p>An AI agent drafts the board and fixed rules check it, because brand rules and price formatting can't be left to a model. Built at AT&T Stadium, designed to scale across Legends' 400+ venues.</p>
-        </Chapter>
-
-        {/* 05 FOUNDATION */}
-        <Chapter
-          id="foundation"
-          number="05"
-          title="None of this works if the numbers don't add up."
-          visual={
-            <Board>
-              <ReconcileDemo />
-            </Board>
-          }
-        >
-          <p>I reconciled 50,000+ transactions in Databricks SQL so revenue, units, transactions and average order value matched across both sales tables.</p>
-          <p>The same tables fed the pricing model and the point-of-sale (POS) stadium metrics I validated for FIFA match analysis.</p>
         </Chapter>
       </div>
 

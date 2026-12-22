@@ -35,19 +35,24 @@ export function ChapterNav({ items, variant = "pills", label = "" }: ChapterNavP
   }, [active]);
 
   useEffect(() => {
-    if (variant !== "pills" || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-30% 0px -60% 0px" },
-    );
-    items.forEach((item) => {
-      const node = document.getElementById(item.id);
-      if (node) observer.observe(node);
-    });
-    return () => observer.disconnect();
+    if (variant !== "pills") return;
+    /* The current chapter is the last one whose top has passed 40% of the screen, however fast you got there. */
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      const passed = items.filter((item) => (document.getElementById(item.id)?.getBoundingClientRect().top ?? Infinity) <= line);
+      setActive(passed.at(-1)?.id ?? null);
+    };
+    const onScroll = () => { frame ||= window.requestAnimationFrame(update); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [items, variant]);
 
   if (variant === "toc") {

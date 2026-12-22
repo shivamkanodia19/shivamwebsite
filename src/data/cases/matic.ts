@@ -14,12 +14,6 @@ export const maticReceipts = [
   { value: "~90 min", label: "projected time back per physician, per day" },
 ];
 
-export const maticOwned = [
-  "Led the build of PulseMatic, from physician discovery to integration into Provider AI",
-  "Put plain rule checks in front of the model, so risky items never get a draft",
-  "Sent only the relevant chart sections instead of the full chart",
-];
-
 export const maticChapters = [
   { id: "how", number: "01", title: "How it works" },
   { id: "redesign", number: "02", title: "The redesign" },
@@ -118,16 +112,6 @@ export const maticDecisions: DecisionRow[] = [
     gaveUp: "Full automation",
     why: "Physicians have to trust it first. More automation can come later.",
   },
-];
-
-export const shippingStops = [
-  { label: "Discovery" },
-  { label: "User stories" },
-  { label: "Sprints" },
-  { label: "CI/CD" },
-  { label: "Demos" },
-  { label: "In Provider AI" },
-  { label: "Physician testing", status: "IN PHYSICIAN TESTING" },
 ];
 
 export const handoff = [

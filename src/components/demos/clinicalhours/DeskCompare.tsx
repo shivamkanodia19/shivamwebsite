@@ -1,5 +1,5 @@
-import { CompareSlider, StatusStamp } from "@/components/board";
-import { beforeSources, pipeline, proposedRules } from "@/data/cases/clinicalhours";
+import { CompareSlider } from "@/components/board";
+import { beforeSources, pipeline } from "@/data/cases/clinicalhours";
 import "./clinicalhours-demos.css";
 
 /* Converging curves from each source chip to the coordinator. Drawn in a 100 x 100 box stretched to fit. */
@@ -36,7 +36,7 @@ export function DeskBefore() {
   );
 }
 
-/** After: one role-based workflow. Shipped stages are solid; proposed and in-development items stay dashed. */
+/** After: one role-based workflow. */
 export function DeskAfter() {
   return (
     <div className="chd chd-after">
@@ -55,25 +55,6 @@ export function DeskAfter() {
           <strong>CSV import</strong>
           <span>existing volunteers</span>
         </div>
-        <div className="chd-chip chd-chip-dev">
-          <strong>AI credential check</strong>
-          <StatusStamp status="IN DEVELOPMENT" dashed />
-        </div>
-      </div>
-      <div className="chd-proposed">
-        <div className="chd-proposed-head">
-          <p>Proposed automations (next): trigger → condition → action</p>
-          <StatusStamp status="PROPOSED" dashed />
-        </div>
-        <ul>
-          {proposedRules.map((rule) => (
-            <li key={rule.trigger}>
-              <span>{rule.trigger}</span>
-              <span>→ {rule.condition}</span>
-              <span>→ {rule.action}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   );

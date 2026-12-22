@@ -14,7 +14,6 @@ import {
 } from "@/components/board";
 import { DeskCompare } from "@/components/demos/clinicalhours/DeskCompare";
 import { GrowthDemo } from "@/components/demos/clinicalhours/GrowthDemo";
-import { UserGrowth } from "@/components/demos/clinicalhours/UserGrowth";
 import { PivotPath } from "@/components/demos/clinicalhours/PivotPath";
 import { caseStudies } from "@/data/caseStudies";
 import { chChapters, chDecisions, chOwned, chReceipts, chRecognition, chStack } from "@/data/cases/clinicalhours";
@@ -123,7 +122,6 @@ export function ClinicalHoursPage() {
                 { label: "shipped workflow", kind: "solid", color: "var(--accent-hot)" },
                 { label: "student portal", kind: "dot", color: "var(--accent-hot)" },
                 { label: "admin portal", kind: "dot", color: "var(--ink)" },
-                { label: "proposed / in development", kind: "dashed", color: "var(--muted)" },
               ]}
               caption="Stage names are simplified."
             >
@@ -136,7 +134,6 @@ export function ClinicalHoursPage() {
           We deployed the MVP at BCS Free Health Clinic, where recruiting ran on email threads and spreadsheets. We moved their whole volunteer
           program onto one workflow, and a CSV import brought in every existing volunteer.
         </p>
-        <p>The dashed items are what the clinic asked for next. We didn&apos;t build those while I was there.</p>
       </Chapter>
 
       {/* 03 */}
@@ -145,18 +142,10 @@ export function ClinicalHoursPage() {
         number="03"
         className="chx-chapter"
         title="Where the growth came from."
-        visual={
-          <div className="chx-split chx-split-chart">
-            <Tile className="chx-growth-tile">
-              <UserGrowth showDirectory={false} />
-            </Tile>
-            <div className="chx-aside">
-              <p>Signups were steady but slow, so I ran SQL on our signup, referral and retention data.</p>
-              <p>It pointed at pre-health student orgs and peer referrals, so we put our marketing there. Growth picked up within two weeks.</p>
-            </div>
-          </div>
-        }
-      />
+      >
+        <p>Signups were steady but slow, so I ran SQL on our signup, referral and retention data.</p>
+        <p>It pointed at pre-health student orgs and peer referrals, so we put our marketing there. Growth picked up within two weeks.</p>
+      </Chapter>
 
       {/* 04 */}
       <Chapter

@@ -4,8 +4,7 @@ import type { ChapterItem, DecisionRow, Receipt } from "@/components/board";
  * ClinicalHours case page copy. Every number here comes from the fact base
  * (BRIEF 1.4 with DECISIONS / OVERRIDES / verify-* corrections):
  * 1,000+ students (owner-confirmed), +325% and 150+ applications, -50% recruiting
- * time, top 10% of YC applicants, $750 to $1,250 per clinic per year.
- * Proposed automations are always labeled proposed. No en/em dashes in visible text.
+ * time, top 10% of YC applicants, $750 to $1,250 per clinic per year. No en/em dashes in visible text.
  */
 
 export const chReceipts: Receipt[] = [
@@ -58,12 +57,6 @@ export const pipeline: PipelineStage[] = [
   { id: "onboard", label: "Onboarding", sub: "templated email by position", portal: "admin" },
   { id: "schedule", label: "Scheduled", sub: "volunteer schedule", portal: "admin" },
   { id: "hours", label: "Hours tracked", sub: "per volunteer", portal: "student" },
-];
-
-export const proposedRules = [
-  { trigger: "applicant submitted", condition: "complete?", action: "route to review" },
-  { trigger: "onboarding incomplete", condition: "2 weeks?", action: "remind" },
-  { trigger: "month end", condition: "active?", action: "send evaluation" },
 ];
 
 /* ---------- 04: recognition ---------- */

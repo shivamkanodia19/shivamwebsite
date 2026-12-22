@@ -221,7 +221,8 @@ for (const viewport of [
       if (viewport.width >= 1024) await expect(page.getByRole("navigation", { name: "Case studies" }).getByRole("link")).toHaveCount(3);
       await expect(page.getByText("What I'm not claiming")).toHaveCount(0);
       await expect(page.getByRole("link", { name: `Next: ${study.next.name}` })).toHaveAttribute("href", study.next.href);
-      expect(await page.locator("[role='img']").count()).toBeGreaterThan(0);
+      /* Legends shows its work through the two live demos, not a diagram */
+      if (study.path !== "/work/legends") expect(await page.locator("[role='img']").count()).toBeGreaterThan(0);
       expect(await page.locator("[aria-live]").count()).toBeGreaterThan(0);
 
       for (const image of await page.locator("main img").all()) await image.scrollIntoViewIfNeeded();
@@ -368,4 +369,15 @@ test("in-page links jump without motion when the visitor asks for less", async (
   await link.click();
   const top = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top);
   expect(top).toBeLessThan(200);
+});
+
+test("the chapter tabs keep up when you jump down the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/work/matic");
+  const tabs = page.getByRole("navigation", { name: "Chapters" });
+  await expect(tabs.getByRole("link")).toHaveCount(3);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(tabs.locator("a[aria-current]")).toHaveText("Shipping it");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(tabs.locator("a[aria-current]")).toHaveCount(0);
 });

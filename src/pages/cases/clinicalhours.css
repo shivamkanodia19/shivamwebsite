@@ -17,7 +17,6 @@
 @media (max-width: 999px) { .chx-split > .chx-aside { order: -1; } }
 @media (min-width: 1000px) {
   .chx-split { gap: 56px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .chx-split-chart { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
 
 /* product shot: no tile around it, just the browser frame */
@@ -51,9 +50,6 @@
 /* the shared cover packs receipts 2-up at <=720px, which crowds the long pilot labels at 390 */
 @media (max-width: 560px) {
   .chx-cover .cover-receipts { gap: 18px; grid-template-columns: minmax(0, 1fr); }
-}
-
-@media (max-width: 720px) {
 }
 
 /* Chapter 01: the product shot gets the wide column and the prose starts at its top edge.

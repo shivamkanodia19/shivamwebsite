@@ -3,19 +3,11 @@
 /* Calm rhythm: generous air between chapters, one visual each. */
 /* Chapter spacing, prose size and width come from the shared board styles. */
 
-/* Recommendation tile beside the concept funnel */
+/* Recommendation tile */
 .lg-rec { align-self: start; display: flex; flex-direction: column; gap: 14px; }
-.lg-rec-title { font-family: var(--font-display); font-size: clamp(22px, 2vw, 26px); font-weight: 600; letter-spacing: 0; line-height: 1.22; margin: 0; max-width: 22ch; }
+.lg-rec-title { font-family: var(--font-display); font-size: clamp(22px, 2vw, 26px); font-weight: 600; letter-spacing: 0; line-height: 1.22; margin: 0; max-width: 26ch; }
 .lg-rec-note { color: var(--muted); font-size: 16px; line-height: 1.55; margin: 0; max-width: 40ch; }
-.lg-rec .stamp { align-self: flex-start; }
-/* Full-width band on wide screens: title left, note and stamp right. */
-@media (min-width: 900px) {
-  .lg-rec { align-items: start; display: grid; gap: 12px 48px; grid-template-areas: "kicker kicker" "title note" "title stamp"; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .lg-rec > .kicker { grid-area: kicker; }
-  .lg-rec-title { grid-area: title; }
-  .lg-rec-note { grid-area: note; }
-  .lg-rec .stamp { grid-area: stamp; justify-self: start; }
-}
+@media (min-width: 900px) { .lg-rec { align-items: center; display: grid; gap: 48px; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Trade-offs: the table spans the full row on desktop. */
 .lg-tradeoffs { padding-top: var(--s-8); }
