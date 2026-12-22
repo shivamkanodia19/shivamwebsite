@@ -129,7 +129,7 @@ export const ithil = {
   when: "Nov 2026 to now",
   mark: "/brand/ithil-mark.png",
   site: "https://www.ithillabs.com",
-  headline: "Small, specialized AI models that companies can own.",
+  headline: "Small, specialized AI models that companies can own. Funded pilots with Whataburger and Althais.",
   metric: { value: "+27%", label: "medical coding case accuracy vs. a 120B model" },
 } as const;
 

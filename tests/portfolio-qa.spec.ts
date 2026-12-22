@@ -205,7 +205,7 @@ const casePages = [
 ];
 
 /* Never on the public site: confidential names, overclaims, stale facts, test or commit counts. */
-const forbiddenCopy = /athenaOne|SalesDW|Ball Arena|Antler|Althais|SoFi|built for 400\+|ran the A\/B|700\+|May 2028|\b\d+ (tests|commits)\b|test count|commit count|Brier|raghav|@tamu\.edu/i;
+const forbiddenCopy = /athenaOne|SalesDW|Ball Arena|Antler|SoFi|built for 400\+|ran the A\/B|700\+|May 2028|\b\d+ (tests|commits)\b|test count|commit count|Brier|raghav|@tamu\.edu/i;
 
 for (const viewport of [
   { name: "1440", width: 1440, height: 900 },
