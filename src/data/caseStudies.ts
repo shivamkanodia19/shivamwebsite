@@ -7,15 +7,11 @@
 
 export type CaseSlug = "matic" | "legends" | "clinicalhours";
 
-export type HeadlineMetric = {
-  value: string;
-  label: string;
-};
-
 export type CaseCard = {
   headline: string;
   summary: string;
-  metrics: [HeadlineMetric, HeadlineMetric];
+  /** the outcome as one plain sentence, shown after the headline on the home page */
+  result: string;
   /** optional breadth chips under the summary */
   chips?: string[];
   cta: string;
@@ -52,10 +48,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     card: {
       headline: "An AI inbox that drafts replies for physicians.",
       summary: "I led the build of PulseMatic, built to handle 50 to 100 refill, lab, and chart tasks a day, now in physician testing. It's integrated into Provider AI.",
-      metrics: [
-        { value: "~90 min", label: "projected time back per physician, per day" },
-        { value: "90%", label: "of drafts approved on first pass, in physician testing" },
-      ],
+      result: "In testing, they approved 90% of drafts on the first pass.",
       cta: "Read the case",
     },
   },
@@ -72,10 +65,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     card: {
       headline: "Pricing and menus for AT&T Stadium & the Dallas Cowboys.",
       summary: "Modeled fan-friendly pricing, benchmarked 10+ NFL venues, recommended two new concepts and designed a pilot. The tools are designed to scale across Legends' 400+ venues.",
-      metrics: [
-        { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing" },
-        { value: "1,400+", label: "SKUs modeled from historical elasticity" },
-      ],
+      result: "The pricing work is projected to add $3.6M a year.",
       chips: ["Pricing", "Menu boards", "New concepts", "POS data"],
       cta: "Read the case",
     },
@@ -93,10 +83,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     card: {
       headline: "Volunteer software for free clinics.",
       summary: "I ran partnerships, pricing and growth. 1,000+ students signed up, and our partner clinic moved its whole volunteer program onto it.",
-      metrics: [
-        { value: "+325%", label: "volunteer applications at our partner clinic" },
-        { value: "Top 10%", label: "of Y Combinator applicants" },
-      ],
+      result: "Volunteer applications at our partner clinic rose 325%.",
       cta: "Read the case",
     },
   },
@@ -109,8 +96,8 @@ export const zipline = {
   when: "Spring 2027",
   mark: "/brand/zipline-mark.png",
   site: "https://www.zipline.com/",
-  headline: "Joining the commercial operations team.",
-  metric: { value: "Incoming", label: "Austin, TX" },
+  headline: "Joining the commercial operations team in Austin.",
+  result: "",
 } as const;
 
 export const ithil = {
@@ -119,8 +106,8 @@ export const ithil = {
   when: "Nov 2026 to now",
   mark: "/brand/ithil-mark.png",
   site: "https://www.ithillabs.com",
-  headline: "Small, specialized AI models that companies can own. Funded pilots with Whataburger and Althais.",
-  metric: { value: "+27%", label: "medical coding case accuracy vs. a 120B model" },
+  headline: "Small, specialized AI models that companies can own.",
+  result: "Funded pilots with Whataburger and Althais. On medical coding, ours beat a 120B model's case accuracy by 27%.",
 } as const;
 
 /** Landing order: incoming first, then most recent. */

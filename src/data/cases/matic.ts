@@ -2,17 +2,13 @@
  * Matic / PulseMatic case page copy and diagram config.
  * Every number here must exist in the fact base (review/BRIEF.md section 1.2)
  * with the corrected wording from DECISIONS / OVERRIDES / verify-*.md.
- * Page number budget (outside demos): 50 to 100, 90%, 64% / 82%, ~90 min.
+ * Page number budget (outside demos): 90%, 64% / 82%, ~90 min.
  * Never use the en dash or em dash characters in this file's strings.
  */
 import type { DecisionRow, SystemMapConfig } from "@/components/board";
 
-export const maticReceipts = [
-  { value: "50 to 100", label: "refill, lab, and chart tasks a day it's built to handle" },
-  { value: "90%", label: "of drafts approved by physicians on first pass, in testing" },
-  { value: "-64% / -82%", label: "latency and token cost, retrieval vs. full-chart prompts" },
-  { value: "~90 min", label: "projected time back per physician, per day" },
-];
+export const maticOutcome =
+  "In testing, physicians approved 90% of drafts on the first pass. Sending the model only the chart sections it needs made it 64% faster and 82% cheaper than sending the full chart. We project it gives each physician about 90 minutes back a day.";
 
 export const maticChapters = [
   { id: "how", number: "01", title: "How it works" },

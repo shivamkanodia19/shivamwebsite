@@ -111,7 +111,7 @@ test("15-second recruiter scan identifies the complete range", async ({ page }) 
 test("30-second evidence scan exposes proof and contact paths", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  for (const proof of ["~90 min", "$3.6M", "+325%", "Top 10%", "volunteer applications", "65 inputs", "Aggie Venture Fund"]) {
+  for (const proof of ["90% of drafts", "$3.6M a year", "325%", "Top 10%", "volunteer applications", "65 inputs", "Aggie Venture Fund"]) {
     await expect(page.getByText(proof, { exact: false }).first()).toBeAttached();
   }
   await expect(page.getByRole("link", { name: /Resume/ }).first()).toHaveAttribute("href", "/resume.pdf");
@@ -142,7 +142,6 @@ test("recognition lists selectivity and the strength record", async ({ page }) =
   await expect(page.getByRole("link", { name: /Three first-place USAPL meets/ })).toHaveAttribute("href", /openpowerlifting\.org/);
   await expect(page.getByText("152.5 kg competition bench")).toBeVisible();
   await expect(page.getByText("Top 10% of applicants, with ClinicalHours").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: /Problems Worth Solving/ })).toHaveAttribute("href", /news\.engineering\.tamu\.edu/);
   await expect(page.getByText("Honorable mention, $250")).toBeVisible();
   await expect(page.getByText("Texas A&M Ideas Challenge")).toBeVisible();
   await expect(page.getByAltText("Y Combinator").first()).toBeVisible();
@@ -263,7 +262,7 @@ for (const viewport of [
 
     await page.goto("/work/legends");
     await expect(page.getByText(/\$3\.6M/).first()).toBeVisible();
-    await expect(page.getByText("projected annual uplift from fan-friendly pricing").first()).toBeVisible();
+    await expect(page.getByText(/pricing is projected to add/).first()).toBeVisible();
     await page.getByRole("link", { name: "All work" }).click();
     await expect(page).toHaveURL(/\/#work$/);
   });

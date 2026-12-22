@@ -17,7 +17,7 @@ import { GrowthDemo } from "@/components/demos/clinicalhours/GrowthDemo";
 import { ProductShots } from "@/components/demos/clinicalhours/ProductShots";
 import { PivotPath } from "@/components/demos/clinicalhours/PivotPath";
 import { caseStudies } from "@/data/caseStudies";
-import { chChapters, chDecisions, chOwned, chReceipts, chRecognition, chStack } from "@/data/cases/clinicalhours";
+import { chChapters, chDecisions, chOwned, chOutcome, chRecognition, chStack } from "@/data/cases/clinicalhours";
 import "./clinicalhours.css";
 
 const study = caseStudies.clinicalhours;
@@ -32,7 +32,7 @@ export function ClinicalHoursPage() {
           when={`${study.when}, ${study.place}`}
           thesis={"Volunteer software for free clinics."}
           lede="We started as a way for pre-health students to find clinical volunteering. Talking to clinics changed it twice."
-          receipts={chReceipts}
+          outcome={chOutcome}
           owned={{ items: chOwned }}
           actions={
             <TrackedLink

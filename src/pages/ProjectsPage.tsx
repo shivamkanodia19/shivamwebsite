@@ -80,11 +80,6 @@ export function ProjectsPage() {
               <p className="project-description">{project.description}</p>
               {project.ownership ? <p className="project-owned">{project.ownership}</p> : null}
               <strong>{project.proof}</strong>
-              {project.article ? (
-                <TrackedLink className="project-article" href={project.article} target="_blank" rel="noopener noreferrer" tracking={{ eventName: "element_clicked", properties: { element_id: "problems-worth-solving", label: "Problems Worth Solving", section_id: "projects", destination_type: "external" } }}>
-                  Read the article <span className="arr arr-ne" aria-hidden="true">↗</span>
-                </TrackedLink>
-              ) : null}
             </article>
           ))}
         </div>

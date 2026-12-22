@@ -1,5 +1,6 @@
 /* /projects: light restyle onto the Proof Board tokens. */
-.projects-hero { padding: 24px 0 8px; }
+.projects-hero { padding: 24px 0 0; }
+.projects-hero + .case-block { padding-top: 40px; }
 .projects-hero h1 { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 650; letter-spacing: -.02em; line-height: 1.02; margin: 12px 0 0; }
 .projects-hero > p:last-child { color: var(--muted); font-size: var(--t-body-l); line-height: 1.55; margin: 14px 0 0; max-width: 60ch; }
 .case-block { padding-top: var(--s-8); scroll-margin-top: 80px; }
@@ -7,9 +8,9 @@
 .case-block-head h2 { font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); font-weight: 650; letter-spacing: -.02em; line-height: 1.05; margin: 8px 0 0; }
 
 .builds-grid { display: grid; gap: var(--board-gap); grid-template-columns: repeat(auto-fit, minmax(268px, 1fr)); }
-.build { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 18px; transition: border-color var(--dur-fast) ease; }
+.build { background: color-mix(in srgb, var(--c) 9%, #FFFFFF); border: 1px solid color-mix(in srgb, var(--c) 18%, #FFFFFF); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 18px; transition: border-color var(--dur-fast) ease; }
 .build:hover { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); }
-.build-visual { aspect-ratio: 16 / 10; background: color-mix(in srgb, var(--c) 9%, #FFFFFF); border-radius: var(--r-panel); margin-bottom: 16px; overflow: hidden; padding: 8px; }
+.build-visual { aspect-ratio: 16 / 10; background: color-mix(in srgb, var(--c) 24%, #FFFFFF); border-radius: var(--r-panel); margin-bottom: 16px; overflow: hidden; padding: 8px; }
 .build-visual img { border-radius: 8px; display: block; height: 100%; object-fit: cover; object-position: 50% 26%; transition: transform .5s var(--ease-out); width: 100%; }
 @media (hover: hover) { .build:hover .build-visual img { transform: scale(1.035); } }
 /* Hovering the trader sends an idea through the diagram: agent, risk engine, order. */
@@ -43,14 +44,14 @@ a.tool:hover, a.tool:focus-visible { border-color: var(--ink); }
 .tool-link { color: #7A540B; flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; white-space: nowrap; }
 
 .featured-projects { display: grid; gap: var(--board-gap); grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.project-card { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 22px; transition: border-color var(--dur-fast) ease; }
+.project-card { background: color-mix(in srgb, var(--c) 9%, #FFFFFF); border: 1px solid color-mix(in srgb, var(--c) 18%, #FFFFFF); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 22px; transition: border-color var(--dur-fast) ease; }
 .project-card:hover { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); }
 .project-meta { align-items: baseline; color: var(--muted); display: flex; font-size: 13px; gap: 4px 12px; justify-content: space-between; margin: 0; }
 .project-meta span { color: var(--c); font-weight: 500; }
 .project-meta time { flex: none; font-variant-numeric: tabular-nums; }
 .project-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin: 10px 0 0; }
 .project-description { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 10px 0 0; }
-.project-owned { border-top: 1px solid var(--line); font-size: 13px; line-height: 1.55; margin: 16px 0 0; padding-top: 12px; }
+.project-owned { border-top: 1px solid color-mix(in srgb, var(--c) 20%, #FFFFFF); font-size: 13px; line-height: 1.55; margin: 16px 0 0; padding-top: 12px; }
 /* outcome line: pinned to the card bottom with a fixed two-line box, so every outcome starts on one shared line per row */
 .project-card > strong { color: var(--ink); display: block; text-wrap: balance; font-size: 13px; line-height: 1.4; margin-top: auto; min-height: calc(2 * 1.4em + 14px); padding-top: 14px; }
 @media (max-width: 1100px) { .featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -65,23 +66,19 @@ a.tool:hover, a.tool:focus-visible { border-color: var(--ink); }
 }
 
 /* A card with a photo takes the whole first row: photo on the left, text on the right. */
-.project-card-photo { column-gap: 32px; display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 1fr repeat(6, auto) 1fr; padding: 12px; }
+.project-card-photo { background: var(--tile); border-color: var(--line); column-gap: 32px; display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 1fr repeat(5, auto) 1fr; padding: 12px; }
 .project-card-photo > * { grid-column: 2; padding-right: 16px; }
 .project-card-photo > img { border-radius: var(--r-panel); display: block; grid-column: 1; grid-row: 1 / -1; height: auto; padding: 0; width: 100%; }
 .project-card-photo > .project-meta { grid-row: 2; }
 .project-card-photo > h3 { font-size: 28px; grid-row: 3; }
 .project-card-photo > .project-owned { grid-row: 5; }
 .project-card-photo > strong { grid-row: 6; }
-.project-card-photo > .project-article { grid-row: 7; }
 .project-card-photo > .project-description { font-size: 15px; grid-row: 4; }
 .project-card-photo > strong { min-height: 0; }
-.project-article { color: var(--c); font-size: 13px; font-weight: 500; margin-top: 6px; }
-.project-article:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 720px) {
   .project-card-photo { display: flex; padding: 12px 12px 20px; }
   .project-card-photo > :not(img) { padding-left: 10px; padding-right: 10px; }
   .project-card-photo > .project-meta { margin-top: 16px; }
-  .project-article { align-items: center; display: inline-flex; font-size: 14px; gap: 4px; min-height: 44px; }
 }
 
 /* Seven cards sit under the photo card, so the last one spans two columns to close its row. */

@@ -83,18 +83,14 @@ p.kicker, div.kicker { display: flex; }
 }
 
 /* Readouts */
-.demo-readouts dl { display: grid; gap: 8px; margin: 0; }
-.readout { background: var(--night-2); border-radius: var(--r-chart); min-width: 0; padding: 10px 12px; }
-.readout dt { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
-.readout dd { color: var(--on-night); font-family: var(--font-display); font-size: 28px; font-variant-numeric: lining-nums; font-weight: 650; letter-spacing: -.02em; line-height: 1.1; margin: 4px 0 0; }
+.demo-readouts dl { margin: 0; }
+.readout { align-items: baseline; border-top: 1px solid var(--night-line); display: flex; gap: 16px; justify-content: space-between; min-width: 0; padding: 7px 0; }
+.readout dt { color: var(--on-night-2); font-size: 14px; }
+.readout dd { color: var(--on-night); font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 500; margin: 0; text-align: right; }
 .readout-up dd { color: var(--ok-on-night); }
 .readout-down dd { color: var(--bad-on-night); }
 .readout-hot dd { color: var(--accent-hot); }
 .demo-verdict { color: var(--on-night); font-size: 16px; font-weight: 500; line-height: 1.45; margin: 12px 0 0; }
-@media (max-width: 720px) {
-  .demo-readouts dl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .readout dd { font-size: 22px; }
-}
 
 /* Segmented control */
 .segmented { background: var(--night-2); border-radius: 10px; display: inline-flex; flex-wrap: wrap; gap: 4px; max-width: 100%; padding: 4px; }
@@ -222,15 +218,9 @@ p.kicker, div.kicker { display: flex; }
 .cover-owned ul { display: flex; flex-direction: column; gap: 10px; list-style: none; margin: 12px 0 0; padding: 0; }
 .cover-owned li { font-size: 15px; line-height: 1.45; padding-left: 18px; position: relative; }
 .cover-owned li::before { background: var(--accent); border-radius: 50%; content: ""; height: 6px; left: 0; position: absolute; top: .55em; width: 6px; }
-.cover-receipts { border-top: 1px solid var(--line); display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 0; padding-top: 24px; }
-.receipt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.receipt-value { font-family: var(--font-display); font-size: var(--t-metric); font-variant-numeric: lining-nums; font-weight: 650; letter-spacing: -.02em; line-height: 1; }
-.receipt-label { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0; }
+.cover-outcome { font-size: 16px; line-height: 1.6; margin: 14px 0 0; max-width: 60ch; text-wrap: pretty; }
 .cover-note { margin: 0; }
 @media (max-width: 900px) { .cover-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 720px) { .cover-receipts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Long status stamps (IN PHYSICIAN TESTING) need the full width on phones. */
-@media (max-width: 560px) { .cover-receipts { gap: 18px; grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Chapter nav ---------- */
 .chapter-pills { align-items: center; background: color-mix(in srgb, var(--canvas) 96%, transparent); border-bottom: 1px solid var(--line); display: flex; gap: 14px; margin: var(--s-6) 0 0; overflow-x: auto; padding: 10px 0; position: sticky; scrollbar-width: none; top: 60px; z-index: 20; }

@@ -4,10 +4,19 @@
 .beyond-title-sm { font-size: 22px; }
 .beyond-open { font-size: 14px; font-weight: 500; white-space: nowrap; }
 
+/* Each tile sits on its own color: maroon, blue, gold, and Temper's green. */
+.avf-tile { --c: #7A1F1F; }
+.velo-tile { --c: #2F5F8A; }
+.research-tile { --c: #B07A1E; }
+.avf-tile, .velo-tile, .research-tile { background: color-mix(in srgb, var(--c) 10%, #FFFFFF); border-color: color-mix(in srgb, var(--c) 20%, #FFFFFF); }
+:is(.avf-tile, .velo-tile) .kicker { color: var(--c); }
+.velo-tile .beyond-title { margin: -6px 0 -8px; }
+.research-tile .beyond-open { color: #7A540B; }
+
 /* Aggie Venture Fund tile */
 .avf-tile { display: flex; flex-direction: column; gap: 16px; }
 .avf-copy { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0; max-width: 64ch; }
-.avf-board { background: var(--canvas); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 14px; }
+.avf-board { background: var(--tile); border: 1px solid color-mix(in srgb, var(--c) 16%, #FFFFFF); border-radius: var(--r-panel); padding: 14px; }
 .avf-controls { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; margin-bottom: 10px; }
 .avf-synth { color: var(--muted); font-size: 12px; }
 .avf-grid { border-collapse: separate; border-spacing: 0 4px; width: 100%; }
@@ -35,16 +44,13 @@
 .velo-tile { display: flex; flex-direction: column; gap: 16px; }
 .velo-copy { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0; }
 .velo-flow { margin: 4px 0; }
-.velo-bottom { align-items: stretch; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) 150px; margin-top: auto; }
-.velo-stats { display: grid; gap: 10px; margin: 0; }
-.velo-stats div { border-top: 1px solid var(--line); padding-top: 10px; }
-.velo-stats dt { color: #2F5F8A; font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
-.velo-stats dd { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+.velo-bottom { align-items: stretch; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) 190px; margin-top: auto; }
+.velo-result { align-self: end; font-size: 15px; line-height: 1.6; margin: 0; }
 .velo-photo { border-radius: var(--r-chart); margin: 0; overflow: hidden; }
 .velo-photo img { height: 100%; object-fit: cover; object-position: 50% 45%; width: 100%; }
 
 /* Temper: the one dark tile, because it is live. The dashboard inside is the real thing. */
-.temper-tile { background: var(--night); border-color: transparent; color: var(--on-night); display: flex; flex-direction: column; gap: 22px; }
+.temper-tile { --night: #18231A; --night-2: #233126; --night-line: #37483A; --on-night-2: #AEBBAF; background: var(--night); border-color: transparent; color: var(--on-night); display: flex; flex-direction: column; gap: 22px; }
 .temper-head { align-items: end; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; }
 .kicker.temper-kicker { color: var(--sage-on-night); }
 .temper-copy { color: var(--on-night-2); font-size: 15px; line-height: 1.6; margin: 0; max-width: 58ch; }

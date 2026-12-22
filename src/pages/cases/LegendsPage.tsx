@@ -30,12 +30,7 @@ export function LegendsPage() {
         when={`${study.when}, ${study.place}`}
         thesis="AT&T Stadium & the Dallas Cowboys."
         lede="I spent the summer on food and beverage there, working on new menu concepts, pricing and menu boards."
-        receipts={[
-          { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing" },
-          { value: "1,400+", label: "SKUs modeled from historical price elasticity" },
-          { value: "50,000+", label: "transactions reconciled in Databricks SQL" },
-        ]}
-        note="Presented to AT&T Stadium venue and F&B stakeholders"
+        outcome="Our fan-friendly pricing is projected to add $3.6M a year. I presented it to the AT&T Stadium venue and food and beverage teams."
       />
 
       <TryFirst lead="Pick an item and lower its price.">

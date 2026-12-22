@@ -53,7 +53,7 @@ export function AvfTile() {
       <div className="avf-head">
         <div>
           <p className="kicker">Venture Associate at Aggie Venture Fund, since Aug 2026</p>
-          <h3 className="beyond-title beyond-title-sm">Nine startups. One grant recommendation.</h3>
+          <h3 className="beyond-title beyond-title-sm">Picking one startup for a $10K grant</h3>
         </div>
       </div>
       <p className="avf-copy">
@@ -148,7 +148,7 @@ export function VeloTile() {
       <AnimatedBeam
         className="velo-flow"
         tone="light"
-        color="var(--ink)"
+        color="#2F5F8A"
         stackBelow={520}
         ariaLabel="Velo pipeline: a federal order changes, Velo searches 495 policy documents, ranks the affected sections, drafts source-cited edits, and a reviewer approves them."
         nodes={[
@@ -160,11 +160,9 @@ export function VeloTile() {
         ]}
       />
       <div className="velo-bottom">
-        <dl className="velo-stats">
-          <div><dt>-78%</dt><dd>modeled review time</dd></div>
-          <div><dt>3rd</dt><dd>overall, plus Most Feasible</dd></div>
-          <div><dt>$1,500</dt><dd>team prize</dd></div>
-        </dl>
+        <p className="velo-result">
+          We won 3rd overall and Most Feasible at Aggies Invent, with a $1,500 prize for the team. We estimate it would cut review time by 78%.
+        </p>
         <figure className="velo-photo">
           <img src="/img/aggies-invent-3rd.jpg" alt="Shivam holding the Aggies Invent 3rd place check" loading="lazy" width={499} height={890} />
         </figure>

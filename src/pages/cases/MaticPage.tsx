@@ -21,7 +21,7 @@ import {
   maticChapters,
   maticDecisions,
   maticFlow,
-  maticReceipts,
+  maticOutcome,
   maticStack,
 } from "@/data/cases/matic";
 import "./matic.css";
@@ -46,7 +46,7 @@ export function MaticPage() {
             </>
           }
           lede="Physicians lose hours to refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts that work for them, from physician discovery to integration into Provider AI. A physician approves every message."
-          receipts={maticReceipts}
+          outcome={maticOutcome}
           actions={
             <TrackedLink
               className="mc-site"

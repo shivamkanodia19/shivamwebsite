@@ -25,7 +25,6 @@
 .lgd-price-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .lgd-price-side .lgd-price-detail { flex: 1 1 auto; }
 .lgd-price-detail { background: var(--night-2); border-radius: var(--r-panel); display: flex; flex-direction: column; gap: 12px; padding: 18px; }
-.lgd-price-detail .readout { background: var(--night); }
 .lgd-price-title { color: var(--on-night); font-family: var(--font-display); font-size: 26px; font-weight: 650; letter-spacing: -.02em; margin: -4px 0 0; }
 .lgd-pilot { align-items: center; display: flex; flex-wrap: wrap; gap: 14px 32px; justify-content: space-between; }
 .lgd-pilot-head { display: flex; flex-direction: column; gap: 6px; }

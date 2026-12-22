@@ -40,10 +40,6 @@
 
 .mc-closing { display: grid; gap: 20px; margin-top: var(--s-8); }
 
-/* Local fix: the shared cover packs receipts 2-up at <=720px, which clips the long IN PHYSICIAN TESTING stamp at 390. */
-@media (max-width: 560px) {
-  .mc-cover .cover-receipts { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-}
 
 @media (max-width: 720px) {
   .mc-decisions { padding-top: 56px; }

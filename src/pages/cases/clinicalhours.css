@@ -46,10 +46,6 @@
   .chx-recog li { padding: 10px 0; }
   .chx-recog li strong { font-size: 16px; }
 }
-/* the shared cover packs receipts 2-up at <=720px, which crowds the long pilot labels at 390 */
-@media (max-width: 560px) {
-  .chx-cover .cover-receipts { gap: 18px; grid-template-columns: minmax(0, 1fr); }
-}
 
 /* Chapter 01: the product shot gets the wide column and the prose starts at its top edge. */
 .chx-split:has(> .chx-shot:first-child) { align-items: start; }

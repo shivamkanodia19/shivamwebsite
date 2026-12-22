@@ -53,12 +53,6 @@ export type CompetitionProject = {
   proof: string;
   /** a photo makes the card full width */
   photo?: { src: string; alt: string };
-  article?: string;
-};
-
-export const problemsWorthSolving = {
-  photo: "/img/problems-worth-solving.jpg",
-  article: "https://news.engineering.tamu.edu/news/2026/11/05/pitch-competition-spotlights-unsolved-healthcare-problems/",
 };
 
 /** Newest first. */
@@ -72,18 +66,7 @@ export const competitionProjects: CompetitionProject[] = [
     description: "Why excavation crews still hit buried utility lines, even with 811 and modern locating tools.",
     ownership: "I talked with public works, contractor safety and pipeline safety experts to find where the process breaks.",
     proof: "Honorable mention, $250",
-    photo: { src: problemsWorthSolving.photo, alt: "Shivam holding the $250 honorable mention check at Problems Worth Solving, with two Meloy Program hosts" },
-    article: problemsWorthSolving.article,
-  },
-  {
-    id: "clara",
-    name: "Clara",
-    date: "Oct 2026",
-    accent: "#0A7A59",
-    type: "Healthcare workflow",
-    description: "An AI voice intake concept for clinical pre-visit workflows.",
-    ownership: "I designed the flow from a conversation to structured clinical info.",
-    proof: "Working workflow prototype",
+    photo: { src: "/img/problems-worth-solving.jpg", alt: "Shivam holding the $250 honorable mention check at Problems Worth Solving, with two Meloy Program hosts" },
   },
   {
     id: "celvio",
@@ -94,6 +77,16 @@ export const competitionProjects: CompetitionProject[] = [
     description: "A wearable NMES rehabilitation concept.",
     ownership: "I owned product strategy, the business case, PCB layout, and the pulse generator circuitry.",
     proof: "Business case and product demonstration",
+  },
+  {
+    id: "clara",
+    name: "Clara",
+    date: "Apr 2026",
+    accent: "#0A7A59",
+    type: "Healthcare workflow",
+    description: "An AI voice intake concept for clinical pre-visit workflows.",
+    ownership: "I designed the flow from a conversation to structured clinical info.",
+    proof: "Working workflow prototype",
   },
   {
     id: "finseek",

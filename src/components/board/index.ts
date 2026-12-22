@@ -7,7 +7,7 @@ export { Kicker } from "./Kicker";
 export { StatusStamp, type StatusWord } from "./StatusStamp";
 export { Figure, type LegendItem } from "./Figure";
 export { SystemMap, type SystemMapConfig, type MapNode, type MapEdge, type MapGroup, type MapStep } from "./SystemMap";
-export { CaseCover, type Receipt } from "./CaseCover";
+export { CaseCover } from "./CaseCover";
 export { ChapterNav, type ChapterItem } from "./ChapterNav";
 export { Chapter } from "./Chapter";
 export { DecisionTable, type DecisionRow } from "./DecisionTable";

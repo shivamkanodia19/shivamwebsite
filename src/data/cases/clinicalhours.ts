@@ -1,4 +1,4 @@
-import type { ChapterItem, DecisionRow, Receipt } from "@/components/board";
+import type { ChapterItem, DecisionRow } from "@/components/board";
 
 /*
  * ClinicalHours case page copy. Every number here comes from the fact base
@@ -7,11 +7,8 @@ import type { ChapterItem, DecisionRow, Receipt } from "@/components/board";
  * time, top 10% of YC applicants, $750 to $1,250 per clinic per year. No en/em dashes in visible text.
  */
 
-export const chReceipts: Receipt[] = [
-  { value: "1,000+", label: "students signed up" },
-  { value: "+325%", label: "volunteer applications at our partner clinic, vs. its manual process" },
-  { value: "-50%", label: "recruiting time vs. the clinic's manual process" },
-];
+export const chOutcome =
+  "More than 1,000 students signed up. At our partner clinic, volunteer applications rose 325% and recruiting took half the time it did by hand.";
 
 export const chOwned = [
   "Clinic partnerships, from discovery calls to our first deployment",

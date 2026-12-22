@@ -186,7 +186,6 @@ export function GrowthDemo() {
   const maxVal = Math.max(...q.rows.map((r) => r.value));
 
   const readouts: Readout[] = [
-    { label: "Week", value: wk },
     { label: "Users", value: users.toLocaleString("en-US"), tone: afterShift && choice === "focus" ? "hot" : "default" },
     { label: "Added that week", value: `+${added}`, tone: afterShift && choice === "focus" ? "up" : "default" },
     { label: "Focus", value: afterShift ? (choice === "focus" ? "Orgs + referrals" : "Broad") : "Broad" },
