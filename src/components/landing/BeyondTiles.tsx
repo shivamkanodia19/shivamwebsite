@@ -18,7 +18,7 @@ function ResearchTile() {
         <p className="kicker">Research · Texas A&amp;M</p>
         <h3 className="beyond-title beyond-title-sm">Cattle futures forecasting</h3>
         <p>
-          A cattle-economics tool with 65 inputs, plus forecasts for CME cattle futures. SARIMA is a model that learns seasonal price patterns. An ensemble blends it with other models. I presented it at Student Research Week.
+          A cattle-economics tool with 65 inputs, plus price forecasts for CME cattle futures. The forecasts blend SARIMA, which learns seasonal patterns, with other models. I presented it at Student Research Week.
         </p>
         <span className="beyond-open">View the poster <span className="arr arr-ne" aria-hidden="true">↗</span></span>
       </div>

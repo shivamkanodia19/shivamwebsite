@@ -94,7 +94,7 @@ export function Navbar() {
       </div>
       {menuOpen ? (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-          {links.map((item, index) => (
+          {links.filter((item) => item.to !== "/#selected").map((item, index) => (
             <button ref={index === 0 ? firstMobileLinkRef : undefined} key={item.to} onClick={() => navigate(item)}>{item.label}<span className="arr arr-e" aria-hidden="true">→</span></button>
           ))}
           <button type="button" onClick={() => { setMenuOpen(false); captureAnalyticsEvent("element_clicked", { element_id: "nav-projects", label: "Projects", section_id: "projects", destination_type: "project" }); routerNavigate("/projects"); }}>Projects<span className="arr arr-e" aria-hidden="true">→</span></button>

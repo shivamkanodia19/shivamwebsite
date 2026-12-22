@@ -53,7 +53,7 @@ const commands: Command[] = [
   { id: "demo-zipline", group: "Try a demo", label: "Move a lever demo", hint: "Zipline", swatch: "zipline", keywords: "driver tree lever", run: { kind: "route", to: "/work/zipline#try-first" } },
 
   { id: "home-work", group: "On the home page", label: "Experience", hint: "#work", keywords: "work roles", run: { kind: "route", to: "/#work" } },
-  { id: "home-selected", group: "On the home page", label: "Selected work", hint: "#selected", run: { kind: "route", to: "/#selected" } },
+  { id: "home-selected", group: "On the home page", label: "Beyond the internships", hint: "#selected", run: { kind: "route", to: "/#selected" } },
   { id: "home-recognition", group: "On the home page", label: "Recognition", hint: "#recognition", keywords: "awards", run: { kind: "route", to: "/#recognition" } },
   { id: "home-contact", group: "On the home page", label: "Contact", hint: "#resume", run: { kind: "route", to: "/#resume" } },
 

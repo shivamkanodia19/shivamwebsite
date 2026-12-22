@@ -102,7 +102,7 @@ export const chNotClaiming = [
   "ClinicalHours was pre-revenue while I was there. The price range came from discovery, not signed contracts.",
   "The numbers come from one partner clinic, measured against its own manual process.",
   "1,000+ is students who signed up, not clinics.",
-  "The automations and the credential check in Fig. 02 are proposed or in development. We didn't ship them while I was there.",
+  "The automations and the credential check shown above are proposed or in development. We didn't ship them while I was there.",
 ];
 
 export const chStack = ["Customer discovery", "Pricing", "Go-to-market", "SQL", "React", "TypeScript", "Supabase", "LLMs", "Automated outreach"];

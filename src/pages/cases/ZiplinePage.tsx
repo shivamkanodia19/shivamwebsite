@@ -65,7 +65,7 @@ export function ZiplinePage() {
         />
       </div>
 
-      <TryFirst lead="Same driver tree, illustrative numbers. Move one lever and watch where it lands.">
+      <TryFirst lead="A driver tree with illustrative numbers. Move one lever and watch where it lands.">
         <Board>
             <LeverDemo />
             <Tile span={{ lg: 8, md: 6 }} tone="white" className="zp-math">

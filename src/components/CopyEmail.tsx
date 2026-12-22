@@ -20,13 +20,18 @@ export function CopyEmail({ className }: { className?: string }) {
     timer.current = window.setTimeout(() => setState("idle"), 1800);
   }
 
+  const message = state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy" : "";
+
   return (
-    <button type="button" className={`copy-email ${className ?? ""}`} data-state={state} aria-label={state === "idle" ? "Copy email address" : undefined} onClick={copy}>
+    <>
+    <button type="button" className={`copy-email ${className ?? ""}`} data-state={state} aria-label="Copy email address" onClick={copy}>
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
         <g className="copy-icon"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8" /><path d="M10.5 3.2A1.7 1.7 0 0 0 9 2.5H4.2a1.7 1.7 0 0 0-1.7 1.7V9c0 .6.3 1.2.7 1.5" /></g>
         <path className="copy-check" d="M3 8.6 6.4 12 13 4.6" pathLength={1} />
       </svg>
-      <span aria-live="polite">{state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy" : "Copy"}</span>
+      <span>{message || "Copy"}</span>
     </button>
+    <span className="sr-only" role="status">{message}</span>
+    </>
   );
 }

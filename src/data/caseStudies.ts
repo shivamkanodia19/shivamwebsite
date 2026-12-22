@@ -130,7 +130,7 @@ export const ithil = {
   mark: "/brand/ithil-mark.png",
   site: "https://www.ithillabs.com",
   headline: "Small, specialized AI models that companies can own.",
-  metric: { value: "+27%", label: "medical coding accuracy vs. a 120B model" },
+  metric: { value: "+27%", label: "medical coding case accuracy vs. a 120B model" },
 } as const;
 
 /** Landing order: incoming first, then most recent. */

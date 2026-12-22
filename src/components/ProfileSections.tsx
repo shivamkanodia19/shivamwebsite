@@ -57,7 +57,7 @@ function ExperienceRows() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="xp-row co-ithil"
-                aria-label={`${ithil.company}, ${ithil.role}. Visit the site.`}
+                aria-label={`${ithil.company}, ${ithil.role}, ${ithil.when}. Visit the site.`}
                 tracking={{ eventName: "element_clicked", properties: { element_id: "ithil-site", label: "Ithil Labs", section_id: "work", destination_type: "external" } }}
               >
                 <RowBody row={row} external />
@@ -75,7 +75,7 @@ function ExperienceRows() {
               to={`/work/${slug}`}
               projectId={slug}
               className={`xp-row xp-${slug} co-${slug}`}
-              aria-label={incoming ? `${study.company}, incoming ${study.role}, ${study.when}. ${study.card.cta}.` : `${study.company}, ${study.role}. Read the case study.`}
+              aria-label={incoming ? `${study.company}, incoming ${study.role}, ${study.when}. ${study.card.cta}.` : `${study.company}, ${study.role}, ${study.when}. Read the case study.`}
             >
               <RowBody row={row} />
             </CaseLink>

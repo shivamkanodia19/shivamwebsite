@@ -69,8 +69,7 @@ export function PitchPage() {
 
         <section className="grid gap-8 py-10 lg:grid-cols-[1fr_1.05fr] lg:items-end lg:py-14">
           <div>
-            <p className="text-[13px] font-medium text-[var(--muted)]">Product / Data / Operations</p>
-            <h1 className="mt-5 max-w-[760px] text-[clamp(40px,5.2vw,64px)] font-semibold leading-[1.04] tracking-[-0.04em]">
+            <h1 className="max-w-[760px] text-[clamp(40px,5.2vw,64px)] font-semibold leading-[1.04] tracking-[-0.04em]">
               Shivam Kanodia
             </h1>
             <p className="mt-3 text-[clamp(19px,1.8vw,24px)] font-medium tracking-[-0.02em]">
@@ -90,7 +89,7 @@ export function PitchPage() {
               const body = (
                 <>
                   <span className="logo-tile">
-                    <img src={item.logo} alt={`${item.company} logo`} />
+                    <img src={item.logo} alt="" />
                   </span>
                   <div>
                     <h2 className="text-base font-semibold tracking-[-0.02em]">{item.company}</h2>
