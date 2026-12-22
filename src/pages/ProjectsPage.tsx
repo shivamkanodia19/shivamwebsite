@@ -73,12 +73,18 @@ export function ProjectsPage() {
         </div>
         <div className="featured-projects">
           {competitionProjects.map((project) => (
-            <article key={project.id} className="project-card" style={accent(project.accent)}>
+            <article key={project.id} className={project.photo ? "project-card project-card-photo" : "project-card"} style={accent(project.accent)}>
+              {project.photo ? <img src={project.photo.src} alt={project.photo.alt} width={1500} height={1000} loading="lazy" /> : null}
               <p className="project-meta"><span>{project.type}</span><time>{project.date}</time></p>
               <h3>{project.name}</h3>
               <p className="project-description">{project.description}</p>
               {project.ownership ? <p className="project-owned">{project.ownership}</p> : null}
               <strong>{project.proof}</strong>
+              {project.article ? (
+                <TrackedLink className="project-article" href={project.article} target="_blank" rel="noopener noreferrer" tracking={{ eventName: "element_clicked", properties: { element_id: "problems-worth-solving", label: "Problems Worth Solving", section_id: "projects", destination_type: "external" } }}>
+                  Read the article <span className="arr arr-ne" aria-hidden="true">↗</span>
+                </TrackedLink>
+              ) : null}
             </article>
           ))}
         </div>

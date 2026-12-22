@@ -130,6 +130,7 @@ test("projects page shows builds with verifiable receipts", async ({ page }) => 
   await expect(page.getByText(/nothing goes live without my confirmation/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Sticky Markdown Notes/i })).toBeVisible();
   await expect(page.locator(".project-card")).toHaveCount(8);
+  await expect(page.getByAltText(/honorable mention check/)).toBeVisible();
   const text = await page.locator("body").innerText();
   expect(text).not.toMatch(/[\u2013\u2014]/);
 });
@@ -141,6 +142,7 @@ test("recognition lists selectivity and the strength record", async ({ page }) =
   await expect(page.getByRole("link", { name: /Three first-place USAPL meets/ })).toHaveAttribute("href", /openpowerlifting\.org/);
   await expect(page.getByText("152.5 kg competition bench")).toBeVisible();
   await expect(page.getByText("Top 10% of applicants, with ClinicalHours").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Problems Worth Solving/ })).toHaveAttribute("href", /news\.engineering\.tamu\.edu/);
   await expect(page.getByText("Honorable mention, $250")).toBeVisible();
   await expect(page.getByText("Texas A&M Ideas Challenge")).toBeVisible();
   await expect(page.getByAltText("Y Combinator").first()).toBeVisible();

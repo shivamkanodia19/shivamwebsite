@@ -5,6 +5,7 @@ import { TrackedLink } from "@/analytics/TrackedLink";
 import { CaseLink } from "@/components/CaseLink";
 import { useSectionTracking } from "@/analytics/useSectionTracking";
 import { caseStudies, experienceOrder, ithil, zipline, type CaseSlug } from "@/data/caseStudies";
+import { problemsWorthSolving } from "@/data/projects";
 import { CopyEmail } from "@/components/CopyEmail";
 import { HoverPreview } from "@/components/landing/HoverPreview";
 import "@/components/landing/landing.css";
@@ -138,7 +139,6 @@ const honors: { title: string; detail: string }[] = [
   { title: "Meloy Bullet Pitch", detail: "3rd of 60" },
   { title: "Good Bull Pitch", detail: "3rd place" },
   { title: "Texas A&M Ideas Challenge", detail: "Finalist" },
-  { title: "Problems Worth Solving", detail: "Honorable mention, $250" },
 ];
 
 function RecognitionList() {
@@ -158,6 +158,23 @@ function RecognitionList() {
           </div>
         </li>
       ))}
+      <li>
+        <HoverPreview>
+          {(bind) => (
+            <TrackedLink
+              href={problemsWorthSolving.article}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="recog-row"
+              {...bind({ src: problemsWorthSolving.photo, position: "42% 40%" })}
+              tracking={{ eventName: "element_clicked", properties: { element_id: "problems-worth-solving", label: "Problems Worth Solving", section_id: "recognition", destination_type: "external" } }}
+            >
+              <strong>Problems Worth Solving <i className="arr arr-ne" aria-hidden="true">↗</i></strong>
+              <span>Honorable mention, $250</span>
+            </TrackedLink>
+          )}
+        </HoverPreview>
+      </li>
       <li>
         <TrackedLink
           href="https://www.openpowerlifting.org/u/shivamkanodia"
