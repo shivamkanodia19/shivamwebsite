@@ -56,7 +56,6 @@
 .cmdk-swatch-matic { background: var(--matic); border-color: var(--matic); }
 .cmdk-swatch-legends { background: var(--gold); border-color: var(--legends); }
 .cmdk-swatch-clinical { background: var(--clinical); border-color: var(--clinical); }
-.cmdk-swatch-zipline { background: var(--zipline); border-color: var(--zipline); }
 .cmdk-label { flex: 1; font-size: 15px; font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cmdk-hint { color: var(--muted); flex: none; font-family: var(--font-mono); font-size: 12px; }
 .cmdk-enter {

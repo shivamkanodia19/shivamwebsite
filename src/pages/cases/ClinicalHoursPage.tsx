@@ -200,7 +200,7 @@ export function ClinicalHoursPage() {
         <StackLine items={chStack} />
       </div>
 
-      <NextCase projectId="zipline" to="/work/zipline" name="Zipline" line="Incoming: Commercial Strategy & Operations, Spring 2027." />
+      <NextCase projectId="matic" to="/work/matic" name="Matic" line="An AI inbox that drafts replies for physicians." />
     </CaseLayout>
   );
 }

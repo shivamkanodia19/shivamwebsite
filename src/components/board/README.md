@@ -48,7 +48,7 @@ export function LegendsPage() {
 
 | Component | Props | Notes |
 |---|---|---|
-| `CaseLayout` | `accent: "matic" \| "legends" \| "clinical" \| "zipline" \| "temper" \| "neutral"`, `title` (document.title), `current?` (switcher highlight), `hideSwitcher?`, `backTo?` (`/#work`), `backLabel?` (`All work`), `children` | Skip link, 2px progress bar, Navbar, top bar (back pill + case switcher), `<main id="page-main">` inside `.site-container`, SiteFooter, scroll-to-top, `MotionConfig reducedMotion="user"`, and the accent CSS variables. |
+| `CaseLayout` | `accent: "matic" \| "legends" \| "clinical" \| "temper" \| "neutral"`, `title` (document.title), `current?` (switcher highlight), `hideSwitcher?`, `backTo?` (`/#work`), `backLabel?` (`All work`), `children` | Skip link, 2px progress bar, Navbar, top bar (back pill + case switcher), `<main id="page-main">` inside `.site-container`, SiteFooter, scroll-to-top, `MotionConfig reducedMotion="user"`, and the accent CSS variables. |
 | `Board` | `children`, `as?`, `className?`, `id?`, aria | 12-col grid, gap 12. 6 cols at <=1100px, 1 col at <=720px. Source order = mobile order. |
 | `Tile` | `span?: number \| { lg, md? }` (lg of 12, md of 6), `rows?` (desktop only), `tone?: "white" \| "paper" \| "dark" \| "deep" \| "accent" \| "tint"`, `lift?`, `flush?`, `as?`, `className?`, `style?` | Radius 22, padding 28 (20 at 390), 1px line border, flat. |
 | `tileProps(opts)` | same options | Returns `{ className, style }` so a link can BE the tile: `<CaseLink {...tileProps({ span: 4, lift: true })} />`. |

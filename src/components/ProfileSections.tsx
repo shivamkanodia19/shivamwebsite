@@ -3,7 +3,7 @@ import { contactLinks } from "@/data/contact";
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { CaseLink } from "@/components/CaseLink";
 import { useSectionTracking } from "@/analytics/useSectionTracking";
-import { caseStudies, experienceOrder, ithil, type CaseSlug } from "@/data/caseStudies";
+import { caseStudies, experienceOrder, ithil, zipline, type CaseSlug } from "@/data/caseStudies";
 import { CopyEmail } from "@/components/CopyEmail";
 import { HoverPreview } from "@/components/landing/HoverPreview";
 import "@/components/landing/landing.css";
@@ -19,7 +19,12 @@ const trackedSections = [
 /* Experience: one row per role, each opens its case study           */
 /* ---------------------------------------------------------------- */
 
-type Row = { slug: CaseSlug | "ithil"; company: string; mark: string; role: string; when: string; line: string; metric: { value: string; label: string } };
+const externalRoles = {
+  zipline: { data: zipline, tracking: { element_id: "case-zipline-site", label: "Zipline" } },
+  ithil: { data: ithil, tracking: { element_id: "ithil-site", label: "Ithil Labs" } },
+} as const;
+
+type Row = { slug: CaseSlug | "zipline" | "ithil"; company: string; mark: string; role: string; when: string; line: string; metric: { value: string; label: string } };
 
 function RowBody({ row, external }: { row: Row; external?: boolean }) {
   return (
@@ -48,26 +53,25 @@ function ExperienceRows() {
   return (
     <ol className="xp-list">
       {experienceOrder.map((slug) => {
-        if (slug === "ithil") {
-          const row: Row = { slug, company: ithil.company, mark: ithil.mark, role: ithil.role, when: ithil.when, line: ithil.headline, metric: ithil.metric };
+        if (slug === "zipline" || slug === "ithil") {
+          const { company, mark, role, when, site, headline, metric } = externalRoles[slug].data;
           return (
             <li key={slug}>
               <TrackedLink
-                href={ithil.site}
+                href={site}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="xp-row co-ithil"
-                aria-label={`${ithil.company}, ${ithil.role}, ${ithil.when}. Visit the site.`}
-                tracking={{ eventName: "element_clicked", properties: { element_id: "ithil-site", label: "Ithil Labs", section_id: "work", destination_type: "external" } }}
+                className={`xp-row xp-${slug} co-${slug}`}
+                aria-label={`${company}, ${slug === "zipline" ? "incoming " : ""}${role}, ${when}. Visit the site.`}
+                tracking={{ eventName: "element_clicked", properties: { ...externalRoles[slug].tracking, section_id: "work", destination_type: "external" } }}
               >
-                <RowBody row={row} external />
+                <RowBody row={{ slug, company, mark, role, when, line: headline, metric }} external />
               </TrackedLink>
             </li>
           );
         }
         const study = caseStudies[slug];
-        const incoming = slug === "zipline";
-        const row: Row = { slug, company: study.company, mark: study.mark, role: study.role, when: incoming ? `Incoming, ${study.when}` : study.when, line: study.card.headline, metric: study.card.metrics[0] };
+        const row: Row = { slug, company: study.company, mark: study.mark, role: study.role, when: study.when, line: study.card.headline, metric: study.card.metrics[0] };
         return (
           <li key={slug}>
             <CaseLink
@@ -75,7 +79,7 @@ function ExperienceRows() {
               to={`/work/${slug}`}
               projectId={slug}
               className={`xp-row xp-${slug} co-${slug}`}
-              aria-label={incoming ? `${study.company}, incoming ${study.role}, ${study.when}. ${study.card.cta}.` : `${study.company}, ${study.role}, ${study.when}. Read the case study.`}
+              aria-label={`${study.company}, ${study.role}, ${study.when}. Read the case study.`}
             >
               <RowBody row={row} />
             </CaseLink>

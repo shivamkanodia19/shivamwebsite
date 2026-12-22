@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
  * component reads only --accent, --accent-hot, --accent-tint, --accent-deep, --on-accent
  * (text on --accent) and --on-accent-hot (text on --accent-hot).
  */
-export type AccentKey = "matic" | "legends" | "clinical" | "zipline" | "temper" | "neutral";
+export type AccentKey = "matic" | "legends" | "clinical" | "temper" | "neutral";
 
 export const accentVars: Record<AccentKey, Record<string, string>> = {
   matic: {
@@ -29,14 +29,6 @@ export const accentVars: Record<AccentKey, Record<string, string>> = {
     "--accent-hot": "var(--clinical)",
     "--accent-tint": "var(--clinical-tint)",
     "--accent-deep": "#073D2E",
-    "--on-accent": "#FFFFFF",
-    "--on-accent-hot": "#FFFFFF",
-  },
-  zipline: {
-    "--accent": "var(--zipline-text)",
-    "--accent-hot": "var(--zipline)",
-    "--accent-tint": "var(--zipline-tint)",
-    "--accent-deep": "#271C40",
     "--on-accent": "#FFFFFF",
     "--on-accent-hot": "#FFFFFF",
   },

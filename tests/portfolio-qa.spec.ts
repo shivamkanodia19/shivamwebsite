@@ -200,8 +200,7 @@ for (const viewport of [
 const casePages = [
   { path: "/work/matic", h1: "An AI inbox for physicians. Rules keep risky items out of the drafts.", next: { name: "Legends Global", href: "/work/legends" } },
   { path: "/work/legends", h1: "AT&T Stadium & the Dallas Cowboys.", next: { name: "ClinicalHours", href: "/work/clinicalhours" } },
-  { path: "/work/clinicalhours", h1: "Students weren't the bottleneck. Clinics were.", next: { name: "Zipline", href: "/work/zipline" } },
-  { path: "/work/zipline", h1: "Next: commercial operations for drone delivery in Austin.", next: { name: "Matic", href: "/work/matic" } },
+  { path: "/work/clinicalhours", h1: "Students weren't the bottleneck. Clinics were.", next: { name: "Matic", href: "/work/matic" } },
 ];
 
 /* Never on the public site: confidential names, overclaims, stale facts, test or commit counts. */
@@ -220,7 +219,7 @@ for (const viewport of [
     for (const study of casePages) {
       if (!page.url().endsWith(study.path)) await page.goto(study.path);
       await expect(page.getByRole("heading", { level: 1, name: study.h1 })).toBeVisible();
-      if (viewport.width >= 1024) await expect(page.getByRole("navigation", { name: "Case studies" }).getByRole("link")).toHaveCount(4);
+      if (viewport.width >= 1024) await expect(page.getByRole("navigation", { name: "Case studies" }).getByRole("link")).toHaveCount(3);
       await expect(page.getByText("What I'm not claiming", { exact: true })).toBeVisible();
       await expect(page.getByRole("link", { name: `Next: ${study.next.name}` })).toHaveAttribute("href", study.next.href);
       expect(await page.locator("[role='img']").count()).toBeGreaterThan(0);
@@ -266,9 +265,15 @@ for (const viewport of [
   });
 }
 
+test("Zipline has no page of its own and old links land on the experience list", async ({ page }) => {
+  await page.goto("/work/zipline");
+  await expect(page).toHaveURL(/\/#work$/);
+  await expect(page.getByRole("link", { name: /Zipline, incoming Commercial Strategy/ })).toHaveAttribute("href", "https://www.zipline.com/");
+});
+
 test("case page demos are keyboard operable", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/work/zipline");
+  await page.goto("/work/legends");
   const slider = page.locator("input[type='range']").first();
   await slider.scrollIntoViewIfNeeded();
   const before = await slider.inputValue();

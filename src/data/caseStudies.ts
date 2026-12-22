@@ -5,7 +5,7 @@
  * Never use the en dash or em dash characters in this file's strings.
  */
 
-export type CaseSlug = "zipline" | "matic" | "legends" | "clinicalhours";
+export type CaseSlug = "matic" | "legends" | "clinicalhours";
 
 export type HeadlineMetric = {
   value: string;
@@ -39,26 +39,6 @@ export type CaseIdentity = {
 };
 
 export const caseStudies: Record<CaseSlug, CaseIdentity> = {
-  zipline: {
-    slug: "zipline",
-    company: "Zipline",
-    role: "Commercial Strategy & Operations Intern",
-    place: "Austin",
-    when: "Spring 2027",
-    logo: "/brand/zipline-mark.png",
-    mark: "/brand/zipline-mark.png",
-    site: "https://www.zipline.com/",
-    siteLabel: "zipline.com",
-    card: {
-      headline: "Next up: commercial strategy at Zipline.",
-      summary: "I'm joining the Commercial Operations team in Austin in spring 2027. Here's how I'd think about growing drone delivery.",
-      metrics: [
-        { value: "Spring '27", label: "start date" },
-        { value: "Austin", label: "Commercial Operations team" },
-      ],
-      cta: "How I'm thinking about it",
-    },
-  },
   matic: {
     slug: "matic",
     company: "Matic",
@@ -122,7 +102,17 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
   },
 };
 
-/** Ithil Labs has no case page: its row links to the company site. Client names stay off the site. */
+/** Roles without a case page: the row links to the company site. */
+export const zipline = {
+  company: "Zipline",
+  role: "Commercial Strategy & Operations Intern",
+  when: "Spring 2027",
+  mark: "/brand/zipline-mark.png",
+  site: "https://www.zipline.com/",
+  headline: "Joining the commercial operations team.",
+  metric: { value: "Incoming", label: "Austin, TX" },
+} as const;
+
 export const ithil = {
   company: "Ithil Labs",
   role: "Co-founder & COO",
@@ -134,4 +124,4 @@ export const ithil = {
 } as const;
 
 /** Landing order: incoming first, then most recent. */
-export const experienceOrder: (CaseSlug | "ithil")[] = ["zipline", "ithil", "matic", "legends", "clinicalhours"];
+export const experienceOrder: (CaseSlug | "zipline" | "ithil")[] = ["zipline", "ithil", "matic", "legends", "clinicalhours"];

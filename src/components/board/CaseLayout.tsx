@@ -14,7 +14,6 @@ const switcher: { id: CaseProjectId; label: string; to: string }[] = [
   { id: "matic", label: "Matic", to: "/work/matic" },
   { id: "legends", label: "Legends", to: "/work/legends" },
   { id: "clinicalhours", label: "ClinicalHours", to: "/work/clinicalhours" },
-  { id: "zipline", label: "Zipline", to: "/work/zipline" },
 ];
 
 type CaseLayoutProps = {

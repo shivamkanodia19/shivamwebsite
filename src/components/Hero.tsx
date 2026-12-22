@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { contactLinks } from "@/data/contact";
-import { caseStudies, ithil, type CaseSlug } from "@/data/caseStudies";
+import { caseStudies, ithil, zipline, type CaseSlug } from "@/data/caseStudies";
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { CaseLink } from "@/components/CaseLink";
 
@@ -19,11 +19,17 @@ export function Hero() {
     <section id="hero" className="hero" aria-labelledby="hero-title">
       <div className="site-container hero-grid">
         <div className="hero-copy">
-          <CaseLink to="/work/zipline" projectId="zipline" className="hero-status">
-            <img src={caseStudies.zipline.mark} alt="" aria-hidden="true" />
+          <TrackedLink
+            href={zipline.site}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero-status"
+            tracking={{ eventName: "element_clicked", properties: { element_id: "hero-zipline", label: "Zipline", section_id: "hero", destination_type: "external" } }}
+          >
+            <img src={zipline.mark} alt="" aria-hidden="true" />
             <span>Incoming at Zipline · Spring 2027</span>
-            <span className="arr arr-e" aria-hidden="true">→</span>
-          </CaseLink>
+            <span className="arr arr-ne" aria-hidden="true">↗</span>
+          </TrackedLink>
           <h1 id="hero-title" className="hero-title">Shivam Kanodia</h1>
           <p className="hero-intro">
             I led the build of PulseMatic at <CompanyName slug="matic">Matic</CompanyName> and worked on pricing for AT&amp;T Stadium at <CompanyName slug="legends">Legends Global</CompanyName>. I co-founded <CompanyName slug="clinicalhours">ClinicalHours</CompanyName>, and now{" "}
