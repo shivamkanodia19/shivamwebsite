@@ -28,7 +28,7 @@
   padding: 8px 10px; text-align: left; transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, opacity var(--dur-fast) ease; width: 100%;
 }
 .mx-row:hover { border-color: var(--on-night-2); }
-.mx-row[aria-pressed="true"] { background: #1D2532; border-color: var(--accent-hot); }
+.mx-row[aria-pressed="true"] { background: #24385A; border-color: var(--accent-hot); }
 .mx-row:disabled { cursor: default; opacity: .55; }
 .mx-row-escalated { border-color: var(--warn); }
 .mx-row-drafted, .mx-row-approved { border-color: var(--ok-on-night); }
@@ -40,7 +40,7 @@
 .mx-row-title { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mx-pill { border: 1px solid var(--night-line); border-radius: 6px; color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0; padding: 4px 6px; }
 .mx-row-escalated .mx-pill { background: #3A1A14; border-color: transparent; color: var(--warn-on-night); }
-.mx-row-drafted .mx-pill { background: #1D2532; border-color: transparent; color: #B9BBFF; }
+.mx-row-drafted .mx-pill { background: #24385A; border-color: transparent; color: #B9BBFF; }
 .mx-row-approved .mx-pill { background: #12301F; border-color: transparent; color: var(--ok-on-night); }
 .mx-row-flagged .mx-pill { background: #3A2E12; border-color: transparent; color: var(--gold); }
 .mx-row-sweeping .mx-pill { border-color: var(--accent-hot); color: var(--on-night); }

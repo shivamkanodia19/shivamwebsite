@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { contactLinks } from "@/data/contact";
 import { TrackedLink } from "@/analytics/TrackedLink";
@@ -61,7 +62,7 @@ function ExperienceRows() {
                 href={site}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`xp-row xp-${slug} co-${slug}`}
+                className={`xp-row glow xp-${slug} co-${slug}`}
                 aria-label={`${company}, ${slug === "zipline" ? "incoming " : ""}${role}, ${when}. Visit the site.`}
                 tracking={{ eventName: "element_clicked", properties: { ...externalRoles[slug].tracking, section_id: "work", destination_type: "external" } }}
               >
@@ -78,7 +79,7 @@ function ExperienceRows() {
               id={slug}
               to={`/work/${slug}`}
               projectId={slug}
-              className={`xp-row xp-${slug} co-${slug}`}
+              className={`xp-row glow xp-${slug} co-${slug}`}
               aria-label={`${study.company}, ${study.role}, ${study.when}. Read the case study.`}
             >
               <RowBody row={row} />
@@ -94,14 +95,14 @@ function ExperienceRows() {
 /* Beyond the internships: short rows, the detail lives on /projects */
 /* ---------------------------------------------------------------- */
 
-type MoreItem = { title: string; meta?: string; line: string; to?: string; href?: string; elementId: string; preview?: { src: string; position?: string } };
+type MoreItem = { title: string; color: string; meta?: string; line: string; to?: string; href?: string; elementId: string; preview?: { src: string; position?: string } };
 
 const more: MoreItem[] = [
-  { title: "Aggie Venture Fund", meta: "Venture Associate", line: "Scored 9 startups, co-wrote memos for the 4 that pitched, and defended a $10K grant recommendation.", to: "/projects#beyond", elementId: "more-avf" },
-  { title: "Velo", meta: "Aggies Invent", line: "An AI compliance tool built for a Pantex challenge. 3rd overall, plus Most Feasible.", to: "/projects#beyond", elementId: "more-velo", preview: { src: "/img/aggies-invent-3rd.jpg", position: "50% 38%" } },
-  { title: "Temper", meta: "Live, paper trading only", line: "My trading lab. Claude looks for trades every market hour, and every one gets logged, win or lose.", href: "https://www.felt.bet", elementId: "temper-bots" },
-  { title: "Cattle futures forecasting", meta: "Research", line: "A cattle-economics tool with 65 inputs, plus forecasts for CME cattle futures. Presented at Student Research Week.", to: "/projects#beyond", elementId: "more-research", preview: { src: "/img/research-poster.jpg", position: "50% 0" } },
-  { title: "Side projects", line: "A two-player football game, poker and blackjack tables, and hackathon builds.", to: "/projects#builds", elementId: "more-projects", preview: { src: "/img/sideline-saturday-catch.png" } },
+  { title: "Aggie Venture Fund", color: "#7A1F1F", meta: "Venture Associate", line: "Scored 9 startups, co-wrote memos for the 4 that pitched, and defended a $10K grant recommendation.", to: "/projects#beyond", elementId: "more-avf" },
+  { title: "Velo", color: "#2F5F8A", meta: "Aggies Invent", line: "An AI compliance tool built for a Pantex challenge. 3rd overall, plus Most Feasible.", to: "/projects#beyond", elementId: "more-velo", preview: { src: "/img/aggies-invent-3rd.jpg", position: "50% 38%" } },
+  { title: "Temper", color: "#44603A", meta: "Live, paper trading only", line: "My trading lab. Claude looks for trades every market hour, and every one gets logged, win or lose.", href: "https://www.felt.bet", elementId: "temper-bots" },
+  { title: "Cattle futures forecasting", color: "#8A5A0B", meta: "Research", line: "A cattle-economics tool with 65 inputs, plus forecasts for CME cattle futures. Presented at Student Research Week.", to: "/projects#beyond", elementId: "more-research", preview: { src: "/img/research-poster.jpg", position: "50% 0" } },
+  { title: "Side projects", color: "#17734A", line: "A two-player football game, poker and blackjack tables, and hackathon builds.", to: "/projects#builds", elementId: "more-projects", preview: { src: "/img/sideline-saturday-catch.png" } },
 ];
 
 function MoreRow({ item, hover }: { item: MoreItem; hover: object }) {
@@ -116,13 +117,13 @@ function MoreRow({ item, hover }: { item: MoreItem; hover: object }) {
   );
   if (item.href) {
     return (
-      <TrackedLink href={item.href} target="_blank" rel="noopener noreferrer" className="more-row" {...hover} tracking={{ eventName: "element_clicked", properties: { element_id: item.elementId, label: item.title, section_id: "selected", destination_type: "external" } }}>
+      <TrackedLink href={item.href} target="_blank" rel="noopener noreferrer" className="more-row glow" style={{ "--co": item.color } as CSSProperties} {...hover} tracking={{ eventName: "element_clicked", properties: { element_id: item.elementId, label: item.title, section_id: "selected", destination_type: "external" } }}>
         {body}
       </TrackedLink>
     );
   }
   return (
-    <CaseLink to={item.to!} projectId="projects" className="more-row" {...hover}>
+    <CaseLink to={item.to!} projectId="projects" className="more-row glow" style={{ "--co": item.color } as CSSProperties} {...hover}>
       {body}
     </CaseLink>
   );
@@ -136,6 +137,8 @@ const honors: { title: string; detail: string }[] = [
   { title: "EH EDGE", detail: "1 of 35 selected, 2026 cohort" },
   { title: "Meloy Bullet Pitch", detail: "3rd of 60" },
   { title: "Good Bull Pitch", detail: "3rd place" },
+  { title: "Texas A&M Ideas Challenge", detail: "Finalist" },
+  { title: "Problems Worth Solving", detail: "Honorable mention, $250" },
 ];
 
 function RecognitionList() {

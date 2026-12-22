@@ -29,7 +29,7 @@ export const accentVars: Record<AccentKey, Record<string, string>> = {
     "--accent": "var(--clinical-text)",
     "--accent-hot": "var(--clinical)",
     "--accent-tint": "var(--clinical-tint)",
-    "--accent-deep": "#4A2C2F",
+    "--accent-deep": "#5E2621",
     "--on-accent": "#FFFFFF",
     "--on-accent-hot": "#FFFFFF",
   },

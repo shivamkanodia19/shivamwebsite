@@ -20,12 +20,11 @@
 }
 
 /* product shot: no tile around it, just the browser frame */
-.chx-shot { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.chx-shot { display: flex; flex-direction: column; gap: 12px; margin: 0; min-width: 0; }
 .chx-browser { background: #111; border: 1px solid var(--line-2); border-radius: var(--r-chart); overflow: hidden; }
 .chx-browser-bar { align-items: center; background: #1B1B1B; display: flex; gap: 6px; padding: 9px 12px; }
 .chx-browser-bar span { color: #A9A497; font-family: var(--font-mono); font-size: 12px; }
 .chx-browser img { display: block; height: auto; width: 100%; }
-.chx-shot figcaption { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
 
 /* recognition + photo */
 .chx-recog { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
@@ -52,10 +51,11 @@
   .chx-cover .cover-receipts { gap: 18px; grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Chapter 01: the product shot gets the wide column and the prose starts at its top edge.
-   The shot is cropped to the map, since the feature cards under it are unreadable at this size. */
+/* Chapter 01: the product shot gets the wide column and the prose starts at its top edge. */
 .chx-split:has(> .chx-shot:first-child) { align-items: start; }
 @media (min-width: 1000px) {
   .chx-split:has(> .chx-shot:first-child) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
-.chx-shot .chx-browser img { aspect-ratio: 1800 / 900; object-fit: cover; object-position: 50% 0; }
+.chx-shot .segmented { align-self: flex-start; }
+.chx-browser img { animation: chx-in .25s ease; }
+@keyframes chx-in { from { opacity: 0; } }

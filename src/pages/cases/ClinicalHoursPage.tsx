@@ -14,6 +14,7 @@ import {
 } from "@/components/board";
 import { DeskCompare } from "@/components/demos/clinicalhours/DeskCompare";
 import { GrowthDemo } from "@/components/demos/clinicalhours/GrowthDemo";
+import { ProductShots } from "@/components/demos/clinicalhours/ProductShots";
 import { PivotPath } from "@/components/demos/clinicalhours/PivotPath";
 import { caseStudies } from "@/data/caseStudies";
 import { chChapters, chDecisions, chOwned, chReceipts, chRecognition, chStack } from "@/data/cases/clinicalhours";
@@ -72,21 +73,7 @@ export function ClinicalHoursPage() {
         visual={
           <>
             <div className="chx-split">
-              <figure className="chx-shot">
-                <div className="chx-browser">
-                  <div className="chx-browser-bar" aria-hidden="true">
-                    <span>clinicalhours.org</span>
-                  </div>
-                  <img
-                    src="/img/clinicalhours-product.png"
-                    alt="ClinicalHours opportunity map: clusters of clinical volunteering sites across Texas, with filters for saved opportunities and search radius."
-                    loading="lazy"
-                    width={1800}
-                    height={1039}
-                  />
-                </div>
-                <figcaption>Where we started: the student side we launched with.</figcaption>
-              </figure>
+              <ProductShots />
               <div className="chx-aside">
                 <p>My co-founder brought me a rough MVP in December 2025: a map of clinical volunteering. We launched it in January.</p>
                 <p>It worked for students. It didn&apos;t help clinics. Two conversations moved us, first to free clinics, then to the coordinator who runs their volunteers.</p>

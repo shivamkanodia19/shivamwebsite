@@ -66,6 +66,16 @@ export const competitionProjects: CompetitionProject[] = [
     proof: "Working workflow prototype",
   },
   {
+    id: "problems-worth-solving",
+    name: "Problems Worth Solving",
+    date: "Fall 2026",
+    accent: "#8A5A0B",
+    type: "Infrastructure",
+    description: "Why excavation crews still hit buried utility lines, even with 811 and modern locating tools.",
+    ownership: "I talked with public works, contractor safety and pipeline safety experts to find where the process breaks.",
+    proof: "Honorable mention, $250",
+  },
+  {
     id: "celvio",
     name: "Celvio",
     date: "May 2026",

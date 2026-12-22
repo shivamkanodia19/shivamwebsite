@@ -307,11 +307,11 @@ p.kicker, div.kicker { display: flex; }
 .stack-line li { background: var(--tile); border: 1px solid var(--line); border-radius: 6px; font-family: var(--font-mono); font-size: 12px; padding: 5px 11px; }
 
 /* ---------- Next case ---------- */
-.next-case { align-items: center; background: var(--night); border-radius: var(--r-tile); color: var(--on-night); display: grid; gap: 4px 20px; grid-template-columns: minmax(0, 1fr) auto; margin-top: var(--s-8); padding: 28px 32px; transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
+.next-case { align-items: center; background: var(--co-deep, var(--night)); border-radius: var(--r-tile); color: var(--on-night); display: grid; gap: 4px 20px; grid-template-columns: minmax(0, 1fr) auto; margin-top: var(--s-8); padding: 28px 32px; transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
 .next-case .kicker { grid-column: 1; }
 .next-case-name { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 600; grid-column: 1; letter-spacing: -.02em; line-height: 1.05; }
 .next-case-line { color: var(--on-night-2); font-size: 15px; grid-column: 1; }
-.next-case-arrow { align-items: center; background: var(--on-night); border-radius: 50%; color: var(--night); display: flex; font-size: 22px; grid-column: 2; grid-row: 1 / span 3; height: 56px; justify-content: center; transition: transform var(--dur) var(--ease-out), background-color var(--dur) ease; width: 56px; }
+.next-case-arrow { align-items: center; background: var(--on-night); border-radius: 50%; color: var(--co-deep, var(--night)); display: flex; font-size: 22px; grid-column: 2; grid-row: 1 / span 3; height: 56px; justify-content: center; transition: transform var(--dur) var(--ease-out), background-color var(--dur) ease; width: 56px; }
 .next-case:hover, .next-case:focus-visible { box-shadow: var(--lift-shadow); transform: translateY(-2px); }
 .next-case:hover .next-case-arrow, .next-case:focus-visible .next-case-arrow { background: var(--co-night, var(--on-night)); transform: translateX(4px); }
 @media (max-width: 720px) { .next-case { padding: 22px; } .next-case-arrow { height: 44px; width: 44px; } }
@@ -417,6 +417,15 @@ p.kicker, div.kicker { display: flex; }
   .compare-side, .compare-handle { transition: none; }
   .compare-narrow .compare-panel:not([hidden]) { animation: none; }
 }
+
+/* Each case page: a wash of the company color at the top, and dark tiles in its darkest shade. */
+.case-shell { background: linear-gradient(var(--shell-wash, transparent), transparent 620px) no-repeat; }
+.case-shell .site-header:not(.site-header-solid) { background: transparent; }
+[data-accent="matic"] { --shell-wash: #E4ECF9; }
+[data-accent="legends"] { --shell-wash: #ECECE9; }
+[data-accent="clinical"] { --shell-wash: #FAE8E4; }
+[data-accent="matic"] :is(.tile-dark, .tile-deep) { --night: #111C2D; --night-2: #1A283D; --night-line: #2C3D57; --on-night-2: #A3B1C6; }
+[data-accent="clinical"] :is(.tile-dark, .tile-deep) { --night: #241311; --night-2: #331D1A; --night-line: #4D302C; --on-night-2: #C2A9A5; }
 
 /* The logo colors are dark, so dark tiles use a light version of each. */
 [data-accent="matic"] :is(.tile-dark, .tile-deep) { --accent-hot: var(--matic-light); --on-accent-hot: var(--matic); }

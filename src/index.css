@@ -37,11 +37,12 @@
   --night-line: #2B2B31;
 
   /* company accents: main / tint / text-on-paper */
-  --matic: #1F324D; --matic-light: #85A6E0; --matic-tint: #EDF2FB; --matic-text: #1F324D;
+  --matic: #1F324D; --matic-light: #85A6E0; --matic-tint: #EDF2FB; --matic-text: #35599B;
   --legends: #111111; --legends-tint: #EFEFED;
   --gold: #E9A92E; --gold-tint: #FDF4DD; --gold-text: #86600F;
-  --clinical: #A56F72; --clinical-light: #D29FA2; --clinical-tint: #F6EEEE; --clinical-text: #8A575A;
+  --clinical: #8D3D35; --clinical-light: #E1968E; --clinical-tint: #FAECE9; --clinical-text: #8D3D35;
   --zipline: #643AED; --zipline-tint: #F1EDFD; --zipline-text: #643AED;
+  --ithil: #2C5560; --ithil-tint: #EAF1F2;
   --temper: #0F0F11;
   --sage: #6F8F5E; --sage-on-night: #9DB88B; --sage-text: #44603A; --sage-tint: #EEF2EA; --sage-line: #C9D6BF;
   --lime: var(--sage-on-night);
@@ -303,10 +304,20 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 /* ===== Hover details ===== */
 /* Company color, for hover states only. */
 .co-zipline { --co: var(--zipline-text); }
-.co-ithil { --co: var(--ink); }
-.co-matic { --co: var(--matic-text); --co-tint: var(--matic-tint); --co-night: var(--matic-light); }
-.co-legends { --co: var(--legends); --co-tint: var(--legends-tint); --co-night: #FFFFFF; }
-.co-clinicalhours { --co: var(--clinical-text); --co-tint: var(--clinical-tint); --co-night: var(--clinical-light); }
+.co-ithil { --co: var(--ithil); }
+.co-matic { --co: var(--matic-text); --co-tint: var(--matic-tint); --co-night: var(--matic-light); --co-deep: var(--matic); }
+.co-legends { --co: var(--legends); --co-tint: var(--legends-tint); --co-night: #FFFFFF; --co-deep: var(--legends); }
+.co-clinicalhours { --co: var(--clinical-text); --co-tint: var(--clinical-tint); --co-night: var(--clinical-light); --co-deep: #5E2621; }
+
+/* A soft wash of the row's own color, strongest behind the logo. */
+.glow { position: relative; isolation: isolate; }
+.glow::before {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--co, var(--ink)) 9%, transparent), color-mix(in srgb, var(--co, var(--ink)) 3%, transparent) 70%);
+  border-radius: inherit; box-shadow: 0 10px 36px -14px color-mix(in srgb, var(--co, var(--ink)) 26%, transparent);
+  content: ""; inset: 0; opacity: 0; position: absolute; transition: opacity .25s ease; z-index: -1;
+}
+.glow:focus-visible::before, .glow:active::before { opacity: 1; }
+@media (hover: hover) { .glow:hover::before { opacity: 1; } }
 
 /* Every arrow nudges the way it points. */
 .arr { display: inline-block; transition: transform .22s var(--ease-out), color var(--dur-fast) ease; }
