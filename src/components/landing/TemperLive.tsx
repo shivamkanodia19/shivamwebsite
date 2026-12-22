@@ -3,6 +3,8 @@ import { TrackedLink } from "@/analytics/TrackedLink";
 import { tileProps } from "@/components/board/tileProps";
 
 const DASHBOARD = "https://www.felt.bet/claude";
+/** Made for the frame: no menu, trades at the top, links open in a new tab. */
+const EMBED = "https://www.felt.bet/embed/claude";
 
 /**
  * The real dashboard, embedded. felt.bet only allows itself and shivamkanodia.com to frame it, so on
@@ -53,7 +55,7 @@ export function TemperLive() {
         </div>
         <div className="temper-view">
           <iframe
-            src={DASHBOARD}
+            src={EMBED}
             title="Temper: Claude's paper trades, live"
             loading="lazy"
             tabIndex={using ? 0 : -1}
