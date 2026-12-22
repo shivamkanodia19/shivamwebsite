@@ -8,7 +8,7 @@ import type { ChapterItem, DecisionRow, Receipt } from "@/components/board";
  * Proposed automations are always labeled proposed. No en/em dashes in visible text.
  */
 
-export const chMeta = ["Co-founder", "ClinicalHours", "Dec 2025 to May 2026", "College Station"];
+export const chMeta = ["Co-founder", "ClinicalHours", "Dec 2025 to Jul 2026", "College Station"];
 
 export const chReceipts: Receipt[] = [
   { value: "1,000+", label: "students signed up" },

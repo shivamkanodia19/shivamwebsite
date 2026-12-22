@@ -5,6 +5,7 @@
 .zp-role { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-panel); display: flex; flex-direction: column; gap: 14px; padding: 14px; }
 .zp-facts { display: grid; gap: 0; margin: 0; }
 .zp-facts div { align-items: baseline; border-top: 1px solid var(--line); display: grid; gap: 12px; grid-template-columns: 72px minmax(0, 1fr); padding: 9px 6px; }
+.zp-facts div:first-child { border-top: 0; }
 .zp-facts dt { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
 .zp-facts dd { font-size: 15px; font-weight: 600; line-height: 1.35; margin: 0; }
 .zp-cover .cover-lede { max-width: 56ch; }

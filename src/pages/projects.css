@@ -7,34 +7,49 @@
 .case-block-head h2 { font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); font-weight: 650; letter-spacing: -.02em; line-height: 1.05; margin: 8px 0 0; }
 
 .builds-grid { display: grid; gap: var(--board-gap); grid-template-columns: repeat(auto-fit, minmax(268px, 1fr)); }
-.build { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 18px; transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
-.build:hover { box-shadow: var(--lift-shadow); transform: translateY(-4px); }
-.build-visual { aspect-ratio: 16 / 10; background: var(--canvas); border-radius: var(--r-panel); margin-bottom: 16px; overflow: hidden; padding: 8px; }
-.build-visual img { border-radius: 8px; display: block; height: 100%; object-fit: cover; object-position: 50% 26%; width: 100%; }
-.build .card-kicker { margin: 0 0 6px; }
+.build { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 18px; transition: border-color var(--dur-fast) ease; }
+.build:hover { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); }
+.build-visual { aspect-ratio: 16 / 10; background: color-mix(in srgb, var(--c) 9%, #FFFFFF); border-radius: var(--r-panel); margin-bottom: 16px; overflow: hidden; padding: 8px; }
+.build-visual img { border-radius: 8px; display: block; height: 100%; object-fit: cover; object-position: 50% 26%; transition: transform .5s var(--ease-out); width: 100%; }
+@media (hover: hover) { .build:hover .build-visual img { transform: scale(1.035); } }
+/* Hovering the trader sends an idea through the diagram: agent, risk engine, order. */
+.build .bd-node, .build .bd-arrow, .build .bd-tag { transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+.build .bd-gate { border-color: var(--c); }
+@media (hover: hover) {
+  .build:hover .bd-arrow { color: var(--c); transition-delay: .1s; }
+  .build:hover .bd-gate { background: var(--c); color: #FFFFFF; transition-delay: .2s; }
+  .build:hover .bd-branch:not(.bd-faint) .bd-tag { color: var(--c); transition-delay: .4s; }
+  .build:hover .bd-branch:not(.bd-faint) .bd-node { border-color: var(--c); color: var(--c); transition-delay: .5s; }
+}
+.build .card-kicker { color: var(--c); margin: 0 0 6px; }
 .build h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.008em; line-height: 1.12; margin: 0; }
 .build-line { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 8px 0 14px; }
 .build-receipts { display: grid; gap: 4px; list-style: none; margin: 0 0 14px; padding: 0; }
 .build-receipts li { font-size: 13px; line-height: 1.4; padding-left: 14px; position: relative; }
-.build-receipts li::before { color: var(--zipline-text); content: "+"; left: 0; position: absolute; }
+.build-receipts li::before { color: var(--c); content: "+"; left: 0; position: absolute; }
 .build-foot { display: flex; flex-direction: column; margin-top: auto; }
-.build-link { align-self: flex-start; color: var(--zipline-text); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0; margin-top: 14px; }
+.build-link { align-self: flex-start; color: var(--c); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0; margin-top: 14px; }
 .build-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .card-kicker.tools-kicker { margin: 28px 0 12px; }
 .tools-strip { display: grid; gap: var(--board-gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tool { align-items: center; background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-panel); display: flex; gap: 14px; padding: 16px 18px; transition: border-color var(--dur-fast) ease; }
-.tool:hover, .tool:focus-visible { border-color: var(--ink); }
-.tool-mark { align-items: center; background: var(--canvas); border-radius: 10px; display: flex; flex-shrink: 0; font-size: 18px; height: 42px; justify-content: center; width: 42px; }
+a.tool:hover, a.tool:focus-visible { border-color: var(--ink); }
+.tool-mark { align-items: center; background: var(--canvas); border-radius: 10px; display: flex; flex-shrink: 0; font-size: 18px; height: 42px; justify-content: center; transition: transform .28s var(--ease-out); width: 42px; }
+.tool:nth-child(odd) .tool-mark { background: #FBF1D9; color: #7A540B; }
+.tool:nth-child(even) .tool-mark { background: #E4EEF8; color: #2F5F8A; }
+@media (hover: hover) { a.tool:hover .tool-mark { transform: rotate(-6deg) scale(1.06); } }
 .tool-body { flex: 1; min-width: 0; }
 .tool h4 { font-size: 15px; font-weight: 600; margin: 0; }
 .tool p { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 3px 0 0; }
-.tool-link { color: var(--zipline-text); flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; white-space: nowrap; }
+.tool-link { color: #7A540B; flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; white-space: nowrap; }
 
 .featured-projects { display: grid; gap: var(--board-gap); grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .project-card { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-tile); display: flex; flex-direction: column; padding: 22px; transition: border-color var(--dur-fast) ease; }
-.project-card:hover { border-color: var(--ink); }
-.project-meta { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; margin: 0; }
+.project-card:hover { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); }
+.project-meta { align-items: baseline; color: var(--muted); display: flex; font-size: 13px; gap: 4px 12px; justify-content: space-between; margin: 0; }
+.project-meta span { color: var(--c); font-weight: 500; }
+.project-meta time { flex: none; font-variant-numeric: tabular-nums; }
 .project-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin: 10px 0 0; }
 .project-description { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 10px 0 0; }
 .project-owned { border-top: 1px solid var(--line); font-size: 13px; line-height: 1.55; margin: 16px 0 0; padding-top: 12px; }
@@ -47,7 +62,7 @@
 
 @media (max-width: 720px) {
   .build-receipts li, .project-owned, .project-card > strong, .tool p { font-size: 14px; }
-  .build-link, .tool-link { align-items: center; display: inline-flex; min-height: 44px; }
+  .build-link, .tool-link { align-items: center; display: inline-flex; gap: 4px; min-height: 44px; }
   .build-link { margin-top: 4px; }
 }
 

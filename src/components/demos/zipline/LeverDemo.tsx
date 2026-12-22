@@ -125,7 +125,7 @@ export function LeverDemo() {
       span={12}
       bodyRef={bodyRef}
       title="Move a lever. See what it actually changes."
-      description="Six illustrative inputs, same tree as Fig. 01."
+      description="Six illustrative inputs, one driver tree."
       onReset={reset}
       caption="Illustrative numbers. Nothing here is Zipline data."
       className="zl-demo"

@@ -1,9 +1,12 @@
 import { TrackedLink } from "@/analytics/TrackedLink";
+import type { CSSProperties } from "react";
 import { CaseLayout } from "@/components/board";
 import "./projects.css";
 import { TradingDiagram } from "@/components/TradingDiagram";
 import { BeyondBoard } from "@/components/landing/BeyondTiles";
 import { builds, competitionProjects, tools } from "@/data/projects";
+
+const accent = (color: string) => ({ "--c": color }) as CSSProperties;
 
 export function ProjectsPage() {
   return (
@@ -27,7 +30,7 @@ export function ProjectsPage() {
         </div>
         <div className="builds-grid">
           {builds.map((build) => (
-            <article key={build.id} className="build">
+            <article key={build.id} className="build" style={accent(build.accent)}>
               <div className="build-visual">
                 {build.diagram ? <TradingDiagram /> : <img src={build.shot!.src} alt={build.shot!.alt} loading="lazy" />}
               </div>
@@ -45,7 +48,7 @@ export function ProjectsPage() {
                 </div>
                 {build.href ? (
                   <TrackedLink className="build-link" href={build.href} target="_blank" rel="noopener noreferrer" tracking={{ eventName: "element_clicked", properties: { element_id: "build-felt", label: "Felt", section_id: "builds", destination_type: "external" } }}>
-                    {build.linkLabel} ↗
+                    {build.linkLabel} <span className="arr arr-ne" aria-hidden="true">↗</span>
                   </TrackedLink>
                 ) : null}
               </div>
@@ -63,7 +66,7 @@ export function ProjectsPage() {
                   <h4>{tool.name}</h4>
                   <p>{tool.blurb}</p>
                 </div>
-                {tool.href ? <span className="tool-link">{tool.linkLabel} ↗</span> : null}
+                {tool.href ? <span className="tool-link">{tool.linkLabel} <span className="arr arr-ne" aria-hidden="true">↗</span></span> : null}
               </>
             );
             return tool.href ? (
@@ -84,8 +87,8 @@ export function ProjectsPage() {
         </div>
         <div className="featured-projects">
           {competitionProjects.map((project) => (
-            <article key={project.id} className="project-card">
-              <p className="project-meta">{project.type}</p>
+            <article key={project.id} className="project-card" style={accent(project.accent)}>
+              <p className="project-meta"><span>{project.type}</span><time>{project.date}</time></p>
               <h3>{project.name}</h3>
               <p className="project-description">{project.description}</p>
               {project.ownership ? <p className="project-owned">{project.ownership}</p> : null}

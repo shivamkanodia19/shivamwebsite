@@ -7,7 +7,7 @@
  */
 import type { DecisionRow, SystemMapConfig } from "@/components/board";
 
-export const maticMeta = ["Software Engineering Intern (part-time)", "Matic", "Jun to Aug 2026", "Plano"];
+export const maticMeta = ["Product Engineering Intern (part-time)", "Matic", "Jun to Aug 2026", "Plano"];
 
 export const maticReceipts = [
   { value: "50 to 100", label: "refill, lab, and chart tasks a day it's built to handle", status: "IN PHYSICIAN TESTING" },

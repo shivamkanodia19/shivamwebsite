@@ -29,7 +29,10 @@ export type CaseIdentity = {
   place: string;
   /** date pill, e.g. "Jun to Aug 2026" */
   when: string;
+  /** wordmark or full logo, for case covers */
   logo: string;
+  /** square app-icon style mark, for the small logo tiles */
+  mark: string;
   site: string;
   siteLabel: string;
   card: CaseCard;
@@ -42,7 +45,8 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     role: "Commercial Strategy & Operations Intern",
     place: "Austin",
     when: "Spring 2027",
-    logo: "/brand/zipline-logo.png",
+    logo: "/brand/zipline-mark.png",
+    mark: "/brand/zipline-mark.png",
     site: "https://www.zipline.com/",
     siteLabel: "zipline.com",
     card: {
@@ -58,10 +62,11 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
   matic: {
     slug: "matic",
     company: "Matic",
-    role: "Software Engineering Intern",
+    role: "Product Engineering Intern",
     place: "Plano",
     when: "Jun to Aug 2026",
     logo: "/brand/matic-logo-dark.svg",
+    mark: "/brand/matic-mark.svg",
     site: "https://maticinside.ai/",
     siteLabel: "maticinside.ai",
     card: {
@@ -81,6 +86,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     place: "Frisco",
     when: "Jun to Aug 2026",
     logo: "/brand/legends-global-logo-dark.svg",
+    mark: "/brand/legends-mark.png",
     site: "https://legendsglobal.com/",
     siteLabel: "legendsglobal.com",
     card: {
@@ -99,8 +105,9 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     company: "ClinicalHours",
     role: "Co-founder",
     place: "College Station",
-    when: "Dec 2025 to May 2026",
-    logo: "/brand/clinicalhours-logo.png",
+    when: "Dec 2025 to Jul 2026",
+    logo: "/brand/clinicalhours-mark.png",
+    mark: "/brand/clinicalhours-mark.png",
     site: "https://clinicalhours.org/",
     siteLabel: "clinicalhours.org",
     card: {
@@ -115,5 +122,16 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
   },
 };
 
-/** Landing order: incoming first, then chronology. */
-export const experienceOrder: CaseSlug[] = ["zipline", "matic", "legends", "clinicalhours"];
+/** Ithil Labs has no case page: its row links to the company site. Client names stay off the site. */
+export const ithil = {
+  company: "Ithil Labs",
+  role: "Co-founder & COO",
+  when: "Nov 2026 to now",
+  mark: "/brand/ithil-mark.png",
+  site: "https://www.ithillabs.com",
+  headline: "Small, specialized AI models that companies can own.",
+  metric: { value: "+27%", label: "medical coding accuracy vs. a 120B model" },
+} as const;
+
+/** Landing order: incoming first, then most recent. */
+export const experienceOrder: (CaseSlug | "ithil")[] = ["zipline", "ithil", "matic", "legends", "clinicalhours"];

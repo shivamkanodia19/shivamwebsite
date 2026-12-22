@@ -11,7 +11,6 @@ import {
   Tile,
   TryFirst,
 } from "@/components/board";
-import { FlightPath } from "@/components/demos/zipline/FlightPath";
 import { LeverDemo } from "@/components/demos/zipline/LeverDemo";
 import { ELASTICITY, ORDERS_PER_MERCHANT, REF_PRICE } from "@/components/demos/zipline/model";
 import { caseStudies } from "@/data/caseStudies";
@@ -48,12 +47,11 @@ export function ZiplinePage() {
               className="zp-site"
               tracking={{ eventName: "element_clicked", properties: { element_id: "case-zipline-site", label: "Zipline site", section_id: "work", destination_type: "external" } }}
             >
-              {study.siteLabel} <span aria-hidden="true">↗</span>
+              {study.siteLabel} <span className="arr arr-ne" aria-hidden="true">↗</span>
             </TrackedLink>
           }
           aside={
             <div className="zp-role">
-              <FlightPath />
               <dl className="zp-facts">
                 {ziplineFacts.map((f) => (
                   <div key={f.label}>

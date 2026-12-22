@@ -1,21 +1,5 @@
 /* Zipline demos. Prefix: zl- */
 
-/* ---------- Cover flight path ---------- */
-.zl-flight { background: var(--zipline-tint); border-radius: var(--r-chart); overflow: hidden; }
-.zl-flight svg { display: block; height: auto; width: 100%; }
-.zl-hatch-line { stroke: var(--zipline); stroke-opacity: .07; stroke-width: 2; }
-.zl-flight-path { fill: none; stroke: var(--zipline); stroke-dasharray: 6 6; stroke-linecap: round; stroke-width: 2; }
-.zl-flight.is-active .zl-flight-path { animation: zl-march 1.2s linear infinite; }
-.zl-flight-origin { fill: var(--ink); }
-.zl-flight-dest { fill: var(--zipline); }
-.zl-flight-ring { fill: none; stroke: var(--zipline); stroke-opacity: .45; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
-.zl-flight.is-active .zl-flight-ring { animation: zl-pulse 2.4s ease-out infinite; }
-.zl-flight-label { fill: var(--muted); font-family: var(--font-mono); font-size: 15px; letter-spacing: 0; }
-.zl-flight-label-hot { fill: var(--zipline-text); font-weight: 600; }
-.zl-drone path { fill: var(--ink); }
-@keyframes zl-march { to { stroke-dashoffset: -24; } }
-@keyframes zl-pulse { 0% { opacity: .9; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.5); } }
-
 /* ---------- Lever demo ---------- */
 .zl-demo { --zl-p-strong: #8E72C9; --zl-p-soft: #CDBEEB; --zl-p-wash: rgba(142, 114, 201, .16); }
 .zl-presets { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 14px; }
@@ -129,6 +113,5 @@
   .zl-branch .zl-branch > .zl-node::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .zl-flight-path, .zl-flight-ring { animation: none !important; }
   .zl-bar, .zl-node { transition: none; }
 }

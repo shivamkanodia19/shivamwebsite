@@ -66,7 +66,7 @@ export function CaseLayout({ accent, title, current, hideSwitcher, backTo = "/#w
                 to={backTo}
                 onClick={() => captureAnalyticsEvent("element_clicked", { element_id: "case-back", label: "All experience", section_id: "work", destination_type: "project" })}
               >
-                <span aria-hidden="true">←</span> {backLabel}
+                <span className="arr arr-w" aria-hidden="true">←</span> {backLabel}
               </Link>
               {hideSwitcher ? null : (
                 <nav className="case-switcher case-switcher-glide" aria-label="Case studies" onMouseLeave={() => setHovered(null)}>

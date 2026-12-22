@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { captureAnalyticsEvent } from "@/analytics/client";
@@ -16,6 +17,7 @@ const links: NavItem[] = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
   const location = useLocation();
   const routerNavigate = useNavigate();
   const isHome = location.pathname === "/";
@@ -64,15 +66,20 @@ export function Navbar() {
           <Link to="/" className="wordmark" aria-label="Shivam Kanodia, home">Shivam Kanodia</Link>
         )}
 
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {links.map((item) => <button key={item.to} type="button" onClick={() => navigate(item)}>{item.label}</button>)}
+        <nav className="desktop-nav" aria-label="Primary navigation" onMouseLeave={() => setHovered(null)}>
+          {links.map((item) => (
+            <button key={item.to} type="button" onClick={() => navigate(item)} onMouseEnter={() => setHovered(item.to)} onFocus={() => setHovered(item.to)} onBlur={() => setHovered(null)}>
+              {hovered === item.to ? <motion.span layoutId="nav-pill" className="nav-pill" aria-hidden="true" transition={{ type: "spring", stiffness: 420, damping: 38, mass: 0.7 }} /> : null}
+              {item.label}
+            </button>
+          ))}
         </nav>
         <div className="nav-actions">
           <button type="button" className="nav-jump" onClick={openCommandMenu} aria-label="Jump to a page" aria-keyshortcuts={apple ? "Meta+K" : "Control+K"}>
             Jump to
             <span className="nav-jump-keys" aria-hidden="true">{apple ? <kbd>⌘K</kbd> : <><kbd>Ctrl</kbd><kbd>K</kbd></>}</span>
           </button>
-          <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span aria-hidden="true">↗</span></TrackedLink>
+          <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span className="arr arr-ne" aria-hidden="true">↗</span></TrackedLink>
           <button
             ref={toggleRef}
             className="menu-toggle"
@@ -88,10 +95,10 @@ export function Navbar() {
       {menuOpen ? (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
           {links.map((item, index) => (
-            <button ref={index === 0 ? firstMobileLinkRef : undefined} key={item.to} onClick={() => navigate(item)}>{item.label}<span aria-hidden="true">→</span></button>
+            <button ref={index === 0 ? firstMobileLinkRef : undefined} key={item.to} onClick={() => navigate(item)}>{item.label}<span className="arr arr-e" aria-hidden="true">→</span></button>
           ))}
-          <button type="button" onClick={() => { setMenuOpen(false); captureAnalyticsEvent("element_clicked", { element_id: "nav-projects", label: "Projects", section_id: "projects", destination_type: "project" }); routerNavigate("/projects"); }}>Projects<span aria-hidden="true">→</span></button>
-          <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span aria-hidden="true">↗</span></TrackedLink>
+          <button type="button" onClick={() => { setMenuOpen(false); captureAnalyticsEvent("element_clicked", { element_id: "nav-projects", label: "Projects", section_id: "projects", destination_type: "project" }); routerNavigate("/projects"); }}>Projects<span className="arr arr-e" aria-hidden="true">→</span></button>
+          <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span className="arr arr-ne" aria-hidden="true">↗</span></TrackedLink>
           <button type="button" className="mobile-jump" onClick={() => { setMenuOpen(false); openCommandMenu(); }}>Jump to a page<span className="mobile-jump-hint" aria-hidden="true">Search</span></button>
         </nav>
       ) : null}

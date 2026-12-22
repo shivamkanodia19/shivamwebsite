@@ -50,7 +50,7 @@ export function ClinicalHoursPage() {
                 },
               }}
             >
-              {study.siteLabel} <span aria-hidden="true">↗</span>
+              {study.siteLabel} <span className="arr arr-ne" aria-hidden="true">↗</span>
             </TrackedLink>
           }
         />

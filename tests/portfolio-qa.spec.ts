@@ -19,7 +19,7 @@ for (const viewport of homeViewports) {
     await page.setViewportSize(viewport);
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Shivam Kanodia" })).toBeVisible();
-    await expect(page.locator(".xp-row")).toHaveCount(4);
+    await expect(page.locator(".xp-row")).toHaveCount(5);
     await expect(page.locator("img")).not.toHaveCount(0);
 
     for (const image of await page.locator("img").all()) {
@@ -99,7 +99,7 @@ test("project proof stays readable and reduced motion is respected", async ({ pa
 test("15-second recruiter scan identifies the complete range", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await expect(page.getByText("Software Engineering Intern", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Product Engineering Intern", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Business Insights Intern", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Co-founder", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Commercial Strategy & Operations Intern", { exact: true })).toBeVisible();
@@ -122,7 +122,7 @@ test("projects page shows builds with verifiable receipts", async ({ page }) => 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/projects");
   await expect(page.getByRole("heading", { name: "Things I build for myself" })).toBeVisible();
-  await expect(page.locator(".build")).toHaveCount(4);
+  await expect(page.locator(".build")).toHaveCount(3);
   const shot = page.getByAltText(/Sideline Saturday gameplay/);
   await shot.scrollIntoViewIfNeeded();
   await expect.poll(() => shot.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1440);
@@ -169,8 +169,8 @@ test("Temper has no page of its own and links to the live dashboard", async ({ p
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const path of ["/", "/projects"]) {
     await page.goto(path);
-    const link = path === "/" ? page.getByRole("link", { name: /Temper/ }).first() : page.locator("a.temper-tile");
-    await expect(link).toHaveAttribute("href", "https://alphaforge-rho.vercel.app");
+    const link = path === "/" ? page.getByRole("link", { name: /Temper/ }).first() : page.getByRole("link", { name: /Open the dashboard/ });
+    await expect(link).toHaveAttribute("href", path === "/" ? "https://www.felt.bet" : "https://www.felt.bet/claude");
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(page.locator('a[href="/work/temper"]')).toHaveCount(0);
     const text = await page.locator("body").innerText();
@@ -214,7 +214,7 @@ for (const viewport of [
   test(`case pages stay scannable at ${viewport.name}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto("/");
-    await page.getByRole("link", { name: /Matic, Software Engineering Intern/ }).click();
+    await page.getByRole("link", { name: /Matic, Product Engineering Intern/ }).click();
     await expect(page).toHaveURL(/\/work\/matic$/);
 
     for (const study of casePages) {

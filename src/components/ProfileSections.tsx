@@ -3,7 +3,9 @@ import { contactLinks } from "@/data/contact";
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { CaseLink } from "@/components/CaseLink";
 import { useSectionTracking } from "@/analytics/useSectionTracking";
-import { caseStudies, experienceOrder } from "@/data/caseStudies";
+import { caseStudies, experienceOrder, ithil, type CaseSlug } from "@/data/caseStudies";
+import { CopyEmail } from "@/components/CopyEmail";
+import { HoverPreview } from "@/components/landing/HoverPreview";
 import "@/components/landing/landing.css";
 
 const trackedSections = [
@@ -17,38 +19,65 @@ const trackedSections = [
 /* Experience: one row per role, each opens its case study           */
 /* ---------------------------------------------------------------- */
 
+type Row = { slug: CaseSlug | "ithil"; company: string; mark: string; role: string; when: string; line: string; metric: { value: string; label: string } };
+
+function RowBody({ row, external }: { row: Row; external?: boolean }) {
+  return (
+    <>
+      <span className="xp-who">
+        <span className="logo-tile" aria-hidden="true"><img src={row.mark} alt="" loading="lazy" /></span>
+        <span className="xp-id">
+          <strong>{row.company}</strong>
+          <span className="xp-role">
+            <span>{row.role}</span>
+            <span className="xp-place">{row.when}</span>
+          </span>
+        </span>
+      </span>
+      <span className="xp-line">{row.line}</span>
+      <span className="xp-metric">
+        <b>{row.metric.value}</b>
+        <small>{row.metric.label}</small>
+      </span>
+      <span className={`xp-arrow arr ${external ? "arr-ne" : "arr-e"}`} aria-hidden="true">{external ? "↗" : "→"}</span>
+    </>
+  );
+}
+
 function ExperienceRows() {
   return (
     <ol className="xp-list">
       {experienceOrder.map((slug) => {
+        if (slug === "ithil") {
+          const row: Row = { slug, company: ithil.company, mark: ithil.mark, role: ithil.role, when: ithil.when, line: ithil.headline, metric: ithil.metric };
+          return (
+            <li key={slug}>
+              <TrackedLink
+                href={ithil.site}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="xp-row co-ithil"
+                aria-label={`${ithil.company}, ${ithil.role}. Visit the site.`}
+                tracking={{ eventName: "element_clicked", properties: { element_id: "ithil-site", label: "Ithil Labs", section_id: "work", destination_type: "external" } }}
+              >
+                <RowBody row={row} external />
+              </TrackedLink>
+            </li>
+          );
+        }
         const study = caseStudies[slug];
         const incoming = slug === "zipline";
-        const metric = study.card.metrics[0];
+        const row: Row = { slug, company: study.company, mark: study.mark, role: study.role, when: incoming ? `Incoming, ${study.when}` : study.when, line: study.card.headline, metric: study.card.metrics[0] };
         return (
           <li key={slug}>
             <CaseLink
               id={slug}
               to={`/work/${slug}`}
               projectId={slug}
-              className={`xp-row xp-${slug}`}
+              className={`xp-row xp-${slug} co-${slug}`}
               aria-label={incoming ? `${study.company}, incoming ${study.role}, ${study.when}. ${study.card.cta}.` : `${study.company}, ${study.role}. Read the case study.`}
             >
-              <span className="xp-who">
-                <span className="logo-tile" data-logo={slug} aria-hidden="true"><img src={study.logo} alt="" loading="lazy" /></span>
-                <span className="xp-id">
-                  <strong>{study.company}</strong>
-                  <span className="xp-role">
-                    <span>{study.role}</span>
-                    <span className="xp-place"> · {incoming ? `Incoming, ${study.when}` : study.when}</span>
-                  </span>
-                </span>
-              </span>
-              <span className="xp-line">{study.card.headline}</span>
-              <span className="xp-metric">
-                <b>{metric.value}</b>
-                <small>{metric.label}</small>
-              </span>
-              <span className="xp-arrow" aria-hidden="true">→</span>
+              <RowBody row={row} />
             </CaseLink>
           </li>
         );
@@ -61,35 +90,35 @@ function ExperienceRows() {
 /* Beyond the internships: short rows, the detail lives on /projects */
 /* ---------------------------------------------------------------- */
 
-type MoreItem = { title: string; meta: string; line: string; to?: string; href?: string; elementId: string };
+type MoreItem = { title: string; meta: string; line: string; to?: string; href?: string; elementId: string; preview?: { src: string; position?: string } };
 
 const more: MoreItem[] = [
   { title: "Aggie Venture Fund", meta: "Venture Associate", line: "Scored 9 startups, co-wrote memos for the 4 that pitched, and defended a $10K grant recommendation.", to: "/projects#beyond", elementId: "more-avf" },
-  { title: "Velo", meta: "Aggies Invent", line: "An AI compliance tool built for a Pantex challenge. 3rd overall, plus Most Feasible.", to: "/projects#beyond", elementId: "more-velo" },
-  { title: "Temper", meta: "Live, paper trading only", line: "My options strategy lab. It shows every trade, plus why a signal didn't become an order.", href: "https://alphaforge-rho.vercel.app", elementId: "temper-bots" },
-  { title: "Cattle futures forecasting", meta: "Research", line: "A cattle-economics tool with 65 inputs, plus forecasts for CME cattle futures. Presented at Student Research Week.", to: "/projects#beyond", elementId: "more-research" },
-  { title: "Side projects", meta: "Builds + competitions", line: "A two-player football game, poker and blackjack tables, and hackathon builds.", to: "/projects#builds", elementId: "more-projects" },
+  { title: "Velo", meta: "Aggies Invent", line: "An AI compliance tool built for a Pantex challenge. 3rd overall, plus Most Feasible.", to: "/projects#beyond", elementId: "more-velo", preview: { src: "/img/aggies-invent-3rd.jpg", position: "50% 38%" } },
+  { title: "Temper", meta: "Live, paper trading only", line: "My trading lab. Claude looks for trades every market hour, and every one gets logged, win or lose.", href: "https://www.felt.bet", elementId: "temper-bots" },
+  { title: "Cattle futures forecasting", meta: "Research", line: "A cattle-economics tool with 65 inputs, plus forecasts for CME cattle futures. Presented at Student Research Week.", to: "/projects#beyond", elementId: "more-research", preview: { src: "/img/research-poster.jpg", position: "50% 0" } },
+  { title: "Side projects", meta: "Builds + competitions", line: "A two-player football game, poker and blackjack tables, and hackathon builds.", to: "/projects#builds", elementId: "more-projects", preview: { src: "/img/sideline-saturday-catch.png" } },
 ];
 
-function MoreRow({ item }: { item: MoreItem }) {
+function MoreRow({ item, hover }: { item: MoreItem; hover: object }) {
   const body = (
     <>
       <span className="more-text">
         <span className="more-head"><strong>{item.title}</strong><small>{item.meta}</small></span>
         <span className="more-line">{item.line}</span>
       </span>
-      <i aria-hidden="true">{item.href ? "↗" : "→"}</i>
+      <i className={`arr ${item.href ? "arr-ne" : "arr-e"}`} aria-hidden="true">{item.href ? "↗" : "→"}</i>
     </>
   );
   if (item.href) {
     return (
-      <TrackedLink href={item.href} target="_blank" rel="noopener noreferrer" className="more-row" tracking={{ eventName: "element_clicked", properties: { element_id: item.elementId, label: item.title, section_id: "selected", destination_type: "external" } }}>
+      <TrackedLink href={item.href} target="_blank" rel="noopener noreferrer" className="more-row" {...hover} tracking={{ eventName: "element_clicked", properties: { element_id: item.elementId, label: item.title, section_id: "selected", destination_type: "external" } }}>
         {body}
       </TrackedLink>
     );
   }
   return (
-    <CaseLink to={item.to!} projectId="projects" className="more-row">
+    <CaseLink to={item.to!} projectId="projects" className="more-row" {...hover}>
       {body}
     </CaseLink>
   );
@@ -113,7 +142,7 @@ function RecognitionList() {
     <ul className="recog-list">
       <li>
         <div className="recog-row recog-row-lead">
-          <strong><img src="/brand/yc-logo.svg" alt="Y Combinator" className="yc-logo" width={20} height={20} />Y Combinator</strong>
+          <strong><img src="/brand/yc-logo.png" alt="Y Combinator" className="yc-logo" width={20} height={20} />Y Combinator</strong>
           <span>Top 10% of Y Combinator applicants, with ClinicalHours</span>
         </div>
       </li>
@@ -133,7 +162,7 @@ function RecognitionList() {
           className="recog-row"
           tracking={{ eventName: "element_clicked", properties: { element_id: "powerlifting", label: "Powerlifting", section_id: "recognition", destination_type: "external" } }}
         >
-          <strong>Three first-place USAPL meets <i aria-hidden="true">↗</i></strong>
+          <strong>Three first-place USAPL meets <i className="arr arr-ne" aria-hidden="true">↗</i></strong>
           <span>152.5 kg competition bench</span>
         </TrackedLink>
       </li>
@@ -158,11 +187,12 @@ function Contact() {
             <TrackedLink href={`mailto:${contactLinks.email}`} className="button button-light" tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>
               {contactLinks.email}
             </TrackedLink>
+            <CopyEmail className="button button-ghost-dark" />
             <TrackedLink href={contactLinks.linkedin} target="_blank" rel="noopener noreferrer" className="button button-ghost-dark" tracking={{ eventName: "contact_clicked", properties: { channel: "linkedin" } }}>
-              LinkedIn <span aria-hidden="true">↗</span>
+              LinkedIn <span className="arr arr-ne" aria-hidden="true">↗</span>
             </TrackedLink>
             <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="button button-ghost-dark" tracking={{ eventName: "resume_viewed", properties: { placement: "resume-section" } }}>
-              Resume <span aria-hidden="true">↗</span>
+              Resume <span className="arr arr-ne" aria-hidden="true">↗</span>
             </TrackedLink>
           </div>
         </div>
@@ -189,11 +219,13 @@ export function ProfileSections() {
         <section id="selected" className="sec" aria-labelledby="selected-title">
           <div className="sec-label-row">
             <h2 id="selected-title" className="sec-label">Beyond the internships</h2>
-            <Link to="/projects" className="sec-label-link">All projects <span aria-hidden="true">→</span></Link>
+            <Link to="/projects" className="sec-label-link">All projects <span className="arr arr-e" aria-hidden="true">→</span></Link>
           </div>
-          <ul className="more-list">
-            {more.map((item) => <li key={item.title}><MoreRow item={item} /></li>)}
-          </ul>
+          <HoverPreview>{(bind) => (
+            <ul className="more-list">
+              {more.map((item) => <li key={item.title}><MoreRow item={item} hover={bind(item.preview)} /></li>)}
+            </ul>
+          )}</HoverPreview>
         </section>
 
         <section id="recognition" className="sec" aria-labelledby="recognition-title">
