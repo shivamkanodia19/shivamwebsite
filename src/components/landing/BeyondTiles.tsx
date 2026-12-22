@@ -15,7 +15,6 @@ function ResearchTile() {
       tracking={{ eventName: "element_clicked", properties: { element_id: "research-poster", label: "Research poster", section_id: "selected", destination_type: "project" } }}
     >
       <div className="research-copy">
-        <p className="kicker">Research · Texas A&amp;M</p>
         <h3 className="beyond-title beyond-title-sm">Cattle futures forecasting</h3>
         <p>
           A cattle-economics tool with 65 inputs, plus price forecasts for CME cattle futures. The forecasts blend SARIMA, which learns seasonal patterns, with other models. I presented it at Student Research Week.

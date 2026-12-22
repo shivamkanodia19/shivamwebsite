@@ -37,11 +37,11 @@
   --night-line: #2B2B31;
 
   /* company accents: main / tint / text-on-paper */
-  --matic: #4F52E8; --matic-tint: #F0F0FE; --matic-text: #3B3ED0;
-  --legends: #0B1B33; --legends-2: #14294D;
+  --matic: #1F324D; --matic-light: #85A6E0; --matic-tint: #EDF2FB; --matic-text: #1F324D;
+  --legends: #111111; --legends-tint: #EFEFED;
   --gold: #E9A92E; --gold-tint: #FDF4DD; --gold-text: #86600F;
-  --clinical: #0E9B72; --clinical-tint: #E8F5F0; --clinical-text: #0A7A59;
-  --zipline: #6B4FA0; --zipline-tint: #F3EFFA; --zipline-text: #5A3E91;
+  --clinical: #A56F72; --clinical-light: #D29FA2; --clinical-tint: #F6EEEE; --clinical-text: #8A575A;
+  --zipline: #643AED; --zipline-tint: #F1EDFD; --zipline-text: #643AED;
   --temper: #0F0F11;
   --sage: #6F8F5E; --sage-on-night: #9DB88B; --sage-text: #44603A; --sage-tint: #EEF2EA; --sage-line: #C9D6BF;
   --lime: var(--sage-on-night);
@@ -116,7 +116,7 @@
   --border-emphasis: var(--line-2);
   --on-navy: var(--on-night);
   --on-navy-muted: var(--on-night-2);
-  --navy: var(--legends);
+  --navy: #0B1B33;
   --dark: var(--night);
   --copper: var(--gold-text);
   --copper-tint: var(--gold-tint);
@@ -136,7 +136,6 @@
 
 /* ===== Base ===== */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 html, body, #root { margin: 0; min-height: 100%; width: 100%; }
 body {
   background: var(--canvas);
@@ -251,7 +250,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 @media (max-width: 420px) { .nav-resume { display: none; } }
 
 /* Reading progress bar */
-.scroll-progress { background: var(--ink); height: 2px; left: 0; position: fixed; right: 0; top: 0; transform-origin: 0 50%; z-index: 80; }
+.scroll-progress { background: var(--accent, var(--ink)); height: 2px; left: 0; position: fixed; right: 0; top: 0; transform-origin: 0 50%; z-index: 80; }
 
 /* ===== Footer ===== */
 .site-footer { color: var(--muted); padding: var(--s-8) 0 var(--s-6); }
@@ -291,7 +290,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .build-diagram .bd-faint .bd-tag, .build-diagram .bd-faint .bd-node { border-color: var(--faint); color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media print { body { background: #FFFFFF; } }
@@ -306,9 +304,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 /* Company color, for hover states only. */
 .co-zipline { --co: var(--zipline-text); }
 .co-ithil { --co: var(--ink); }
-.co-matic { --co: var(--matic-text); }
-.co-legends { --co: var(--gold-text); }
-.co-clinicalhours { --co: var(--clinical-text); }
+.co-matic { --co: var(--matic-text); --co-tint: var(--matic-tint); --co-night: var(--matic-light); }
+.co-legends { --co: var(--legends); --co-tint: var(--legends-tint); --co-night: #FFFFFF; }
+.co-clinicalhours { --co: var(--clinical-text); --co-tint: var(--clinical-tint); --co-night: var(--clinical-light); }
 
 /* Every arrow nudges the way it points. */
 .arr { display: inline-block; transition: transform .22s var(--ease-out), color var(--dur-fast) ease; }

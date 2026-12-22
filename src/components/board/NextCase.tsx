@@ -14,7 +14,7 @@ type NextCaseProps = {
 /** Full-width dark footer link to the next case. */
 export function NextCase({ projectId, to, name, line, label = "Next case" }: NextCaseProps) {
   return (
-    <CaseLink projectId={projectId} to={to} className="next-case" aria-label={`Next: ${name}`}>
+    <CaseLink projectId={projectId} to={to} className={`next-case co-${projectId}`} aria-label={`Next: ${name}`}>
       <span className="kicker kicker-on-dark">{label}</span>
       <span className="next-case-name">{name}</span>
       {line ? <span className="next-case-line">{line}</span> : null}

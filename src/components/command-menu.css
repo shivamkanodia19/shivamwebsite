@@ -54,7 +54,7 @@
 .cmdk-item-bg { background: var(--tile); border: 1px solid var(--line-2); border-radius: 10px; inset: 0; position: absolute; z-index: -1; }
 .cmdk-swatch { background: transparent; border: 1.5px solid var(--line-2); border-radius: 3px; flex: none; height: 10px; width: 10px; }
 .cmdk-swatch-matic { background: var(--matic); border-color: var(--matic); }
-.cmdk-swatch-legends { background: var(--gold); border-color: var(--legends); }
+.cmdk-swatch-legends { background: var(--legends); border-color: var(--legends); }
 .cmdk-swatch-clinical { background: var(--clinical); border-color: var(--clinical); }
 .cmdk-label { flex: 1; font-size: 15px; font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cmdk-hint { color: var(--muted); flex: none; font-family: var(--font-mono); font-size: 12px; }

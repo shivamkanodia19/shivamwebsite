@@ -32,10 +32,10 @@ export function TemperLive() {
     <div {...tileProps({ span: { lg: 12, md: 6 }, className: "temper-tile" })}>
       <div className="temper-head">
         <div>
-          <p className="kicker temper-kicker"><i className="kicker-dot" aria-hidden="true" />Live · paper trading only</p>
+          <p className="kicker temper-kicker">Live, paper trading only</p>
           <h3 className="beyond-title">Temper</h3>
           <p className="temper-copy">
-            My trading lab. Claude looks for trades every market hour and logs each one, winners and losers. No real money.
+            My trading lab. Claude looks for trades every market hour and logs each one, winners and losers.
           </p>
         </div>
         <TrackedLink

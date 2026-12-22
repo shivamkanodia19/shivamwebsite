@@ -7,13 +7,11 @@
  */
 import type { DecisionRow, SystemMapConfig } from "@/components/board";
 
-export const maticMeta = ["Product Engineering Intern (part-time)", "Matic", "Jun to Aug 2026", "Plano"];
-
 export const maticReceipts = [
-  { value: "50 to 100", label: "refill, lab, and chart tasks a day it's built to handle", status: "IN PHYSICIAN TESTING" },
-  { value: "90%", label: "of drafts approved by physicians on first pass", status: "IN PHYSICIAN TESTING" },
-  { value: "-64% / -82%", label: "latency and token cost, retrieval vs. full-chart prompts", status: "REPORTED" },
-  { value: "~90 min", label: "a day it's built to give back to each physician", status: "PROJECTED" },
+  { value: "50 to 100", label: "refill, lab, and chart tasks a day it's built to handle" },
+  { value: "90%", label: "of drafts approved by physicians on first pass, in testing" },
+  { value: "-64% / -82%", label: "latency and token cost, retrieval vs. full-chart prompts" },
+  { value: "~90 min", label: "projected time back per physician, per day" },
 ];
 
 export const maticOwned = [
@@ -37,17 +35,17 @@ export const maticFlow: SystemMapConfig = {
   colWidth: 196,
   rowHeight: 100,
   nodes: [
-    { id: "inbox", label: "EHR inbox", sub: "labs · refills · chart updates", col: 0, row: 0 },
-    { id: "sweep", label: "Scheduled sweep", sub: "scheduled · Cloud Run", col: 0, row: 1, variant: "spine" },
+    { id: "inbox", label: "EHR inbox", sub: "labs, refills, chart updates", col: 0, row: 0 },
+    { id: "sweep", label: "Scheduled sweep", sub: "on Cloud Run", col: 0, row: 1, variant: "spine" },
     { id: "gate", label: "Safety gate", sub: "rules only, no model call", col: 1, row: 1, variant: "spine" },
     { id: "esc", label: "Escalate to clinician", sub: "no draft written", col: 1, row: 2, variant: "escalate" },
     { id: "full", label: "Full chart prompt", sub: "every section, every time", col: 2, row: 0, variant: "dashed", tag: "before" },
-    { id: "rag", label: "Retrieve chart sections", sub: "result history · plan · meds", col: 2, row: 1, variant: "accent" },
+    { id: "rag", label: "Retrieve chart sections", sub: "result history, plan, meds", col: 2, row: 1, variant: "accent" },
     { id: "checks", label: "Accuracy checks", sub: "release gate in CI/CD", col: 3, row: 0, variant: "muted" },
-    { id: "draft", label: "Draft reply", sub: "LLM on Vertex AI · cites sources", col: 3, row: 1, variant: "accent" },
-    { id: "staged", label: "Staged for review", sub: "Firestore · nothing sent yet", col: 4, row: 1 },
-    { id: "console", label: "Physician console", sub: "approve · edit · flag", col: 4, row: 2, variant: "ok" },
-    { id: "write", label: "Write once", sub: "write · read back to confirm", col: 5, row: 2, variant: "accent" },
+    { id: "draft", label: "Draft reply", sub: "LLM on Vertex AI, cites sources", col: 3, row: 1, variant: "accent" },
+    { id: "staged", label: "Staged for review", sub: "Firestore, nothing sent yet", col: 4, row: 1 },
+    { id: "console", label: "Physician console", sub: "approve, edit, flag", col: 4, row: 2, variant: "ok" },
+    { id: "write", label: "Write once", sub: "write, read back to confirm", col: 5, row: 2, variant: "accent" },
     { id: "pai", label: "Provider AI", sub: "Matic's flagship product", col: 5, row: 1, variant: "muted" },
   ],
   edges: [
@@ -137,12 +135,6 @@ export const handoff = [
   "A logic graph of the drafting system",
   "Research on every message type in the EHR inbox",
   "Agent docs and a knowledge-transfer session",
-];
-
-export const maticNotClaiming = [
-  "The 90 minutes is a projection, not a measured result. The 90% is first-pass approval in physician testing.",
-  "I led the build of PulseMatic. The console redesign was a team effort, so I say \"we\".",
-  "No patient data here. Every patient, value and message in the demos is synthetic.",
 ];
 
 export const maticStack = ["Python", "Google ADK", "RAG", "LLMs on Vertex AI", "Cloud Run", "Firestore", "Cloud Scheduler", "CI/CD"];

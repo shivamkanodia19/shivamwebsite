@@ -64,7 +64,6 @@ export function PitchPage() {
           <Link to="/" className="text-[14px] font-medium text-[var(--muted)] hover:text-[var(--ink)]">
             ← Portfolio
           </Link>
-          <p className="text-[13px] text-[var(--muted)]">Brief / 2026</p>
         </header>
 
         <section className="grid gap-8 py-10 lg:grid-cols-[1fr_1.05fr] lg:items-end lg:py-14">

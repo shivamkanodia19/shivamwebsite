@@ -1,5 +1,4 @@
 import { Fragment } from "react";
-import { motion } from "framer-motion";
 import { pivotInsights, pivotStations } from "@/data/cases/clinicalhours";
 import "./clinicalhours-demos.css";
 
@@ -22,30 +21,22 @@ export function PivotPath() {
       <ol className="chp-track">
         {pivotStations.map((station, index) => (
           <Fragment key={station.title}>
-            <motion.li
+            <li
               className={`chp-station chp-station-${index}`}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.45, delay: index * 0.35, ease: [0.2, 0.8, 0.2, 1] }}
             >
               <span className="chp-step">{station.step}</span>
               <strong className="chp-title">{station.title}</strong>
               <span className="chp-sub">{station.sub}</span>
-            </motion.li>
+            </li>
             {index < pivotInsights.length ? (
-              <motion.li
+              <li
                 className="chp-insight"
                 aria-hidden="true"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.45, delay: index * 0.35 + 0.2 }}
               >
                 <span className="chp-arrow" />
                 <q className="chp-quote">{pivotInsights[index].quote}</q>
                 <span className="chp-source">{pivotInsights[index].source}</span>
-              </motion.li>
+              </li>
             ) : null}
           </Fragment>
         ))}

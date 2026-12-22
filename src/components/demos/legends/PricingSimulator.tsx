@@ -79,11 +79,10 @@ export function PricingSimulator() {
     <DemoTile
       span={12}
       id="pricing-demo"
-      title="A price cut has to earn its volume."
+      title="Test a price cut"
       description="The white tick is the extra volume a cut needs to break even. The bar is what historical elasticity predicts. Bar past the tick: it advances."
       onReset={reset}
       bodyRef={bodyRef}
-      caption="Synthetic prices, costs and elasticities. None of the real model's numbers are here."
     >
       <div className="lgd-price-top">
         <Segmented<Mode>
@@ -136,7 +135,7 @@ export function PricingSimulator() {
 
         <div className="lgd-price-side">
           <div className="lgd-price-detail">
-            <p className="kicker kicker-on-dark">Selected · elasticity {item.elasticity.toFixed(1)}</p>
+            <p className="kicker kicker-on-dark">Elasticity {item.elasticity.toFixed(1)}</p>
             <h4 className="lgd-price-title">{item.name}</h4>
             <Slider
               label="New price"
@@ -161,7 +160,7 @@ export function PricingSimulator() {
 
           <div className="lgd-pilot demo-panel">
             <div className="lgd-pilot-head">
-              <p className="kicker kicker-on-dark">Pilot design · illustrative</p>
+              <p className="kicker kicker-on-dark">Pilot design, illustrative</p>
               <p className="lgd-pilot-items" aria-live={playing ? "off" : "polite"}>
                 {advanced.length ? `Testing: ${advanced.map((row) => row.item.name).join(", ")}` : "No item clears the bar yet, so there is nothing to pilot."}
               </p>

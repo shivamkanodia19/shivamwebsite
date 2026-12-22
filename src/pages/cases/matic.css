@@ -16,8 +16,6 @@
 }
 
 .mc-scope { border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; margin: 4px 0 0; max-width: 60ch; padding-top: 20px; }
-.mc-scope div { border-left: 3px solid var(--accent-hot); padding: 1px 0 1px 14px; }
-.mc-scope div.is-out { border-left-color: var(--line-2); }
 .mc-scope dt { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
 .mc-scope dd { font-size: 16px; line-height: 1.5; margin: 4px 0 0; }
 

@@ -10,7 +10,7 @@ const tangle = SOURCE_Y.map((y, i) => `M0,${y} C 40,${y + (i % 2 ? -24 : 24)} 60
 export function DeskBefore() {
   return (
     <div className="chd chd-before">
-      <p className="chd-head">Before · manual coordination</p>
+      <p className="chd-head">Manual coordination</p>
       <div className="chd-tangle">
         <ul className="chd-sources">
           {beforeSources.map((source) => (
@@ -40,7 +40,7 @@ export function DeskBefore() {
 export function DeskAfter() {
   return (
     <div className="chd chd-after">
-      <p className="chd-head chd-head-accent">After · one role-based workflow</p>
+      <p className="chd-head chd-head-accent">One role-based workflow</p>
       <ol className="chd-stages">
         {pipeline.map((stage) => (
           <li key={stage.id} className={`chd-stage chd-stage-${stage.portal}`}>
@@ -62,7 +62,7 @@ export function DeskAfter() {
       </div>
       <div className="chd-proposed">
         <div className="chd-proposed-head">
-          <p>Proposed automations (next) · trigger → condition → action</p>
+          <p>Proposed automations (next): trigger → condition → action</p>
           <StatusStamp status="PROPOSED" dashed />
         </div>
         <ul>
@@ -85,8 +85,8 @@ export function DeskCompare() {
     <div className="chd-wrap" role="group" aria-label="The volunteer desk, before and after ClinicalHours">
       <CompareSlider
         label="Compare the manual volunteer desk with the ClinicalHours volunteer desk"
-        before={{ label: "Before", detail: "email threads and spreadsheets", content: <DeskBefore /> }}
-        after={{ label: "After", detail: "one recruiting path", content: <DeskAfter /> }}
+        before={{ label: "Before", content: <DeskBefore /> }}
+        after={{ label: "After", content: <DeskAfter /> }}
       />
     </div>
   );

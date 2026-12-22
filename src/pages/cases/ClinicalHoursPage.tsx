@@ -8,7 +8,6 @@ import {
   DecisionTable,
   Figure,
   NextCase,
-  NotClaiming,
   StackLine,
   Tile,
   TryFirst,
@@ -18,7 +17,7 @@ import { GrowthDemo } from "@/components/demos/clinicalhours/GrowthDemo";
 import { UserGrowth } from "@/components/demos/clinicalhours/UserGrowth";
 import { PivotPath } from "@/components/demos/clinicalhours/PivotPath";
 import { caseStudies } from "@/data/caseStudies";
-import { chChapters, chDecisions, chMeta, chNotClaiming, chOwned, chReceipts, chRecognition, chStack } from "@/data/cases/clinicalhours";
+import { chChapters, chDecisions, chOwned, chReceipts, chRecognition, chStack } from "@/data/cases/clinicalhours";
 import "./clinicalhours.css";
 
 const study = caseStudies.clinicalhours;
@@ -29,9 +28,10 @@ export function ClinicalHoursPage() {
       <div className="chx-cover">
         <CaseCover
           logo={{ src: study.logo, alt: "ClinicalHours logo", square: true }}
-          meta={chMeta}
-          thesis={<>Students weren&apos;t the bottleneck. Clinics were.</>}
-          lede="We started as a way for pre-health students to find clinical volunteering. Talking to clinics changed it twice. I owned how we found customers, priced it and grew it."
+          role={study.role}
+          when={`${study.when}, ${study.place}`}
+          thesis={"Volunteer software for free clinics."}
+          lede="We started as a way for pre-health students to find clinical volunteering. Talking to clinics changed it twice."
           receipts={chReceipts}
           owned={{ items: chOwned }}
           actions={
@@ -56,7 +56,7 @@ export function ClinicalHoursPage() {
         />
       </div>
 
-      <TryFirst lead="Choose where to put the marketing push and watch what happens to signups. This is the call the data made for us.">
+      <TryFirst lead="Choose where to put the marketing push and watch what happens to signups.">
         <Board>
           <GrowthDemo />
         </Board>
@@ -69,16 +69,13 @@ export function ClinicalHoursPage() {
         id="pivots"
         number="01"
         className="chx-chapter"
-        title="Two pivots, both from talking to people."
+        title="Two pivots"
         visual={
           <>
             <div className="chx-split">
               <figure className="chx-shot">
                 <div className="chx-browser">
                   <div className="chx-browser-bar" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
                     <span>clinicalhours.org</span>
                   </div>
                   <img
@@ -92,7 +89,7 @@ export function ClinicalHoursPage() {
                 <figcaption>Where we started: the student side we launched with.</figcaption>
               </figure>
               <div className="chx-aside">
-                <p>My co-founder brought me a rough MVP in December 2025: a map of clinical volunteering for pre-health students. We launched in January.</p>
+                <p>My co-founder brought me a rough MVP in December 2025: a map of clinical volunteering. We launched it in January.</p>
                 <p>It worked for students. It didn&apos;t help clinics. Two conversations moved us, first to free clinics, then to the coordinator who runs their volunteers.</p>
               </div>
             </div>
@@ -100,8 +97,7 @@ export function ClinicalHoursPage() {
               <Figure
                 number="01"
                 label="CUSTOMER DISCOVERY"
-                title="Who told us we were wrong, and what we built instead."
-                caption="Dashed: where we started. Filled: what ClinicalHours became."
+                title="What discovery calls changed"
               >
                 <PivotPath />
               </Figure>
@@ -121,7 +117,7 @@ export function ClinicalHoursPage() {
             <Figure
               number="02"
               label="THE VOLUNTEER DESK"
-              title="Spreadsheets in, one recruiting path out."
+              title="Recruiting before and after"
               badge="illustrative"
               legend={[
                 { label: "shipped workflow", kind: "solid", color: "var(--accent-hot)" },
@@ -129,7 +125,7 @@ export function ClinicalHoursPage() {
                 { label: "admin portal", kind: "dot", color: "var(--ink)" },
                 { label: "proposed / in development", kind: "dashed", color: "var(--muted)" },
               ]}
-              caption="Stage names are simplified. The before sources are illustrative of email-and-spreadsheet recruiting."
+              caption="Stage names are simplified."
             >
               <DeskCompare />
             </Figure>
@@ -140,7 +136,7 @@ export function ClinicalHoursPage() {
           We deployed the MVP at BCS Free Health Clinic, where recruiting ran on email threads and spreadsheets. We moved their whole volunteer
           program onto one workflow, and a CSV import brought in every existing volunteer.
         </p>
-        <p>Drag the handle to compare. The dashed items are what the clinic asked for next. We didn&apos;t build those while I was there.</p>
+        <p>The dashed items are what the clinic asked for next. We didn&apos;t build those while I was there.</p>
       </Chapter>
 
       {/* 03 */}
@@ -155,7 +151,7 @@ export function ClinicalHoursPage() {
               <UserGrowth showDirectory={false} />
             </Tile>
             <div className="chx-aside">
-              <p>Signups were steady but slow. Instead of guessing, I ran SQL on our signup, referral and retention data.</p>
+              <p>Signups were steady but slow, so I ran SQL on our signup, referral and retention data.</p>
               <p>It pointed at pre-health student orgs and peer referrals, so we put our marketing there. Growth picked up within two weeks.</p>
             </div>
           </div>
@@ -193,10 +189,9 @@ export function ClinicalHoursPage() {
       </Chapter>
 
       {/* 05 */}
-      <Chapter id="calls" number="05" className="chx-chapter" title="The calls I made, and what they cost." visual={<DecisionTable rows={chDecisions} />} />
+      <Chapter id="calls" number="05" className="chx-chapter" title="Trade-offs" visual={<DecisionTable rows={chDecisions} />} />
 
       <div className="chx-closing">
-        <NotClaiming items={chNotClaiming} />
         <StackLine items={chStack} />
       </div>
 

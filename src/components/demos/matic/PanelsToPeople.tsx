@@ -39,8 +39,8 @@ const PATIENTS: Patient[] = [
 ];
 
 const BEFORE_ROWS = [
-  "Lipid · Patient A", "CBC · Patient B", "CMP · Patient A", "Lipid · Patient C", "TSH · Patient B", "A1c · Patient D",
-  "CMP · Patient C", "A1c · Patient A", "Potassium · Patient B", "TSH · Patient D", "CBC · Patient C", "CMP · Patient D",
+  "Lipid, Patient A", "CBC, Patient B", "CMP, Patient A", "Lipid, Patient C", "TSH, Patient B", "A1c, Patient D",
+  "CMP, Patient C", "A1c, Patient A", "Potassium, Patient B", "TSH, Patient D", "CBC, Patient C", "CMP, Patient D",
 ];
 
 function abnormal(p: Patient) {
@@ -58,12 +58,10 @@ function Spark({ values }: { values: number[] }) {
   );
 }
 
-function ConsoleBar({ version, note }: { version: string; note: string }) {
+function ConsoleBar() {
   return (
     <div className="pp-bar" aria-hidden="true">
-      <span className="pp-dots"><i /><i /><i /></span>
-      <span className="pp-bar-name">Clinician console · {version}</span>
-      <span className="pp-bar-note">{note}</span>
+      <span className="pp-bar-name">Clinician console</span>
     </div>
   );
 }
@@ -72,9 +70,9 @@ function ConsoleBar({ version, note }: { version: string; note: string }) {
 export function ConsoleBefore() {
   return (
     <div className="pp-win pp-before">
-      <ConsoleBar version="v1" note="lab by lab" />
+      <ConsoleBar />
       <div className="pp-win-body">
-        <p className="pp-pane-label">Inbox · one row per result</p>
+        <p className="pp-pane-label">One row per result</p>
         <ul className="pp-rows">
           {BEFORE_ROWS.map((row) => (
             <li key={row}>
@@ -103,7 +101,7 @@ export function ConsoleAfter() {
 
   return (
     <div ref={ref} className="pp-win pp-after">
-      <ConsoleBar version="v2" note="patient by patient" />
+      <ConsoleBar />
       <div className="pp-win-body">
         <div className="pp-console">
           <ul className="pp-patients" aria-label="Patients, abnormal first">
@@ -120,7 +118,7 @@ export function ConsoleAfter() {
             })}
           </ul>
           <div className="pp-results" aria-live={playing ? "off" : "polite"}>
-            <p className="pp-pane-label">{patient.name} · grouped results</p>
+            <p className="pp-pane-label">{patient.name}, grouped results</p>
             <ul>
               {patient.results.map((r) => (
                 <li key={r.panel} className={r.flag ? "is-abn" : ""}>
@@ -159,12 +157,9 @@ export function PanelsToPeople() {
       </p>
       <CompareSlider
         label="Compare the lab-by-lab console with the patient-by-patient console"
-        before={{ label: "Before", detail: "v1 · lab by lab", content: <ConsoleBefore /> }}
-        after={{ label: "After", detail: "v2 · patient by patient", content: <ConsoleAfter /> }}
+        before={{ label: "Before", detail: "lab by lab", content: <ConsoleBefore /> }}
+        after={{ label: "After", detail: "patient by patient", content: <ConsoleAfter /> }}
       />
-      <p className="pp-note">
-        <span>v1 → v2</span> rebuilt after physician and team review
-      </p>
     </div>
   );
 }

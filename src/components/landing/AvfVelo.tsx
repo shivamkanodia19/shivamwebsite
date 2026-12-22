@@ -52,7 +52,7 @@ export function AvfTile() {
     <div {...tileProps({ span: { lg: 7, md: 6 }, className: "avf-tile" })}>
       <div className="avf-head">
         <div>
-          <p className="kicker">Aggie Venture Fund · Venture Associate · Aug 2026 to now</p>
+          <p className="kicker">Venture Associate at Aggie Venture Fund, since Aug 2026</p>
           <h3 className="beyond-title beyond-title-sm">Nine startups. One grant recommendation.</h3>
         </div>
       </div>
@@ -74,7 +74,7 @@ export function AvfTile() {
             onChange={(v) => setStage(v as "first" | "qa")}
             light
           />
-          <span className="avf-synth">Startups anonymized · scores illustrative</span>
+          <span className="avf-synth">Startups anonymized, scores illustrative</span>
         </div>
 
         <table className="avf-grid">
@@ -116,7 +116,7 @@ export function AvfTile() {
         </table>
 
         <p className="avf-note" aria-live={playing ? "off" : "polite"}>
-          <b>Startup {picked.id}</b> · {picked.sector} · {sum(picked.scores)} of 25
+          <b>Startup {picked.id}</b>, {picked.sector}, {sum(picked.scores)} of 25
           {picked.grant
             ? ". The one we recommended for the $10K grant."
             : picked.pitched
@@ -125,11 +125,6 @@ export function AvfTile() {
         </p>
       </div>
 
-      <ol className="avf-funnel" aria-label="Funnel: 9 startups scored, 4 invited to pitch, 1 recommended for a $10K grant">
-        <li><b>9</b><span>scored</span></li>
-        <li><b>4</b><span>pitched, memos written</span></li>
-        <li><b>1</b><span>$10K grant recommended</span></li>
-      </ol>
     </div>
   );
 }
@@ -145,11 +140,10 @@ export function AvfTile() {
 export function VeloTile() {
   return (
     <div {...tileProps({ span: { lg: 5, md: 6 }, className: "velo-tile" })}>
-      <p className="kicker">Velo · Aggies Invent · Sep 2026</p>
+      <p className="kicker">Velo, Sep 2026</p>
       <h3 className="beyond-title beyond-title-sm">An AI compliance tool, built for a Pantex challenge.</h3>
       <p className="velo-copy">
-        Built over a weekend for the Pantex challenge at Aggies Invent. When a federal order changes, Velo finds which internal policies it touches, ranks them, and drafts
-        the edit with the source cited, so a reviewer starts from a marked-up draft instead of a blank page.
+        Built over a weekend. When a federal order changes, Velo finds the policies it touches and drafts the edits for a person to review.
       </p>
       <AnimatedBeam
         className="velo-flow"

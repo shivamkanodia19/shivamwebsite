@@ -194,7 +194,7 @@ export function GrowthDemo() {
 
   const verdict =
     choice === "none"
-      ? "Week 11: 400 users in the first 2.5 months. Read the queries, then pick where the next two weeks of outreach go."
+      ? "Week 11. Read the queries, then pick where the next two weeks of outreach go."
       : choice === "broad"
         ? "At the old pace, two more weeks add a few dozen users. The line barely bends."
         : "300 users in 2 weeks, after 400 in the first 2.5 months. This is the call we made.";
@@ -203,7 +203,7 @@ export function GrowthDemo() {
     <DemoTile
       span={12}
       bodyRef={bodyRef}
-      title="Read the queries. Then make the call."
+      title="Pick where to focus marketing"
       onReset={reset}
       className="chg-demo"
       caption={

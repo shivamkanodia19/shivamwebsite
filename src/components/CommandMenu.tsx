@@ -177,17 +177,8 @@ function CommandDialog({ onClose }: { onClose: (restore?: boolean) => void }) {
     const [path, hash] = command.run.to.split("#");
     const targetPath = path || "/";
     onClose(false);
-    if (location.pathname === targetPath) {
-      if (hash) {
-        const target = document.getElementById(hash);
-        target?.scrollIntoView({ behavior: "smooth", block: "start" });
-        focusTarget(target);
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      return;
-    }
     navigate(command.run.to);
+    if (location.pathname === targetPath) return;
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
       focusTarget((hash && document.getElementById(hash)) || document.querySelector<HTMLElement>("main"));
     }));

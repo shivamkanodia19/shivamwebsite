@@ -203,7 +203,7 @@ export function ProductTour() {
   return (
     <div ref={rootRef} className={`pt${reduced ? " is-reduced" : ""}`} style={vars({ ...TIMING_VARS, "--t": reduced ? FINAL : 0 })}>
       <div className="pt-head">
-        <span className="pt-tag">Illustrative · synthetic data</span>
+        <span className="pt-tag">Illustrative, synthetic data</span>
         {!reduced ? (
           <div className="pt-controls">
             <button type="button" className="pt-btn" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play the console tour" : "Pause the console tour"}>
@@ -235,18 +235,17 @@ export function ProductTour() {
 
       <div ref={winRef} className="pt-win" aria-hidden="true">
         <div className="pt-bar">
-          <span className="pt-dots"><i /><i /><i /></span>
-          <span className="pt-bar-name">PulseMatic · physician console</span>
+          <span className="pt-bar-name">PulseMatic physician console</span>
           <span className="pt-bar-status">
             <span className="pt-x pt-sweep">Sweep running</span>
-            <span className="pt-x pt-swept">5 items · 1 escalated</span>
+            <span className="pt-x pt-swept">5 items, 1 escalated</span>
           </span>
         </div>
 
         <div className="pt-body">
           <div className="pt-queue">
             <div className="pt-qhead">
-              <span className="pt-label"><span className="pt-label-wide">Inbox · </span>by patient</span>
+              <span className="pt-label"><span className="pt-label-wide">Inbox, </span>by patient</span>
               <span ref={bulkRef} className="pt-bulk">
                 <span className="pt-x pt-bulk-a">Approve routine ({routine})</span>
                 <span className="pt-x pt-bulk-b">✓ {routine} approved</span>
@@ -275,7 +274,7 @@ export function ProductTour() {
                     <span className="pt-status">
                       <span className="pt-x pt-st pt-st-wait">Checking</span>
                       {r.escalate ? (
-                        <span className="pt-x pt-st pt-st-esc">Escalated · no draft</span>
+                        <span className="pt-x pt-st pt-st-esc">Escalated, no draft</span>
                       ) : (
                         <>
                           <span className="pt-x pt-st pt-st-draft">Draft ready</span>
@@ -292,9 +291,9 @@ export function ProductTour() {
           <div className="pt-review">
             <p className="pt-x pt-empty">Pick an item to review its draft.</p>
             <div className="pt-x pt-draft">
-              <p className="pt-label">Draft · Patient A · Lipid panel</p>
+              <p className="pt-label">Draft, Patient A, Lipid panel</p>
               <p className="pt-based">
-                <span>Retrieved</span> Lipid trend · Last visit plan · Med list
+                <span>Retrieved</span> Lipid trend, Last visit plan, Med list
               </p>
               <p className="pt-text">
                 Good news: your cholesterol is right where your doctor wanted it, about the same as last time. Keep taking your
@@ -313,7 +312,7 @@ export function ProductTour() {
 
         <div className="pt-foot">
           <span className="pt-foot-note">Physician approves every reply</span>
-          <span className="pt-stamp">Written back · confirmed</span>
+          <span className="pt-stamp">Written back, confirmed</span>
         </div>
 
         {targets && !reduced ? (

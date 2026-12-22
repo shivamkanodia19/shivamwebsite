@@ -153,7 +153,7 @@ export function MenuBoardBuilder() {
       id="menu-demo"
       title="Build a menu board, one rule at a time."
       description="Flip strategies on or off and watch the board rearrange. Swap venue to run the same rules on a different menu."
-      tag="SYNTHETIC DATA · EXAMPLE STRATEGIES"
+      tag="SYNTHETIC DATA"
       onReset={reset}
       bodyRef={bodyRef}
       headerSlot={
@@ -200,7 +200,7 @@ export function MenuBoardBuilder() {
 
         <div className="lgd-mb-stage">
           <div className="lgd-mb-stagehead">
-            <span className="lgd-mb-stand">{venueStands[venue]} · {venueLabels[venue].toUpperCase()}</span>
+            <span className="lgd-mb-stand">{venueStands[venue]}, {venueLabels[venue].toUpperCase()}</span>
             <span className="lgd-strip" aria-label={`${on.size} of 10 example strategies active`}>
               {strategies.map((s) => (
                 <i key={s.id} className={on.has(s.id) ? "is-on" : ""} />
@@ -240,7 +240,7 @@ export function MenuBoardBuilder() {
                         <span className="lgd-item-price">{formatPrice(sku.price, plain)}</span>
                         {has("decoy") && sku.category === "Drinks" ? (
                           <span className="lgd-item-desc">
-                            S {formatPrice(sku.price, plain)} · M {formatPrice(sku.price + 2.5, plain)} · L {formatPrice(sku.price + 3, plain)}
+                            S {formatPrice(sku.price, plain)}, M {formatPrice(sku.price + 2.5, plain)}, L {formatPrice(sku.price + 3, plain)}
                           </span>
                         ) : null}
                         {has("labels") ? <span className="lgd-item-desc">{sku.desc}</span> : null}

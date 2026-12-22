@@ -8,12 +8,10 @@ import type { ChapterItem, DecisionRow, Receipt } from "@/components/board";
  * Proposed automations are always labeled proposed. No en/em dashes in visible text.
  */
 
-export const chMeta = ["Co-founder", "ClinicalHours", "Dec 2025 to Jul 2026", "College Station"];
-
 export const chReceipts: Receipt[] = [
   { value: "1,000+", label: "students signed up" },
-  { value: "+325%", label: "volunteer applications at our partner clinic, vs. its manual process", status: "MVP DEPLOYED" },
-  { value: "-50%", label: "recruiting time vs. the clinic's manual process", status: "MVP DEPLOYED" },
+  { value: "+325%", label: "volunteer applications at our partner clinic, vs. its manual process" },
+  { value: "-50%", label: "recruiting time vs. the clinic's manual process" },
 ];
 
 export const chOwned = [
@@ -28,7 +26,7 @@ export const chChapters: ChapterItem[] = [
   { id: "pilot", number: "02", title: "Deployed at a clinic" },
   { id: "growth", number: "03", title: "Growth" },
   { id: "business", number: "04", title: "The business" },
-  { id: "calls", number: "05", title: "The calls" },
+  { id: "calls", number: "05", title: "Trade-offs" },
 ];
 
 /* ---------- FIG. 01: two pivots ---------- */
@@ -39,7 +37,7 @@ export type PivotInsight = { quote: string; source: string };
 export const pivotStations: PivotStation[] = [
   { step: "Start", title: "Marketplace for students", sub: "find, apply, track" },
   { step: "Pivot 1", title: "Free clinics, not hospitals", sub: "a new customer for the same tool" },
-  { step: "Pivot 2", title: "Volunteer management for clinics", sub: "recruit · screen · onboard · schedule · track hours" },
+  { step: "Pivot 2", title: "Volunteer management for clinics", sub: "recruit, screen, onboard, schedule, track hours" },
 ];
 
 export const pivotInsights: PivotInsight[] = [
@@ -73,8 +71,8 @@ export const proposedRules = [
 export const chRecognition = [
   { title: "Good Bull Pitch", detail: "3rd place" },
   { title: "Texas A&M Ideas Challenge", detail: "Finalist" },
-  { title: "Meloy Bullet Pitch", detail: "3rd place" },
-  { title: "Meloy Accelerator", detail: "Joined · grant" },
+  { title: "Meloy Bullet Pitch", detail: "3rd of 60" },
+  { title: "Meloy Accelerator", detail: "Joined, with a grant" },
   { title: "Y Combinator application", detail: "Top 10% of applicants" },
 ];
 
@@ -91,18 +89,6 @@ export const chDecisions: DecisionRow[] = [
     gaveUp: "A bigger headline: lots of clinics each trying a piece.",
     why: "Running one clinic's whole program showed us every handoff that breaks. Their next asks became the roadmap.",
   },
-  {
-    call: "Narrow marketing to pre-health orgs and peer referrals.",
-    gaveUp: "Reach across every channel at once.",
-    why: "SQL on signups, referrals and retention pointed there. Growth picked up within two weeks.",
-  },
 ];
 
-export const chNotClaiming = [
-  "ClinicalHours was pre-revenue while I was there. The price range came from discovery, not signed contracts.",
-  "The numbers come from one partner clinic, measured against its own manual process.",
-  "1,000+ is students who signed up, not clinics.",
-  "The automations and the credential check shown above are proposed or in development. We didn't ship them while I was there.",
-];
-
-export const chStack = ["Customer discovery", "Pricing", "Go-to-market", "SQL", "React", "TypeScript", "Supabase", "LLMs", "Automated outreach"];
+export const chStack = ["SQL", "React", "TypeScript", "Supabase", "LLMs"];

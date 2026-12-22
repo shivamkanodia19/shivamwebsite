@@ -12,7 +12,6 @@ export { ChapterNav, type ChapterItem } from "./ChapterNav";
 export { Chapter } from "./Chapter";
 export { DecisionTable, type DecisionRow } from "./DecisionTable";
 export { PullQuote } from "./PullQuote";
-export { NotClaiming } from "./NotClaiming";
 export { CompareSlider } from "./CompareSlider";
 export { StackLine } from "./StackLine";
 export { NextCase } from "./NextCase";

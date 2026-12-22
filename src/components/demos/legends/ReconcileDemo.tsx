@@ -50,7 +50,7 @@ export function ReconcileDemo() {
           {label}
         </button>
       }
-      caption="Synthetic rows. This check has to pass before any model runs."
+      caption="This check has to pass before any model runs."
     >
       <div className="lgd-recon-grid">
         <div className="lgd-recon demo-panel">

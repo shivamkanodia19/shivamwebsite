@@ -1,5 +1,5 @@
-import { Suspense, lazy, useEffect } from "react";
-import { Navigate, Routes, Route, useLocation } from "react-router-dom";
+import { Suspense, lazy } from "react";
+import { Navigate, Routes, Route } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { usePageTracking } from "@/analytics/usePageTracking";
 import { AdminPage } from "@/admin/AdminPage";
@@ -8,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 import { CommandMenu } from "@/components/CommandMenu";
 import { ScrollProgress } from "@/components/Motion";
+import { ScrollManager } from "@/components/ScrollManager";
 import { ProfileSections } from "@/components/ProfileSections";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 
@@ -18,19 +19,7 @@ const ClinicalHoursPage = lazy(() => import("@/pages/cases/ClinicalHoursPage").t
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage").then((m) => ({ default: m.ProjectsPage })));
 const PitchPage = lazy(() => import("@/pages/PitchPage").then((m) => ({ default: m.PitchPage })));
 
-function useScrollToHash() {
-  const { hash } = useLocation();
-  useEffect(() => {
-    if (!hash) return;
-    const frame = window.requestAnimationFrame(() => {
-      document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [hash]);
-}
-
 function HomePage() {
-  useScrollToHash();
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
@@ -67,6 +56,7 @@ function App() {
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        <ScrollManager />
       </Suspense>
       <CommandMenu />
     </MotionConfig>

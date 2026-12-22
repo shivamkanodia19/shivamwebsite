@@ -36,8 +36,6 @@
 .tool { align-items: center; background: var(--tile); border: 1px solid var(--line); border-radius: var(--r-panel); display: flex; gap: 14px; padding: 16px 18px; transition: border-color var(--dur-fast) ease; }
 a.tool:hover, a.tool:focus-visible { border-color: var(--ink); }
 .tool-mark { align-items: center; background: var(--canvas); border-radius: 10px; display: flex; flex-shrink: 0; font-size: 18px; height: 42px; justify-content: center; transition: transform .28s var(--ease-out); width: 42px; }
-.tool:nth-child(odd) .tool-mark { background: #FBF1D9; color: #7A540B; }
-.tool:nth-child(even) .tool-mark { background: #E4EEF8; color: #2F5F8A; }
 @media (hover: hover) { a.tool:hover .tool-mark { transform: rotate(-6deg) scale(1.06); } }
 .tool-body { flex: 1; min-width: 0; }
 .tool h4 { font-size: 15px; font-weight: 600; margin: 0; }

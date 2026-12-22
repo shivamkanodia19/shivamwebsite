@@ -24,8 +24,7 @@
 .chx-shot { display: flex; flex-direction: column; gap: 12px; margin: 0; }
 .chx-browser { background: #111; border: 1px solid var(--line-2); border-radius: var(--r-chart); overflow: hidden; }
 .chx-browser-bar { align-items: center; background: #1B1B1B; display: flex; gap: 6px; padding: 9px 12px; }
-.chx-browser-bar i { background: #3A3A3A; border-radius: 50%; display: inline-block; height: 9px; width: 9px; }
-.chx-browser-bar span { color: #A9A497; font-family: var(--font-mono); font-size: 12px; margin-left: 10px; }
+.chx-browser-bar span { color: #A9A497; font-family: var(--font-mono); font-size: 12px; }
 .chx-browser img { display: block; height: auto; width: 100%; }
 .chx-shot figcaption { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
 

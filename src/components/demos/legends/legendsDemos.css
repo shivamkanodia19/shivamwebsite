@@ -12,7 +12,7 @@
   transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 .lgd-price-row:hover { border-color: var(--night-line); }
-.lgd-price-row[aria-pressed="true"] { background: #222630; border-color: var(--accent-hot); }
+.lgd-price-row[aria-pressed="true"] { background: #242427; border-color: var(--accent-hot); }
 .lgd-price-name { display: flex; flex-direction: column; font-size: 15px; font-weight: 600; gap: 2px; min-width: 0; }
 .lgd-price-was { color: var(--on-night-2); font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
 .lgd-badge { border-radius: var(--r-pill); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0; padding: 4px 9px; }
@@ -85,7 +85,7 @@
 .lgd-item-price { color: var(--on-night); font-family: var(--font-display); font-size: 15px; font-weight: 650; }
 .lgd-item-desc, .lgd-item-role { color: var(--on-night-2); font-size: 12px; grid-column: 1 / -1; line-height: 1.3; }
 .lgd-item-role { font-family: var(--font-mono); letter-spacing: 0; }
-.lgd-item-hero { background: #1F2A3F; padding: 12px; }
+.lgd-item-hero { background: #26262A; padding: 12px; }
 .lgd-item-hero .lgd-item-name { font-size: 17px; }
 .lgd-item-hero .lgd-item-price { color: var(--accent-hot); font-size: 22px; }
 .lgd-item-hl { border-color: var(--accent-hot); }
@@ -131,8 +131,8 @@
 /* ---------- Concept funnel ---------- */
 .lgd-funnel { display: flex; flex-direction: column; gap: 8px; }
 .lgd-funnel-row { display: flex; flex-direction: column; gap: 3px; }
-.lgd-funnel-bar { background: var(--canvas-2); border-left: 4px solid var(--series-units); border-radius: 6px; display: block; max-width: 100%; min-width: min(220px, 100%); padding: 9px 12px; white-space: nowrap; width: var(--w, 100%); }
-.lgd-funnel-bar.is-last { background: var(--accent-hot); border-left-color: var(--legends); }
+.lgd-funnel-bar { background: var(--canvas-2); border-radius: 6px; display: block; max-width: 100%; min-width: min(220px, 100%); padding: 9px 12px; white-space: nowrap; width: var(--w, 100%); }
+.lgd-funnel-bar.is-last { background: var(--accent-hot); color: var(--on-accent-hot); }
 .lgd-funnel-label { font-size: 14px; font-weight: 600; }
 .lgd-funnel-note { color: var(--muted); font-family: var(--font-mono); font-size: 12px; padding-left: 4px; }
 /* Wide: note sits beside its bar so the funnel stays short on a full-width row. */
@@ -143,12 +143,11 @@
   .lgd-funnel-note { font-size: 13px; min-width: 0; padding-left: 0; }
 }
 
-/* Funnel loop: each stage lights in turn; a sheen runs across the lit bar. */
+/* Funnel loop: each stage lights in turn. */
 .lgd-funnel-bar { overflow: hidden; position: relative; transition: background-color .35s ease, border-color .35s ease, transform .35s var(--ease-out); }
 .lgd-funnel-note { transition: color .35s ease; }
 .lgd-funnel.is-playing .lgd-funnel-row:not(.is-on):not(.is-past) .lgd-funnel-bar:not(.is-last) { opacity: .72; }
-.lgd-funnel-row.is-on .lgd-funnel-bar { border-left-color: var(--legends); transform: translateX(4px); }
+.lgd-funnel-row.is-on .lgd-funnel-bar { transform: translateX(4px); }
 .lgd-funnel-row.is-on .lgd-funnel-note { color: var(--ink); }
-.lgd-funnel-row.is-on .lgd-funnel-bar::after { animation: lgd-sheen 1.1s ease-out; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); content: ""; inset: 0; position: absolute; transform: translateX(-100%); }
 @keyframes lgd-sheen { to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .lgd-funnel-row.is-on .lgd-funnel-bar::after { animation: none; } .lgd-funnel-row.is-on .lgd-funnel-bar { transform: none; } }

@@ -6,14 +6,14 @@ export type Receipt = {
   /** the number, exactly as in the fact base, e.g. "$3.6M" */
   value: string;
   label: string;
-  /** honest status, e.g. "PROJECTED" */
-  status?: string;
 };
 
 type CaseCoverProps = {
   logo?: { src: string; alt: string; /** render white on the dark band */ invert?: boolean; /** square logos (ClinicalHours, Zipline) */ square?: boolean };
-  /** meta line pieces, joined with " · ", e.g. ["Product Engineering Intern", "Matic", "Jun to Aug 2026", "Plano"] */
-  meta: string[];
+  /** sits beside the logo, e.g. "Product Engineering Intern" */
+  role: string;
+  /** under the role, e.g. "Jun to Aug 2026, Plano" */
+  when: string;
   /** the page h1: one sentence, max ~14 words. Plain text, no <em> emphasis. */
   thesis: ReactNode;
   /** 1 to 3 sentences under the thesis */
@@ -35,7 +35,7 @@ type CaseCoverProps = {
 };
 
 /** Cover band at the top of each case page. */
-export function CaseCover({ logo, meta, thesis, lede, receipts, note, owned, aside, stamp, actions }: CaseCoverProps) {
+export function CaseCover({ logo, role, when, thesis, lede, receipts, note, owned, aside, stamp, actions }: CaseCoverProps) {
   /* Covers sit on the page canvas now; the tone prop is kept so pages do not need to change. */
   const dark = false;
   const right = aside ?? (owned ? (
@@ -51,8 +51,10 @@ export function CaseCover({ logo, meta, thesis, lede, receipts, note, owned, asi
     <header className="cover">
       <div className={`cover-grid ${right ? "" : "cover-grid-single"}`}>
         <div className="cover-main">
+          <div className="cover-id">
           {logo ? <img className={["cover-logo", logo.invert ? "cover-logo-invert" : "", logo.square ? "cover-logo-square" : ""].filter(Boolean).join(" ")} src={logo.src} alt={logo.alt} /> : null}
-          <p className={`kicker cover-meta ${dark ? "kicker-on-dark" : ""}`}>{meta.join(" · ")}</p>
+          <p><b>{role}</b><span>{when}</span></p>
+          </div>
           <h1 className="cover-thesis">{thesis}</h1>
           {lede ? <p className="cover-lede">{lede}</p> : null}
           {stamp ? <div className="cover-stamp"><StatusStamp status={stamp} variant={dark ? "dark" : "light"} dashed /></div> : null}
@@ -66,7 +68,6 @@ export function CaseCover({ logo, meta, thesis, lede, receipts, note, owned, asi
             <div key={receipt.label} className="receipt">
               <dt className="receipt-value">{receipt.value}</dt>
               <dd className="receipt-label">{receipt.label}</dd>
-              {receipt.status ? <dd className="receipt-stamp"><StatusStamp status={receipt.status} variant={dark ? "dark" : "light"} /></dd> : null}
             </div>
           ))}
         </dl>

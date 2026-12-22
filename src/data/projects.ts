@@ -5,8 +5,6 @@ export type Build = {
   kicker: string;
   title: string;
   line: string;
-  receipts: string[];
-  chips: string[];
   shot?: { src: string; alt: string };
   diagram?: boolean;
   href?: string;
@@ -19,9 +17,7 @@ export const builds: Build[] = [
     accent: "#2F5F8A",
     kicker: "Autonomous trading",
     title: "A trader where the risk engine has the last word.",
-    line: "A separate build from Temper: a stock and options trader. AI agents suggest trades. Fixed rules decide which ones go through.",
-    receipts: ["Every order passes a fixed risk check", "No live order without manual confirmation"],
-    chips: ["Stocks + options", "Risk-gated", "Rules over the model"],
+    line: "A stock and options trader, separate from Temper. AI agents suggest trades, fixed rules check every one, and nothing goes live without my confirmation.",
     diagram: true,
   },
   {
@@ -30,8 +26,6 @@ export const builds: Build[] = [
     kicker: "Multiplayer game",
     title: "Two-player football on a real physics engine.",
     line: "Sideline Saturday is an online head-to-head football game on a real-time physics sim.",
-    receipts: [],
-    chips: ["2-player online", "Real-time sim", "Physics engine"],
     shot: { src: "/img/sideline-saturday-catch.png", alt: "Sideline Saturday gameplay" },
   },
   {
@@ -40,8 +34,6 @@ export const builds: Build[] = [
     kicker: "Multiplayer card game",
     title: "Poker and blackjack with a coach built in.",
     line: "Felt is multiplayer Hold'em against an AI opponent. The blackjack table gives you strategy hints as you play.",
-    receipts: [],
-    chips: ["Realtime multiplayer", "Poker AI", "Strategy hints"],
     shot: { src: "/img/felt-blackjack.png", alt: "Felt blackjack table" },
     href: "https://retro-play-chips.vercel.app",
     linkLabel: "Play it",

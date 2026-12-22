@@ -1,59 +1,75 @@
-import type { ReactNode } from "react";
+import { useState } from "react";
 import { contactLinks } from "@/data/contact";
-import { caseStudies, ithil, zipline, type CaseSlug } from "@/data/caseStudies";
+import { caseStudies, experienceOrder, ithil, zipline } from "@/data/caseStudies";
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { CaseLink } from "@/components/CaseLink";
 
-/** A company name in the intro: links to its case, and its logo pops up on hover. */
-function CompanyName({ slug, children }: { slug: CaseSlug; children: ReactNode }) {
+type Slug = (typeof experienceOrder)[number];
+
+const DEFAULT_LINE = "Industrial engineering and finance at Texas A&M. Joining Zipline in spring 2027.";
+
+/** What the line under the name says while a logo is hovered or focused. */
+const lines: Record<Slug, string> = {
+  zipline: "Commercial strategy and operations, starting spring 2027.",
+  ithil: "Small AI models that companies can own.",
+  matic: "An AI inbox that drafts replies for physicians.",
+  legends: "Pricing and menus for AT&T Stadium.",
+  clinicalhours: "Volunteer software for free clinics.",
+};
+
+function LogoRow({ onPick }: { onPick: (slug: Slug | null) => void }) {
   return (
-    <CaseLink to={`/work/${slug}`} projectId={slug} className={`hero-name co-${slug}`}>
-      <span className="hero-peek" style={{ backgroundImage: `url(${caseStudies[slug].mark})` }} aria-hidden="true" />
-      {children}
-    </CaseLink>
+    <ul className="hero-logos" aria-label="Where I've worked" onMouseLeave={() => onPick(null)}>
+      {experienceOrder.map((slug) => {
+        const company = slug === "zipline" ? zipline : slug === "ithil" ? ithil : caseStudies[slug];
+        const shared = {
+          className: `hero-logo co-${slug}`,
+          "aria-label": company.company,
+          onMouseEnter: () => onPick(slug),
+          onFocus: () => onPick(slug),
+          onBlur: () => onPick(null),
+          children: <span className="logo-tile"><img src={company.mark} alt="" /></span>,
+        };
+        return (
+          <li key={slug}>
+            {slug === "zipline" || slug === "ithil" ? (
+              <TrackedLink
+                {...shared}
+                href={company.site}
+                target="_blank"
+                rel="noopener noreferrer"
+                tracking={{ eventName: "element_clicked", properties: { element_id: slug === "zipline" ? "hero-zipline" : "ithil-site", label: slug === "zipline" ? "Zipline" : "Ithil Labs", section_id: "hero", destination_type: "external" } }}
+              />
+            ) : (
+              <CaseLink {...shared} to={`/work/${slug}`} projectId={slug} />
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
 export function Hero() {
+  const [picked, setPicked] = useState<Slug | null>(null);
+  const name = picked ? (picked === "zipline" ? zipline : picked === "ithil" ? ithil : caseStudies[picked]).company : null;
+
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
       <div className="site-container hero-grid">
         <div className="hero-copy">
-          <TrackedLink
-            href={zipline.site}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hero-status"
-            tracking={{ eventName: "element_clicked", properties: { element_id: "hero-zipline", label: "Zipline", section_id: "hero", destination_type: "external" } }}
-          >
-            <img src={zipline.mark} alt="" aria-hidden="true" />
-            <span>Incoming at Zipline · Spring 2027</span>
-            <span className="arr arr-ne" aria-hidden="true">↗</span>
-          </TrackedLink>
           <h1 id="hero-title" className="hero-title">Shivam Kanodia</h1>
-          <p className="hero-intro">
-            I led the build of PulseMatic at <CompanyName slug="matic">Matic</CompanyName> and worked on pricing for AT&amp;T Stadium at <CompanyName slug="legends">Legends Global</CompanyName>. I co-founded <CompanyName slug="clinicalhours">ClinicalHours</CompanyName>, and now{" "}
-            <TrackedLink
-              href={ithil.site}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-name co-ithil"
-              tracking={{ eventName: "element_clicked", properties: { element_id: "ithil-site", label: "Ithil Labs", section_id: "hero", destination_type: "external" } }}
-            >
-              <span className="hero-peek" style={{ backgroundImage: `url(${ithil.mark})` }} aria-hidden="true" />
-              Ithil Labs
-            </TrackedLink>
-            , an AI research lab. I&apos;m studying industrial engineering and finance at Texas A&amp;M, class of 2029.
+          <p className="hero-line">
+            <span className="hero-line-base" data-hidden={picked ? "" : undefined}>{DEFAULT_LINE}</span>
+            {picked ? <span key={picked} className={`hero-line-swap co-${picked}`} aria-hidden="true"><b>{name}</b> {lines[picked]}</span> : null}
           </p>
+          <LogoRow onPick={setPicked} />
           <div className="hero-actions">
-            <TrackedLink href="#work" className="button button-primary" tracking={{ eventName: "element_clicked", properties: { element_id: "hero-work", label: "Explore work", section_id: "hero", destination_type: "project" } }}>
-              See my work <span className="arr arr-s" aria-hidden="true">↓</span>
-            </TrackedLink>
-            <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="button button-secondary" tracking={{ eventName: "resume_viewed", properties: { placement: "hero" } }}>
+            <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="button button-primary" tracking={{ eventName: "resume_viewed", properties: { placement: "hero" } }}>
               Resume <span className="arr arr-ne" aria-hidden="true">↗</span>
             </TrackedLink>
             <TrackedLink href={`mailto:${contactLinks.email}`} className="button button-secondary" tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>
-              Email <span className="arr arr-ne" aria-hidden="true">↗</span>
+              Email
             </TrackedLink>
           </div>
         </div>

@@ -12,20 +12,17 @@ export function ProjectsPage() {
   return (
     <CaseLayout accent="neutral" title="Projects | Shivam Kanodia" hideSwitcher backTo="/#selected" backLabel="Home">
       <header className="projects-hero">
-        <p className="kicker">Projects</p>
         <h1>Beyond the internships.</h1>
-        <p>Investing, a hackathon win, research I presented, and things I&apos;ve built on my own time. Where something is live, I linked it.</p>
+        <p>Investing, hackathons, research, and things I&apos;ve built on my own time.</p>
       </header>
       <section id="beyond" className="case-block" aria-labelledby="beyond-title">
         <div className="case-block-head">
-          <p className="eyebrow">Investing, a hackathon and research</p>
-          <h2 id="beyond-title">Outside the day job</h2>
+          <h2 id="beyond-title" className="sr-only">Outside the day job</h2>
         </div>
         <BeyondBoard />
       </section>
       <section id="builds" className="case-block" aria-labelledby="builds-title">
         <div className="case-block-head">
-          <p className="eyebrow">Personal builds</p>
           <h2 id="builds-title">Things I build for myself</h2>
         </div>
         <div className="builds-grid">
@@ -37,21 +34,11 @@ export function ProjectsPage() {
               <p className="card-kicker">{build.kicker}</p>
               <h3>{build.title}</h3>
               <p className="build-line">{build.line}</p>
-              {build.receipts.length ? (
-                <ul className="build-receipts">
-                  {build.receipts.map((receipt) => <li key={receipt}>{receipt}</li>)}
-                </ul>
-              ) : null}
-              <div className="build-foot">
-                <div className="chips">
-                  {build.chips.map((chip) => <span key={chip}>{chip}</span>)}
-                </div>
-                {build.href ? (
+              {build.href ? (<div className="build-foot">
                   <TrackedLink className="build-link" href={build.href} target="_blank" rel="noopener noreferrer" tracking={{ eventName: "element_clicked", properties: { element_id: "build-felt", label: "Felt", section_id: "builds", destination_type: "external" } }}>
                     {build.linkLabel} <span className="arr arr-ne" aria-hidden="true">↗</span>
                   </TrackedLink>
-                ) : null}
-              </div>
+                </div>) : null}
             </article>
           ))}
         </div>
@@ -82,7 +69,6 @@ export function ProjectsPage() {
 
       <section id="competitions" className="case-block" aria-labelledby="competitions-title">
         <div className="case-block-head">
-          <p className="eyebrow">Hackathons and competitions</p>
           <h2 id="competitions-title">Competition builds</h2>
         </div>
         <div className="featured-projects">

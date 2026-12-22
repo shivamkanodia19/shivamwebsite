@@ -129,33 +129,23 @@ export function InboxSimulator() {
   };
 
   const showResult = isProcessed && !sweepingThis;
-  const sectionsSent = !showResult ? null : escalated ? 0 : mode === "full" ? CHART_SECTIONS.length : item.sections.length;
-  const index = INDEX[mode];
-
-  const readouts = [
-    { label: "Sections sent", value: sectionsSent === null ? "..." : `${sectionsSent} of ${CHART_SECTIONS.length}` },
-    { label: "Token index", value: !showResult ? "..." : escalated ? "0" : String(index.tokens) },
-    { label: "Latency index", value: !showResult ? "..." : escalated ? "rules" : String(index.latency) },
-    { label: "Outcome", value: !showResult ? "..." : escalated ? "Escalated" : "Drafted", tone: !showResult ? undefined : escalated ? ("down" as const) : ("up" as const) },
-  ];
 
   let verdict: string;
   if (!showResult) verdict = sweep ? "Sweeping the inbox, one item at a time." : "Pick an item or run the sweep.";
   else if (result.outcome === "escalate") verdict = `Rule fired before any model ran: ${result.rule}. No draft; a clinician sees it first.`;
-  else if (mode === "retrieval") verdict = `Retrieval sent ${item.sections.length} of ${CHART_SECTIONS.length} sections. Same draft, 82% fewer tokens.`;
+  else if (mode === "retrieval") verdict = `Retrieval sent ${item.sections.length} of ${CHART_SECTIONS.length} sections. Same draft, 82% fewer tokens and 64% lower latency.`;
   else verdict = `Full chart sent all ${CHART_SECTIONS.length} sections for a draft that used ${item.sections.length}.`;
 
   return (
     <DemoTile
       span={12}
       bodyRef={bodyRef}
-      title="Draft it, or hand it to a physician?"
-      description="The gate is just rules, so you can predict every call it makes."
-      tag="SYNTHETIC DATA · RATIOS AS REPORTED"
+      title="Try the safety gate"
+      tag="SYNTHETIC DATA"
       onReset={reset}
       caption={
         <>
-          Synthetic patients and an illustrative refill protocol. Token and latency readouts are scaled to the reported cuts.
+          Made-up patients and an illustrative refill protocol. The token and latency cuts are the reported ones.
         </>
       }
       className="mx-demo"
@@ -185,7 +175,7 @@ export function InboxSimulator() {
           <div className="mx-queue-head">
             <span>Inbox queue</span>
             <span className="mx-counts">
-              <b className="mx-c-draft">{drafted.length}</b> drafted · <b className="mx-c-esc">{escalatedItems.length}</b> escalated
+              <b className="mx-c-draft">{drafted.length}</b> drafted, <b className="mx-c-esc">{escalatedItems.length}</b> escalated
             </span>
           </div>
           <ul role="list">
@@ -205,7 +195,7 @@ export function InboxSimulator() {
                   >
                     <span className="mx-avatar" aria-hidden="true">{row.initials}</span>
                     <span className="mx-row-text">
-                      <span className="mx-row-kind">{KIND_LABEL[row.kind]} · {row.patient}</span>
+                      <span className="mx-row-kind">{KIND_LABEL[row.kind]}, {row.patient}</span>
                       <span className="mx-row-title">{row.title}</span>
                     </span>
                     <span className="mx-pill">{status}</span>
@@ -239,7 +229,7 @@ export function InboxSimulator() {
           </ol>
 
           <div className="mx-item-head">
-            <p className="mx-item-kicker">{KIND_LABEL[item.kind]} · {item.patient}</p>
+            <p className="mx-item-kicker">{KIND_LABEL[item.kind]}, {item.patient}</p>
             <h4 className="mx-item-title">{item.title}</h4>
             <p className="mx-item-summary">{result.summary}</p>
           </div>
@@ -303,7 +293,7 @@ export function InboxSimulator() {
         </div>
       </div>
 
-      <DemoReadouts items={readouts} verdict={verdict} quiet={playing} />
+      <DemoReadouts items={[]} verdict={verdict} quiet={playing} />
     </DemoTile>
   );
 }
@@ -327,7 +317,6 @@ function ItemControl({ item, inputs, onChange, disabled }: { item: InboxItem; in
             <span>{REFILL_BANDS.bridge} to {REFILL_BANDS.route}: 30-day bridge</span>
             <span>over {REFILL_BANDS.route}: physician</span>
           </p>
-          <p className="mx-hint">Illustrative protocol, not any clinic's real one.</p>
         </>
       ) : null}
       {item.control === "controlled" ? (

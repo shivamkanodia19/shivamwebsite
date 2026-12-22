@@ -29,8 +29,8 @@ export const pricingFlow: SystemMapConfig = {
   nodes: [
     { id: "order", label: "Order table", sub: "one row per order", col: 0, row: 0 },
     { id: "item", label: "Item table", sub: "one row per line", col: 0, row: 1 },
-    { id: "recon", label: "Reconcile", sub: "Databricks SQL · 50,000+ txns", col: 1, row: 0, rowSpan: 2, variant: "spine" },
-    { id: "elast", label: "Historical elasticity", sub: "per SKU · 1,400+", col: 2, row: 0 },
+    { id: "recon", label: "Reconcile", sub: "Databricks SQL, 50,000+ txns", col: 1, row: 0, rowSpan: 2, variant: "spine" },
+    { id: "elast", label: "Historical elasticity", sub: "per SKU, 1,400+", col: 2, row: 0 },
     { id: "heat", label: "Stand heatmap", sub: "where a change matters", col: 2, row: 1 },
     { id: "be", label: "Break-even test", sub: "lift needed = P0 / P1 - 1", col: 3, row: 0, rowSpan: 2, variant: "accent" },
     { id: "adv", label: "Advance", sub: "predicted lift clears it", col: 4, row: 0, variant: "ok" },
@@ -74,13 +74,6 @@ export const legendsDecisions: DecisionRow[] = [
     gaveUp: "Some layout freedom in the drafts",
     why: "Brand rules and price formatting can't be left to chance. The model drafts the layout. The rules keep every draft usable.",
   },
-];
-
-export const legendsNotClaiming = [
-  "The $3.6M is a model projection. The A/B pilot was designed, not run while I was there.",
-  "The menu-board optimizer is a working prototype built at AT&T Stadium and designed to scale across Legends' venues. Rolling it out was the next step.",
-  "Strategy names and product roles here are examples, not the production rule set.",
-  "No real prices, elasticities, stand sales or venue results here. Every demo uses synthetic data.",
 ];
 
 export const legendsStack = ["Databricks SQL", "Price elasticity", "Sales heatmaps", "Experiment design", "AI agents", "LLMs"];

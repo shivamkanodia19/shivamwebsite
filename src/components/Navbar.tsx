@@ -9,7 +9,7 @@ type NavItem = { label: string; to: string; tracking: { element_id: string; labe
 
 const links: NavItem[] = [
   { label: "Experience", to: "/#work", tracking: { element_id: "nav-work", label: "Work", section_id: "work" } },
-  { label: "Projects", to: "/#selected", tracking: { element_id: "nav-selected", label: "Selected work", section_id: "selected" } },
+  { label: "Projects", to: "/projects", tracking: { element_id: "nav-projects", label: "Projects", section_id: "projects" } },
   { label: "Recognition", to: "/#recognition", tracking: { element_id: "nav-recognition", label: "Recognition", section_id: "recognition" } },
   { label: "Contact", to: "/#resume", tracking: { element_id: "nav-contact", label: "Contact", section_id: "resume" } },
 ];
@@ -47,11 +47,6 @@ export function Navbar() {
   function navigate(item: NavItem) {
     setMenuOpen(false);
     captureAnalyticsEvent("element_clicked", { ...item.tracking, destination_type: "project" });
-    const [path, hash] = item.to.split("#");
-    if (hash && location.pathname === (path || "/")) {
-      document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
     routerNavigate(item.to);
   }
 
@@ -59,7 +54,7 @@ export function Navbar() {
     <header className={`site-header ${scrolled || menuOpen ? "site-header-solid" : ""}`}>
       <div className="nav-inner">
         {isHome ? (
-          <button className="wordmark" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top">
+          <button className="wordmark" onClick={() => routerNavigate("/")} aria-label="Back to top">
             Shivam Kanodia
           </button>
         ) : (
@@ -94,10 +89,9 @@ export function Navbar() {
       </div>
       {menuOpen ? (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-          {links.filter((item) => item.to !== "/#selected").map((item, index) => (
+          {links.map((item, index) => (
             <button ref={index === 0 ? firstMobileLinkRef : undefined} key={item.to} onClick={() => navigate(item)}>{item.label}<span className="arr arr-e" aria-hidden="true">→</span></button>
           ))}
-          <button type="button" onClick={() => { setMenuOpen(false); captureAnalyticsEvent("element_clicked", { element_id: "nav-projects", label: "Projects", section_id: "projects", destination_type: "project" }); routerNavigate("/projects"); }}>Projects<span className="arr arr-e" aria-hidden="true">→</span></button>
           <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" tracking={{ eventName: "resume_viewed", properties: { placement: "navigation" } }}>Resume <span className="arr arr-ne" aria-hidden="true">↗</span></TrackedLink>
           <button type="button" className="mobile-jump" onClick={() => { setMenuOpen(false); openCommandMenu(); }}>Jump to a page<span className="mobile-jump-hint" aria-hidden="true">Search</span></button>
         </nav>

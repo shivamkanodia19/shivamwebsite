@@ -94,21 +94,21 @@ function ExperienceRows() {
 /* Beyond the internships: short rows, the detail lives on /projects */
 /* ---------------------------------------------------------------- */
 
-type MoreItem = { title: string; meta: string; line: string; to?: string; href?: string; elementId: string; preview?: { src: string; position?: string } };
+type MoreItem = { title: string; meta?: string; line: string; to?: string; href?: string; elementId: string; preview?: { src: string; position?: string } };
 
 const more: MoreItem[] = [
   { title: "Aggie Venture Fund", meta: "Venture Associate", line: "Scored 9 startups, co-wrote memos for the 4 that pitched, and defended a $10K grant recommendation.", to: "/projects#beyond", elementId: "more-avf" },
   { title: "Velo", meta: "Aggies Invent", line: "An AI compliance tool built for a Pantex challenge. 3rd overall, plus Most Feasible.", to: "/projects#beyond", elementId: "more-velo", preview: { src: "/img/aggies-invent-3rd.jpg", position: "50% 38%" } },
   { title: "Temper", meta: "Live, paper trading only", line: "My trading lab. Claude looks for trades every market hour, and every one gets logged, win or lose.", href: "https://www.felt.bet", elementId: "temper-bots" },
   { title: "Cattle futures forecasting", meta: "Research", line: "A cattle-economics tool with 65 inputs, plus forecasts for CME cattle futures. Presented at Student Research Week.", to: "/projects#beyond", elementId: "more-research", preview: { src: "/img/research-poster.jpg", position: "50% 0" } },
-  { title: "Side projects", meta: "Builds + competitions", line: "A two-player football game, poker and blackjack tables, and hackathon builds.", to: "/projects#builds", elementId: "more-projects", preview: { src: "/img/sideline-saturday-catch.png" } },
+  { title: "Side projects", line: "A two-player football game, poker and blackjack tables, and hackathon builds.", to: "/projects#builds", elementId: "more-projects", preview: { src: "/img/sideline-saturday-catch.png" } },
 ];
 
 function MoreRow({ item, hover }: { item: MoreItem; hover: object }) {
   const body = (
     <>
       <span className="more-text">
-        <span className="more-head"><strong>{item.title}</strong><small>{item.meta}</small></span>
+        <span className="more-head"><strong>{item.title}</strong>{item.meta ? <small>{item.meta}</small> : null}</span>
         <span className="more-line">{item.line}</span>
       </span>
       <i className={`arr ${item.href ? "arr-ne" : "arr-e"}`} aria-hidden="true">{item.href ? "↗" : "→"}</i>
@@ -133,12 +133,9 @@ function MoreRow({ item, hover }: { item: MoreItem; hover: object }) {
 /* ---------------------------------------------------------------- */
 
 const honors: { title: string; detail: string }[] = [
-  { title: "Aggies Invent", detail: "3rd overall, plus Most Feasible" },
   { title: "EH EDGE", detail: "1 of 35 selected, 2026 cohort" },
   { title: "Meloy Bullet Pitch", detail: "3rd of 60" },
   { title: "Good Bull Pitch", detail: "3rd place" },
-  { title: "Aggie Venture Fund", detail: "Cohort 6" },
-  { title: "Student Research Week", detail: "Presented, Texas A&M" },
 ];
 
 function RecognitionList() {
@@ -147,7 +144,7 @@ function RecognitionList() {
       <li>
         <div className="recog-row recog-row-lead">
           <strong><img src="/brand/yc-logo.png" alt="Y Combinator" className="yc-logo" width={20} height={20} />Y Combinator</strong>
-          <span>Top 10% of Y Combinator applicants, with ClinicalHours</span>
+          <span>Top 10% of applicants, with ClinicalHours</span>
         </div>
       </li>
       {honors.map((honor) => (
@@ -185,7 +182,6 @@ function Contact() {
         <div className="contact-tile">
           <div>
             <h2 id="contact-title" className="contact-title">Let's talk.</h2>
-            <p className="contact-line">Want to talk about any of this, or something you're building? Email me.</p>
           </div>
           <div className="contact-links">
             <TrackedLink href={`mailto:${contactLinks.email}`} className="button button-light" tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>
@@ -222,7 +218,7 @@ export function ProfileSections() {
       <div className="site-container index-grid">
         <section id="selected" className="sec" aria-labelledby="selected-title">
           <div className="sec-label-row">
-            <h2 id="selected-title" className="sec-label">Beyond the internships</h2>
+            <h2 id="selected-title" className="sec-label">Projects</h2>
             <Link to="/projects" className="sec-label-link">All projects <span className="arr arr-e" aria-hidden="true">→</span></Link>
           </div>
           <HoverPreview>{(bind) => (

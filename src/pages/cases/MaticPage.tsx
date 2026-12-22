@@ -8,7 +8,6 @@ import {
   DecisionTable,
   Figure,
   NextCase,
-  NotClaiming,
   StackLine,
   StatusStamp,
   SystemMap,
@@ -25,8 +24,6 @@ import {
   maticChapters,
   maticDecisions,
   maticFlow,
-  maticMeta,
-  maticNotClaiming,
   maticOwned,
   maticReceipts,
   maticStack,
@@ -46,13 +43,14 @@ export function MaticPage() {
       <div className="mc-cover">
         <CaseCover
           logo={{ src: study.logo, alt: "Matic logo", invert: true }}
-          meta={maticMeta}
+          role={study.role}
+          when={`${study.when}, ${study.place}`}
           thesis={
             <>
-              An AI inbox for physicians. Rules keep risky items out of the drafts.
+              An AI inbox for physicians.
             </>
           }
-          lede="Physicians lose hours to refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts that work for them. Rules decide what's safe to draft, and a physician approves every message."
+          lede="Physicians lose hours to refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts that work for them. A physician approves every message."
           receipts={maticReceipts}
           owned={{ items: maticOwned }}
           actions={
@@ -77,7 +75,7 @@ export function MaticPage() {
         />
       </div>
 
-      <TryFirst lead="Run the sweep. Then push potassium out of range or mark a refill as controlled, and watch the gate take it from the model.">
+      <TryFirst lead="Run the sweep, then push potassium out of range or mark a refill as controlled.">
         <Board>
           <InboxSimulator />
         </Board>
@@ -89,16 +87,12 @@ export function MaticPage() {
       <section id="how" className="chapter mc-chapter mc-split" aria-labelledby="how-title">
         <div className="mc-split-text">
           <div className="chapter-head">
-            <h2 id="how-title" className="chapter-title">Rules first. Then the model.</h2>
+            <h2 id="how-title" className="chapter-title">How PulseMatic works</h2>
           </div>
           <div className="chapter-prose">
             <p>
-              Each refill or lab note is small. Together they eat hours. I came
-              in focused on speed and reliability, but physicians wanted to trust it
-              first.
-            </p>
-            <p>
-              So PulseMatic is a scheduled sweep, not a chatbot. Rules decide
+              I came in focused on speed and reliability, but physicians wanted
+              to trust it first. So PulseMatic runs on a schedule, rules check
               safety before any model runs, and the model only sees the chart
               sections a request touches.
             </p>
@@ -117,7 +111,6 @@ export function MaticPage() {
         <div className="mc-split-visual">
           <Board>
             <Tile span={{ lg: 12, md: 6 }} className="mc-tour-tile">
-              <p className="kicker kicker-accent">The console, in one sweep</p>
               <ProductTour />
             </Tile>
           </Board>
@@ -125,7 +118,6 @@ export function MaticPage() {
         <details className="mc-map">
           <summary>
             <span className="mc-map-title">See the full system map</span>
-            <span className="mc-map-note">gate, retrieval, review, write-back</span>
             <span className="mc-map-icon" aria-hidden="true" />
           </summary>
           <Board>
@@ -152,14 +144,14 @@ export function MaticPage() {
         id="redesign"
         number="02"
         className="mc-chapter"
-        title={<>Physicians think in patients.</>}
+        title={"Redesigning the console around patients"}
         visual={
           <Board>
             <Figure
               number="02"
               label="CONSOLE REDESIGN"
               title="One patient at a time, not one lab at a time."
-              description="Same twelve synthetic results, before and after. Compare the two, then pick a patient."
+              description="Same twelve results, before and after. Compare the two, then pick a patient."
               badge="synthetic"
             >
               <PanelsToPeople />
@@ -198,10 +190,6 @@ export function MaticPage() {
         <div className="mc-split-visual">
           <Board>
             <Tile span={{ lg: 12, md: 6 }} className="mc-ship">
-              <div className="mc-ship-head">
-                <p className="kicker kicker-accent">How it shipped</p>
-                <StatusStamp status="IN PHYSICIAN TESTING" />
-              </div>
               <ShippingStrip stops={shippingStops} />
               <div className="mc-handoff">
                 <p className="kicker">What I handed off</p>
@@ -217,14 +205,11 @@ export function MaticPage() {
       </section>
 
       <section className="mc-decisions" aria-labelledby="mc-decisions-title">
-        <h2 id="mc-decisions-title" className="kicker kicker-accent">
-          The calls I made, and what they cost
-        </h2>
+        <h2 id="mc-decisions-title" className="chapter-title">Trade-offs</h2>
         <DecisionTable rows={maticDecisions} />
       </section>
 
       <div className="mc-closing">
-        <NotClaiming items={maticNotClaiming} />
         <StackLine items={maticStack} />
       </div>
 

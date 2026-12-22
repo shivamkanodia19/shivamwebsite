@@ -8,7 +8,6 @@ import {
   Figure,
   Kicker,
   NextCase,
-  NotClaiming,
   StackLine,
   StatusStamp,
   SystemMap,
@@ -17,7 +16,7 @@ import {
 } from "@/components/board";
 import { ConceptFunnel, MenuBoardBuilder, PricingSimulator, ReconcileDemo } from "@/components/demos/legends";
 import { caseStudies } from "@/data/caseStudies";
-import { legendsChapters, legendsDecisions, legendsNotClaiming, legendsStack, pricingFlow } from "@/data/cases/legends";
+import { legendsChapters, legendsDecisions, legendsStack, pricingFlow } from "@/data/cases/legends";
 import "./legends.css";
 
 const study = caseStudies.legends;
@@ -31,13 +30,14 @@ export function LegendsPage() {
     <CaseLayout accent="legends" current="legends" title="Legends Global case study | Shivam Kanodia">
       <CaseCover
         logo={{ src: study.logo, alt: "Legends Global logo", invert: true }}
-        meta={[study.role, "Hospitality & Merchandise", study.company, study.when, study.place]}
+        role={study.role}
+        when={`${study.when}, ${study.place}`}
         thesis="AT&T Stadium & the Dallas Cowboys."
-        lede="I spent the summer on food and beverage at AT&T Stadium, home of the Dallas Cowboys. What should we sell, what should we charge, and how should we show it? Two of the answers were designed to scale across Legends' venues."
+        lede="I spent the summer on food and beverage there, working on new menu concepts, pricing and menu boards."
         receipts={[
-          { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing", status: "PROJECTED" },
-          { value: "1,400+", label: "SKUs modeled from historical price elasticity", status: "MODELED" },
-          { value: "50,000+", label: "transactions reconciled in Databricks SQL", status: "VALIDATED" },
+          { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing" },
+          { value: "1,400+", label: "SKUs modeled from historical price elasticity" },
+          { value: "50,000+", label: "transactions reconciled in Databricks SQL" },
         ]}
         note="Presented to AT&T Stadium venue and F&B stakeholders"
         owned={{
@@ -50,7 +50,7 @@ export function LegendsPage() {
         }}
       />
 
-      <TryFirst lead="Pick an item and lower its price. If the extra sales clear break-even, it goes to the pilot. If not, the cut is just a giveaway.">
+      <TryFirst lead="Pick an item and lower its price.">
         <Board>
           <PricingSimulator />
         </Board>
@@ -115,7 +115,7 @@ export function LegendsPage() {
                 badge="illustrative"
                 legend={[
                   { label: "Data", kind: "solid" },
-                  { label: "Advance path", kind: "solid", color: "var(--gold)" },
+                  { label: "Advance path", kind: "solid", color: "var(--accent-hot)" },
                   { label: "Held", kind: "solid", color: "var(--faint)" },
                 ]}
               >
@@ -164,16 +164,14 @@ export function LegendsPage() {
 
       <section className="chapter lg-tradeoffs" aria-labelledby="tradeoffs-title">
         <div className="chapter-head">
-          <p className="kicker kicker-accent">Trade-offs</p>
           <h2 id="tradeoffs-title" className="chapter-title">
-            The calls I made, and what they cost
+            Trade-offs
           </h2>
         </div>
         <DecisionTable rows={legendsDecisions} />
       </section>
 
       <div className="lg-close">
-        <NotClaiming items={legendsNotClaiming} />
         <StackLine items={legendsStack} />
       </div>
 
