@@ -11,6 +11,7 @@ function ResearchTile() {
       href="/img/research-poster.jpg"
       target="_blank"
       rel="noopener noreferrer"
+      data-page="#FAF4E8"
       {...tileProps({ span: { lg: 12, md: 6 }, lift: true, className: "research-tile" })}
       tracking={{ eventName: "element_clicked", properties: { element_id: "research-poster", label: "Research poster", section_id: "selected", destination_type: "project" } }}
     >

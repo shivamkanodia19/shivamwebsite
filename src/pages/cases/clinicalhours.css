@@ -1,23 +1,14 @@
 /* ClinicalHours case page. Prefix: chx- (figures and demos use ch*- in src/components/demos/clinicalhours/). */
 
-
 /* the square logo reads better on a white chip on the deep green band */
 .chx-cover .cover-logo-square { background: #fff; padding: 6px; }
 
 /* calmer rhythm: more air between chapters on this page */
 
 /* visual + short text side by side; stacks on narrow screens */
-.chx-split { align-items: center; display: grid; gap: 28px; margin-top: var(--board-gap, 20px); }
-.chx-chapter .chapter-visual > .chx-split:first-child { margin-top: 0; }
-.chx-split > .tile { grid-column: auto; }
-.chx-aside { display: flex; flex-direction: column; gap: 14px; max-width: 62ch; }
-.chx-aside p { font-size: 17px; line-height: 1.65; margin: 0; }
-.chx-after { margin-top: var(--s-6); }
+
 /* Narrow screens: read the prose first, then the visual, like every other chapter. */
 @media (max-width: 999px) { .chx-split > .chx-aside { order: -1; } }
-@media (min-width: 1000px) {
-  .chx-split { gap: 56px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-}
 
 /* product shot: no tile around it, just the browser frame */
 .chx-shot { display: flex; flex-direction: column; gap: 12px; margin: 0; min-width: 0; }
@@ -37,21 +28,15 @@
 .chx-photo img { display: block; flex: 1 1 auto; height: 0; min-height: 240px; object-fit: cover; object-position: 50% 12%; width: 100%; }
 .chx-photo figcaption { color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; padding: 12px 18px; }
 
-.chx-closing { display: grid; gap: 20px; margin-top: var(--s-8); }
-
-
 @media (max-width: 720px) {
-  .chx-aside p { font-size: 17px; }
+
   .chx-photo img { flex: none; height: 240px; }
   .chx-recog li { padding: 10px 0; }
   .chx-recog li strong { font-size: 16px; }
 }
 
 /* Chapter 01: the product shot gets the wide column and the prose starts at its top edge. */
-.chx-split:has(> .chx-shot:first-child) { align-items: start; }
-@media (min-width: 1000px) {
-  .chx-split:has(> .chx-shot:first-child) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-}
+
 .chx-shot .segmented { align-self: flex-start; }
 .chx-browser img { animation: chx-in .25s ease; }
 @keyframes chx-in { from { opacity: 0; } }

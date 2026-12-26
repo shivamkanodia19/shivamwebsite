@@ -1,67 +1,27 @@
 import { TrackedLink } from "@/analytics/TrackedLink";
-import {
-  Board,
-  CaseCover,
-  CaseLayout,
-  Chapter,
-  ChapterNav,
-  DecisionTable,
-  Figure,
-  NextCase,
-  StackLine,
-  SystemMap,
-  Tile,
-  TryFirst,
-} from "@/components/board";
+import { Board, CaseBrief, CaseCover, CaseLayout, Chapter, NextCase, TryFirst } from "@/components/board";
 import { InboxSimulator } from "@/components/demos/matic/InboxSimulator";
 import { PanelsToPeople } from "@/components/demos/matic/PanelsToPeople";
 import { caseStudies } from "@/data/caseStudies";
-import {
-  handoff,
-  maticChapters,
-  maticDecisions,
-  maticFlow,
-  maticOutcome,
-  maticStack,
-} from "@/data/cases/matic";
 import "./matic.css";
 
 const study = caseStudies.matic;
 
 export function MaticPage() {
   return (
-    <CaseLayout
-      accent="matic"
-      current="matic"
-      title="Matic, PulseMatic case study | Shivam Kanodia"
-    >
+    <CaseLayout accent="matic" current="matic" title="Matic, PulseMatic case study | Shivam Kanodia">
       <div className="mc-cover">
         <CaseCover
           logo={{ src: study.logo, alt: "Matic logo", invert: true }}
           role={study.role}
           when={`${study.when}, ${study.place}`}
-          thesis={
-            <>
-              An AI inbox for physicians.
-            </>
-          }
-          lede="Physicians lose hours to refill requests, lab results and chart updates. I led the build of PulseMatic, which drafts that work for them, from physician discovery to integration into Provider AI. A physician approves every message."
-          outcome={maticOutcome}
+          thesis="An AI inbox for physicians."
           actions={
             <TrackedLink
-              className="mc-site"
               href={study.site}
               target="_blank"
               rel="noopener noreferrer"
-              tracking={{
-                eventName: "element_clicked",
-                properties: {
-                  element_id: "case-matic-site",
-                  label: "Matic site",
-                  section_id: "work",
-                  destination_type: "external",
-                },
-              }}
+              tracking={{ eventName: "element_clicked", properties: { element_id: "case-matic-site", label: "Matic site", section_id: "work", destination_type: "external" } }}
             >
               {study.siteLabel} <span className="arr arr-ne" aria-hidden="true">↗</span>
             </TrackedLink>
@@ -69,135 +29,31 @@ export function MaticPage() {
         />
       </div>
 
-      <TryFirst lead="Run the sweep, then push potassium out of range or mark a refill as controlled.">
+      <CaseBrief
+        problem="Physicians lose hours to refill requests, lab results and chart updates."
+        did="Led the build of PulseMatic, from talking to physicians through integration into Provider AI. It drafts the reply, and a physician approves every message."
+        result="In testing, physicians approved 90% of drafts on the first pass. We project it gives each of them about 90 minutes back a day."
+        tools="Python, Google ADK, Vertex AI, RAG, Cloud Run, Firestore"
+      />
+
+      <TryFirst lead="Raise the potassium and see when the draft stops.">
         <Board>
           <InboxSimulator />
         </Board>
       </TryFirst>
 
-      <ChapterNav items={maticChapters} />
-
-      {/* 01: short text; the full system map sits one click away. */}
-      <section id="how" className="chapter mc-chapter" aria-labelledby="how-title">
-        <div className="chapter-head">
-          <h2 id="how-title" className="chapter-title">How PulseMatic works</h2>
-        </div>
-        <div className="chapter-prose">
-          <p>
-            I came in focused on speed and reliability, but physicians wanted
-            to trust it first. So PulseMatic runs on a schedule, rules check
-            safety before any model runs, and the model only sees the chart
-            sections a request touches.
-          </p>
-          <p>
-            It handles lab results, refill requests and chart updates. We held
-            back open-ended patient cases, which branch too many ways to
-            automate safely.
-          </p>
-        </div>
-        <details className="mc-map">
-          <summary>
-            <span className="mc-map-title">See the full system map</span>
-            <span className="mc-map-icon" aria-hidden="true" />
-          </summary>
-          <Board>
-            <Figure
-              number="01"
-              label="SYSTEM MAP"
-              title="One sweep through the inbox."
-              badge="illustrative"
-              legend={[
-                { label: "automated", kind: "solid" },
-                { label: "retrieval path", kind: "solid", color: "var(--accent-hot)" },
-                { label: "human decision / before", kind: "dashed" },
-                { label: "escalation", kind: "escalate" },
-              ]}
-            >
-              <SystemMap config={maticFlow} stepper />
-            </Figure>
-          </Board>
-        </details>
-      </section>
-
-      {/* 02 */}
-      <Chapter
-        id="redesign"
-        number="02"
-        className="mc-chapter"
-        title={"Redesigning the console around patients"}
-        visual={
-          <Board>
-            <Figure
-              number="02"
-              label="CONSOLE REDESIGN"
-              title="One patient at a time, not one lab at a time."
-              description="Same twelve results, before and after. Compare the two, then pick a patient."
-              badge="synthetic"
-            >
-              <PanelsToPeople />
-            </Figure>
-          </Board>
-        }
-      >
+      <Chapter id="safety" title="Safety rules run first">
         <p>
-          The first console went lab by lab: one result, one message.
-          Physicians and the team pushed back in review.
-        </p>
-        <p>
-          So we rebuilt it around the patient. The physician&apos;s job went
-          from writing messages to approving them.
+          If a result looks dangerous, a clinician sees it before any AI does. For everything else, the model reads only the parts of the chart it
+          needs. That made it 64% faster and 82% cheaper than sending the full chart.
         </p>
       </Chapter>
 
-      {/* 03 */}
-      <section id="shipping" className="chapter mc-chapter mc-split" aria-labelledby="shipping-title">
-        <div className="mc-split-text">
-          <div className="chapter-head">
-            <h2 id="shipping-title" className="chapter-title">From prototype to physician testing.</h2>
-          </div>
-          <div className="chapter-prose">
-            <p>
-              I turned what physicians told me into user stories, and we
-              shipped in Agile sprints through CI/CD on Cloud Run, with
-              automated accuracy checks.
-            </p>
-            <p>
-              Before I left, I wrote down the why behind it, so the next
-              engineer isn&apos;t stuck reading code.
-            </p>
-          </div>
-        </div>
-        <div className="mc-split-visual">
-          <Board>
-            <Tile span={{ lg: 12, md: 6 }} className="mc-ship">
-              <div className="mc-handoff">
-                <p className="kicker">What I handed off</p>
-                <ul>
-                  {handoff.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </Tile>
-          </Board>
-        </div>
-      </section>
+      <Chapter id="redesign" title="One patient at a time" visual={<PanelsToPeople />}>
+        <p>Our first version went lab by lab, and physicians pushed back. We rebuilt it around the patient, so their job went from writing messages to approving them.</p>
+      </Chapter>
 
-      <section className="mc-decisions" aria-labelledby="mc-decisions-title">
-        <h2 id="mc-decisions-title" className="chapter-title">Trade-offs</h2>
-        <DecisionTable rows={maticDecisions} />
-      </section>
-
-      <div className="mc-closing">
-        <StackLine items={maticStack} />
-      </div>
-
-      <NextCase
-        projectId="legends"
-        to="/work/legends"
-        name="Legends Global"
-        line="Pricing, menus and new concepts for AT&T Stadium & the Dallas Cowboys."
-      />
+      <NextCase projectId="legends" to="/work/legends" name="Legends Global" line="Pricing and menus for AT&T Stadium." />
     </CaseLayout>
   );
 }

@@ -57,13 +57,9 @@ export function LegendsPage() {
 | `Segmented<T>` | `label`, `options: { value, label }[]`, `value`, `onChange`, `light?` | Pill buttons with `aria-pressed` (keyboard-operable). |
 | `Slider` | `label`, `min`, `max`, `step?`, `value`, `onChange`, `format?`, `light?` | Labelled range, 24px thumb, 44px hit area, `aria-valuetext`. |
 | `Figure` | `number` ("02"), `label?`, `title`, `description?`, `badge?: "synthetic" \| "illustrative" \| "real"`, `legend?: { label, kind?: "solid" \| "dashed" \| "escalate" \| "dot", color? }[]`, `caption?`, `tone?: "white" \| "paper"`, `span?` (12) | Light diagram frame: `FIG. 02 · LABEL`, title, badge, body, legend + caption. |
-| `SystemMap` | `config: SystemMapConfig`, `filters?`, `stepper?`, `step?`/`onStepChange?` (controlled), `group?`/`onGroupChange?`, `theme?: "light" \| "dark"` | See below. |
 | `CaseCover` | `logo?: { src, alt, invert?, square? }`, `role`, `when` (beside the logo; never dot-joined), `thesis` (the h1; plain text, no `<em>` emphasis), `lede?`, `receipts?: { value, label, status? }[]`, `note?`, `owned?: { title?, items }`, `aside?`, `stamp?`, `actions?`, `tone?: "dark" \| "tint"` | Dark band uses `--accent-deep`, tint band uses `--accent-tint`. `owned` is the "What I owned" tile (replaces the old hero-metric tile). |
-| `ChapterNav` | `items: { id, number?, title, note? }[]`, `variant?: "pills" \| "toc"`, `label?`  | Pills = sticky bar under the nav that highlights the chapter in view. |
 | `Chapter` | `id`, `number?` or `kicker?`, `title`, `children` (prose), `visual?` | Section with an optional kicker, display title, prose (62ch), then visual. |
-| `DecisionTable` | `rows: { call, gaveUp, why }[]`, `caption?`, `headers?` | The call / What I gave up / Why. Stacks on mobile. |
 | `PullQuote` | `children`, `cite?`, `size?: "md" \| "lg"` | Serif quote mark in `--accent-hot`. |
-| `StackLine` | `items: string[]`, `label?` | Mono chips. |
 | `NextCase` | `projectId`, `to`, `name`, `line?`, `label?` | Dark footer link; accessible name "Next: {name}". |
 | `StatusStamp` | `status` (PROJECTED, DESIGNED, IN PHYSICIAN TESTING, PILOT, MODELED, PRESENTED, VALIDATED, REPORTED, IN PROGRESS, PROPOSED, CONCEPT, INCOMING, PAPER ONLY), `variant?: "light" \| "dark" \| "solid"`, `dashed?` | Rotated -2deg mono stamp. |
 | `Kicker` | `children`, `tone?: "muted" \| "accent" \| "on-dark" \| "hot"`, `dot?`, `as?` | Mono 12px uppercase. |

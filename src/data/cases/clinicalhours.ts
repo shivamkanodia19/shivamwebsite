@@ -1,47 +1,4 @@
-import type { ChapterItem, DecisionRow } from "@/components/board";
-
-/*
- * ClinicalHours case page copy. Every number here comes from the fact base
- * (BRIEF 1.4 with DECISIONS / OVERRIDES / verify-* corrections):
- * 1,000+ students (owner-confirmed), +325% and 150+ applications, -50% recruiting
- * time, top 10% of YC applicants, $750 to $1,250 per clinic per year. No en/em dashes in visible text.
- */
-
-export const chOutcome =
-  "More than 1,000 students signed up. At our partner clinic, volunteer applications rose 325% and recruiting took half the time it did by hand.";
-
-export const chOwned = [
-  "Clinic partnerships, from discovery calls to our first deployment",
-  "Pricing, set from what clinic admins told us",
-  "Growth, including the SQL work that refocused our marketing",
-  "The roadmap, rebuilt around how clinics run their volunteers",
-];
-
-export const chChapters: ChapterItem[] = [
-  { id: "pivots", number: "01", title: "Two pivots" },
-  { id: "pilot", number: "02", title: "Deployed at a clinic" },
-  { id: "growth", number: "03", title: "Growth" },
-  { id: "business", number: "04", title: "The business" },
-  { id: "calls", number: "05", title: "Trade-offs" },
-];
-
-/* ---------- FIG. 01: two pivots ---------- */
-
-export type PivotStation = { step: string; title: string; sub: string };
-export type PivotInsight = { quote: string; source: string };
-
-export const pivotStations: PivotStation[] = [
-  { step: "Start", title: "Marketplace for students", sub: "find, apply, track" },
-  { step: "Pivot 1", title: "Free clinics, not hospitals", sub: "a new customer for the same tool" },
-  { step: "Pivot 2", title: "Volunteer management for clinics", sub: "recruit, screen, onboard, schedule, track hours" },
-];
-
-export const pivotInsights: PivotInsight[] = [
-  { quote: "Big hospitals already run volunteer software.", source: "a hospital volunteer manager, paraphrased" },
-  { quote: "Clinics need help managing volunteers, not finding them.", source: "what we took from free clinic discovery" },
-];
-
-/* ---------- FIG. 02: the volunteer desk, before and after ---------- */
+/* ClinicalHours case page data. */
 
 export const beforeSources = ["Email threads", "Spreadsheets", "Calendar", "PDF forms", "Text threads"];
 
@@ -65,20 +22,3 @@ export const chRecognition = [
   { title: "Meloy Accelerator", detail: "Joined, with a grant" },
   { title: "Y Combinator application", detail: "Top 10% of applicants" },
 ];
-
-/* ---------- 05: calls ---------- */
-
-export const chDecisions: DecisionRow[] = [
-  {
-    call: "Free clinics, not hospitals.",
-    gaveUp: "Bigger budgets and bigger names.",
-    why: "A hospital volunteer manager told us big hospitals already have volunteer software. Our first free clinic was still on email and spreadsheets.",
-  },
-  {
-    call: "One clinic, its whole program.",
-    gaveUp: "A bigger headline: lots of clinics each trying a piece.",
-    why: "Running one clinic's whole program showed us every handoff that breaks. Their next asks became the roadmap.",
-  },
-];
-
-export const chStack = ["SQL", "React", "TypeScript", "Supabase", "LLMs"];

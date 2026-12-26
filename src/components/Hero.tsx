@@ -3,14 +3,15 @@ import { contactLinks } from "@/data/contact";
 import { caseStudies, experienceOrder, ithil, zipline } from "@/data/caseStudies";
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { CaseLink } from "@/components/CaseLink";
+import { DockingName } from "@/components/ScrollLife";
 
 type Slug = (typeof experienceOrder)[number];
 
-const DEFAULT_LINE = "Industrial engineering and finance at Texas A&M. Joining Zipline in spring 2027.";
+const DEFAULT_LINE = "Industrial engineering and finance at Texas A&M. Incoming @ Zipline.";
 
 /** What the line under the name says while a logo is hovered or focused. */
 const lines: Record<Slug, string> = {
-  zipline: "Commercial strategy and operations, starting spring 2027.",
+  zipline: "Incoming, commercial strategy and operations.",
   ithil: "Small AI models that companies can own.",
   matic: "An AI inbox that drafts replies for physicians.",
   legends: "Pricing and menus for AT&T Stadium.",
@@ -58,7 +59,7 @@ export function Hero() {
     <section id="hero" className="hero" aria-labelledby="hero-title">
       <div className="site-container hero-grid">
         <div className="hero-copy">
-          <h1 id="hero-title" className="hero-title">Shivam Kanodia</h1>
+          <DockingName>Shivam Kanodia</DockingName>
           <p className="hero-line">
             <span className="hero-line-base" data-hidden={picked ? "" : undefined}>{DEFAULT_LINE}</span>
             {picked ? <span key={picked} className={`hero-line-swap co-${picked}`} aria-hidden="true"><b>{name}</b> {lines[picked]}</span> : null}

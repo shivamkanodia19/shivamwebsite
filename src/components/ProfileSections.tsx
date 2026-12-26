@@ -6,6 +6,7 @@ import { CaseLink } from "@/components/CaseLink";
 import { useSectionTracking } from "@/analytics/useSectionTracking";
 import { caseStudies, experienceOrder, ithil, zipline, type CaseSlug } from "@/data/caseStudies";
 import { CopyEmail } from "@/components/CopyEmail";
+import { ReadingRows, WideningBand } from "@/components/ScrollLife";
 import "@/components/landing/landing.css";
 
 const trackedSections = [
@@ -61,7 +62,7 @@ function ExperienceRows() {
                 aria-label={`${company}, ${slug === "zipline" ? "incoming " : ""}${role}, ${when}. Visit the site.`}
                 tracking={{ eventName: "element_clicked", properties: { ...externalRoles[slug].tracking, section_id: "work", destination_type: "external" } }}
               >
-                <RowBody row={{ slug, company, mark, role, when, line: headline, result }} external />
+                <RowBody row={{ slug, company, mark, role: slug === "zipline" ? `Incoming ${role}` : role, when, line: headline, result }} external />
               </TrackedLink>
             </li>
           );
@@ -93,10 +94,10 @@ function ExperienceRows() {
 type MoreItem = { title: string; color: string; meta?: string; line: string; to?: string; href?: string; elementId: string };
 
 const more: MoreItem[] = [
-  { title: "Aggie Venture Fund", color: "#7A1F1F", meta: "Venture Associate", line: "Scored 9 startups, co-wrote memos for the 4 that pitched, and defended a $10K grant recommendation.", to: "/projects#beyond", elementId: "more-avf" },
-  { title: "Velo", color: "#2F5F8A", meta: "Aggies Invent", line: "An AI compliance tool built for a Pantex challenge. 3rd overall, plus Most Feasible.", to: "/projects#beyond", elementId: "more-velo" },
+  { title: "Aggie Venture Fund", color: "#7A1F1F", meta: "Venture Associate", line: "Scored startups, co-wrote memos on the ones that pitched, and defended our grant pick to the investment committee.", to: "/projects#beyond", elementId: "more-avf" },
+  { title: "Velo", color: "#2F5F8A", meta: "Aggies Invent", line: "An AI compliance tool built for a Pantex challenge. Third overall, plus Most Feasible.", to: "/projects#beyond", elementId: "more-velo" },
   { title: "Temper", color: "#44603A", meta: "Live, paper trading only", line: "My trading lab. Claude looks for trades every market hour, and every one gets logged, win or lose.", href: "https://www.felt.bet", elementId: "temper-bots" },
-  { title: "Cattle futures forecasting", color: "#8A5A0B", meta: "Research", line: "A cattle-economics tool with 65 inputs, plus forecasts for CME cattle futures. Presented at Student Research Week.", to: "/projects#beyond", elementId: "more-research" },
+  { title: "Cattle futures forecasting", color: "#8A5A0B", meta: "Research", line: "A cattle-economics tool, plus price forecasts for CME cattle futures. Presented at Student Research Week.", to: "/projects#beyond", elementId: "more-research" },
   { title: "Side projects", color: "#17734A", line: "A two-player football game, poker and blackjack tables, and hackathon builds.", to: "/projects#builds", elementId: "more-projects" },
 ];
 
@@ -129,11 +130,11 @@ function MoreRow({ item }: { item: MoreItem }) {
 /* ---------------------------------------------------------------- */
 
 const honors: { title: string; detail: string }[] = [
-  { title: "EH EDGE", detail: "1 of 35 selected, 2026 cohort" },
-  { title: "Meloy Bullet Pitch", detail: "3rd of 60" },
-  { title: "Good Bull Pitch", detail: "3rd place" },
+  { title: "EH EDGE", detail: "Selected for the 2026 cohort" },
+  { title: "Meloy Bullet Pitch", detail: "Third place" },
+  { title: "Good Bull Pitch", detail: "Third place" },
   { title: "Texas A&M Ideas Challenge", detail: "Finalist" },
-  { title: "Problems Worth Solving", detail: "Honorable mention, $250" },
+  { title: "Problems Worth Solving", detail: "Honorable mention" },
 ];
 
 function RecognitionList() {
@@ -142,7 +143,7 @@ function RecognitionList() {
       <li>
         <div className="recog-row recog-row-lead">
           <strong><img src="/brand/yc-logo.png" alt="Y Combinator" className="yc-logo" width={20} height={20} />Y Combinator</strong>
-          <span>Top 10% of applicants, with ClinicalHours</span>
+          <span>Top tenth of applicants, with ClinicalHours</span>
         </div>
       </li>
       {honors.map((honor) => (
@@ -162,7 +163,7 @@ function RecognitionList() {
           tracking={{ eventName: "element_clicked", properties: { element_id: "powerlifting", label: "Powerlifting", section_id: "recognition", destination_type: "external" } }}
         >
           <strong>Three first-place USAPL meets <i className="arr arr-ne" aria-hidden="true">↗</i></strong>
-          <span>152.5 kg competition bench</span>
+          <span>Competitive powerlifting</span>
         </TrackedLink>
       </li>
     </ul>
@@ -177,7 +178,7 @@ function Contact() {
   return (
     <section id="resume" className="sec" aria-labelledby="contact-title">
       <div className="site-container">
-        <div className="contact-tile">
+        <WideningBand className="contact-tile">
           <div>
             <h2 id="contact-title" className="contact-title">Let's talk.</h2>
           </div>
@@ -193,7 +194,7 @@ function Contact() {
               Resume <span className="arr arr-ne" aria-hidden="true">↗</span>
             </TrackedLink>
           </div>
-        </div>
+        </WideningBand>
       </div>
     </section>
   );
@@ -209,7 +210,7 @@ export function ProfileSections() {
       <section id="work" className="sec sec-work" aria-labelledby="work-title">
         <div className="site-container">
           <h2 id="work-title" className="sec-label">Experience</h2>
-          <ExperienceRows />
+          <ReadingRows><ExperienceRows /></ReadingRows>
         </div>
       </section>
 
@@ -219,9 +220,11 @@ export function ProfileSections() {
             <h2 id="selected-title" className="sec-label">Projects</h2>
             <Link to="/projects" className="sec-label-link">All projects <span className="arr arr-e" aria-hidden="true">→</span></Link>
           </div>
-          <ul className="more-list">
+          <ReadingRows>
+            <ul className="more-list">
             {more.map((item) => <li key={item.title}><MoreRow item={item} /></li>)}
-          </ul>
+            </ul>
+          </ReadingRows>
         </section>
 
         <section id="recognition" className="sec" aria-labelledby="recognition-title">

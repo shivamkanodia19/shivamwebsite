@@ -46,6 +46,7 @@
 .velo-flow { margin: 4px 0; }
 .velo-bottom { align-items: stretch; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) 190px; margin-top: auto; }
 .velo-result { align-self: end; font-size: 15px; line-height: 1.6; margin: 0; }
+.velo-photo .opening-photo { height: 100%; }
 .velo-photo { border-radius: var(--r-chart); margin: 0; overflow: hidden; }
 .velo-photo img { height: 100%; object-fit: cover; object-position: 50% 45%; width: 100%; }
 

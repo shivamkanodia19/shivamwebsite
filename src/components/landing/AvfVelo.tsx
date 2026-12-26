@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { tileProps } from "@/components/board/tileProps";
 import { AnimatedBeam } from "@/components/board/AnimatedBeam";
 import { Segmented } from "@/components/board/DemoTile";
+import { OpeningPhoto } from "@/components/ScrollLife";
 import { useAutoplay } from "@/components/board/useInViewLoop";
 
 /* ---------------------------------------------------------------- */
@@ -49,7 +50,7 @@ export function AvfTile() {
   });
 
   return (
-    <div {...tileProps({ span: { lg: 7, md: 6 }, className: "avf-tile" })}>
+    <div data-page="#F8F0EF" {...tileProps({ span: { lg: 7, md: 6 }, className: "avf-tile" })}>
       <div className="avf-head">
         <div>
           <p className="kicker">Venture Associate at Aggie Venture Fund, since Aug 2026</p>
@@ -164,7 +165,7 @@ export function VeloTile() {
           We won 3rd overall and Most Feasible at Aggies Invent, with a $1,500 prize for the team. We estimate it would cut review time by 78%.
         </p>
         <figure className="velo-photo">
-          <img src="/img/aggies-invent-3rd.jpg" alt="Shivam holding the Aggies Invent 3rd place check" loading="lazy" width={499} height={890} />
+          <OpeningPhoto src="/img/aggies-invent-3rd.jpg" alt="Shivam holding the Aggies Invent 3rd place check" width={499} height={890} />
         </figure>
       </div>
     </div>

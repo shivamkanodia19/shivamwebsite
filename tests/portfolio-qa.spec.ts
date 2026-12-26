@@ -103,7 +103,7 @@ test("15-second recruiter scan identifies the complete range", async ({ page }) 
   await expect(page.getByText("Product Engineering Intern", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Business Insights Intern", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Co-founder", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Commercial Strategy & Operations Intern", { exact: true })).toBeVisible();
+  await expect(page.getByText("Incoming Commercial Strategy & Operations Intern", { exact: true })).toBeVisible();
   const experienceTop = await page.locator("#work").evaluate((element) => element.getBoundingClientRect().top);
   expect(experienceTop).toBeLessThan(900);
 });
@@ -111,7 +111,7 @@ test("15-second recruiter scan identifies the complete range", async ({ page }) 
 test("30-second evidence scan exposes proof and contact paths", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  for (const proof of ["90% of drafts", "$3.6M a year", "325%", "Top 10%", "volunteer applications", "65 inputs", "Aggie Venture Fund"]) {
+  for (const proof of ["Incoming @ Zipline", "approved most drafts", "Whataburger", "Top tenth", "volunteer program", "cattle futures", "Aggie Venture Fund"]) {
     await expect(page.getByText(proof, { exact: false }).first()).toBeAttached();
   }
   await expect(page.getByRole("link", { name: /Resume/ }).first()).toHaveAttribute("href", "/resume.pdf");
@@ -140,11 +140,17 @@ test("recognition lists selectivity and the strength record", async ({ page }) =
   await page.goto("/#recognition");
   await expect(page.getByRole("heading", { name: "Recognition" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Three first-place USAPL meets/ })).toHaveAttribute("href", /openpowerlifting\.org/);
-  await expect(page.getByText("152.5 kg competition bench")).toBeVisible();
-  await expect(page.getByText("Top 10% of applicants, with ClinicalHours").first()).toBeVisible();
-  await expect(page.getByText("Honorable mention, $250")).toBeVisible();
+  await expect(page.getByText("Competitive powerlifting")).toBeVisible();
+  await expect(page.getByText("Top tenth of applicants, with ClinicalHours").first()).toBeVisible();
+  await expect(page.getByText("Honorable mention")).toBeVisible();
   await expect(page.getByText("Texas A&M Ideas Challenge")).toBeVisible();
   await expect(page.getByAltText("Y Combinator").first()).toBeVisible();
+});
+
+test("home page carries no figures, only years", async ({ page }) => {
+  await page.goto("/");
+  const text = (await page.locator("main").innerText()).replace(/\S+@\S+\.\S+/g, "").replace(/\b20\d\d\b/g, "");
+  expect(text).not.toMatch(/[\d$%]/);
 });
 
 test("hero profile card is a primary visual element", async ({ page }) => {
@@ -224,8 +230,7 @@ for (const viewport of [
       if (viewport.width >= 1024) await expect(page.getByRole("navigation", { name: "Case studies" }).getByRole("link")).toHaveCount(3);
       await expect(page.getByText("What I'm not claiming")).toHaveCount(0);
       await expect(page.getByRole("link", { name: `Next: ${study.next.name}` })).toHaveAttribute("href", study.next.href);
-      /* Legends shows its work through the two live demos, not a diagram */
-      if (study.path !== "/work/legends") expect(await page.locator("[role='img']").count()).toBeGreaterThan(0);
+      expect(await page.locator(".demo-tile").count()).toBeGreaterThan(0);
       expect(await page.locator("[aria-live]").count()).toBeGreaterThan(0);
 
       for (const image of await page.locator("main img").all()) await image.scrollIntoViewIfNeeded();
@@ -366,21 +371,30 @@ test("in-page links settle below the header, and page changes never show a scrol
 
 test("in-page links jump without motion when the visitor asks for less", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/work/legends");
-  const link = page.locator(".chapter-pills a").last();
-  const id = (await link.getAttribute("href"))!.slice(1);
-  await link.click();
-  const top = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top);
-  expect(top).toBeLessThan(200);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("button", { name: "Recognition" }).click();
+  await expect.poll(() => page.locator("#recognition").evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(200);
 });
 
-test("the chapter tabs keep up when you jump down the page", async ({ page }) => {
+test("each case page opens with the short version and stays brief", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/work/matic");
-  const tabs = page.getByRole("navigation", { name: "Chapters" });
-  await expect(tabs.getByRole("link")).toHaveCount(3);
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect(tabs.locator("a[aria-current]")).toHaveText("Shipping it");
+  for (const study of casePages) {
+    await page.goto(study.path);
+    await expect(page.locator(".brief dt")).toHaveText(["Problem", "What I did", "Result", "Built with"]);
+    const bottom = await page.locator(".brief-result").evaluate((el) => el.getBoundingClientRect().bottom);
+    expect(bottom, `${study.path} result is on the first screen`).toBeLessThanOrEqual(900);
+    const words = await page.locator("main").evaluate((el) => (el as HTMLElement).innerText.split(/\s+/).length);
+    expect(words, `${study.path} words`).toBeLessThanOrEqual(500);
+  }
+});
+
+test("the name docks into the navigation and comes back", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator(".wordmark")).toHaveCSS("opacity", "0");
+  await page.evaluate(() => window.scrollTo(0, 700));
+  await expect(page.locator(".wordmark")).toHaveCSS("opacity", "1");
   await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(tabs.locator("a[aria-current]")).toHaveCount(0);
+  await expect(page.locator(".wordmark")).toHaveCSS("opacity", "0");
 });

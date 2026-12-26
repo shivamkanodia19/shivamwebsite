@@ -5,6 +5,7 @@ import { captureAnalyticsEvent } from "@/analytics/client";
 import { CaseLink, type CaseProjectId } from "@/components/CaseLink";
 import { ScrollProgress } from "@/components/Motion";
 import { Navbar } from "@/components/Navbar";
+import { usePageColor } from "@/components/scrollFrame";
 import { SiteFooter } from "@/components/SiteFooter";
 import { accentStyle, type AccentKey } from "./accents";
 import "./board.css";
@@ -38,6 +39,7 @@ type CaseLayoutProps = {
 export function CaseLayout({ accent, title, current, hideSwitcher, backTo = "/#work", backLabel = "All work", children }: CaseLayoutProps) {
   const [hovered, setHovered] = useState<CaseProjectId | null>(null);
   const highlighted = hovered ?? current;
+  usePageColor();
 
   useEffect(() => {
     const previous = document.title;

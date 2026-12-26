@@ -29,7 +29,7 @@ export function TemperLive() {
     setUsing(next);
   }
   return (
-    <div {...tileProps({ span: { lg: 12, md: 6 }, className: "temper-tile" })}>
+    <div data-page="#EDF2EA" {...tileProps({ span: { lg: 12, md: 6 }, className: "temper-tile" })}>
       <div className="temper-head">
         <div>
           <p className="kicker temper-kicker">Live, paper trading only</p>

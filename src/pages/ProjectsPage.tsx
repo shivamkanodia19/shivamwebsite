@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { CaseLayout } from "@/components/board";
 import "./projects.css";
 import { TradingDiagram } from "@/components/TradingDiagram";
+import { OpeningPhoto } from "@/components/ScrollLife";
 import { BeyondBoard } from "@/components/landing/BeyondTiles";
 import { builds, competitionProjects, tools } from "@/data/projects";
 
@@ -21,7 +22,7 @@ export function ProjectsPage() {
         </div>
         <BeyondBoard />
       </section>
-      <section id="builds" className="case-block" aria-labelledby="builds-title">
+      <section id="builds" data-page="#EDF3F8" className="case-block" aria-labelledby="builds-title">
         <div className="case-block-head">
           <h2 id="builds-title">Things I build for myself</h2>
         </div>
@@ -67,14 +68,14 @@ export function ProjectsPage() {
         </div>
       </section>
 
-      <section id="competitions" className="case-block" aria-labelledby="competitions-title">
+      <section id="competitions" data-page="#F8F0EF" className="case-block" aria-labelledby="competitions-title">
         <div className="case-block-head">
           <h2 id="competitions-title">Competition builds</h2>
         </div>
         <div className="featured-projects">
           {competitionProjects.map((project) => (
             <article key={project.id} className={project.photo ? "project-card project-card-photo" : "project-card"} style={accent(project.accent)}>
-              {project.photo ? <img src={project.photo.src} alt={project.photo.alt} width={1500} height={1000} loading="lazy" /> : null}
+              {project.photo ? <OpeningPhoto src={project.photo.src} alt={project.photo.alt} width={1500} height={1000} /> : null}
               <p className="project-meta"><span>{project.type}</span><time>{project.date}</time></p>
               <h3>{project.name}</h3>
               <p className="project-description">{project.description}</p>

@@ -7,7 +7,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 import { CommandMenu } from "@/components/CommandMenu";
-import { ScrollProgress } from "@/components/Motion";
 import { ScrollManager } from "@/components/ScrollManager";
 import { ProfileSections } from "@/components/ProfileSections";
 import { NotFoundPage } from "@/pages/NotFoundPage";
@@ -23,7 +22,6 @@ function HomePage() {
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
-      <ScrollProgress />
       <Navbar />
       <main id="main">
         <Hero />

@@ -54,7 +54,7 @@ export function Navbar() {
     <header className={`site-header ${scrolled || menuOpen ? "site-header-solid" : ""}`}>
       <div className="nav-inner">
         {isHome ? (
-          <button className="wordmark" onClick={() => routerNavigate("/")} aria-label="Back to top">
+          <button className="wordmark wordmark-home" onClick={() => routerNavigate("/")} aria-label="Back to top">
             Shivam Kanodia
           </button>
         ) : (
