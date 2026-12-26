@@ -8,7 +8,7 @@ Hard content rules (OVERRIDES / DECISIONS): every number from the fact base with
 ## Page skeleton
 
 ```tsx
-import { Board, CaseCover, CaseLayout, Chapter, ChapterNav, DemoTile, DemoReadouts, Figure, NextCase, NotClaiming, Slider, StackLine, SystemMap, Tile } from "@/components/board";
+import { Board, CaseCover, CaseLayout, Chapter, ChapterNav, DemoTile, DemoReadouts, Figure, NextCase, Slider, StackLine, SystemMap, Tile } from "@/components/board";
 import "./legends.css"; // page CSS lives next to the page: src/pages/cases/<page>.css
 
 export function LegendsPage() {
@@ -16,7 +16,8 @@ export function LegendsPage() {
     <CaseLayout accent="legends" current="legends" title="Legends Global case study | Shivam Kanodia">
       <CaseCover
         logo={{ src: "/brand/legends-global-logo-dark.svg", alt: "Legends Global logo", invert: true }}
-        meta={["Business Insights Intern", "Legends Global", "Jun to Aug 2026", "Frisco"]}
+        role="Business Insights Intern"
+        when="Jun to Aug 2026, Frisco"
         thesis="One stadium, three questions, and tools designed to scale to 400+ venues."
         receipts={[{ value: "$3.6M", label: "projected annual uplift", status: "PROJECTED" }]}
         owned={{ items: ["...", "..."] }}
@@ -36,7 +37,6 @@ export function LegendsPage() {
       }>
         <p>First-person prose, max 62ch.</p>
       </Chapter>
-      <NotClaiming items={["The $3.6M is a projection, not a measured result."]} />
       <StackLine items={["Databricks SQL", "Price elasticity"]} />
       <NextCase projectId="clinicalhours" to="/work/clinicalhours" name="ClinicalHours" line="Students weren't the bottleneck. Clinics were." />
     </CaseLayout>
@@ -48,7 +48,7 @@ export function LegendsPage() {
 
 | Component | Props | Notes |
 |---|---|---|
-| `CaseLayout` | `accent: "matic" \| "legends" \| "clinical" \| "zipline" \| "temper" \| "neutral"`, `title` (document.title), `current?` (switcher highlight), `hideSwitcher?`, `backTo?` (`/#work`), `backLabel?` (`All work`), `children` | Skip link, 2px progress bar, Navbar, top bar (back pill + case switcher), `<main id="page-main">` inside `.site-container`, SiteFooter, scroll-to-top, `MotionConfig reducedMotion="user"`, and the accent CSS variables. |
+| `CaseLayout` | `accent: "matic" \| "legends" \| "clinical" \| "temper" \| "neutral"`, `title` (document.title), `current?` (switcher highlight), `hideSwitcher?`, `backTo?` (`/#work`), `backLabel?` (`All work`), `children` | Skip link, 2px progress bar, Navbar, top bar (back pill + case switcher), `<main id="page-main">` inside `.site-container`, SiteFooter, scroll-to-top, `MotionConfig reducedMotion="user"`, and the accent CSS variables. |
 | `Board` | `children`, `as?`, `className?`, `id?`, aria | 12-col grid, gap 12. 6 cols at <=1100px, 1 col at <=720px. Source order = mobile order. |
 | `Tile` | `span?: number \| { lg, md? }` (lg of 12, md of 6), `rows?` (desktop only), `tone?: "white" \| "paper" \| "dark" \| "deep" \| "accent" \| "tint"`, `lift?`, `flush?`, `as?`, `className?`, `style?` | Radius 22, padding 28 (20 at 390), 1px line border, flat. |
 | `tileProps(opts)` | same options | Returns `{ className, style }` so a link can BE the tile: `<CaseLink {...tileProps({ span: 4, lift: true })} />`. |
@@ -57,14 +57,9 @@ export function LegendsPage() {
 | `Segmented<T>` | `label`, `options: { value, label }[]`, `value`, `onChange`, `light?` | Pill buttons with `aria-pressed` (keyboard-operable). |
 | `Slider` | `label`, `min`, `max`, `step?`, `value`, `onChange`, `format?`, `light?` | Labelled range, 24px thumb, 44px hit area, `aria-valuetext`. |
 | `Figure` | `number` ("02"), `label?`, `title`, `description?`, `badge?: "synthetic" \| "illustrative" \| "real"`, `legend?: { label, kind?: "solid" \| "dashed" \| "escalate" \| "dot", color? }[]`, `caption?`, `tone?: "white" \| "paper"`, `span?` (12) | Light diagram frame: `FIG. 02 · LABEL`, title, badge, body, legend + caption. |
-| `SystemMap` | `config: SystemMapConfig`, `filters?`, `stepper?`, `step?`/`onStepChange?` (controlled), `group?`/`onGroupChange?`, `theme?: "light" \| "dark"` | See below. |
-| `CaseCover` | `logo?: { src, alt, invert?, square? }`, `meta: string[]`, `thesis` (the h1; plain text, no `<em>` emphasis), `lede?`, `receipts?: { value, label, status? }[]`, `note?`, `owned?: { title?, items }`, `aside?`, `stamp?`, `actions?`, `tone?: "dark" \| "tint"` | Dark band uses `--accent-deep`, tint band uses `--accent-tint`. `owned` is the "What I owned" tile (replaces the old hero-metric tile). |
-| `ChapterNav` | `items: { id, number?, title, note? }[]`, `variant?: "pills" \| "toc"`, `label?`  | Pills = sticky bar under the nav that highlights the chapter in view. |
+| `CaseCover` | `logo?: { src, alt, invert?, square? }`, `role`, `when` (beside the logo; never dot-joined), `thesis` (the h1; plain text, no `<em>` emphasis), `lede?`, `receipts?: { value, label, status? }[]`, `note?`, `owned?: { title?, items }`, `aside?`, `stamp?`, `actions?`, `tone?: "dark" \| "tint"` | Dark band uses `--accent-deep`, tint band uses `--accent-tint`. `owned` is the "What I owned" tile (replaces the old hero-metric tile). |
 | `Chapter` | `id`, `number?` or `kicker?`, `title`, `children` (prose), `visual?` | Section with an optional kicker, display title, prose (62ch), then visual. |
-| `DecisionTable` | `rows: { call, gaveUp, why }[]`, `caption?`, `headers?` | The call / What I gave up / Why. Stacks on mobile. |
 | `PullQuote` | `children`, `cite?`, `size?: "md" \| "lg"` | Serif quote mark in `--accent-hot`. |
-| `NotClaiming` | `items: ReactNode[]`, `title?` | Dashed box. |
-| `StackLine` | `items: string[]`, `label?` | Mono chips. |
 | `NextCase` | `projectId`, `to`, `name`, `line?`, `label?` | Dark footer link; accessible name "Next: {name}". |
 | `StatusStamp` | `status` (PROJECTED, DESIGNED, IN PHYSICIAN TESTING, PILOT, MODELED, PRESENTED, VALIDATED, REPORTED, IN PROGRESS, PROPOSED, CONCEPT, INCOMING, PAPER ONLY), `variant?: "light" \| "dark" \| "solid"`, `dashed?` | Rotated -2deg mono stamp. |
 | `Kicker` | `children`, `tone?: "muted" \| "accent" \| "on-dark" \| "hot"`, `dot?`, `as?` | Mono 12px uppercase. |

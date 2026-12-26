@@ -5,17 +5,13 @@
  * Never use the en dash or em dash characters in this file's strings.
  */
 
-export type CaseSlug = "zipline" | "matic" | "legends" | "clinicalhours";
-
-export type HeadlineMetric = {
-  value: string;
-  label: string;
-};
+export type CaseSlug = "matic" | "legends" | "clinicalhours";
 
 export type CaseCard = {
   headline: string;
   summary: string;
-  metrics: [HeadlineMetric, HeadlineMetric];
+  /** the outcome as one plain sentence, shown after the headline on the home page. No figures here: those live on the case pages. */
+  result: string;
   /** optional breadth chips under the summary */
   chips?: string[];
   cta: string;
@@ -29,48 +25,30 @@ export type CaseIdentity = {
   place: string;
   /** date pill, e.g. "Jun to Aug 2026" */
   when: string;
+  /** wordmark or full logo, for case covers */
   logo: string;
+  /** square app-icon style mark, for the small logo tiles */
+  mark: string;
   site: string;
   siteLabel: string;
   card: CaseCard;
 };
 
 export const caseStudies: Record<CaseSlug, CaseIdentity> = {
-  zipline: {
-    slug: "zipline",
-    company: "Zipline",
-    role: "Commercial Strategy & Operations Intern",
-    place: "Austin",
-    when: "Spring 2027",
-    logo: "/brand/zipline-logo.png",
-    site: "https://www.zipline.com/",
-    siteLabel: "zipline.com",
-    card: {
-      headline: "Next up: commercial strategy at Zipline.",
-      summary: "I'm joining the Commercial Operations team in Austin in spring 2027. Here's how I'd think about growing drone delivery.",
-      metrics: [
-        { value: "Spring '27", label: "start date" },
-        { value: "Austin", label: "Commercial Operations team" },
-      ],
-      cta: "How I'm thinking about it",
-    },
-  },
   matic: {
     slug: "matic",
     company: "Matic",
-    role: "Software Engineering Intern",
+    role: "Product Engineering Intern",
     place: "Plano",
     when: "Jun to Aug 2026",
     logo: "/brand/matic-logo-dark.svg",
+    mark: "/brand/matic-mark.svg",
     site: "https://maticinside.ai/",
     siteLabel: "maticinside.ai",
     card: {
       headline: "An AI inbox that drafts replies for physicians.",
       summary: "I led the build of PulseMatic, built to handle 50 to 100 refill, lab, and chart tasks a day, now in physician testing. It's integrated into Provider AI.",
-      metrics: [
-        { value: "~90 min", label: "projected time back per physician, per day" },
-        { value: "90%", label: "of drafts approved on first pass, in physician testing" },
-      ],
+      result: "In testing, they approved most drafts on the first pass.",
       cta: "Read the case",
     },
   },
@@ -81,15 +59,13 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     place: "Frisco",
     when: "Jun to Aug 2026",
     logo: "/brand/legends-global-logo-dark.svg",
+    mark: "/brand/legends-mark.png",
     site: "https://legendsglobal.com/",
     siteLabel: "legendsglobal.com",
     card: {
       headline: "Pricing and menus for AT&T Stadium & the Dallas Cowboys.",
       summary: "Modeled fan-friendly pricing, benchmarked 10+ NFL venues, recommended two new concepts and designed a pilot. The tools are designed to scale across Legends' 400+ venues.",
-      metrics: [
-        { value: "$3.6M", label: "projected annual uplift from fan-friendly pricing" },
-        { value: "1,400+", label: "SKUs modeled from historical elasticity" },
-      ],
+      result: "I modeled which items could cost fans less and still grow revenue.",
       chips: ["Pricing", "Menu boards", "New concepts", "POS data"],
       cta: "Read the case",
     },
@@ -99,21 +75,40 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     company: "ClinicalHours",
     role: "Co-founder",
     place: "College Station",
-    when: "Dec 2025 to May 2026",
-    logo: "/brand/clinicalhours-logo.png",
+    when: "Dec 2025 to Jul 2026",
+    logo: "/brand/clinicalhours-mark.png",
+    mark: "/brand/clinicalhours-mark.png",
     site: "https://clinicalhours.org/",
     siteLabel: "clinicalhours.org",
     card: {
       headline: "Volunteer software for free clinics.",
       summary: "I ran partnerships, pricing and growth. 1,000+ students signed up, and our partner clinic moved its whole volunteer program onto it.",
-      metrics: [
-        { value: "+325%", label: "volunteer applications at our partner clinic" },
-        { value: "Top 10%", label: "of Y Combinator applicants" },
-      ],
+      result: "Our partner clinic moved its whole volunteer program onto it.",
       cta: "Read the case",
     },
   },
 };
 
-/** Landing order: incoming first, then chronology. */
-export const experienceOrder: CaseSlug[] = ["zipline", "matic", "legends", "clinicalhours"];
+/** Roles without a case page: the row links to the company site. */
+export const zipline = {
+  company: "Zipline",
+  role: "Commercial Strategy & Operations Intern",
+  when: "Spring 2027",
+  mark: "/brand/zipline-mark.png",
+  site: "https://www.zipline.com/",
+  headline: "Commercial operations team, Austin.",
+  result: "",
+} as const;
+
+export const ithil = {
+  company: "Ithil Labs",
+  role: "Co-founder & COO",
+  when: "Nov 2026 to now",
+  mark: "/brand/ithil-mark.png",
+  site: "https://www.ithillabs.com",
+  headline: "Small, specialized AI models that companies can own.",
+  result: "Funded pilots with Whataburger and Althais. On medical coding, ours beat a much larger model.",
+} as const;
+
+/** Landing order: incoming first, then most recent. */
+export const experienceOrder: (CaseSlug | "zipline" | "ithil")[] = ["zipline", "ithil", "matic", "legends", "clinicalhours"];

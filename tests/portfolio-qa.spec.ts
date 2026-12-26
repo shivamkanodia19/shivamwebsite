@@ -19,10 +19,11 @@ for (const viewport of homeViewports) {
     await page.setViewportSize(viewport);
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Shivam Kanodia" })).toBeVisible();
-    await expect(page.locator(".xp-row")).toHaveCount(4);
+    await expect(page.locator(".xp-row")).toHaveCount(5);
     await expect(page.locator("img")).not.toHaveCount(0);
 
-    for (const image of await page.locator("img").all()) {
+    /* the hero logos are desktop only */
+    for (const image of await page.locator("img:not(.hero-logo img)").all()) {
       await image.scrollIntoViewIfNeeded();
     }
     await page.waitForTimeout(150);
@@ -99,10 +100,10 @@ test("project proof stays readable and reduced motion is respected", async ({ pa
 test("15-second recruiter scan identifies the complete range", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await expect(page.getByText("Software Engineering Intern", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Product Engineering Intern", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Business Insights Intern", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Co-founder", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Commercial Strategy & Operations Intern", { exact: true })).toBeVisible();
+  await expect(page.getByText("Incoming Commercial Strategy & Operations Intern", { exact: true })).toBeVisible();
   const experienceTop = await page.locator("#work").evaluate((element) => element.getBoundingClientRect().top);
   expect(experienceTop).toBeLessThan(900);
 });
@@ -110,7 +111,7 @@ test("15-second recruiter scan identifies the complete range", async ({ page }) 
 test("30-second evidence scan exposes proof and contact paths", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  for (const proof of ["~90 min", "$3.6M", "+325%", "Top 10%", "volunteer applications", "65 inputs", "Aggie Venture Fund"]) {
+  for (const proof of ["Incoming @ Zipline", "approved most drafts", "Whataburger", "Top tenth", "volunteer program", "cattle futures", "Aggie Venture Fund"]) {
     await expect(page.getByText(proof, { exact: false }).first()).toBeAttached();
   }
   await expect(page.getByRole("link", { name: /Resume/ }).first()).toHaveAttribute("href", "/resume.pdf");
@@ -122,15 +123,14 @@ test("projects page shows builds with verifiable receipts", async ({ page }) => 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/projects");
   await expect(page.getByRole("heading", { name: "Things I build for myself" })).toBeVisible();
-  await expect(page.locator(".build")).toHaveCount(4);
+  await expect(page.locator(".build")).toHaveCount(3);
   const shot = page.getByAltText(/Sideline Saturday gameplay/);
   await shot.scrollIntoViewIfNeeded();
   await expect.poll(() => shot.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1440);
-  for (const receipt of ["No live order without manual confirmation", "Risk-gated", "Strategy hints"]) {
-    await expect(page.getByText(receipt, { exact: true })).toBeAttached();
-  }
+  await expect(page.getByText(/nothing goes live without my confirmation/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Sticky Markdown Notes/i })).toBeVisible();
-  await expect(page.locator(".project-card")).toHaveCount(7);
+  await expect(page.locator(".project-card")).toHaveCount(8);
+  await expect(page.getByAltText(/honorable mention check/)).toBeVisible();
   const text = await page.locator("body").innerText();
   expect(text).not.toMatch(/[\u2013\u2014]/);
 });
@@ -140,9 +140,17 @@ test("recognition lists selectivity and the strength record", async ({ page }) =
   await page.goto("/#recognition");
   await expect(page.getByRole("heading", { name: "Recognition" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Three first-place USAPL meets/ })).toHaveAttribute("href", /openpowerlifting\.org/);
-  await expect(page.getByText("152.5 kg competition bench")).toBeVisible();
-  await expect(page.getByText("of Y Combinator applicants").first()).toBeVisible();
+  await expect(page.getByText("Competitive powerlifting")).toBeVisible();
+  await expect(page.getByText("Top tenth of applicants, with ClinicalHours").first()).toBeVisible();
+  await expect(page.getByText("Honorable mention")).toBeVisible();
+  await expect(page.getByText("Texas A&M Ideas Challenge")).toBeVisible();
   await expect(page.getByAltText("Y Combinator").first()).toBeVisible();
+});
+
+test("home page carries no figures, only years", async ({ page }) => {
+  await page.goto("/");
+  const text = (await page.locator("main").innerText()).replace(/\S+@\S+\.\S+/g, "").replace(/\b20\d\d\b/g, "");
+  expect(text).not.toMatch(/[\d$%]/);
 });
 
 test("hero profile card is a primary visual element", async ({ page }) => {
@@ -169,8 +177,8 @@ test("Temper has no page of its own and links to the live dashboard", async ({ p
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const path of ["/", "/projects"]) {
     await page.goto(path);
-    const link = path === "/" ? page.getByRole("link", { name: /Temper/ }).first() : page.locator("a.temper-tile");
-    await expect(link).toHaveAttribute("href", "https://alphaforge-rho.vercel.app");
+    const link = path === "/" ? page.getByRole("link", { name: /Temper/ }).first() : page.getByRole("link", { name: /Open the dashboard/ });
+    await expect(link).toHaveAttribute("href", path === "/" ? "https://www.felt.bet" : "https://www.felt.bet/claude");
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(page.locator('a[href="/work/temper"]')).toHaveCount(0);
     const text = await page.locator("body").innerText();
@@ -198,14 +206,13 @@ for (const viewport of [
 }
 
 const casePages = [
-  { path: "/work/matic", h1: "An AI inbox for physicians. Rules keep risky items out of the drafts.", next: { name: "Legends Global", href: "/work/legends" } },
+  { path: "/work/matic", h1: "An AI inbox for physicians.", next: { name: "Legends Global", href: "/work/legends" } },
   { path: "/work/legends", h1: "AT&T Stadium & the Dallas Cowboys.", next: { name: "ClinicalHours", href: "/work/clinicalhours" } },
-  { path: "/work/clinicalhours", h1: "Students weren't the bottleneck. Clinics were.", next: { name: "Zipline", href: "/work/zipline" } },
-  { path: "/work/zipline", h1: "Next: commercial operations for drone delivery in Austin.", next: { name: "Matic", href: "/work/matic" } },
+  { path: "/work/clinicalhours", h1: "Volunteer software for free clinics.", next: { name: "Matic", href: "/work/matic" } },
 ];
 
 /* Never on the public site: confidential names, overclaims, stale facts, test or commit counts. */
-const forbiddenCopy = /athenaOne|SalesDW|Ball Arena|Antler|Althais|SoFi|built for 400\+|ran the A\/B|700\+|May 2028|\b\d+ (tests|commits)\b|test count|commit count|Brier|raghav|@tamu\.edu/i;
+const forbiddenCopy = /athenaOne|SalesDW|Ball Arena|Antler|SoFi|built for 400\+|ran the A\/B|700\+|May 2028|\b\d+ (tests|commits)\b|test count|commit count|Brier|raghav|@tamu\.edu/i;
 
 for (const viewport of [
   { name: "1440", width: 1440, height: 900 },
@@ -214,16 +221,16 @@ for (const viewport of [
   test(`case pages stay scannable at ${viewport.name}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto("/");
-    await page.getByRole("link", { name: /Matic, Software Engineering Intern/ }).click();
+    await page.getByRole("link", { name: /Matic, Product Engineering Intern/ }).click();
     await expect(page).toHaveURL(/\/work\/matic$/);
 
     for (const study of casePages) {
       if (!page.url().endsWith(study.path)) await page.goto(study.path);
       await expect(page.getByRole("heading", { level: 1, name: study.h1 })).toBeVisible();
-      if (viewport.width >= 1024) await expect(page.getByRole("navigation", { name: "Case studies" }).getByRole("link")).toHaveCount(4);
-      await expect(page.getByText("What I'm not claiming", { exact: true })).toBeVisible();
+      if (viewport.width >= 1024) await expect(page.getByRole("navigation", { name: "Case studies" }).getByRole("link")).toHaveCount(3);
+      await expect(page.getByText("What I'm not claiming")).toHaveCount(0);
       await expect(page.getByRole("link", { name: `Next: ${study.next.name}` })).toHaveAttribute("href", study.next.href);
-      expect(await page.locator("[role='img']").count()).toBeGreaterThan(0);
+      expect(await page.locator(".demo-tile").count()).toBeGreaterThan(0);
       expect(await page.locator("[aria-live]").count()).toBeGreaterThan(0);
 
       for (const image of await page.locator("main img").all()) await image.scrollIntoViewIfNeeded();
@@ -260,15 +267,21 @@ for (const viewport of [
 
     await page.goto("/work/legends");
     await expect(page.getByText(/\$3\.6M/).first()).toBeVisible();
-    await expect(page.getByText("Projected", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText(/pricing is projected to add/).first()).toBeVisible();
     await page.getByRole("link", { name: "All work" }).click();
     await expect(page).toHaveURL(/\/#work$/);
   });
 }
 
+test("Zipline has no page of its own and old links land on the experience list", async ({ page }) => {
+  await page.goto("/work/zipline");
+  await expect(page).toHaveURL(/\/#work$/);
+  await expect(page.getByRole("link", { name: /Zipline, incoming Commercial Strategy/ })).toHaveAttribute("href", "https://www.zipline.com/");
+});
+
 test("case page demos are keyboard operable", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/work/zipline");
+  await page.goto("/work/legends");
   const slider = page.locator("input[type='range']").first();
   await slider.scrollIntoViewIfNeeded();
   const before = await slider.inputValue();
@@ -322,14 +335,66 @@ test("compare slider moves with the keyboard", async ({ page }) => {
   await expect(handle).toHaveAttribute("aria-valuenow", "0");
 });
 
-test("not claiming section expands on click", async ({ page }) => {
+test("in-page links settle below the header, and page changes never show a scroll", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/work/matic");
-  const toggle = page.locator(".nc-toggle").first();
-  await toggle.scrollIntoViewIfNeeded();
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator(".nc-body")).toHaveCount(0);
-  await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator(".nc-body li").first()).toBeVisible();
+  await page.goto("/");
+  const sectionTop = (id: string) => page.locator(`#${id}`).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+
+  await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("button", { name: "Recognition" }).click();
+  await expect(page).toHaveURL(/#recognition$/);
+  await expect.poll(() => sectionTop("recognition")).toBeGreaterThanOrEqual(60);
+  await expect.poll(() => sectionTop("recognition")).toBeLessThanOrEqual(120);
+  await page.waitForTimeout(900);
+  const homeScroll = await page.evaluate(() => window.scrollY);
+
+  /* A new page starts at the top in its first frame instead of racing up from the old position. */
+  await page.evaluate(() => {
+    const seen: number[] = [];
+    (window as unknown as { seen: number[] }).seen = seen;
+    const watch = () => {
+      /* the old page stays up, unmoved, until the new one is ready */
+      if (document.querySelector("h1")?.textContent?.startsWith("Beyond")) seen.push(window.scrollY);
+      window.requestAnimationFrame(watch);
+    };
+    watch();
+  });
+  await page.getByRole("link", { name: /All projects/ }).click();
+  await expect(page).toHaveURL(/\/projects$/);
+  await page.waitForTimeout(500);
+  const seen = await page.evaluate(() => (window as unknown as { seen: number[] }).seen);
+  expect(seen.length).toBeGreaterThan(0);
+  expect(seen.filter((y) => y > 0)).toEqual([]);
+
+  await page.goBack();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(homeScroll);
+});
+
+test("in-page links jump without motion when the visitor asks for less", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("button", { name: "Recognition" }).click();
+  await expect.poll(() => page.locator("#recognition").evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(200);
+});
+
+test("each case page opens with the short version and stays brief", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const study of casePages) {
+    await page.goto(study.path);
+    await expect(page.locator(".brief dt")).toHaveText(["Problem", "What I did", "Result", "Built with"]);
+    const bottom = await page.locator(".brief-result").evaluate((el) => el.getBoundingClientRect().bottom);
+    expect(bottom, `${study.path} result is on the first screen`).toBeLessThanOrEqual(900);
+    const words = await page.locator("main").evaluate((el) => (el as HTMLElement).innerText.split(/\s+/).length);
+    expect(words, `${study.path} words`).toBeLessThanOrEqual(500);
+  }
+});
+
+test("the name docks into the navigation and comes back", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator(".wordmark")).toHaveCSS("opacity", "0");
+  await page.evaluate(() => window.scrollTo(0, 700));
+  await expect(page.locator(".wordmark")).toHaveCSS("opacity", "1");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(page.locator(".wordmark")).toHaveCSS("opacity", "0");
 });

@@ -6,15 +6,11 @@ export { DemoTile, DemoReadouts, Segmented, Slider, type Readout } from "./DemoT
 export { Kicker } from "./Kicker";
 export { StatusStamp, type StatusWord } from "./StatusStamp";
 export { Figure, type LegendItem } from "./Figure";
-export { SystemMap, type SystemMapConfig, type MapNode, type MapEdge, type MapGroup, type MapStep } from "./SystemMap";
-export { CaseCover, type Receipt } from "./CaseCover";
-export { ChapterNav, type ChapterItem } from "./ChapterNav";
+export { CaseCover } from "./CaseCover";
+export { CaseBrief } from "./CaseBrief";
 export { Chapter } from "./Chapter";
-export { DecisionTable, type DecisionRow } from "./DecisionTable";
 export { PullQuote } from "./PullQuote";
-export { NotClaiming } from "./NotClaiming";
 export { CompareSlider } from "./CompareSlider";
-export { StackLine } from "./StackLine";
 export { NextCase } from "./NextCase";
 export { CaseLayout } from "./CaseLayout";
 export { accentStyle, accentVars, type AccentKey } from "./accents";

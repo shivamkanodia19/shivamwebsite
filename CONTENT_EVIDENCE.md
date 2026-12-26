@@ -95,3 +95,18 @@ Landing page is now a short overview (hero, three experience cards, selected wor
 Owner decisions: ClinicalHours 1,000+ users, title Co-founder; Zipline team (Commercial Operations) and city (Austin, TX) may be published; graduation May 2029. Site shows impact and system design, not test or commit counts.
 
 Wording rules applied site-wide: Legends menu-board work is "designed to scale across Legends' 400+ venues"; $3.6M is always "projected"; the A/B pilot was "designed"; audience is "venue and F&B stakeholders". PulseMatic is "integrated into Provider AI" and "in physician testing"; about 90 minutes a day is what it is "built to give back". Menu-board strategy names on the site are labeled examples until the owner supplies the real list. All demo data is synthetic and labeled.
+
+## 2026-12-21 update (resume set)
+
+Source: founder-supplied resumes dated 2026-12-21, plus the founder's own notes on competition dates. These supersede the entries above wherever they differ.
+
+| Claim | Publishing decision |
+| --- | --- |
+| Matic title is Product Engineering Intern (June to Aug. 2026) | Use everywhere. Supersedes `Software Engineering Intern`. |
+| ClinicalHours ran Dec. 2025 to July 2026 | Use everywhere. |
+| Ithil Labs, Co-Founder & COO, Nov. 2026 to present; medical coding model with 27% higher case accuracy than a 120B model on 89% fewer output tokens | Publish the role, dates and accuracy result. The founder approved naming clients on 2026-12-22: funded pilots with Whataburger and Althais. No case page; link to ithillabs.com. |
+| Competition dates: Blackjack Simulator Aug 2025, Study Buddy Oct 2025, Persona Nov 2025, JPMorgan Dec 2025, FinSeek Feb 2026, Celvio May 2026, Clara Oct 2026 | Publish on each card, newest first. |
+| Zipline | No page. One row and the hero pill say incoming, Spring 2027, and link to zipline.com. |
+| Social trading leaderboard | Removed. The founder says it was never built. |
+| Temper | Links and live embed point to felt.bet. Paper trading only. |
+| Felt (poker and blackjack) | Links to its own deployment, not felt.bet, which now serves Temper. |

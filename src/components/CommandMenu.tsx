@@ -28,7 +28,7 @@ export function isApplePlatform() {
 /* Commands                                                            */
 /* ------------------------------------------------------------------ */
 
-type Swatch = "matic" | "legends" | "clinical" | "zipline";
+type Swatch = "matic" | "legends" | "clinical";
 
 type Command = {
   id: string;
@@ -45,19 +45,20 @@ const commands: Command[] = [
   { id: "case-matic", group: "Case studies", label: "Matic", hint: "/work/matic", swatch: "matic", keywords: "pulsematic physician inbox provider ai", run: { kind: "route", to: "/work/matic" }, track: () => captureAnalyticsEvent("project_opened", { project_id: "matic", project_name: "Matic" }) },
   { id: "case-legends", group: "Case studies", label: "Legends Global", hint: "/work/legends", swatch: "legends", keywords: "menu-board optimizer fan-friendly pricing venues", run: { kind: "route", to: "/work/legends" }, track: () => captureAnalyticsEvent("project_opened", { project_id: "legends", project_name: "Legends Global" }) },
   { id: "case-clinicalhours", group: "Case studies", label: "ClinicalHours", hint: "/work/clinicalhours", swatch: "clinical", keywords: "volunteer desk students co-founder", run: { kind: "route", to: "/work/clinicalhours" }, track: () => captureAnalyticsEvent("project_opened", { project_id: "clinicalhours", project_name: "ClinicalHours" }) },
-  { id: "case-zipline", group: "Case studies", label: "Zipline", hint: "/work/zipline", swatch: "zipline", keywords: "commercial operations driver tree", run: { kind: "route", to: "/work/zipline" }, track: () => captureAnalyticsEvent("project_opened", { project_id: "zipline", project_name: "Zipline" }) },
 
   { id: "demo-legends", group: "Try a demo", label: "Try the pricing demo", hint: "Legends", swatch: "legends", keywords: "price cut break-even pilot", run: { kind: "route", to: "/work/legends#try-first" } },
   { id: "demo-matic", group: "Try a demo", label: "Triage the inbox demo", hint: "Matic", swatch: "matic", keywords: "pulsematic safety gate escalate draft", run: { kind: "route", to: "/work/matic#try-first" } },
   { id: "demo-clinicalhours", group: "Try a demo", label: "Growth demo", hint: "ClinicalHours", swatch: "clinical", keywords: "marketing signups", run: { kind: "route", to: "/work/clinicalhours#try-first" } },
-  { id: "demo-zipline", group: "Try a demo", label: "Move a lever demo", hint: "Zipline", swatch: "zipline", keywords: "driver tree lever", run: { kind: "route", to: "/work/zipline#try-first" } },
 
   { id: "home-work", group: "On the home page", label: "Experience", hint: "#work", keywords: "work roles", run: { kind: "route", to: "/#work" } },
-  { id: "home-selected", group: "On the home page", label: "Selected work", hint: "#selected", run: { kind: "route", to: "/#selected" } },
+  { id: "home-selected", group: "On the home page", label: "Projects", hint: "#selected", run: { kind: "route", to: "/#selected" } },
   { id: "home-recognition", group: "On the home page", label: "Recognition", hint: "#recognition", keywords: "awards", run: { kind: "route", to: "/#recognition" } },
   { id: "home-contact", group: "On the home page", label: "Contact", hint: "#resume", run: { kind: "route", to: "/#resume" } },
 
-  { id: "projects", group: "Elsewhere", label: "Projects", hint: "/projects", keywords: "temper builds", run: { kind: "route", to: "/projects" }, track: () => captureAnalyticsEvent("project_opened", { project_id: "projects", project_name: "Projects" }) },
+  { id: "projects", group: "Elsewhere", label: "Projects", hint: "/projects", keywords: "builds hackathons", run: { kind: "route", to: "/projects" }, track: () => captureAnalyticsEvent("project_opened", { project_id: "projects", project_name: "Projects" }) },
+  { id: "zipline", group: "Elsewhere", label: "Zipline", hint: "zipline.com ↗", keywords: "incoming spring 2027 commercial operations", run: { kind: "external", href: "https://www.zipline.com/", newTab: true }, track: () => captureAnalyticsEvent("element_clicked", { element_id: "case-zipline-site", label: "Zipline", section_id: "work", destination_type: "external" }) },
+  { id: "ithil", group: "Elsewhere", label: "Ithil Labs", hint: "ithillabs.com ↗", keywords: "ai research lab co-founder coo models", run: { kind: "external", href: "https://www.ithillabs.com", newTab: true }, track: () => captureAnalyticsEvent("element_clicked", { element_id: "ithil-site", label: "Ithil Labs", section_id: "work", destination_type: "external" }) },
+  { id: "temper", group: "Elsewhere", label: "Temper", hint: "felt.bet ↗", keywords: "claude trades options paper trading dashboard", run: { kind: "external", href: "https://www.felt.bet", newTab: true }, track: () => captureAnalyticsEvent("element_clicked", { element_id: "temper-bots", label: "Temper", section_id: "projects", destination_type: "external" }) },
   { id: "resume", group: "Elsewhere", label: "Resume", hint: "PDF ↗", keywords: "cv", run: { kind: "external", href: "/resume.pdf", newTab: true }, track: () => captureAnalyticsEvent("resume_viewed", { placement: "navigation" }) },
   { id: "email", group: "Elsewhere", label: "Email", hint: "mail", keywords: "contact", run: { kind: "external", href: `mailto:${contactLinks.email}`, newTab: false }, track: () => captureAnalyticsEvent("contact_clicked", { channel: "email" }) },
   { id: "linkedin", group: "Elsewhere", label: "LinkedIn", hint: "↗", keywords: "contact", run: { kind: "external", href: contactLinks.linkedin, newTab: true }, track: () => captureAnalyticsEvent("contact_clicked", { channel: "linkedin" }) },
@@ -176,17 +177,8 @@ function CommandDialog({ onClose }: { onClose: (restore?: boolean) => void }) {
     const [path, hash] = command.run.to.split("#");
     const targetPath = path || "/";
     onClose(false);
-    if (location.pathname === targetPath) {
-      if (hash) {
-        const target = document.getElementById(hash);
-        target?.scrollIntoView({ behavior: "smooth", block: "start" });
-        focusTarget(target);
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      return;
-    }
     navigate(command.run.to);
+    if (location.pathname === targetPath) return;
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
       focusTarget((hash && document.getElementById(hash)) || document.querySelector<HTMLElement>("main"));
     }));

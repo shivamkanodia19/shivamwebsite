@@ -1,5 +1,5 @@
-import { CompareSlider, StatusStamp } from "@/components/board";
-import { beforeSources, pipeline, proposedRules } from "@/data/cases/clinicalhours";
+import { CompareSlider } from "@/components/board";
+import { beforeSources, pipeline } from "@/data/cases/clinicalhours";
 import "./clinicalhours-demos.css";
 
 /* Converging curves from each source chip to the coordinator. Drawn in a 100 x 100 box stretched to fit. */
@@ -10,7 +10,7 @@ const tangle = SOURCE_Y.map((y, i) => `M0,${y} C 40,${y + (i % 2 ? -24 : 24)} 60
 export function DeskBefore() {
   return (
     <div className="chd chd-before">
-      <p className="chd-head">Before · manual coordination</p>
+      <p className="chd-head">Manual coordination</p>
       <div className="chd-tangle">
         <ul className="chd-sources">
           {beforeSources.map((source) => (
@@ -36,11 +36,11 @@ export function DeskBefore() {
   );
 }
 
-/** After: one role-based workflow. Shipped stages are solid; proposed and in-development items stay dashed. */
+/** After: one role-based workflow. */
 export function DeskAfter() {
   return (
     <div className="chd chd-after">
-      <p className="chd-head chd-head-accent">After · one role-based workflow</p>
+      <p className="chd-head chd-head-accent">One role-based workflow</p>
       <ol className="chd-stages">
         {pipeline.map((stage) => (
           <li key={stage.id} className={`chd-stage chd-stage-${stage.portal}`}>
@@ -55,25 +55,6 @@ export function DeskAfter() {
           <strong>CSV import</strong>
           <span>existing volunteers</span>
         </div>
-        <div className="chd-chip chd-chip-dev">
-          <strong>AI credential check</strong>
-          <StatusStamp status="IN DEVELOPMENT" dashed />
-        </div>
-      </div>
-      <div className="chd-proposed">
-        <div className="chd-proposed-head">
-          <p>Proposed automations (next) · trigger → condition → action</p>
-          <StatusStamp status="PROPOSED" dashed />
-        </div>
-        <ul>
-          {proposedRules.map((rule) => (
-            <li key={rule.trigger}>
-              <span>{rule.trigger}</span>
-              <span>→ {rule.condition}</span>
-              <span>→ {rule.action}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   );
@@ -85,8 +66,8 @@ export function DeskCompare() {
     <div className="chd-wrap" role="group" aria-label="The volunteer desk, before and after ClinicalHours">
       <CompareSlider
         label="Compare the manual volunteer desk with the ClinicalHours volunteer desk"
-        before={{ label: "Before", detail: "email threads and spreadsheets", content: <DeskBefore /> }}
-        after={{ label: "After", detail: "one recruiting path", content: <DeskAfter /> }}
+        before={{ label: "Before", content: <DeskBefore /> }}
+        after={{ label: "After", content: <DeskAfter /> }}
       />
     </div>
   );

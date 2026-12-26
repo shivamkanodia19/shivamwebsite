@@ -37,11 +37,12 @@
   --night-line: #2B2B31;
 
   /* company accents: main / tint / text-on-paper */
-  --matic: #4F52E8; --matic-tint: #F0F0FE; --matic-text: #3B3ED0;
-  --legends: #0B1B33; --legends-2: #14294D;
+  --matic: #1F324D; --matic-light: #85A6E0; --matic-tint: #EDF2FB; --matic-text: #35599B;
+  --legends: #111111; --legends-tint: #EFEFED;
   --gold: #E9A92E; --gold-tint: #FDF4DD; --gold-text: #86600F;
-  --clinical: #0E9B72; --clinical-tint: #E8F5F0; --clinical-text: #0A7A59;
-  --zipline: #6B4FA0; --zipline-tint: #F3EFFA; --zipline-text: #5A3E91;
+  --clinical: #8D3D35; --clinical-light: #E1968E; --clinical-tint: #FAECE9; --clinical-text: #8D3D35;
+  --zipline: #643AED; --zipline-tint: #F1EDFD; --zipline-text: #643AED;
+  --ithil: #2C5560; --ithil-tint: #EAF1F2;
   --temper: #0F0F11;
   --sage: #6F8F5E; --sage-on-night: #9DB88B; --sage-text: #44603A; --sage-tint: #EEF2EA; --sage-line: #C9D6BF;
   --lime: var(--sage-on-night);
@@ -116,7 +117,7 @@
   --border-emphasis: var(--line-2);
   --on-navy: var(--on-night);
   --on-navy-muted: var(--on-night-2);
-  --navy: var(--legends);
+  --navy: #0B1B33;
   --dark: var(--night);
   --copper: var(--gold-text);
   --copper-tint: var(--gold-tint);
@@ -136,7 +137,6 @@
 
 /* ===== Base ===== */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 html, body, #root { margin: 0; min-height: 100%; width: 100%; }
 body {
   background: var(--canvas);
@@ -202,7 +202,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   justify-content: center;
   min-height: 44px;
   padding: 0 18px;
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 .button-primary { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
 .button-primary:hover, .button-primary:focus-visible { background: #2B2B30; border-color: #2B2B30; }
@@ -221,7 +221,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 }
 .skip-link:focus { opacity: 1; pointer-events: auto; transform: none; }
 .site-header {
-  background: color-mix(in srgb, var(--canvas) 96%, transparent);
+  background: var(--page, var(--canvas));
   border-bottom: 1px solid transparent;
   left: 0; position: sticky; right: 0; top: 0; z-index: 60;
   transition: border-color var(--dur-fast) ease;
@@ -230,8 +230,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .nav-inner { align-items: center; display: flex; gap: 16px; height: 60px; justify-content: space-between; margin: 0 auto; width: min(calc(100% - 2 * var(--gutter)), var(--page-max)); }
 .wordmark { background: none; border: 0; color: var(--ink); cursor: pointer; font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: -.01em; padding: 4px 0; white-space: nowrap; }
 .desktop-nav { display: flex; gap: 4px; }
-.desktop-nav button { background: none; border: 0; border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; padding: 6px 12px; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
-.desktop-nav button:hover, .desktop-nav button:focus-visible, .desktop-nav button[aria-current="page"] { background: var(--canvas-2); color: var(--ink); }
+.desktop-nav button { background: none; isolation: isolate; position: relative; border: 0; border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 500; padding: 6px 12px; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+.desktop-nav button:hover, .desktop-nav button:focus-visible { color: var(--ink); }
+.nav-pill { background: var(--canvas-2); border-radius: 8px; inset: 0; position: absolute; z-index: -1; }
 .nav-actions { align-items: center; display: flex; gap: 8px; }
 .nav-resume { align-items: center; background: var(--ink); border: 1px solid var(--ink); border-radius: 8px; color: #FFFFFF; display: inline-flex; font-size: 14px; font-weight: 500; gap: 4px; min-height: 34px; padding: 0 12px; transition: background-color var(--dur-fast) ease; }
 .nav-resume:hover, .nav-resume:focus-visible { background: #2B2B30; }
@@ -250,7 +251,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 @media (max-width: 420px) { .nav-resume { display: none; } }
 
 /* Reading progress bar */
-.scroll-progress { background: var(--ink); height: 2px; left: 0; position: fixed; right: 0; top: 0; transform-origin: 0 50%; z-index: 80; }
+.scroll-progress { background: var(--accent, var(--ink)); height: 2px; left: 0; position: fixed; right: 0; top: 0; transform-origin: 0 50%; z-index: 80; }
 
 /* ===== Footer ===== */
 .site-footer { color: var(--muted); padding: var(--s-8) 0 var(--s-6); }
@@ -258,14 +259,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .footer-name { color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -.01em; margin: 0; }
 .footer-position { font-size: 14px; line-height: 1.5; margin: 4px 0 0; max-width: 460px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-.footer-links a { font-size: 14px; font-weight: 500; padding: 8px 0; transition: color var(--dur-fast) ease; }
-.footer-links a:hover, .footer-links a:focus-visible { color: var(--ink); }
+.footer-links a { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 1px no-repeat; font-size: 14px; font-weight: 500; padding: 8px 0; transition: background-size .25s var(--ease-out), color var(--dur-fast) ease; }
+.footer-links a:hover, .footer-links a:focus-visible { background-size: 100% 1px; color: var(--ink); }
 .footer-meta { display: flex; font-size: 13px; gap: 12px; justify-content: space-between; margin-top: 24px; }
 .footer-privacy { font-size: 13px; line-height: 1.5; margin: 8px 0 0; }
 @media (max-width: 720px) {
   .wordmark { align-items: center; display: inline-flex; min-height: 44px; }
   .footer-grid { align-items: flex-start; flex-direction: column; }
-  .footer-links a { align-items: center; display: inline-flex; min-height: 44px; min-width: 44px; padding: 0; }
+  .footer-links a { align-items: center; display: inline-flex; gap: 4px; min-height: 44px; min-width: 44px; padding: 0; }
   .footer-meta { flex-direction: column; gap: 6px; }
 }
 
@@ -290,14 +291,50 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .build-diagram .bd-faint .bd-tag, .build-diagram .bd-faint .bd-node { border-color: var(--faint); color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media print { body { background: #FFFFFF; } }
 .route-fallback { min-height: 100vh; }
 
-/* Company logo tile. Matic and Legends ship wordmarks, so crop each to its mark and all tiles match. */
-.logo-tile { background: var(--tile); border: 1px solid var(--line); border-radius: 9px; display: grid; flex: none; height: 36px; overflow: hidden; place-items: center; width: 36px; }
-.logo-tile img { display: block; height: 100%; object-fit: cover; width: 100%; }
-.logo-tile[data-logo="legends"] img { height: 24px; object-position: left center; width: 24px; }
-.logo-tile[data-logo="matic"] img { height: 28px; object-position: left center; width: 28px; }
+/* Company logo tile: every mark is a square app icon, so it fills the tile and stays centered. */
+.logo-tile { background: var(--tile); border-radius: 9px; box-shadow: inset 0 0 0 1px var(--line); display: grid; flex: none; height: 36px; overflow: hidden; place-items: center; position: relative; width: 36px; }
+.logo-tile::after { border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(17, 17, 19, .1); content: ""; inset: 0; position: absolute; }
+.logo-tile img { display: block; height: 100%; object-fit: contain; width: 100%; }
+
+/* ===== Hover details ===== */
+/* Company color, for hover states only. */
+.co-zipline { --co: var(--zipline-text); }
+.co-ithil { --co: var(--ithil); }
+.co-matic { --co: var(--matic-text); --co-tint: var(--matic-tint); --co-night: var(--matic-light); --co-deep: var(--matic); }
+.co-legends { --co: var(--legends); --co-tint: var(--legends-tint); --co-night: #FFFFFF; --co-deep: var(--legends); }
+.co-clinicalhours { --co: var(--clinical-text); --co-tint: var(--clinical-tint); --co-night: var(--clinical-light); --co-deep: #5E2621; }
+
+/* A soft wash of the row's own color, strongest behind the logo. */
+.glow { position: relative; isolation: isolate; }
+.glow::before {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--co, var(--ink)) 9%, transparent), color-mix(in srgb, var(--co, var(--ink)) 3%, transparent) 70%);
+  border-radius: inherit; box-shadow: 0 10px 36px -14px color-mix(in srgb, var(--co, var(--ink)) 26%, transparent);
+  content: ""; inset: 0; opacity: 0; position: absolute; transition: opacity .25s ease; z-index: -1;
+}
+.glow:focus-visible::before, .glow:active::before { opacity: 1; }
+@media (hover: hover) { .glow:hover::before { opacity: 1; } }
+
+/* Every arrow nudges the way it points. */
+.arr { display: inline-block; transition: transform .22s var(--ease-out), color var(--dur-fast) ease; }
+@media (hover: hover) {
+  :is(a, button):hover .arr-ne { transform: translate(2px, -2px); }
+  :is(a, button):hover .arr-e { transform: translateX(3px); }
+  :is(a, button):hover .arr-w { transform: translateX(-3px); }
+  :is(a, button):hover .arr-s { transform: translateY(3px); }
+}
+:is(a, button):focus-visible .arr-ne { transform: translate(2px, -2px); }
+:is(a, button):focus-visible .arr-e { transform: translateX(3px); }
+.button:active, .nav-resume:active { transform: scale(.98); }
+
+/* Copy button: the icon turns into a check. */
+.copy-email { cursor: pointer; }
+.copy-email svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.4; }
+.copy-icon { transition: opacity .15s ease; }
+.copy-check { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-width: 1.8; transition: stroke-dashoffset .25s var(--ease-out), opacity .1s ease; }
+.copy-email[data-state="copied"] .copy-icon { opacity: 0; }
+.copy-email[data-state="copied"] .copy-check { opacity: 1; stroke-dashoffset: 0; }

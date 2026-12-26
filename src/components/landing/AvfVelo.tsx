@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { tileProps } from "@/components/board/tileProps";
 import { AnimatedBeam } from "@/components/board/AnimatedBeam";
 import { Segmented } from "@/components/board/DemoTile";
+import { OpeningPhoto } from "@/components/ScrollLife";
 import { useAutoplay } from "@/components/board/useInViewLoop";
 
 /* ---------------------------------------------------------------- */
@@ -49,11 +50,11 @@ export function AvfTile() {
   });
 
   return (
-    <div {...tileProps({ span: { lg: 7, md: 6 }, className: "avf-tile" })}>
+    <div data-page="#F8F0EF" {...tileProps({ span: { lg: 7, md: 6 }, className: "avf-tile" })}>
       <div className="avf-head">
         <div>
-          <p className="kicker">Aggie Venture Fund · Venture Associate · Aug 2026 to now</p>
-          <h3 className="beyond-title beyond-title-sm">Nine startups. One grant recommendation.</h3>
+          <p className="kicker">Venture Associate at Aggie Venture Fund, since Aug 2026</p>
+          <h3 className="beyond-title beyond-title-sm">Picking one startup for a $10K grant</h3>
         </div>
       </div>
       <p className="avf-copy">
@@ -74,7 +75,7 @@ export function AvfTile() {
             onChange={(v) => setStage(v as "first" | "qa")}
             light
           />
-          <span className="avf-synth">Startups anonymized · scores illustrative</span>
+          <span className="avf-synth">Startups anonymized, scores illustrative</span>
         </div>
 
         <table className="avf-grid">
@@ -116,7 +117,7 @@ export function AvfTile() {
         </table>
 
         <p className="avf-note" aria-live={playing ? "off" : "polite"}>
-          <b>Startup {picked.id}</b> · {picked.sector} · {sum(picked.scores)} of 25
+          <b>Startup {picked.id}</b>, {picked.sector}, {sum(picked.scores)} of 25
           {picked.grant
             ? ". The one we recommended for the $10K grant."
             : picked.pitched
@@ -125,11 +126,6 @@ export function AvfTile() {
         </p>
       </div>
 
-      <ol className="avf-funnel" aria-label="Funnel: 9 startups scored, 4 invited to pitch, 1 recommended for a $10K grant">
-        <li><b>9</b><span>scored</span></li>
-        <li><b>4</b><span>pitched, memos written</span></li>
-        <li><b>1</b><span>$10K grant recommended</span></li>
-      </ol>
     </div>
   );
 }
@@ -145,16 +141,15 @@ export function AvfTile() {
 export function VeloTile() {
   return (
     <div {...tileProps({ span: { lg: 5, md: 6 }, className: "velo-tile" })}>
-      <p className="kicker">Velo · Aggies Invent · Sep 2026</p>
+      <p className="kicker">Velo, Sep 2026</p>
       <h3 className="beyond-title beyond-title-sm">An AI compliance tool, built for a Pantex challenge.</h3>
       <p className="velo-copy">
-        Built over a weekend for the Pantex challenge at Aggies Invent. When a federal order changes, Velo finds which internal policies it touches, ranks them, and drafts
-        the edit with the source cited, so a reviewer starts from a marked-up draft instead of a blank page.
+        Built over a weekend. When a federal order changes, Velo finds the policies it touches and drafts the edits for a person to review.
       </p>
       <AnimatedBeam
         className="velo-flow"
         tone="light"
-        color="var(--ink)"
+        color="#2F5F8A"
         stackBelow={520}
         ariaLabel="Velo pipeline: a federal order changes, Velo searches 495 policy documents, ranks the affected sections, drafts source-cited edits, and a reviewer approves them."
         nodes={[
@@ -166,13 +161,11 @@ export function VeloTile() {
         ]}
       />
       <div className="velo-bottom">
-        <dl className="velo-stats">
-          <div><dt>-78%</dt><dd>modeled review time</dd></div>
-          <div><dt>3rd</dt><dd>overall, plus Most Feasible</dd></div>
-          <div><dt>$1,500</dt><dd>team prize</dd></div>
-        </dl>
+        <p className="velo-result">
+          We won 3rd overall and Most Feasible at Aggies Invent, with a $1,500 prize for the team. We estimate it would cut review time by 78%.
+        </p>
         <figure className="velo-photo">
-          <img src="/img/aggies-invent-3rd.jpg" alt="Shivam holding the Aggies Invent 3rd place check" loading="lazy" width={499} height={890} />
+          <OpeningPhoto src="/img/aggies-invent-3rd.jpg" alt="Shivam holding the Aggies Invent 3rd place check" width={499} height={890} />
         </figure>
       </div>
     </div>
