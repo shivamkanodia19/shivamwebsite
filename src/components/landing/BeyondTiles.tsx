@@ -18,7 +18,7 @@ function ResearchTile() {
       <div className="research-copy">
         <h3 className="beyond-title beyond-title-sm">Cattle futures forecasting</h3>
         <p>
-          A cattle-economics tool with 65 inputs, plus price forecasts for CME cattle futures. The forecasts blend SARIMA, which learns seasonal patterns, with other models. I presented it at Student Research Week.
+          A cattle-economics tool and price forecasts for CME cattle futures. Presented at Student Research Week.
         </p>
         <span className="beyond-open">View the poster <span className="arr arr-ne" aria-hidden="true">↗</span></span>
       </div>

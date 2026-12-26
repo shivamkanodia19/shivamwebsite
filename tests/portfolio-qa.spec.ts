@@ -88,7 +88,7 @@ test("project proof stays readable and reduced motion is respected", async ({ pa
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/projects");
   const project = page.locator(".project-card").filter({ hasText: "Clara" });
-  await expect(project.getByText("I designed the flow from a conversation to structured clinical info.")).toBeVisible();
+  await expect(project.getByText("Designed the flow from a conversation to structured clinical info.")).toBeVisible();
   const resume = page.getByRole("link", { name: /Resume/ }).first();
   await resume.focus();
   const focusStyle = await resume.evaluate((el) => getComputedStyle(el).outlineStyle);
@@ -127,7 +127,7 @@ test("projects page shows builds with verifiable receipts", async ({ page }) => 
   const shot = page.getByAltText(/Sideline Saturday gameplay/);
   await shot.scrollIntoViewIfNeeded();
   await expect.poll(() => shot.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1440);
-  await expect(page.getByText(/nothing goes live without my confirmation/)).toBeVisible();
+  await expect(page.getByText(/fixed rules check every one/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Sticky Markdown Notes/i })).toBeVisible();
   await expect(page.locator(".project-card")).toHaveCount(8);
   await expect(page.getByAltText(/honorable mention check/)).toBeVisible();
@@ -381,11 +381,11 @@ test("each case page opens with the short version and stays brief", async ({ pag
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const study of casePages) {
     await page.goto(study.path);
-    await expect(page.locator(".brief dt")).toHaveText(["Problem", "What I did", "Result", "Built with"]);
+    await expect(page.locator(".brief dt")).toHaveText(["What I did", "Result", "Built with"]);
     const bottom = await page.locator(".brief-result").evaluate((el) => el.getBoundingClientRect().bottom);
     expect(bottom, `${study.path} result is on the first screen`).toBeLessThanOrEqual(900);
     const words = await page.locator("main").evaluate((el) => (el as HTMLElement).innerText.split(/\s+/).length);
-    expect(words, `${study.path} words`).toBeLessThanOrEqual(500);
+    expect(words, `${study.path} words`).toBeLessThanOrEqual(430);
   }
 });
 

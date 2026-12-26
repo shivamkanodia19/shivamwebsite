@@ -65,7 +65,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     card: {
       headline: "Pricing and menus for AT&T Stadium & the Dallas Cowboys.",
       summary: "Modeled fan-friendly pricing, benchmarked 10+ NFL venues, recommended two new concepts and designed a pilot. The tools are designed to scale across Legends' 400+ venues.",
-      result: "I modeled which items could cost fans less and still grow revenue.",
+      result: "Modeled prices, designed a pilot and built a menu board prototype.",
       chips: ["Pricing", "Menu boards", "New concepts", "POS data"],
       cta: "Read the case",
     },

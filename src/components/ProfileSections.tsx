@@ -94,9 +94,9 @@ function ExperienceRows() {
 type MoreItem = { title: string; color: string; meta?: string; line: string; to?: string; href?: string; elementId: string };
 
 const more: MoreItem[] = [
-  { title: "Aggie Venture Fund", color: "#7A1F1F", meta: "Venture Associate", line: "Scored startups, co-wrote memos on the ones that pitched, and defended our grant pick to the investment committee.", to: "/projects#beyond", elementId: "more-avf" },
+  { title: "Aggie Venture Fund", color: "#7A1F1F", meta: "Venture Associate", line: "Scored startups, co-wrote investment memos and recommended our grant pick.", to: "/projects#beyond", elementId: "more-avf" },
   { title: "Velo", color: "#2F5F8A", meta: "Aggies Invent", line: "An AI compliance tool built for a Pantex challenge. Third overall, plus Most Feasible.", to: "/projects#beyond", elementId: "more-velo" },
-  { title: "Temper", color: "#44603A", meta: "Live, paper trading only", line: "My trading lab. Claude looks for trades every market hour, and every one gets logged, win or lose.", href: "https://www.felt.bet", elementId: "temper-bots" },
+  { title: "Temper", color: "#44603A", meta: "Live, paper trading only", line: "Claude looks for trades every market hour and logs each one.", href: "https://www.felt.bet", elementId: "temper-bots" },
   { title: "Cattle futures forecasting", color: "#8A5A0B", meta: "Research", line: "A cattle-economics tool, plus price forecasts for CME cattle futures. Presented at Student Research Week.", to: "/projects#beyond", elementId: "more-research" },
   { title: "Side projects", color: "#17734A", line: "A two-player football game, poker and blackjack tables, and hackathon builds.", to: "/projects#builds", elementId: "more-projects" },
 ];

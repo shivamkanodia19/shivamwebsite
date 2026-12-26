@@ -54,13 +54,11 @@ export function AvfTile() {
       <div className="avf-head">
         <div>
           <p className="kicker">Venture Associate at Aggie Venture Fund, since Aug 2026</p>
-          <h3 className="beyond-title beyond-title-sm">Picking one startup for a $10K grant</h3>
+          <h3 className="beyond-title beyond-title-sm">Startup scoring for a $10K grant</h3>
         </div>
       </div>
       <p className="avf-copy">
-        I scored 9 startups across healthcare, energy, cybersecurity and consumer services on five things. Four got invited to pitch. With a
-        3-person team I co-wrote their memos, re-scored each after founder Q&amp;A, and defended a $10K grant recommendation for one in front of
-        the investment committee.
+        I scored 9 startups, co-wrote memos for the 4 that pitched, and defended a $10K grant recommendation to the investment committee.
       </p>
 
       <div ref={boardRef} className="avf-board">
@@ -134,7 +132,7 @@ export function AvfTile() {
 /* Velo: AI compliance tool (Aggies Invent)                          */
 /* Real: built for Pantex (Department of Energy); ranks policy       */
 /* changes across 495 documents and 43 federal orders; drafts        */
-/* source-cited edits; modeled review time cut 78%; 3rd Overall and  */
+/* source-cited edits; modeled review time cut 78% (not shown); 3rd Overall and  */
 /* Most Feasible at Aggies Invent; team won $1,500. Sep 2026.        */
 /* ---------------------------------------------------------------- */
 
@@ -142,9 +140,9 @@ export function VeloTile() {
   return (
     <div {...tileProps({ span: { lg: 5, md: 6 }, className: "velo-tile" })}>
       <p className="kicker">Velo, Sep 2026</p>
-      <h3 className="beyond-title beyond-title-sm">An AI compliance tool, built for a Pantex challenge.</h3>
+      <h3 className="beyond-title beyond-title-sm">An AI compliance tool, built for a Pantex challenge</h3>
       <p className="velo-copy">
-        Built over a weekend. When a federal order changes, Velo finds the policies it touches and drafts the edits for a person to review.
+        When a federal order changes, Velo finds the policies it touches and drafts the edits.
       </p>
       <AnimatedBeam
         className="velo-flow"
@@ -162,7 +160,7 @@ export function VeloTile() {
       />
       <div className="velo-bottom">
         <p className="velo-result">
-          We won 3rd overall and Most Feasible at Aggies Invent, with a $1,500 prize for the team. We estimate it would cut review time by 78%.
+          Third overall and Most Feasible at Aggies Invent.
         </p>
         <figure className="velo-photo">
           <OpeningPhoto src="/img/aggies-invent-3rd.jpg" alt="Shivam holding the Aggies Invent 3rd place check" width={499} height={890} />

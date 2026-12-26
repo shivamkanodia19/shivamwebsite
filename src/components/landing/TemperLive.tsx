@@ -35,7 +35,7 @@ export function TemperLive() {
           <p className="kicker temper-kicker">Live, paper trading only</p>
           <h3 className="beyond-title">Temper</h3>
           <p className="temper-copy">
-            My trading lab. Claude looks for trades every market hour and logs each one, winners and losers.
+            Claude looks for trades every market hour and logs each one.
           </p>
         </div>
         <TrackedLink

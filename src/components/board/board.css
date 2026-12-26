@@ -342,7 +342,7 @@ p.kicker, div.kicker { display: flex; }
 [data-accent="legends"] :is(.tile-dark, .tile-deep) { --accent-hot: #FFFFFF; --on-accent-hot: var(--legends); }
 [data-accent="clinical"] :is(.tile-dark, .tile-deep) { --accent-hot: var(--clinical-light); --on-accent-hot: var(--ink); }
 
-/* ---------- Case brief: the page in four rows ---------- */
+/* ---------- Case brief: the page in three rows ---------- */
 .brief { border-top: 1px solid var(--line-2); margin: clamp(28px, 4vw, 44px) 0 0; }
 .brief > div { border-bottom: 1px solid var(--line); display: grid; gap: 4px 32px; grid-template-columns: 140px minmax(0, 1fr); padding: 18px 0; }
 .brief dt { color: var(--muted); font-size: 15px; line-height: 1.6; }

@@ -66,7 +66,7 @@ export function PricingSimulator() {
       span={12}
       id="pricing-demo"
       title="Test a price cut"
-      description="The bar is how many more we expect to sell. It has to pass the white tick to pay for the cut."
+      description="When the bar passes the white tick, the cut pays for itself."
       onReset={reset}
       bodyRef={bodyRef}
     >

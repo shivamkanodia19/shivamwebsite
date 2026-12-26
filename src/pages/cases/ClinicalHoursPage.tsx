@@ -32,22 +32,21 @@ export function ClinicalHoursPage() {
       </div>
 
       <CaseBrief
-        problem="Free clinics recruit and track volunteers over email threads and spreadsheets."
-        did="Co-founded it from a rough first version. I ran clinic partnerships, pricing and growth, and set the roadmap from what clinics told us."
+        did="Co-founded it. I ran clinic partnerships, pricing and growth, and set the roadmap."
         result="More than 1,000 students signed up. At our partner clinic, volunteer applications rose 325% and recruiting took half the time."
         tools="React, TypeScript, Supabase, SQL, LLMs"
       />
 
-      <Chapter id="product" title="It started as a map for students" visual={<ProductShots />}>
-        <p>Then clinics told us their problem wasn't finding volunteers. It was managing them. So we built for the coordinator who does that job.</p>
+      <Chapter id="product" title="The product" visual={<ProductShots />}>
+        <p>Students find places to volunteer. Clinics recruit, onboard, schedule and track hours.</p>
       </Chapter>
 
-      <Chapter id="pilot" title="One clinic, its whole volunteer program" visual={<DeskCompare />}>
-        <p>BCS Free Health Clinic moved everything onto it, from recruiting to hours. A CSV import brought in every existing volunteer.</p>
+      <Chapter id="pilot" title="At BCS Free Health Clinic" visual={<DeskCompare />}>
+        <p>We moved their whole volunteer program onto one workflow.</p>
       </Chapter>
 
-      <Chapter id="try-first" title="Finding what grew it" visual={<Board><GrowthDemo /></Board>}>
-        <p>Signups were steady but slow. I ran SQL on our data, and it pointed to pre-health student orgs and peer referrals, so we put our marketing there.</p>
+      <Chapter id="try-first" title="Growth" visual={<Board><GrowthDemo /></Board>}>
+        <p>I used SQL on our signup data to focus marketing on student orgs and peer referrals.</p>
       </Chapter>
 
       <Chapter

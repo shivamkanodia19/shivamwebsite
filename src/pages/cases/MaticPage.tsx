@@ -30,8 +30,7 @@ export function MaticPage() {
       </div>
 
       <CaseBrief
-        problem="Physicians lose hours to refill requests, lab results and chart updates."
-        did="Led the build of PulseMatic, from talking to physicians through integration into Provider AI. It drafts the reply, and a physician approves every message."
+        did="Led the build of PulseMatic, which drafts replies to lab results, refill requests and chart updates. A physician approves every one."
         result="In testing, physicians approved 90% of drafts on the first pass. We project it gives each of them about 90 minutes back a day."
         tools="Python, Google ADK, Vertex AI, RAG, Cloud Run, Firestore"
       />
@@ -42,15 +41,8 @@ export function MaticPage() {
         </Board>
       </TryFirst>
 
-      <Chapter id="safety" title="Safety rules run first">
-        <p>
-          If a result looks dangerous, a clinician sees it before any AI does. For everything else, the model reads only the parts of the chart it
-          needs. That made it 64% faster and 82% cheaper than sending the full chart.
-        </p>
-      </Chapter>
-
-      <Chapter id="redesign" title="One patient at a time" visual={<PanelsToPeople />}>
-        <p>Our first version went lab by lab, and physicians pushed back. We rebuilt it around the patient, so their job went from writing messages to approving them.</p>
+      <Chapter id="redesign" title="The console" visual={<PanelsToPeople />}>
+        <p>Redesigned around the patient, with each person's results, trends and draft in one view.</p>
       </Chapter>
 
       <NextCase projectId="legends" to="/work/legends" name="Legends Global" line="Pricing and menus for AT&T Stadium." />
