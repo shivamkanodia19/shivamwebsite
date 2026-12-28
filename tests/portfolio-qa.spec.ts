@@ -1,3 +1,4 @@
+import { analyticsValueRegistry } from "../src/analytics/events";
 import { expect, test } from "./playwright-test";
 
 const homeViewports = [
@@ -397,4 +398,20 @@ test("the name docks into the navigation and comes back", async ({ page }) => {
   await expect(page.locator(".wordmark")).toHaveCSS("opacity", "1");
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(page.locator(".wordmark")).toHaveCSS("opacity", "0");
+});
+
+test("time per page and section reaches analytics, and every section is a known one", async ({ page }) => {
+  const known: readonly string[] = analyticsValueRegistry.section_id;
+  for (const path of ["/", "/projects", "/work/matic", "/work/legends", "/work/clinicalhours"]) {
+    await page.goto(path);
+    await expect(page.locator("main section[id]").first()).toBeVisible();
+    const ids = await page.locator("main section[id]").evaluateAll((els) => els.filter((el) => !el.parentElement?.closest("section[id]")).map((el) => el.id));
+    expect(ids.filter((id) => !known.includes(id)), `${path} sections missing from the registry`).toEqual([]);
+  }
+  await page.locator("#pilot").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(3_500);
+  await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+  const sent = await page.evaluate(() => (window.__analyticsTestCapturedPayloads ?? []).map((e) => (e as { event: string }).event));
+  expect(sent).toContain("page_time");
+  expect(sent).toContain("section_time");
 });

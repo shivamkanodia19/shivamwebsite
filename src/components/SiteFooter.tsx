@@ -19,7 +19,7 @@ export function SiteFooter() {
         <div className="footer-meta">
           <span>Updated Dec 2026</span>
         </div>
-        <p className="footer-privacy">Privacy: anonymous analytics track visits and clicks. Session replays mask page text and inputs.</p>
+        <p className="footer-privacy">Privacy: anonymous analytics track visits and clicks, and time on each page. Session replays mask page text and inputs.</p>
       </div>
     </footer>
   );

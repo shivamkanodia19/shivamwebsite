@@ -2,6 +2,7 @@ import { Suspense, lazy } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { usePageTracking } from "@/analytics/usePageTracking";
+import { useTimeSpent } from "@/analytics/useTimeSpent";
 import { AdminPage } from "@/admin/AdminPage";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Hero } from "@/components/Hero";
@@ -38,6 +39,7 @@ function RouteFallback() {
 
 function App() {
   usePageTracking();
+  useTimeSpent();
 
   return (
     <MotionConfig reducedMotion="user">
