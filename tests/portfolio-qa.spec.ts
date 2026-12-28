@@ -400,7 +400,16 @@ test("the name docks into the navigation and comes back", async ({ page }) => {
   await expect(page.locator(".wordmark")).toHaveCSS("opacity", "0");
 });
 
-test("time per page and section reaches analytics, and every section is a known one", async ({ page }) => {
+test("time per page and section reaches analytics, and every section is a known one", async ({ browser, baseURL }) => {
+  /* PostHog ignores automated browsers, so this visit has to look like a person's. */
+  const context = await browser.newContext({
+    baseURL,
+    userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+  });
+  await context.addInitScript(() => Object.defineProperty(navigator, "webdriver", { get: () => false }));
+  await context.addInitScript(() => Object.defineProperty(navigator, "userAgentData", { get: () => undefined }));
+  await context.route("https://posthog.invalid/**", (route) => route.abort());
+  const page = await context.newPage();
   const known: readonly string[] = analyticsValueRegistry.section_id;
   for (const path of ["/", "/projects", "/work/matic", "/work/legends", "/work/clinicalhours"]) {
     await page.goto(path);
@@ -414,4 +423,5 @@ test("time per page and section reaches analytics, and every section is a known 
   const sent = await page.evaluate(() => (window.__analyticsTestCapturedPayloads ?? []).map((e) => (e as { event: string }).event));
   expect(sent).toContain("page_time");
   expect(sent).toContain("section_time");
+  await context.close();
 });
