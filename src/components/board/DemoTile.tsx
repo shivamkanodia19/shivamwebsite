@@ -65,18 +65,18 @@ export type Readout = {
   tone?: "default" | "up" | "down" | "hot";
 };
 
-/** 3 or 4 readout cells + a one-line verdict, inside aria-live="polite". */
+/** 3 or 4 quiet label and value rows + a one-line verdict, inside aria-live="polite". */
 export function DemoReadouts({ items, verdict, className, quiet = false }: { items: Readout[]; verdict?: ReactNode; className?: string; quiet?: boolean }) {
   return (
     <div className={["demo-readouts", className].filter(Boolean).join(" ")} aria-live={quiet ? "off" : "polite"}>
-      <dl style={{ gridTemplateColumns: `repeat(${Math.min(items.length, 4)}, minmax(0, 1fr))` }}>
+      {items.length ? <dl>
         {items.map((item) => (
           <div key={item.label} className={`readout readout-${item.tone ?? "default"}`}>
             <dt>{item.label}</dt>
             <dd>{item.value}</dd>
           </div>
         ))}
-      </dl>
+      </dl> : null}
       {verdict ? <p className="demo-verdict">{verdict}</p> : null}
     </div>
   );

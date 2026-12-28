@@ -10,6 +10,9 @@ const eventPropertyNames: Record<AnalyticsEventName, readonly string[]> = {
   $pageview: [],
   section_viewed: ["section_id", "section_label", "visibility_threshold"],
   section_engaged: ["section_id", "active_milliseconds"],
+  page_time: ["page_id", "active_milliseconds", "scroll_percent"],
+  section_time: ["page_id", "section_id", "active_milliseconds"],
+  demo_used: ["page_id"],
   element_clicked: ["element_id", "label", "section_id", "destination_type"],
   project_opened: ["project_id", "project_name"],
   resume_viewed: ["placement"],
@@ -23,8 +26,17 @@ const controlledValues = new Map(
     new Set<string>(values),
   ]),
 );
+const pageIds = new Map([
+  ["/", "home"],
+  ["/projects", "projects"],
+  ["/work/matic", "matic"],
+  ["/work/legends", "legends"],
+  ["/work/clinicalhours", "clinicalhours"],
+  ["/pitch", "pitch"],
+]);
 const canonicalPageviewUrls = new Map([
   ["/", "https://shivamkanodia.com/"],
+  ["/projects", "https://shivamkanodia.com/projects"],
   ["/pitch", "https://shivamkanodia.com/pitch"],
   ["/work/matic", "https://shivamkanodia.com/work/matic"],
   ["/work/legends", "https://shivamkanodia.com/work/legends"],
@@ -93,6 +105,10 @@ function isSafeAnalyticsValue(propertyName: string, value: unknown) {
     return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
   }
 
+  if (propertyName === "scroll_percent") {
+    return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 100;
+  }
+
   return (
     propertyName === "active_milliseconds" &&
     typeof value === "number" &&
@@ -113,7 +129,7 @@ function sanitizeSdkCurrentUrl(value: unknown) {
       return undefined;
     }
 
-    return canonicalPageviewUrls.get(url.pathname);
+    return canonicalPageviewUrls.get(url.pathname.length > 1 ? url.pathname.replace(/\/$/, "") : url.pathname);
   } catch {
     return undefined;
   }
@@ -218,7 +234,32 @@ export function isTrackablePath(pathname: string) {
 }
 
 export function isTrackablePageviewPath(pathname: string) {
-  return canonicalPageviewUrls.has(pathname);
+  return pageIdFor(pathname) !== null;
+}
+
+export function pageIdFor(pathname: string) {
+  return pageIds.get(pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname) ?? null;
+}
+
+const OWNER_KEY = "analytics-owner";
+
+/** Open any page with ?me once and this browser stops being counted; ?me=off counts it again. */
+export function rememberOwner() {
+  try {
+    const flag = new URLSearchParams(window.location.search).get("me");
+    if (flag === "off") window.localStorage.removeItem(OWNER_KEY);
+    else if (flag !== null) window.localStorage.setItem(OWNER_KEY, "1");
+  } catch {
+    // Private windows can refuse storage; the visit is then counted as usual.
+  }
+}
+
+function isOwner() {
+  try {
+    return window.localStorage.getItem(OWNER_KEY) === "1";
+  } catch {
+    return false;
+  }
 }
 
 export function syncAnalyticsRoute(pathname = getCurrentPath()) {
@@ -279,7 +320,8 @@ export function initializeAnalytics() {
   const config = getAnalyticsConfig();
   const requestQueueConfig = getDevelopmentRequestQueueConfig();
 
-  if (!config || !isTrackablePath(getCurrentPath())) {
+  rememberOwner();
+  if (isOwner() || !config || !isTrackablePath(getCurrentPath())) {
     return;
   }
 
@@ -325,14 +367,16 @@ export function initializeAnalytics() {
 export function captureAnalyticsEvent<EventName extends AnalyticsEventName>(
   eventName: EventName,
   properties: AnalyticsEventProperties[EventName],
+  /** leaving: the page may be closing, so hand the event to the browser to finish sending */
+  { leaving = false }: { leaving?: boolean } = {},
 ) {
-  if (!getAnalyticsConfig() || !isTrackablePath(getCurrentPath())) {
+  if (isOwner() || !getAnalyticsConfig() || !isTrackablePath(getCurrentPath())) {
     return;
   }
 
   const knownProperties = getKnownProperties(eventName, properties);
 
   if (knownProperties) {
-    posthog.capture(eventName, knownProperties, { send_instantly: true });
+    posthog.capture(eventName, knownProperties, leaving ? { send_instantly: true, transport: "sendBeacon" } : { send_instantly: true });
   }
 }

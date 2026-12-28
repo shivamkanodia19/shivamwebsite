@@ -6,6 +6,11 @@ export type AnalyticsEventProperties = {
     visibility_threshold: number;
   };
   section_engaged: { section_id: string; active_milliseconds: number };
+  /** active time on one page, sent when the visitor leaves it or hides the tab */
+  page_time: { page_id: string; active_milliseconds: number; scroll_percent: number };
+  /** active time with one section at reading height */
+  section_time: { page_id: string; section_id: string; active_milliseconds: number };
+  demo_used: { page_id: string };
   element_clicked: {
     element_id: string;
     label: string;
@@ -30,6 +35,7 @@ export const analyticsValueRegistry = {
     "hero-resume",
     "hero-work",
     "hero-zipline",
+    "ithil-site",
     "nav-contact",
     "nav-projects",
     "nav-recognition",
@@ -56,6 +62,7 @@ export const analyticsValueRegistry = {
     "Email",
     "Explore work",
     "Felt",
+    "Ithil Labs",
     "Legends site",
     "LinkedIn",
     "Matic site",
@@ -72,9 +79,10 @@ export const analyticsValueRegistry = {
     "Zipline",
     "Zipline site",
   ],
+  page_id: ["home", "projects", "matic", "legends", "clinicalhours", "pitch"],
   placement: ["footer", "hero", "navigation", "pitch", "resume-section"],
   project_id: ["case-study", "cattle-futures-research", "celvio", "clara", "clinicalhours", "finseek", "legends", "matic", "persona", "projects", "temper", "zipline"],
   project_name: ["Case Study", "Cattle Futures Research", "Celvio", "Clara", "ClinicalHours", "FinSeek", "Legends Global", "Matic", "Persona", "Projects", "Temper", "Zipline"],
-  section_id: ["builds", "clinicalhours", "contact", "hero", "options-bots", "projects", "recognition", "research", "resume", "selected", "work"],
+  section_id: ["beyond", "builds", "business", "clinicalhours", "competitions", "contact", "hero", "menus", "pilot", "product", "redesign", "try-first", "options-bots", "projects", "recognition", "research", "resume", "selected", "work"],
   section_label: ["ClinicalHours", "Experience", "Hackathon projects", "Outside work", "Personal builds", "Recognition", "Research", "Resume", "Selected work", "Work"],
 } as const;

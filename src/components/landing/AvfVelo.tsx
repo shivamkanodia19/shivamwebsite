@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { tileProps } from "@/components/board/tileProps";
 import { AnimatedBeam } from "@/components/board/AnimatedBeam";
 import { Segmented } from "@/components/board/DemoTile";
+import { OpeningPhoto } from "@/components/ScrollLife";
 import { useAutoplay } from "@/components/board/useInViewLoop";
 
 /* ---------------------------------------------------------------- */
@@ -49,17 +50,15 @@ export function AvfTile() {
   });
 
   return (
-    <div {...tileProps({ span: { lg: 7, md: 6 }, className: "avf-tile" })}>
+    <div data-page="#F8F0EF" {...tileProps({ span: { lg: 7, md: 6 }, className: "avf-tile" })}>
       <div className="avf-head">
         <div>
-          <p className="kicker">Aggie Venture Fund · Venture Associate · Aug 2026 to now</p>
-          <h3 className="beyond-title beyond-title-sm">Nine startups. One grant recommendation.</h3>
+          <p className="kicker">Venture Associate at Aggie Venture Fund, since Aug 2026</p>
+          <h3 className="beyond-title beyond-title-sm">Startup scoring for a $10K grant</h3>
         </div>
       </div>
       <p className="avf-copy">
-        I scored 9 startups across healthcare, energy, cybersecurity and consumer services on five things. Four got invited to pitch. With a
-        3-person team I co-wrote their memos, re-scored each after founder Q&amp;A, and defended a $10K grant recommendation for one in front of
-        the investment committee.
+        I scored 9 startups, co-wrote memos for the 4 that pitched, and defended a $10K grant recommendation to the investment committee.
       </p>
 
       <div ref={boardRef} className="avf-board">
@@ -74,7 +73,7 @@ export function AvfTile() {
             onChange={(v) => setStage(v as "first" | "qa")}
             light
           />
-          <span className="avf-synth">Startups anonymized · scores illustrative</span>
+          <span className="avf-synth">Startups anonymized, scores illustrative</span>
         </div>
 
         <table className="avf-grid">
@@ -116,7 +115,7 @@ export function AvfTile() {
         </table>
 
         <p className="avf-note" aria-live={playing ? "off" : "polite"}>
-          <b>Startup {picked.id}</b> · {picked.sector} · {sum(picked.scores)} of 25
+          <b>Startup {picked.id}</b>, {picked.sector}, {sum(picked.scores)} of 25
           {picked.grant
             ? ". The one we recommended for the $10K grant."
             : picked.pitched
@@ -125,11 +124,6 @@ export function AvfTile() {
         </p>
       </div>
 
-      <ol className="avf-funnel" aria-label="Funnel: 9 startups scored, 4 invited to pitch, 1 recommended for a $10K grant">
-        <li><b>9</b><span>scored</span></li>
-        <li><b>4</b><span>pitched, memos written</span></li>
-        <li><b>1</b><span>$10K grant recommended</span></li>
-      </ol>
     </div>
   );
 }
@@ -138,23 +132,22 @@ export function AvfTile() {
 /* Velo: AI compliance tool (Aggies Invent)                          */
 /* Real: built for Pantex (Department of Energy); ranks policy       */
 /* changes across 495 documents and 43 federal orders; drafts        */
-/* source-cited edits; modeled review time cut 78%; 3rd Overall and  */
+/* source-cited edits; modeled review time cut 78% (not shown); 3rd Overall and  */
 /* Most Feasible at Aggies Invent; team won $1,500. Sep 2026.        */
 /* ---------------------------------------------------------------- */
 
 export function VeloTile() {
   return (
     <div {...tileProps({ span: { lg: 5, md: 6 }, className: "velo-tile" })}>
-      <p className="kicker">Velo · Aggies Invent · Sep 2026</p>
-      <h3 className="beyond-title beyond-title-sm">An AI compliance tool, built for a Pantex challenge.</h3>
+      <p className="kicker">Velo, Sep 2026</p>
+      <h3 className="beyond-title beyond-title-sm">An AI compliance tool, built for a Pantex challenge</h3>
       <p className="velo-copy">
-        Built over a weekend for the Pantex challenge at Aggies Invent. When a federal order changes, Velo finds which internal policies it touches, ranks them, and drafts
-        the edit with the source cited, so a reviewer starts from a marked-up draft instead of a blank page.
+        When a federal order changes, Velo finds the policies it touches and drafts the edits.
       </p>
       <AnimatedBeam
         className="velo-flow"
         tone="light"
-        color="var(--ink)"
+        color="#2F5F8A"
         stackBelow={520}
         ariaLabel="Velo pipeline: a federal order changes, Velo searches 495 policy documents, ranks the affected sections, drafts source-cited edits, and a reviewer approves them."
         nodes={[
@@ -166,13 +159,11 @@ export function VeloTile() {
         ]}
       />
       <div className="velo-bottom">
-        <dl className="velo-stats">
-          <div><dt>-78%</dt><dd>modeled review time</dd></div>
-          <div><dt>3rd</dt><dd>overall, plus Most Feasible</dd></div>
-          <div><dt>$1,500</dt><dd>team prize</dd></div>
-        </dl>
+        <p className="velo-result">
+          Third overall and Most Feasible at Aggies Invent.
+        </p>
         <figure className="velo-photo">
-          <img src="/img/aggies-invent-3rd.jpg" alt="Shivam holding the Aggies Invent 3rd place check" loading="lazy" width={499} height={890} />
+          <OpeningPhoto src="/img/aggies-invent-3rd.jpg" alt="Shivam holding the Aggies Invent 3rd place check" width={499} height={890} />
         </figure>
       </div>
     </div>

@@ -5,6 +5,7 @@ import { captureAnalyticsEvent } from "@/analytics/client";
 import { CaseLink, type CaseProjectId } from "@/components/CaseLink";
 import { ScrollProgress } from "@/components/Motion";
 import { Navbar } from "@/components/Navbar";
+import { usePageColor } from "@/components/scrollFrame";
 import { SiteFooter } from "@/components/SiteFooter";
 import { accentStyle, type AccentKey } from "./accents";
 import "./board.css";
@@ -14,7 +15,6 @@ const switcher: { id: CaseProjectId; label: string; to: string }[] = [
   { id: "matic", label: "Matic", to: "/work/matic" },
   { id: "legends", label: "Legends", to: "/work/legends" },
   { id: "clinicalhours", label: "ClinicalHours", to: "/work/clinicalhours" },
-  { id: "zipline", label: "Zipline", to: "/work/zipline" },
 ];
 
 type CaseLayoutProps = {
@@ -33,18 +33,15 @@ type CaseLayoutProps = {
 
 /**
  * Page wrapper for every case route: skip link, reading-progress bar, Navbar,
- * top bar (back link + case switcher), <main>, SiteFooter, scroll to top on mount,
+ * top bar (back link + case switcher), <main>, SiteFooter,
  * and the per-page accent CSS variables.
  */
 export function CaseLayout({ accent, title, current, hideSwitcher, backTo = "/#work", backLabel = "All work", children }: CaseLayoutProps) {
   const [hovered, setHovered] = useState<CaseProjectId | null>(null);
   const highlighted = hovered ?? current;
+  usePageColor();
 
   useEffect(() => {
-    /* arriving on a deep link like /work/legends#try-first lands on that section, otherwise start at the top */
-    const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
-    if (target) window.requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
-    else window.scrollTo(0, 0);
     const previous = document.title;
     document.title = title;
     return () => {
@@ -54,7 +51,7 @@ export function CaseLayout({ accent, title, current, hideSwitcher, backTo = "/#w
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="case-shell" style={accentStyle(accent)}>
+      <div className="case-shell" data-accent={accent} style={accentStyle(accent)}>
         <a className="skip-link" href="#page-main">Skip to content</a>
         <ScrollProgress />
         <Navbar />
@@ -66,7 +63,7 @@ export function CaseLayout({ accent, title, current, hideSwitcher, backTo = "/#w
                 to={backTo}
                 onClick={() => captureAnalyticsEvent("element_clicked", { element_id: "case-back", label: "All experience", section_id: "work", destination_type: "project" })}
               >
-                <span aria-hidden="true">←</span> {backLabel}
+                <span className="arr arr-w" aria-hidden="true">←</span> {backLabel}
               </Link>
               {hideSwitcher ? null : (
                 <nav className="case-switcher case-switcher-glide" aria-label="Case studies" onMouseLeave={() => setHovered(null)}>
@@ -75,6 +72,7 @@ export function CaseLayout({ accent, title, current, hideSwitcher, backTo = "/#w
                       key={item.id}
                       projectId={item.id}
                       to={item.to}
+                      className={`co-${item.id}`}
                       aria-current={item.id === current ? "page" : undefined}
                       data-lit={item.id === highlighted ? "" : undefined}
                       onMouseEnter={() => setHovered(item.id)}

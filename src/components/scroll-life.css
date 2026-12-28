@@ -1,0 +1,18 @@
+/* Motion tied to the scroll position. Everything here rests in its normal state with reduced motion. */
+
+/* The name travels over the header, then hands off to the wordmark. */
+.hero-title { pointer-events: none; position: relative; transform-origin: 0 50%; width: max-content; max-width: 100%; z-index: 61; }
+html[data-name="docked"] .hero-title { opacity: 0; }
+html[data-name="hero"] .wordmark-home:not(:focus-visible) { opacity: 0; }
+
+/* Rows light up at reading height, unless the mouse is already pointing at one. */
+.reading-rows:not(:has(.glow:hover)) .glow[data-reading]::before { opacity: 1; }
+.reading-rows:not(:has(.glow:hover)) .glow[data-reading] .logo-tile { transform: scale(1.08); }
+
+/* Photos open from a tighter crop. */
+.opening-photo { clip-path: inset(calc(var(--shut, 0) * 16%) calc(var(--shut, 0) * 20%) round var(--r-panel)); overflow: hidden; }
+.opening-photo img { display: block; transform: scale(calc(1 + var(--shut, 0) * .22)); }
+
+/* The contact band. */
+.contact-tile.widening-band { background: none; isolation: isolate; position: relative; }
+.widening-band::before { background: var(--night); border-radius: calc(var(--r-tile) * var(--round, 1)); content: ""; inset: 0 var(--spread, 0px); position: absolute; z-index: -1; }

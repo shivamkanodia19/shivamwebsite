@@ -1,36 +1,78 @@
+import { useState } from "react";
 import { contactLinks } from "@/data/contact";
+import { caseStudies, experienceOrder, ithil, zipline } from "@/data/caseStudies";
 import { TrackedLink } from "@/analytics/TrackedLink";
+import { CaseLink } from "@/components/CaseLink";
+import { DockingName } from "@/components/ScrollLife";
+
+type Slug = (typeof experienceOrder)[number];
+
+const DEFAULT_LINE = "Industrial engineering and finance at Texas A&M. Incoming @ Zipline.";
+
+/** What the line under the name says while a logo is hovered or focused. */
+const lines: Record<Slug, string> = {
+  zipline: "Incoming, commercial strategy and operations.",
+  ithil: "Small AI models that companies can own.",
+  matic: "An AI inbox that drafts replies for physicians.",
+  legends: "Pricing and menus for AT&T Stadium.",
+  clinicalhours: "Volunteer software for free clinics.",
+};
+
+function LogoRow({ onPick }: { onPick: (slug: Slug | null) => void }) {
+  return (
+    <ul className="hero-logos" aria-label="Where I've worked" onMouseLeave={() => onPick(null)}>
+      {experienceOrder.map((slug) => {
+        const company = slug === "zipline" ? zipline : slug === "ithil" ? ithil : caseStudies[slug];
+        const shared = {
+          className: `hero-logo co-${slug}`,
+          "aria-label": company.company,
+          onMouseEnter: () => onPick(slug),
+          onFocus: () => onPick(slug),
+          onBlur: () => onPick(null),
+          children: <span className="logo-tile"><img src={company.mark} alt="" /></span>,
+        };
+        return (
+          <li key={slug}>
+            {slug === "zipline" || slug === "ithil" ? (
+              <TrackedLink
+                {...shared}
+                href={company.site}
+                target="_blank"
+                rel="noopener noreferrer"
+                tracking={{ eventName: "element_clicked", properties: { element_id: slug === "zipline" ? "hero-zipline" : "ithil-site", label: slug === "zipline" ? "Zipline" : "Ithil Labs", section_id: "hero", destination_type: "external" } }}
+              />
+            ) : (
+              <CaseLink {...shared} to={`/work/${slug}`} projectId={slug} />
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export function Hero() {
+  const [picked, setPicked] = useState<Slug | null>(null);
+  const name = picked ? (picked === "zipline" ? zipline : picked === "ithil" ? ithil : caseStudies[picked]).company : null;
+
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
       <div className="site-container hero-grid">
         <div className="hero-copy">
-          <p className="hero-status">
-            <img src="/brand/zipline-logo.png" alt="" aria-hidden="true" />
-            <span>Incoming at Zipline · Spring 2027</span>
+          <DockingName>Shivam Kanodia</DockingName>
+          <p className="hero-line">
+            <span className="hero-line-base" data-hidden={picked ? "" : undefined}>{DEFAULT_LINE}</span>
+            {picked ? <span key={picked} className={`hero-line-swap co-${picked}`} aria-hidden="true"><b>{name}</b> {lines[picked]}</span> : null}
           </p>
-          <h1 id="hero-title" className="hero-title">Shivam Kanodia</h1>
-          <p className="hero-intro">
-            I led the build of <strong>PulseMatic</strong> at Matic and pricing work for <strong>AT&amp;T Stadium</strong> at Legends Global. I co-founded <strong>ClinicalHours</strong>. Next: Commercial Strategy &amp; Operations at Zipline.
-          </p>
+          <LogoRow onPick={setPicked} />
           <div className="hero-actions">
-            <TrackedLink href="#work" className="button button-primary" tracking={{ eventName: "element_clicked", properties: { element_id: "hero-work", label: "Explore work", section_id: "hero", destination_type: "project" } }}>
-              See my work <span aria-hidden="true">↓</span>
-            </TrackedLink>
-            <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="button button-secondary" tracking={{ eventName: "resume_viewed", properties: { placement: "hero" } }}>
-              Resume <span aria-hidden="true">↗</span>
+            <TrackedLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="button button-primary" tracking={{ eventName: "resume_viewed", properties: { placement: "hero" } }}>
+              Resume <span className="arr arr-ne" aria-hidden="true">↗</span>
             </TrackedLink>
             <TrackedLink href={`mailto:${contactLinks.email}`} className="button button-secondary" tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>
-              Email <span aria-hidden="true">↗</span>
+              Email
             </TrackedLink>
           </div>
-          <ul className="hero-facts">
-            <li>Texas A&amp;M, Class of 2029</li>
-            <li>Industrial &amp; Systems Engineering</li>
-            <li>Engineering Honors</li>
-            <li>Integrated M.S. Finance</li>
-          </ul>
         </div>
         <aside className="hero-proof" aria-label="Profile">
           <img src="/headshot.jpg" alt="Shivam Kanodia" className="hero-portrait" />

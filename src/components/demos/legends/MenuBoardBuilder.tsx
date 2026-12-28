@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { DemoReadouts, DemoTile, Segmented, useAutoplay } from "@/components/board";
-import { categoryOrder, strategies, venueLabels, venueSkus, venueStands, type BoardSku, type StrategyId, type VenueType } from "./data";
+import { DemoTile, useAutoplay } from "@/components/board";
+import { categoryOrder, venueSkus, type BoardSku, type StrategyId, type VenueType } from "./data";
 import "./legendsDemos.css";
 import "../demos-shared.css";
 
@@ -10,6 +10,12 @@ type Tile = { kind: "sku"; sku: BoardSku; role: Role } | { kind: "combo"; id: st
 
 const venues: VenueType[] = ["stadium", "arena", "amphitheater"];
 const CAP = 5;
+const rules: { id: StrategyId; label: string }[] = [
+  { id: "hero", label: "Best sellers first" },
+  { id: "bundle", label: "Add a combo" },
+  { id: "limit", label: "Fewer choices per screen" },
+  { id: "labels", label: "Describe the food" },
+];
 
 /** Illustrative, deterministic role rules (example roles, not the production rule set). */
 function assignRoles(skus: BoardSku[]): Map<string, Role> {
@@ -34,24 +40,15 @@ function formatPrice(value: number, plain: boolean) {
 /** LIVE DEMO: menu-board builder with example strategy types. */
 export function MenuBoardBuilder() {
   const [venue, setVenue] = useState<VenueType>("stadium");
-  const [picked, setPicked] = useState<Set<string>>(() => new Set(venueSkus.stadium.map((s) => s.id)));
-  const [on, setOn] = useState<Set<StrategyId>>(() => new Set<StrategyId>(["hero", "anchor"]));
+  const [on, setOn] = useState<Set<StrategyId>>(() => new Set<StrategyId>(["hero"]));
 
   const skus = venueSkus[venue];
   const has = (id: StrategyId) => on.has(id);
 
   const loadVenue = (next: VenueType) => {
     setVenue(next);
-    setPicked(new Set(venueSkus[next].map((s) => s.id)));
   };
   const swapVenue = () => loadVenue(venues[(venues.indexOf(venue) + 1) % venues.length]);
-  const toggleSku = (id: string) =>
-    setPicked((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
   const toggleStrategy = (id: StrategyId) =>
     setOn((prev) => {
       const next = new Set(prev);
@@ -63,21 +60,21 @@ export function MenuBoardBuilder() {
   const tick = useRef(0);
   // Autoplay: flip one strategy at a time, and swap venue after each full round.
   const { resume } = useAutoplay(bodyRef, 2000, () => {
-    const n = strategies.length;
+    const n = rules.length;
     const i = tick.current % (n * 2);
     tick.current += 1;
     if (i === n * 2 - 1) swapVenue();
-    else toggleStrategy(strategies[i % n].id);
+    else toggleStrategy(rules[i % n].id);
   });
   const reset = () => {
     loadVenue("stadium");
-    setOn(new Set<StrategyId>(["hero", "anchor"]));
+    setOn(new Set<StrategyId>(["hero"]));
     tick.current = 0;
     resume();
   };
 
   const board = useMemo(() => {
-    const chosen = skus.filter((s) => picked.has(s.id));
+    const chosen = skus;
     const roles = assignRoles(chosen);
     const sortCat = (list: BoardSku[]) => {
       const sorted = [...list].sort((a, b) => (on.has("flow") ? a.prepSeconds - b.prepSeconds : a.salesRank - b.salesRank));
@@ -121,39 +118,16 @@ export function MenuBoardBuilder() {
       screens = out;
     }
     return { screens, roles };
-  }, [skus, picked, on]);
+  }, [skus, on]);
 
-  // Illustrative heuristics
-  const counts = board.screens.map((s) => s.length);
-  const busiest = Math.max(...counts);
-  const decision = Math.max(4, 8 + 0.6 * Math.max(0, busiest - 4) - (has("highlight") ? 1 : 0));
-  const s1 = board.screens[0].filter((t) => t.kind === "sku");
-  const premium = s1.filter((t) => t.kind === "sku" && (t.role === "Hero" || t.role === "Anchor")).length;
-  const marginMix = s1.length ? Math.round((premium / s1.length) * 100) : 0;
-  // Cannibalization proxy: neighbours on a screen from the same category at the same visual size.
-  const sizeOf = (t: Tile) => (t.kind !== "sku" ? "C" : has("hero") && t.role === "Hero" ? "L" : has("anchor") && t.role === "Anchor" ? "M" : "S");
-  let cannibal = 0;
-  for (const screen of board.screens) {
-    for (let i = 1; i < screen.length; i += 1) {
-      const a = screen[i - 1];
-      const b = screen[i];
-      if (a.kind === "sku" && b.kind === "sku" && a.sku.category === b.sku.category && sizeOf(a) === sizeOf(b)) cannibal += 1;
-    }
-  }
-  const cannibalLabel = cannibal <= 3 ? "Low" : cannibal <= 5 ? "Medium" : "High";
   const plain = has("format");
-
-  const verdict = on.size === 0
-    ? "No strategies on: the board is just a price list, sorted by sales."
-    : `${on.size} example ${on.size === 1 ? "strategy" : "strategies"} on. ${[has("hero") ? "Heroes lead their screens." : "", has("limit") ? "Each screen holds at most 5 choices." : "", has("highlight") ? "Highlight boxes outline the heroes." : ""].filter(Boolean).join(" ")} Swap the venue: the same rules apply to a different menu.`.replace(/\s+/g, " ");
 
   return (
     <DemoTile
       span={12}
       id="menu-demo"
-      title="Build a menu board, one rule at a time."
-      description="Flip strategies on or off and watch the board rearrange. Swap venue to run the same rules on a different menu."
-      tag="SYNTHETIC DATA · EXAMPLE STRATEGIES"
+      title="Turn a rule on and the board rearranges"
+      tag="SYNTHETIC DATA"
       onReset={reset}
       bodyRef={bodyRef}
       headerSlot={
@@ -161,56 +135,19 @@ export function MenuBoardBuilder() {
           Swap venue
         </button>
       }
-      caption="Role and strategy names are examples, not the production rule set. The meters are rough heuristics."
+      caption="Example rules on a made-up menu."
     >
       <div className="lgd-mb">
-        <div className="lgd-mb-controls">
-          <div className="lgd-mb-group">
-            <p className="kicker kicker-on-dark">Venue type</p>
-            <Segmented<VenueType> label="Venue type" value={venue} onChange={loadVenue} options={venues.map((v) => ({ value: v, label: venueLabels[v] }))} />
-          </div>
-
-          <fieldset className="lgd-mb-group lgd-fieldset">
-            <legend className="kicker kicker-on-dark">Stand SKUs ({picked.size} of {skus.length})</legend>
-            <div className="lgd-check-grid">
-              {skus.map((sku) => (
-                <label key={sku.id} className="lgd-check">
-                  <input type="checkbox" checked={picked.has(sku.id)} onChange={() => toggleSku(sku.id)} />
-                  <span>{sku.name}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+        <div className="lgd-rules" role="group" aria-label="Menu rules">
+          {rules.map((s) => (
+            <button key={s.id} type="button" className="lgd-rule" aria-pressed={on.has(s.id)} onClick={() => toggleStrategy(s.id)}>{s.label}</button>
+          ))}
         </div>
 
-        <fieldset className="lgd-mb-group lgd-fieldset lgd-mb-strats">
-          <legend className="kicker kicker-on-dark">Examples of the strategy types</legend>
-          <div className="lgd-strats">
-            {strategies.map((s) => (
-              <button key={s.id} type="button" className="lgd-strat" aria-pressed={on.has(s.id)} onClick={() => toggleStrategy(s.id)}>
-                <span className="lgd-strat-copy">
-                  <span className="lgd-strat-label">{s.label}</span>
-                  <span className="lgd-strat-effect">{s.effect}</span>
-                </span>
-                <span className="lgd-switch" aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-        </fieldset>
-
         <div className="lgd-mb-stage">
-          <div className="lgd-mb-stagehead">
-            <span className="lgd-mb-stand">{venueStands[venue]} · {venueLabels[venue].toUpperCase()}</span>
-            <span className="lgd-strip" aria-label={`${on.size} of 10 example strategies active`}>
-              {strategies.map((s) => (
-                <i key={s.id} className={on.has(s.id) ? "is-on" : ""} />
-              ))}
-            </span>
-          </div>
-          <div className="lgd-screens">
+          <div className="lgd-screens" aria-live="off">
             {board.screens.map((screen, si) => (
-              <div key={si} className="lgd-screen" aria-label={`Screen ${si + 1}, ${screen.length} items`} role="group">
-                <p className="lgd-screen-label">Screen {si + 1}</p>
+              <div key={si} className="lgd-screen" role="group" aria-label={`Screen ${si + 1}, ${screen.length} items`}>
                 {screen.length === 0 ? <p className="lgd-screen-empty">Empty</p> : null}
                 <ul>
                   {screen.map((t) => {
@@ -240,11 +177,10 @@ export function MenuBoardBuilder() {
                         <span className="lgd-item-price">{formatPrice(sku.price, plain)}</span>
                         {has("decoy") && sku.category === "Drinks" ? (
                           <span className="lgd-item-desc">
-                            S {formatPrice(sku.price, plain)} · M {formatPrice(sku.price + 2.5, plain)} · L {formatPrice(sku.price + 3, plain)}
+                            S {formatPrice(sku.price, plain)}, M {formatPrice(sku.price + 2.5, plain)}, L {formatPrice(sku.price + 3, plain)}
                           </span>
                         ) : null}
                         {has("labels") ? <span className="lgd-item-desc">{sku.desc}</span> : null}
-                        <span className="lgd-item-role">{role}</span>
                       </motion.li>
                     );
                   })}
@@ -252,14 +188,6 @@ export function MenuBoardBuilder() {
               </div>
             ))}
           </div>
-          <DemoReadouts
-            items={[
-              { label: "Est. decision time", value: `${decision.toFixed(1)}s`, tone: decision <= 8 ? "up" : "default" },
-              { label: "Premium share, screen 1", value: `${marginMix}%`, tone: "hot" },
-              { label: "Cannibalization risk", value: cannibalLabel, tone: cannibalLabel === "High" ? "down" : cannibalLabel === "Low" ? "up" : "default" },
-            ]}
-            verdict={verdict}
-          />
         </div>
       </div>
     </DemoTile>

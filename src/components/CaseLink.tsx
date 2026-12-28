@@ -6,7 +6,6 @@ const caseProjects = {
   matic: "Matic",
   legends: "Legends Global",
   clinicalhours: "ClinicalHours",
-  zipline: "Zipline",
   temper: "Temper",
   projects: "Projects",
 } as const;

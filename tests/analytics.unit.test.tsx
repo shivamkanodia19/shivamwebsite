@@ -10,6 +10,7 @@ import {
 import { TrackedLink } from "../src/analytics/TrackedLink";
 import { usePageTracking } from "../src/analytics/usePageTracking";
 import { useSectionTracking } from "../src/analytics/useSectionTracking";
+import { useTimeSpent } from "../src/analytics/useTimeSpent";
 import { SiteFooter } from "../src/components/SiteFooter";
 
 const posthogMock = vi.hoisted(() => ({
@@ -42,6 +43,13 @@ function RouteProbe() {
   const navigate = useNavigate();
 
   return <button onClick={() => navigate("/pitch")}>Open pitch</button>;
+}
+
+function TimeProbe() {
+  usePageTracking();
+  useTimeSpent();
+  const navigate = useNavigate();
+  return <button onClick={() => navigate("/projects")}>Projects</button>;
 }
 
 function SectionProbe() {
@@ -489,6 +497,40 @@ describe("analytics boundary", () => {
 
     expect(posthogMock.capture).toHaveBeenCalledWith("contact_clicked", { channel: "email" }, { send_instantly: true });
     expect(posthogMock.capture).toHaveBeenLastCalledWith("contact_clicked", { channel: "email" }, { send_instantly: true });
+  });
+
+  it("sends active time when the visitor leaves a page, and stops counting when they go idle", () => {
+    vi.useFakeTimers();
+    enableAnalyticsTestMode();
+    render(<BrowserRouter><TimeProbe /></BrowserRouter>);
+    act(() => { vi.advanceTimersByTime(5_000); });
+    fireEvent.click(screen.getByText("Projects"));
+
+    const times = () => posthogMock.capture.mock.calls.filter(([name]) => name === "page_time");
+    expect(times()).toHaveLength(1);
+    expect(times()[0][1]).toMatchObject({ page_id: "home", active_milliseconds: 5_000 });
+    expect(times()[0][2]).toEqual({ send_instantly: true, transport: "sendBeacon" });
+    expect(posthogMock.capture.mock.calls.filter(([name]) => name === "$pageview")).toHaveLength(2);
+
+    act(() => { vi.advanceTimersByTime(600_000); });
+    window.dispatchEvent(new Event("pagehide"));
+    expect(times()).toHaveLength(2);
+    expect(times()[1][1].page_id).toBe("projects");
+    expect(times()[1][1].active_milliseconds).toBeLessThanOrEqual(45_000);
+  });
+
+  it("never counts the owner's browser after one visit with ?me", () => {
+    enableAnalyticsTestMode();
+    window.history.replaceState({}, "", "/?me");
+    initializeAnalytics();
+    captureAnalyticsEvent("resume_viewed", { placement: "hero" });
+    expect(posthogMock.init).not.toHaveBeenCalled();
+    expect(posthogMock.capture).not.toHaveBeenCalled();
+
+    window.history.replaceState({}, "", "/?me=off");
+    initializeAnalytics();
+    captureAnalyticsEvent("resume_viewed", { placement: "hero" });
+    expect(posthogMock.capture).toHaveBeenCalledTimes(1);
   });
 
   it("discloses anonymous masked analytics in the public footer", () => {
