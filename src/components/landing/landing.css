@@ -2,7 +2,7 @@
 
 /* ================= Hero ================= */
 .hero { padding-top: clamp(24px, 4vw, 48px); }
-.hero-grid { align-items: center; display: grid; gap: clamp(32px, 6vw, 80px); grid-template-columns: minmax(0, 1fr) minmax(240px, 264px); }
+.hero-grid { align-items: center; display: grid; gap: clamp(32px, 6vw, 80px); grid-template-columns: minmax(0, 1fr) minmax(300px, 42%); }
 .hero-title { font-size: clamp(38px, 4.6vw, 60px); font-weight: 600; letter-spacing: -.04em; line-height: 1.02; margin: 0; }
 /* The line under the name changes to describe whichever logo is hovered or focused. */
 .hero-line { color: var(--muted); display: grid; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; margin: 18px 0 0; text-wrap: pretty; }
@@ -21,14 +21,11 @@
 }
 .hero-logo:active { transform: scale(.95); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-.hero-proof { aspect-ratio: 4 / 5; background: var(--canvas-2); border-radius: var(--r-tile); overflow: hidden; position: relative; }
-.hero-portrait { height: 100%; inset: 0; object-fit: cover; object-position: 50% 22%; position: absolute; width: 100%; }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-proof { aspect-ratio: 1; border-radius: 20px; order: -1; width: 96px; }
+  .hero-photos { order: -1; }
   /* no hover here, and the same logos lead the list just below */
   .hero-logos { display: none; }
-  .hero-portrait { object-position: 50% 12%; }
 }
 @media (max-width: 480px) {
   .hero-actions .button { flex: 1 1 auto; padding-inline: 14px; }

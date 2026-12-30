@@ -110,3 +110,14 @@ Source: founder-supplied resumes dated 2026-12-21, plus the founder's own notes 
 | Social trading leaderboard | Removed. The founder says it was never built. |
 | Temper | Links and live embed point to felt.bet. Paper trading only. |
 | Felt (poker and blackjack) | Links to its own deployment, not felt.bet, which now serves Temper. |
+
+## 2026-12-30 update (hero photos)
+
+The hero shows a photo carousel in place of the headshot. The list is `src/data/photos.ts`, the files are in `src/photos/`. Only real photos supplied by the owner or already on this site.
+
+| Photo | Publishing decision |
+| --- | --- |
+| Aggies Invent check, 3rd place, $1,500 | Caption the placement only. The amount shows on the check and in the alt text. |
+| Problems Worth Solving check, honorable mention, $250 | Same. The two hosts are not named. |
+| ClinicalHours pitch with finalist badges | Caption as finalists, as on the ClinicalHours page. |
+| Good Bull Pitch check and Persona certificates | Not used. The only copies here are 480 px wide. |

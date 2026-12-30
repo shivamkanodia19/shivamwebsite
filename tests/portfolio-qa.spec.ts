@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { analyticsValueRegistry } from "../src/analytics/events";
 import { expect, test } from "./playwright-test";
 
@@ -154,12 +155,71 @@ test("home page carries no figures, only years", async ({ page }) => {
   expect(text).not.toMatch(/[\d$%]/);
 });
 
-test("hero profile card is a primary visual element", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  await expect(page.locator(".hero-proof")).toBeVisible();
-  const portraitWidth = await page.locator(".hero-portrait").evaluate((image) => image.getBoundingClientRect().width);
-  expect(portraitWidth).toBeGreaterThanOrEqual(240);
+test.describe("hero photos", () => {
+  const caption = (page: Page) => page.locator(".photos-caption");
+
+  test("lead the page and hold their space before they load", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.route(/\.webp|src\/photos|@imagetools/, (route) => (route.request().resourceType() === "image" ? route.abort() : route.continue()));
+    await page.goto("/");
+    const frame = await page.locator(".photos-frame").boundingBox();
+    expect(frame!.width).toBeGreaterThanOrEqual(400);
+    expect(frame!.width / frame!.height).toBeCloseTo(1.25, 1);
+  });
+
+  test("every photo is described and shown", async ({ page }) => {
+    await page.goto("/");
+    const images = page.locator(".photos-img");
+    expect(await images.count()).toBeGreaterThanOrEqual(3);
+    for (const image of await images.all()) {
+      expect(((await image.getAttribute("alt")) ?? "").length).toBeGreaterThan(20);
+    }
+  });
+
+  test("move with the arrow keys and stay put afterwards", async ({ page }) => {
+    await page.goto("/");
+    const first = await caption(page).innerText();
+    await expect(page.getByRole("button", { name: "Pause photos" })).toBeVisible();
+    await page.keyboard.press("Tab");
+    await page.locator(".photos-track").focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(caption(page)).not.toHaveText(first);
+    await expect(page.getByRole("button", { name: "Play photos" })).toBeVisible();
+    await page.keyboard.press("Home");
+    await expect(caption(page)).toHaveText(first);
+    await page.getByRole("button", { name: "Previous photo" }).click();
+    await expect(caption(page)).not.toHaveText(first);
+  });
+
+  test("move by themselves, except with reduced motion", async ({ page }) => {
+    await page.goto("/");
+    const first = await caption(page).innerText();
+    await expect(caption(page)).not.toHaveText(first, { timeout: 9_000 });
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    await expect(page.getByRole("button", { name: /Pause|Play/ })).toHaveCount(0);
+    await page.waitForTimeout(7_500);
+    await expect(caption(page)).toHaveText(first);
+    await page.getByRole("button", { name: "Next photo" }).click();
+    await expect(caption(page)).not.toHaveText(first);
+  });
+
+  test("swipe on a phone", async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.goto("/");
+    const first = await caption(page).innerText();
+    const box = (await page.locator(".photos-track").boundingBox())!;
+    const y = box.y + box.height / 2;
+    const touch = await context.newCDPSession(page);
+    await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 320, y }] });
+    for (let x = 300; x >= 60; x -= 20) await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] });
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await expect(caption(page)).not.toHaveText(first);
+    await expect(page.getByRole("button", { name: "Play photos" })).toBeVisible();
+    await context.close();
+  });
 });
 
 test("landing page stays short", async ({ page }) => {

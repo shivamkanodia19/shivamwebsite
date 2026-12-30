@@ -4,10 +4,11 @@ import { caseStudies, experienceOrder, ithil, zipline } from "@/data/caseStudies
 import { TrackedLink } from "@/analytics/TrackedLink";
 import { CaseLink } from "@/components/CaseLink";
 import { DockingName } from "@/components/ScrollLife";
+import { PhotoCarousel } from "@/components/PhotoCarousel";
 
 type Slug = (typeof experienceOrder)[number];
 
-const DEFAULT_LINE = "Industrial engineering and finance at Texas A&M. Incoming @ Zipline.";
+const DEFAULT_LINE = "Industrial engineering and finance at Texas A&M. Co-founder of Ithil Labs, incoming @\u00a0Zipline.";
 
 /** What the line under the name says while a logo is hovered or focused. */
 const lines: Record<Slug, string> = {
@@ -72,11 +73,12 @@ export function Hero() {
             <TrackedLink href={`mailto:${contactLinks.email}`} className="button button-secondary" tracking={{ eventName: "contact_clicked", properties: { channel: "email" } }}>
               Email
             </TrackedLink>
+            <TrackedLink href={contactLinks.linkedin} target="_blank" rel="noopener noreferrer" className="button button-secondary" tracking={{ eventName: "contact_clicked", properties: { channel: "linkedin" } }}>
+              LinkedIn <span className="arr arr-ne" aria-hidden="true">↗</span>
+            </TrackedLink>
           </div>
         </div>
-        <aside className="hero-proof" aria-label="Profile">
-          <img src="/headshot.jpg" alt="Shivam Kanodia" className="hero-portrait" />
-        </aside>
+        <div className="hero-photos"><PhotoCarousel /></div>
       </div>
     </section>
   );

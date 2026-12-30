@@ -1,0 +1,17 @@
+/* The frame has its shape before any photo loads, so nothing below it moves. */
+.photos { min-width: 0; }
+.photos-frame { aspect-ratio: 5 / 4; background: var(--canvas-2); border-radius: var(--r-tile); overflow: hidden; }
+.photos-track { border-radius: inherit; display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.photos-track::-webkit-scrollbar { display: none; }
+.photos-track:focus-visible { outline: none; }
+.photos-frame:has(.photos-track:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.photos-img { flex: 0 0 100%; height: 100%; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; width: 100%; }
+.photos-bar { align-items: center; display: flex; gap: 16px; justify-content: space-between; margin-top: 8px; min-height: 44px; }
+.photos-caption { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0; text-wrap: balance; }
+.photos-controls { align-items: center; display: flex; flex: none; margin-right: -10px; }
+.photos-controls button { background: none; border: 0; border-radius: 8px; color: var(--muted); cursor: pointer; display: grid; height: 44px; padding: 0; place-items: center; transition: color var(--dur-fast) ease; width: 36px; }
+.photos-controls button:hover, .photos-controls button:focus-visible { color: var(--ink); }
+.photos-controls svg { fill: none; height: 16px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; width: 16px; }
+.photos-ticks { display: flex; gap: 4px; margin-right: 8px; }
+.photos-ticks i { background: var(--line-2); border-radius: 2px; height: 3px; transition: background-color var(--dur) ease; width: 14px; }
+.photos-ticks i[data-on] { background: var(--ink); }
