@@ -1,4 +1,4 @@
-import { useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
+import { useRef, useState, type FocusEvent, type KeyboardEvent, type UIEvent } from "react";
 import { photos } from "@/data/photos";
 import { useInViewLoop, useLoopTimer } from "@/components/board/useInViewLoop";
 import "./photo-carousel.css";
@@ -26,6 +26,8 @@ export function PhotoCarousel() {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  /** The photo a button or key is moving to, so photos passed on the way are not announced. */
+  const aim = useRef<number | null>(null);
   const [wanted, setWanted] = useState(true);
   const [hover, setHover] = useState(false);
   const { active, reduced } = useInViewLoop(root, { amount: 0.4 });
@@ -35,6 +37,8 @@ export function PhotoCarousel() {
     const strip = track.current;
     if (!strip) return;
     const target = (next + slides.length) % slides.length;
+    aim.current = target;
+    setIndex(target);
     strip.scrollTo({ left: target * strip.clientWidth, behavior: reduced ? "auto" : "smooth" });
   };
   useLoopTimer(playing, SECONDS_PER_PHOTO * 1000, () => show(index + 1));
@@ -46,6 +50,17 @@ export function PhotoCarousel() {
   };
   const stopOnKeyboardFocus = (event: FocusEvent<HTMLElement>) => {
     if (event.currentTarget.matches(":focus-visible")) stop();
+  };
+  const takeOver = () => {
+    aim.current = null;
+    stop();
+  };
+  const onScroll = (event: UIEvent<HTMLDivElement>) => {
+    const strip = event.currentTarget;
+    const at = strip.scrollLeft / Math.max(1, strip.clientWidth);
+    if (aim.current !== null && Math.abs(at - aim.current) > 0.02) return;
+    aim.current = null;
+    setIndex(Math.round(at));
   };
   const onKeyDown = (event: KeyboardEvent) => {
     const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: slides.length - 1 }[event.key];
@@ -74,9 +89,9 @@ export function PhotoCarousel() {
           tabIndex={0}
           onKeyDown={onKeyDown}
           onFocus={stopOnKeyboardFocus}
-          onPointerDown={stop}
-          onWheel={(event) => Math.abs(event.deltaX) > Math.abs(event.deltaY) && stop()}
-          onScroll={(event) => setIndex(Math.round(event.currentTarget.scrollLeft / Math.max(1, event.currentTarget.clientWidth)))}
+          onPointerDown={takeOver}
+          onWheel={(event) => Math.abs(event.deltaX) > Math.abs(event.deltaY) && takeOver()}
+          onScroll={onScroll}
         >
           {slides.map((slide, i) => (
             <img
@@ -84,7 +99,8 @@ export function PhotoCarousel() {
               className="photos-img"
               srcSet={slide.srcSet}
               sizes="(max-width: 860px) 100vw, 520px"
-              alt={slide.alt}
+              alt={`${slide.alt}. Photo ${i + 1} of ${slides.length}`}
+              aria-hidden={i !== index}
               style={{ objectPosition: slide.focus }}
               width={1000}
               height={800}

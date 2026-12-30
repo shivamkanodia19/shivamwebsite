@@ -12,6 +12,7 @@
 export type Photo = { file: string; caption: string; alt: string; focus?: string };
 
 export const photos: Photo[] = [
+  { file: "headshot.jpg", caption: "Shivam Kanodia", alt: "Portrait of Shivam in a navy suit and light blue tie", focus: "50% 20%" },
   { file: "aggies-invent.jpg", caption: "Third place, Aggies Invent", alt: "Shivam in a navy suit, holding a large third place check for $1,500 from Aggies Invent", focus: "50% 60%" },
   { file: "problems-worth-solving.jpg", caption: "Honorable mention, Problems Worth Solving", alt: "Shivam between two Meloy Program hosts, holding a large honorable mention check for $250 from Problems Worth Solving" },
   { file: "clinicalhours-finalists.jpg", caption: "Pitching ClinicalHours as finalists", alt: "Shivam and his co-founder in suits, presenting ClinicalHours to a room", focus: "50% 20%" },

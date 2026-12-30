@@ -13,5 +13,5 @@
 .photos-controls button:hover, .photos-controls button:focus-visible { color: var(--ink); }
 .photos-controls svg { fill: none; height: 16px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; width: 16px; }
 .photos-ticks { display: flex; gap: 4px; margin-right: 8px; }
-.photos-ticks i { background: var(--line-2); border-radius: 2px; height: 3px; transition: background-color var(--dur) ease; width: 14px; }
+.photos-ticks i { background: #8F8F8A; border-radius: 2px; height: 3px; transition: background-color var(--dur) ease; width: 14px; }
 .photos-ticks i[data-on] { background: var(--ink); }

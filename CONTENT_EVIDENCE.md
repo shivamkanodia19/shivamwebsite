@@ -74,7 +74,7 @@ Source: founder-supplied resumes dated 2026-11-02. These supersede the entries a
 
 | Claim | Publishing decision |
 | --- | --- |
-| Legends Global title is Business Insights Intern (June to Aug. 2026) | Use `Business Insights Intern` everywhere. |
+| Legends Global title is Business Insights Intern (May to July 2026, corrected by the owner 2026-12-30) | Use `Business Insights Intern` everywhere. |
 | ClinicalHours: 700+ student users; applications up 325% to 150+ and recruiting time down 50% at BCS Free Health Clinic; $750 to $1,250 annual per-clinic pricing; 400 users in 2.5 months, then +300 in 2 weeks; top 10% of Y Combinator applicants | Publish as stated. `700+` supersedes `600+`, `500+`, and `200+`. |
 | Matic PulseMatic: about 90 min/day saved, 50 to 100 daily tasks automated, 90% first-pass approval, 82% lower token cost, 64% lower latency | Publish as stated. |
 | Legends: $3.6M projected annual revenue uplift, 1,400+ SKUs, 400+ venue menu platform, 10 merchandising strategies, AT&T Stadium and Dallas Cowboys | Publish as stated. `$3.6M` stays labeled a projection. |
@@ -113,10 +113,11 @@ Source: founder-supplied resumes dated 2026-12-21, plus the founder's own notes 
 
 ## 2026-12-30 update (hero photos)
 
-The hero shows a photo carousel in place of the headshot. The list is `src/data/photos.ts`, the files are in `src/photos/`. Only real photos supplied by the owner or already on this site.
+The hero shows a photo carousel that opens with the headshot. The list is `src/data/photos.ts`, the files are in `src/photos/`. Only real photos supplied by the owner or already on this site.
 
 | Photo | Publishing decision |
 | --- | --- |
+| Headshot | First. Test readers split between the headshot and the checks, so it opens the carousel. |
 | Aggies Invent check, 3rd place, $1,500 | Caption the placement only. The amount shows on the check and in the alt text. |
 | Problems Worth Solving check, honorable mention, $250 | Same. The two hosts are not named. |
 | ClinicalHours pitch with finalist badges | Caption as finalists, as on the ClinicalHours page. |

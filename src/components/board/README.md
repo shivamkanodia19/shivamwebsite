@@ -17,7 +17,7 @@ export function LegendsPage() {
       <CaseCover
         logo={{ src: "/brand/legends-global-logo-dark.svg", alt: "Legends Global logo", invert: true }}
         role="Business Insights Intern"
-        when="Jun to Aug 2026, Frisco"
+        when="May to Jul 2026, Frisco"
         thesis="One stadium, three questions, and tools designed to scale to 400+ venues."
         receipts={[{ value: "$3.6M", label: "projected annual uplift", status: "PROJECTED" }]}
         owned={{ items: ["...", "..."] }}

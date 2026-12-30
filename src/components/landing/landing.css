@@ -2,7 +2,7 @@
 
 /* ================= Hero ================= */
 .hero { padding-top: clamp(24px, 4vw, 48px); }
-.hero-grid { align-items: center; display: grid; gap: clamp(32px, 6vw, 80px); grid-template-columns: minmax(0, 1fr) minmax(300px, 42%); }
+.hero-grid { align-items: center; display: grid; gap: clamp(32px, 6vw, 80px); grid-template-columns: minmax(0, 1fr) minmax(300px, 38%); }
 .hero-title { font-size: clamp(38px, 4.6vw, 60px); font-weight: 600; letter-spacing: -.04em; line-height: 1.02; margin: 0; }
 /* The line under the name changes to describe whichever logo is hovered or focused. */
 .hero-line { color: var(--muted); display: grid; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; margin: 18px 0 0; text-wrap: pretty; }
@@ -23,7 +23,6 @@
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-photos { order: -1; }
   /* no hover here, and the same logos lead the list just below */
   .hero-logos { display: none; }
 }
