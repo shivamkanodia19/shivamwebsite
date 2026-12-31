@@ -3,6 +3,7 @@ import path from "path";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react-swc";
 import tailwindcss from "@tailwindcss/vite";
+import { imagetools } from "vite-imagetools";
 
 const spaRoutes = [
   "pitch",
@@ -24,6 +25,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    imagetools(),
     {
       name: "spa-fallback-pages",
       closeBundle() {

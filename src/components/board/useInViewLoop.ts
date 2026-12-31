@@ -1,5 +1,12 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+
+const REDUCED = "(prefers-reduced-motion: reduce)";
+const watchReduced = (notify: () => void) => {
+  const query = window.matchMedia?.(REDUCED);
+  query?.addEventListener("change", notify);
+  return () => query?.removeEventListener("change", notify);
+};
+const readReduced = () => window.matchMedia?.(REDUCED).matches ?? false;
 
 type Options = {
   /** Fraction of the element that must be visible (0 to 1). Default 0.15. */
@@ -19,7 +26,8 @@ type Options = {
  *   // when `reduced` is true render the final static frame.
  */
 export function useInViewLoop<T extends Element>(ref: RefObject<T>, { amount = 0.15, restAfter = 0 }: Options = {}) {
-  const reduced = useReducedMotion() ?? false;
+  // Follows the setting while the page is open, not only at load.
+  const reduced = useSyncExternalStore(watchReduced, readReduced, () => false);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(() => typeof document === "undefined" || document.visibilityState !== "hidden");
 

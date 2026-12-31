@@ -57,7 +57,7 @@ export const caseStudies: Record<CaseSlug, CaseIdentity> = {
     company: "Legends Global",
     role: "Business Insights Intern",
     place: "Frisco",
-    when: "Jun to Aug 2026",
+    when: "May to Jul 2026",
     logo: "/brand/legends-global-logo-dark.svg",
     mark: "/brand/legends-mark.png",
     site: "https://legendsglobal.com/",
