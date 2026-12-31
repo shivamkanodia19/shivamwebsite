@@ -45,7 +45,7 @@ export function MaticPage() {
         <p>Redesigned around the patient, with each person's results, trends and draft in one view.</p>
       </Chapter>
 
-      <NextCase projectId="legends" to="/work/legends" name="Legends Global" line="Pricing and menus for AT&T Stadium." />
+      <NextCase projectId="legends" to="/work/legends" name="Legends Global" line="F&B pricing analysis at AT&T Stadium." />
     </CaseLayout>
   );
 }

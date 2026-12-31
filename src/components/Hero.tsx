@@ -15,7 +15,7 @@ const lines: Record<Slug, string> = {
   zipline: "Incoming, commercial strategy and operations.",
   ithil: "Small AI models that companies can own.",
   matic: "An AI inbox that drafts replies for physicians.",
-  legends: "Pricing and menus for AT&T Stadium.",
+  legends: "F&B pricing analysis at AT&T Stadium.",
   clinicalhours: "Volunteer software for free clinics.",
 };
 
